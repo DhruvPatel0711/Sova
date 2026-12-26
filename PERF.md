@@ -4,7 +4,7 @@
 
 | # | State | Next step |
 |---|---|---|
-| 1 | **Not kept.** Tool choice took a median of 1.41 instead of 2.42 s (198 requests). 248 of 264 tool choices were right both before and after (4 got worse, 4 better), but only 36 instead of 38 of 42 plans. Each setting gave the same answers in every repeat, so this is a real change and not chance. It would only have been kept with equal scores | The user decides. The finished change is on the branch `perf/whole-model-on-card` |
+| 1 | **Not kept.** Tool choice took a median of 1.41 instead of 2.42 s (198 requests). 248 of 264 tool choices were right both before and after (4 got worse, 4 better), but only 36 instead of 38 of 42 plans. Each setting gave the same answers in every repeat, so this is a real change and not chance. It would only have been kept with equal scores | The user decides. The change is on the branch `perf/whole-model-on-card`, which starts before changes 2 to 4. Only `tests/test_tools.py` and `tests/test_planner.py` ran on it. If it is accepted: cherry-pick it onto `perf/optimize`, then run all tests and the `model` and `plan` benchmarks |
 | 2 | **Kept.** Same files, sizes and dates as the old code on three real folder trees | Done. Listing 3000 files now takes less than the limit of 0.5 s (`QUICK`), so a spoken request usually lists the names again, as it always did with fewer files |
 | 3 | **Kept.** Speaking right after the start still waits for the speech model, with "One moment" on screen. A missing speech model still ends SOVA with the same message | Done. The start benchmark uses a stand-in for the window, so it does not include the time the real window needs |
 | 4 | **Kept.** The assistant also loads the libraries in the background, or the first document would have become up to 0.9 s slower. Reading an image and using pywinauto on one thread works in both orders | Done. Measured in turns with the version before it, because the processor was slowed down for some minutes: `sova log` 1.683 to 0.646 s, the assistant's code 2.202 to 1.108 s, first typed request 1.897 to 1.208 s |
@@ -22,7 +22,7 @@ Command: `.venv\Scripts\python scripts\bench\bench.py NAME`. One warm-up, then 5
 | the same, spoken | `files` | 0.499 s | 0.484 to 0.588 | 0.478 s | 0.173 s | -64% |
 | Find a file among 3000, typed | `files` | 1.061 s | 0.715 to 1.160 | 1.112 s | 0.235 s | -79% |
 | the same, folder named | `files` | 1.498 s | 1.348 to 1.703 | 1.524 s | 0.680 s | -55% |
-| the same, spoken | `files` | 1.071 s | 0.795 to 1.148 | 1.104 s | 0.252 s, uneven: 0.217 to 0.813 | -77% |
+| the same, spoken | `files` | 1.071 s | 0.795 to 1.148 | 1.10 s | about 0.48 s (0.21 to 1.07) | -56% |
 | List names at the start, 600 files | `files` | 0.236 s | 0.232 to 0.238 | 0.241 s | 0.104 s | -57% |
 | List names at the start, 3000 files | `files` | 1.109 s | 1.059 to 1.242 | 1.101 s | 0.289 s | -74% |
 | Choose a tool, model loaded | `model` | 2.356 s | 2.340 to 2.437 | 2.343 s | 2.305 s | none |
@@ -33,11 +33,11 @@ Command: `.venv\Scripts\python scripts\bench\bench.py NAME`. One warm-up, then 5
 | Load the SOVA window's code | `startup` | 0.276 s | 0.256 to 0.309 | 0.286 s | 0.269 s | none |
 | Load the assistant's code | `startup` | 2.194 s | 1.981 to 2.372 | 2.194 s | 1.012 s | -54% |
 | Load the speech model | `startup` | 3.975 s | 3.847 to 4.053 | 3.847 s | 3.717 s | none |
-| Sort 30 invoices, whole task | `sort` | 4.351 s | 1.773 to 5.739 | 1.925 s | 1.940 s | none |
+| Sort 30 invoices, whole task | `sort` | 4.351 s | 1.773 to 5.739 | 1.790 and 1.925 s | 2.212 and 1.940 s | none, too uneven to tell |
 | Start to the first typed request answered (added before change 3) | `start.py` | 5.317 s | 5.085 to 5.374 | 4.921 s | 1.072 s | -78% |
 | Start to the first spoken request answered | `start.py` | 5.366 s | 5.264 to 5.521 | 5.216 s | 4.211 s | -19% |
 
-- "Final sitting": the original and the final code, one after the other on the same day. For `files` and `sort` it is the second of two rounds, and both rounds agree within the spread. The two start rows and the first `sova log` comparison ran in turns.
+- "Final sitting": the original and the final code, one after the other on the same day. For `files` it is the second of two rounds, which agree except for "3000, spoken". There the usual way lists the names again and takes about 0.48 s. Once a listing takes more than 0.5 s, SOVA keeps the old list for the rest of the session, and a request takes about 0.23 s. For `sort` both rounds are shown. The two start rows and the first `sova log` comparison ran in turns.
 - The file times leave out the model. The folder really allowed on this computer holds 560 files. The README allows "a few thousand".
 - `sort` was run twice, because the first set was just as uneven (median 2.474 s, 1.596 to 5.402). The second set is kept. The unevenness is real: see bottleneck 5. Its median says little, so compare the fastest runs too.
 - "Cold" here means a new process or an unloaded model. The Windows file cache was always warm.
@@ -76,7 +76,14 @@ Sorted by what a user gains over a day: 1 and 2 count on every request, 3 and 4 
 
 ## Second look, after the changes
 
-A search among 3000 files takes 0.24 s under the profiler. The largest part left is one look at each file for its size and date (0.04 s), which is needed. The language model is now almost the whole wait of a typed request, so only change 1, a smaller model or shorter answers could still make a large difference, and each of them can change the answers. Nothing else was found that is worth its risk.
+New findings. **Not approved and not started.**
+
+| # | Bottleneck | Evidence | Share | Proposed fix | Risk |
+|---|---|---|---|---|---|
+| 6 | Naming a folder reads all files once only to learn the folder names, then searches | `_folders` (`sova/assistant.py:452`) calls `search_files` on the whole root. With 3000 files a request takes 0.680 s with a folder named and 0.235 s without | 0.45 s, about 15% of such a request together with the model (about 2.3 s). About 0.1 s with 600 files | Walk the folders without looking at each file | **Low to medium.** Today a folder without allowed files is not found this way. That must stay the same |
+| 7 | `sounddevice` is loaded before anything else can start | `-X importtime`: 0.51 of 1.21 s for `sova.app`. It looks for the sound devices while loading | About half of the 1.07 s to the first typed request | Load it on the thread that loads the speech model | **Medium.** This is the library that clashes with `pywinauto` over Windows' COM mode, and the microphone must then wait for it |
+
+Within one search, the largest part left is one look at each file for its size and date (0.04 of 0.24 s for 3000 files), which is needed. For a typed request without a folder, the model is most of the wait (about 2.3 s against 0.1 to 0.2 s).
 
 ## Checks after the changes
 
