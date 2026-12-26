@@ -2,6 +2,7 @@
 import ctypes
 import http.client
 import json
+import mimetypes
 import os
 import re
 import socket
@@ -347,9 +348,7 @@ def _missing(shape, words, quoted=""):
 
 KINDS_OF_FILE = set("pdf doc docx xls xlsx csv ppt pptx txt text md jpg jpeg png gif heic webp bmp zip exe msi mp3 mp4 mov wav json xml html htm py js ts log rtf odt ods bak tmp ini".split())  # endings that are no web address
 QUOTED = re.compile(r"<document\b.*?(?:</document\s*>|$)", re.I | re.S)
-READS = re.compile(r"\b(read|says?|said|written|contents?|inside|tell me|show me what|the text(?! files?))\b|\bwhat\W?s in\b|\bwhat is in\b", re.I)
 FILE_NAME = re.compile(r"([\w-]+)\.([a-z][a-z0-9]{1,4})\b", re.I)
-READ = re.compile(r"(?<!\bi )\bread\b|\bwhat(\W?s| is) (in|inside|written)\b|\bwhat\b.*\bsays?\b", re.I)
 
 MONTHS = "january february march april may june july august september october november december".split()
 
@@ -428,14 +427,51 @@ def _limits(shape, said):
 EMPTY_MB = 1e-6  # less than one byte
 
 
+def _looked_for(shape, said, words, folders, today):
+    """Finding, reading and opening change nothing, so the model's answer is used as it is: no list of words decides what a request means. `assistant.py` shows what was looked for, and looks wider when nothing is found.
+    Only this is checked: a name or folder was really said (and not in a quoted text), and sizes, times and numbers are counted by Python."""
+    from .steps import period  # it needs this module itself
+    said_it = lambda text: " ".join(w for w in text.replace("*", " ").split() if _key(w) and _key(w).rstrip("s") in words)
+    name = said_it(shape.name_has) or (m[1] if (m := FILE_NAME.search(said)) else "")
+    name = name if _any_said(name, words) else ""  # "the" names nothing
+    folder = shape.folder if _key(_stem(shape.folder)).rstrip("s") in words else ""
+    when = shape.changed.strip() if _any_said(shape.changed, words) else ""
+    if rolling := ROLLING.search(said):  # "in the last week" is the last 7 days, "last week" is Monday to Sunday
+        when = when and f"last {dict(week=7, month=30, year=365)[rolling[1].casefold()]} days"
+    try:
+        after, before = period(when, today) if when else (None, None)
+    except ToolError:
+        return "Which time do you mean?"
+    limits = _limits(shape, said) if _sizes(said) else (shape.over_mb, shape.under_mb)
+    if limits is None:
+        return "Which size do you mean?"
+    which = dict(folder=folder, endings=_whole_kind(shape.endings), name="" if _key(name) == _key(folder) else name, changed_from=after.isoformat() if after else "", changed_to=before.isoformat() if before else "",
+                 over_mb=limits[0], under_mb=limits[1], take=max(0, int(shape.take)), sort=shape.sort)
+    if shape.then not in ("read", "open"):
+        return search_files(**which)
+    if not any(v for k, v in which.items() if k != "sort"):
+        return "Which file do you mean?"
+    return use_files(do=shape.then, to="", one=False, **which)
+
+
+def _whole_kind(endings):
+    """The model names a few endings of "photos" or "videos" and forgets the rest. Two sorts of picture mean every sort of picture, as Windows and Python list them."""
+    ends = {e.casefold() for e in endings}
+    sort = lambda e: mimetypes.types_map.get(e) or mimetypes.common_types.get(e) or ""
+    for group in ("image", "video", "audio"):
+        if len({sort(e) for e in ends if sort(e).startswith(group + "/")}) > 1:
+            ends |= {e for e in {**mimetypes.types_map, **mimetypes.common_types} if sort(e).startswith(group + "/")}
+    return sorted(ends | ({".jpg", ".jpeg"} if ends & {".jpg", ".jpeg"} else set()))
+
+
 def _checked(shape, said, words, folders, today):
-    """The files the model chose, with everything taken out that the user did not say. Returns the exact choice, or the question to ask."""
+    """For a change: the files the model chose, with everything taken out that the user did not say. When in doubt it asks, so the lists of words here can cost a question but never a file. Returns the exact choice, or the question to ask."""
     from .steps import period  # it needs this module itself
     if rolling := ROLLING.search(said):  # "in the last week" is the last 7 days, "last week" is Monday to Sunday
         days = f"last {dict(week=7, month=30, year=365)[rolling[1].casefold()]} days"
         said, words = ROLLING.sub(days, said), words + _key(days)
         shape.changed = days if shape.changed.strip() else ""
-    do = shape.then if shape.then != "read" or READS.search(said) else "show"  # the model says "read" for "list" too
+    do = shape.then
     folder = shape.folder if _key(_stem(shape.folder)).rstrip("s") in words and not _not_a_folder(shape.folder, folders, said) else ""
     to, new_name = shape.to.strip(), ""
     if do == "move" and (new := NEW_NAME.search(said)):  # "move it to Archive and call it plan"
@@ -475,23 +511,15 @@ def _checked(shape, said, words, folders, today):
     take = int(shape.take) if shape.take >= 1 and (number in _numbers(SIZE.sub(" ", said)) and shape.take > 1 or shape.take == 1 and ranked) else 0
     which = dict(folder=folder, endings=ends, name=name, changed_from=after.isoformat() if after else "", changed_to=before.isoformat() if before else "", over_mb=limits[0], under_mb=limits[1], take=take,
                  sort=shape.sort if shape.sort == ranked or not take else ranked or shape.sort)
-    if shape.then in ("read", "open") and not (ends or name or when or any(limits) or take or folder):
-        return "Which file do you mean?"
-    if do in ("show", "count", "total_size"):
-        if not (name and READ.search(said)):
-            return search_files(**which)
-        do = "read"
     chosen = ends or name or when or any(limits) or take
     single = bool(name) and not take and not EVERY.search(said)
     one = single and not re.search(r"[^s]s$", name) and not re.search(rf"\b{re.escape(name)}s\b", said, re.I)  # the model writes "song" for "the songs"
     if single and not (when or any(limits)):
-        if do == "read":
-            return read_document(file=name, folder=folder)
         if do in ("move", "rename"):
             plain_to = "<" not in to
             if do == "move" or plain_to:
                 return move_file(file=name, folder=folder, to_folder=to if do == "move" else "", new_name=to if do == "rename" else new_name)
-    if do in CHANGES and not chosen and not (EVERY.search(said) and not _left_over(said, folder, to)) or not chosen and do in ("read", "open"):
+    if do in CHANGES and not chosen and not (EVERY.search(said) and not _left_over(said, folder, to)):
         return "Which files do you mean?"
     if do in CHANGES:
         if not when and OLD.search(said) and not OLD.search(name):
@@ -902,7 +930,7 @@ class Planner:
         if choice.tool == "ask_user" and choice.reason != "something is missing" and about and re.search(r"\bfile|\bwhich\b", choice.args["question"], re.I):
             # It asks which file although one was described. One more try, and only an answer that changes nothing is taken.
             again = self._choice([*messages, {"role": "assistant", "content": choice.args["question"]}, {"role": "user", "content": f"The one described as \"{' '.join(about)[:80]}\". SOVA will find it. Answer the first request."}], messages)
-            if again.tool in ("read_document", "extract_fields", "search_files"):
+            if again.tool in ("extract_fields", "search_files") or again.args.get("do") == "read":
                 return again
         return choice
 
@@ -917,7 +945,7 @@ class Planner:
             raise ToolError("The model gave an answer SOVA cannot use. Please say it another way") from None
         said_out = QUOTED.sub(" ", " ".join(m["content"] for m in messages if m["role"] == "user"))
         if isinstance(shape, files):
-            shape = _checked(shape, said_out, _spoken_and_quoted(messages)[0], self.folders, self.today or date.today())
+            shape = (_checked if shape.then in (*CHANGES, "spreadsheet") else _looked_for)(shape, said_out, _spoken_and_quoted(messages)[0], self.folders, self.today or date.today())
             if isinstance(shape, str):
                 return Choice(tool="ask_user", args={"question": shape}, reason="something is missing")
         if getattr(shape, "folder", "") and _not_a_folder(shape.folder, self.folders, said_out):

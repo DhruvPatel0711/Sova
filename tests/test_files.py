@@ -223,3 +223,13 @@ def test_what_sova_cannot_do_is_kept_as_a_test_case(desk, capsys):
     store.close()
     (desk.folder.parent / "home" / "config.toml").write_text(f"folders = ['{desk.folder}']")
     assert main(["--home", str(desk.folder.parent / "home"), "missed"]) == 0 and "teach the cat to dance" in capsys.readouterr().out
+
+
+def test_a_search_looks_wider_and_says_so_but_a_change_never_does(desk, bin):
+    (desk.folder / "a.mp3").write_bytes(b"x")
+    songs = dict(name="song", endings=[".mp3"])
+    desk.plan += [("search_files", songs), use("read", **songs), use("open", **songs), use("delete", **songs)]
+    for _ in range(3):  # nothing is read or opened that does not fit the name
+        ask = say(desk)["ask"]
+        assert [r["name"] for r in ask["rows"]] == ["a.mp3"] and ".mp3" in ask["text"] and "No name fits" in ask["text"]
+    assert bin[1] == [] and say(desk)["ask"]["title"] == "No files found" and "a.mp3" in desk.files()

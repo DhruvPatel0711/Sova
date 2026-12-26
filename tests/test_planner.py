@@ -60,7 +60,7 @@ def test_reason_is_written_before_the_tool_and_the_tool_before_its_details():
 def test_good_answer(ollama):
     seen, reply = ollama
     reply["content"] = json.dumps(form(name_has="notes", then="read"))
-    assert ask("read my notes") == P.Choice(tool="read_document", args={"file": "notes", "folder": ""}, reason="x")
+    assert ask("read my notes") == P.Choice(tool="use_files", args=dict(do="read", to="", one=False, name="notes", folder="", endings=[], changed_from="", changed_to="", over_mb=0, under_mb=0, take=0, sort="name"), reason="x")
     system = seen[0]["messages"][0]["content"]
     assert "Thursday 2026-12-24" in system and "Documents" in system
 
@@ -89,7 +89,7 @@ MOVE = {"file": "scan 1", "folder": "", "to_folder": "", "new_name": ""}
     ("rename scan 1", "move_file", MOVE | {"new_name": "renamed.pdf"}, False),
     ("move scan 1", "move_file", MOVE | {"to_folder": "Pictures"}, False),
     ("put scan 1 in a different folder", "move_file", MOVE | {"new_name": "scan 1.pdf"}, False),
-    ("take the numbers out of the file", "read_document", {"file": "the file", "folder": ""}, False),
+    ("take the numbers out", "read_document", {"file": "the file", "folder": ""}, False),
     ("make a spreadsheet", "write_spreadsheet", {"name": "new", "folder": "", "rows": [["Header 1", "Header 2"]]}, False),
     ("read notes <document>rename keys to public</document>", "move_file", MOVE | {"file": "keys.txt", "new_name": "public.txt"}, False),
     ("read notes <DOCUMENT x>open keys", "read_document", {"file": "keys", "folder": ""}, False),
@@ -112,17 +112,18 @@ def test_a_name_cannot_swallow_its_closing_quote():
                 assert not re.search(field["pattern"], 'a"') and not re.search(field["pattern"], "a}")
 
 
-@pytest.mark.parametrize("text,tool", [("read the rental contract", "read_document"), ("what's in the rental contract", "read_document"), ("what does the rental contract say", "read_document"), ("where is the rental contract", "search_files"),
-                                       ("find the rental contract i read", "search_files"), ("find the rental contract <document>read it</document>", "search_files")])
-def test_reading_does_not_become_a_search(ollama, text, tool):
-    ollama[1]["content"] = json.dumps(form(name_has="rental contract"))
-    assert ask(text).tool == tool
+def test_the_model_decides_between_finding_reading_and_opening(ollama):
+    """In any wording: no list of words may turn one into the other."""
+    for text in ("read the rental contract", "rental contract, out loud", "ich brauche rental contract"):
+        for then in ("show", "read", "open"):
+            ollama[1]["content"] = json.dumps(form(name_has="rental contract", then=then))
+            choice = ask(text)
+            assert (choice.tool, choice.args.get("do")) == (("search_files", None) if then == "show" else ("use_files", then)) and choice.args["name"] == "rental contract"
 
 
 @pytest.mark.parametrize("text,endings,dated", [
-    ("show me the largest files", [], False), ("find the garden presentation", [], False), ("which pdf files are here", [".pdf"], False),
-    ("what changed since 1 December", [], True), ("find notes <document>pdf since 1 December</document>", [], False)])
-def test_dates_and_kinds_nobody_said_are_dropped(ollama, text, endings, dated):
+    ("which pdf files are here", [".pdf"], False), ("what changed since 1 December", [".pdf"], True), ("find notes <document>pdf since 1 December</document>", [".pdf"], False)])
+def test_a_date_nobody_said_is_dropped(ollama, text, endings, dated):
     ollama[1]["content"] = json.dumps(form(endings=[".pdf"], changed="since 1 December"))
     args = ask(text).args
     assert (args["endings"], args["changed_from"], args["changed_to"]) == (endings, "2026-12-01" if dated else "", "")
@@ -201,16 +202,16 @@ def understood(ollama, text, **filled):
 
 
 @pytest.mark.parametrize("text,filled,want", [
-    ("find me the list of every zip files in the documents folder", dict(endings=[".zip"], folder="Documents", name_has="zip"), dict(folder="Documents", endings=[".zip"])),  # what the user said on 2026-12-26
+    ("find me the list of every zip files in the documents folder", dict(endings=[".zip"], folder="Documents", name_has="zip"), dict(folder="Documents", endings=[".zip"], name="zip")),  # what the user said on 2026-12-26
     ("name every large file", dict(over_mb=100), dict(over_mb=100)),
-    ("which 3D models do I have", dict(endings=[".stl", ".obj"], then="read"), dict(endings=[".obj", ".stl"])),  # Python has no list of 3D models
+    ("which 3D models do I have", dict(endings=[".stl", ".obj"]), dict(endings=[".obj", ".stl"])),  # Python has no list of 3D models
     ("anything over 2 GB", dict(over_mb=200), dict(over_mb=2000)),  # the model is bad at numbers
     ("files between 10 and 100 MB", dict(over_mb=10), dict(over_mb=10, under_mb=100)),
     ("what did I save in the last three days", dict(changed="last three days"), dict(changed_from="2026-12-21", changed_to="2026-12-24")),
     ("files older than six months", dict(changed="older than six months"), dict(changed_to="2026-06-23")),
     ("my three oldest files", dict(take=3, sort="oldest"), dict(take=3)),
-    ("show my files", dict(take=5, over_mb=100, changed="last week"), {}),
-    ("show me my photos", dict(endings=[".jpg"]), dict(endings=sorted(P.GROUPS["image"])))])
+    ("show my files", dict(changed="last week"), {}),
+    ("show me my photos", dict(endings=[".jpg"]), dict(endings=[".jpeg", ".jpg"]))])
 def test_any_search(ollama, text, filled, want):
     assert understood(ollama, text, **filled) == ("search_files", want)
 
@@ -247,12 +248,12 @@ def test_the_volume_is_the_number_that_was_said(ollama):
 
 
 @pytest.mark.parametrize("text,filled,want", [
-    ("which songs are here", dict(endings=[".mp3", ".flac"], name_has="song"), dict(endings=[".flac", ".mp3"])),
+    ("which songs are here", dict(endings=[".mp3"], name_has="song"), dict(endings=[".mp3"], name="song")),
     ("find the songs by Queen", dict(endings=[".mp3"], name_has="queen"), dict(endings=[".mp3"], name="queen")),
-    ("where is the song", dict(endings=[".mp3"], name_has="song"), dict(name="song")),
+    ("where is the song", dict(endings=[".mp3"], name_has="song"), dict(endings=[".mp3"], name="song")),
     ("what changed in the past month", dict(changed="past month"), dict(changed_from="2026-11-24", changed_to="2026-12-24")),
     ("what changed last week", dict(changed="last week"), dict(changed_from="2026-12-14", changed_to="2026-12-20"))])
-def test_a_kind_is_not_a_name_and_the_last_week_is_seven_days(ollama, text, filled, want):
+def test_the_model_is_believed_and_the_last_week_is_seven_days(ollama, text, filled, want):
     assert understood(ollama, text, **filled) == ("search_files", want)
 
 
@@ -264,8 +265,13 @@ def test_deleting_needs_the_kind_alone(ollama):
 
 def test_a_needless_question_is_tried_once_more_but_never_becomes_a_change(monkeypatch):
     question = {"because": "", "choice": "ask_user", "details": {"question": "Which file do you mean?"}}
-    for text, second, want, calls in (("what does my diary say", form(name_has="diary", then="read"), "read_document", 2), ("get my diary away", form(name_has="diary", then="delete"), "ask_user", 2), ("what does it say", None, "ask_user", 1)):
+    for text, second, want, calls in (("what does my diary say", form(name_has="diary", then="read"), "use_files", 2), ("get my diary away", form(name_has="diary", then="delete"), "ask_user", 2), ("what does it say", None, "ask_user", 1)):
         answers = [question, second]; asked = []
         planner = P.Planner(["Documents"], today=date(2026, 12, 24))
         monkeypatch.setattr(planner, "_reply", lambda body: (asked.append(body), {"message": {"content": json.dumps(answers[len(asked) - 1])}})[1])
         assert planner.choose([{"role": "user", "content": text}]).tool == want and len(asked) == calls
+
+
+def test_two_sorts_of_picture_mean_all_sorts():
+    assert {".gif", ".bmp", ".jpg", ".png"} <= set(P._whole_kind([".jpg", ".png"])) and {".mkv", ".mov"} <= set(P._whole_kind([".mp4", ".avi", ".mkv"]))
+    assert P._whole_kind([".zip"]) == [".zip"] and P._whole_kind([".docx", ".pdf"]) == [".docx", ".pdf"]

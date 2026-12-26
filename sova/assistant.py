@@ -480,8 +480,9 @@ class Assistant:
 
     # --- the tools -----------------------------------------------------------
 
-    def _select(self, folder, endings, name, changed_from, changed_to, over_mb, under_mb, sort, take):
-        """(the files that fit, True if their names are only similar)."""
+    def _select(self, folder, endings, name, changed_from, changed_to, over_mb, under_mb, sort, take, wide=False):
+        """(the files that fit, True if their names are only similar). `wide`: when no name fits, all files of that kind, and `self._wide` is set. Never for a change."""
+        self._wide = False
         self._view("Looking through your files")
         when = {}
         if changed_from:
@@ -501,15 +502,21 @@ class Assistant:
                 more, close = fits(files)
                 if more and not (found and close):
                     kind, found, similar = files, more, close
+            if wide and endings and kind and (not found or similar):  # "videos" is a kind, and the model looked for the word as well
+                self._wide, similar, found = True, False, [Path(f["path"]) for f in kind]
             found = set(found)
             kind = [f for f in kind if Path(f["path"]) in found]
         order = {"name": lambda f: Path(f["path"]).name.casefold(), "largest": lambda f: -f["size"], "smallest": lambda f: f["size"], "newest": lambda f: -f["modified"].timestamp(), "oldest": lambda f: f["modified"].timestamp()}
         return sorted(kind, key=order[sort])[:take or None], similar
 
     def _search_files(self, **which):
-        files, similar = self._select(**which)
+        return self._list(which, *self._select(**which, wide=True))
+
+    def _list(self, which, files, similar):
         rows = [{"name": plain(Path(f["path"]).name), "note": f"{self._short(Path(f['path']).parent)}, {_size(f['size'])}, {_day(f['modified'])}"} for f in files[:SHOWN]]
-        notes = [f"{_size(sum(f['size'] for f in files))} together."] * (len(files) > 1) + ["No exact match. These names are similar."] * bool(similar and files) + [f"Showing the first {SHOWN}."] * (len(files) > SHOWN)
+        for_ = [", ".join(which["endings"][:6]) + " and similar" * (len(which["endings"]) > 6)] * bool(which["endings"]) + [f"over {which['over_mb']:g} MB"] * bool(which["over_mb"]) + [f"under {which['under_mb']:g} MB"] * bool(which["under_mb"])
+        for_ += [f"from {which['changed_from']}"] * bool(which["changed_from"]) + [f"to {which['changed_to']}"] * bool(which["changed_to"]) + [f"only the {'first' if which['sort'] == 'name' else which['sort']} {which['take']}"] * bool(which["take"])
+        notes = [f"Looked for: {'; '.join(for_)}."] * bool(for_) + [f"No name fits “{plain(which['name'])}”, so these are all of that kind."] * self._wide + [f"{_size(sum(f['size'] for f in files))} together."] * (len(files) > 1) + ["No exact match. These names are similar."] * bool(similar and files) + [f"Showing the first {SHOWN}."] * (len(files) > SHOWN)
         return self._result({"title": f"Found {_plural(len(files), 'file')}" if files else "No files found", "rows": rows, **({"text": " ".join(notes)} if notes else {})})
 
     def _use_files(self, do, to, one, **which):
@@ -519,7 +526,9 @@ class Assistant:
             info = path.stat()
             files = [{"path": str(path), "size": info.st_size}]
         else:
-            files, similar = self._select(**which)
+            files, similar = self._select(**which, wide=do in ("read", "open"))
+            if self._wide:
+                return self._list(which, files, similar)  # nothing is read or opened that does not fit the name
             if not files:
                 return self._result({"title": "No files found", "text": "Nothing was changed." if do in CHANGES else None})
             if similar:
