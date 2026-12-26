@@ -52,7 +52,9 @@ SOVA leaves out the last row. The roadmap forbids an unrestricted shell: one wro
 2. **The model writes a short program** that combines them. "Videos over 1 GB I have not used since June" then needs no new code. Python checks the program: only these functions, no imports, no endless loops.
 3. **The screen is the way out** when no function fits: look, do one thing, look again, with a limit on the number of steps.
 4. **The same safety as today:** only allowed folders, and one card with the exact changes before anything changes. Text on the screen or in files never gives orders.
-5. **What fails becomes a test.** A request SOVA cannot do is written down as a test case. It is solved with a more general function, never with a rule for that sentence.
+5. **What fails becomes a test.** A request SOVA cannot do is written down as a test case. It is solved with a more general function, never with a rule for that sentence. The user agreed to this rule on 2026-12-26.
+6. **SOVA writes scripts** (the user, 2026-12-26). This is the short program of point 2: it may use every general function and nothing else.
+7. **A package is added when it reaches something new**, such as Wi-Fi and Bluetooth, and the user is asked before each download.
 
 This would change decisions 10, 18, 24 and 29, and it brings part of Milestone 7 forward.
 
