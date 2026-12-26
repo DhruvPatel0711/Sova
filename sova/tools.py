@@ -112,17 +112,11 @@ def search_files(folders, a):
     after, before = (t and t.astimezone() for t in (a.modified_from, a.modified_to))
     for here, inner, names in os.walk(root):
         inner[:] = [d for d in inner if not os.path.isjunction(os.path.join(here, d))]
-        for name in names:
-            if name.startswith("~$") or not fnmatch(name, a.pattern):  # ~$ files are Office's own locks
-                continue
-            try:
-                path = folders.check(os.path.join(here, name))
-                info = path.stat()
-            except (Refused, OSError):
-                continue
+        names = [n for n in names if not n.startswith("~$") and fnmatch(n, a.pattern)]  # ~$ files are Office's own locks
+        for path, info in folders.check_each(here, names):
             modified = EPOCH + timedelta(seconds=info.st_mtime)  # fromtimestamp fails for very old dates
             if (after is None or modified >= after) and (before is None or modified <= before):
-                out.append({"path": str(path), "size": info.st_size, "modified": modified})
+                out.append({"path": path, "size": info.st_size, "modified": modified})
     return sorted(out, key=lambda f: f["path"].casefold())
 
 

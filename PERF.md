@@ -4,8 +4,8 @@
 
 | # | State | Next step |
 |---|---|---|
-| 1 | Written with tests, in `sova/planner.py` and `tests/test_planner.py`, **not committed until proven** | Compare the accuracy sets of `evals/` before and after, then run `model` and `plan` |
-| 2 | The missing safety tests are written and pass on today's code. The change itself is not started | Check each folder once in `search_files` |
+| 1 | **Not kept.** Tool choice took a median of 1.41 instead of 2.42 s (198 requests). 248 of 264 tool choices were right both before and after (4 got worse, 4 better), but only 36 instead of 38 of 42 plans. Each setting gave the same answers in every repeat, so this is a real change and not chance. It would only have been kept with equal scores | The user decides. The finished change is on the branch `perf/whole-model-on-card` |
+| 2 | **Kept.** Same files, sizes and dates as the old code on three real folder trees | Done. With 3000 files a spoken request now lists the names again each time (2 scans instead of 1), because that takes less than half a second. So a new file is recognised at once |
 | 3 | Not started | Add a benchmark from the start to the first accepted request and record it first |
 | 4 | Not started | Load the document libraries on first use |
 
@@ -17,14 +17,14 @@ Command: `.venv\Scripts\python scripts\bench\bench.py NAME`. One warm-up, then 5
 
 | Operation | NAME | Baseline median | Spread | Current | Change |
 |---|---|---|---|---|---|
-| Find a file among 600, typed | `files` | 0.252 s | 0.231 to 0.268 | | |
-| the same, folder named | `files` | 0.351 s | 0.341 to 0.358 | | |
-| the same, spoken | `files` | 0.499 s | 0.484 to 0.588 | | |
-| Find a file among 3000, typed | `files` | 1.061 s | 0.715 to 1.160 | | |
-| the same, folder named | `files` | 1.498 s | 1.348 to 1.703 | | |
-| the same, spoken | `files` | 1.071 s | 0.795 to 1.148 | | |
-| List names at the start, 600 files | `files` | 0.236 s | 0.232 to 0.238 | | |
-| List names at the start, 3000 files | `files` | 1.109 s | 1.059 to 1.242 | | |
+| Find a file among 600, typed | `files` | 0.252 s | 0.231 to 0.268 | 0.084 s | -67% |
+| the same, folder named | `files` | 0.351 s | 0.341 to 0.358 | 0.177 s | -50% |
+| the same, spoken | `files` | 0.499 s | 0.484 to 0.588 | 0.160 s | -68% |
+| Find a file among 3000, typed | `files` | 1.061 s | 0.715 to 1.160 | 0.219 s | -79% |
+| the same, folder named | `files` | 1.498 s | 1.348 to 1.703 | 0.678 s | -55% |
+| the same, spoken | `files` | 1.071 s | 0.795 to 1.148 | 0.509 s | -52% |
+| List names at the start, 600 files | `files` | 0.236 s | 0.232 to 0.238 | 0.083 s | -65% |
+| List names at the start, 3000 files | `files` | 1.109 s | 1.059 to 1.242 | 0.285 s | -74% |
 | Choose a tool, model loaded | `model` | 2.356 s | 2.340 to 2.437 | | |
 | Load the model (3 runs, no warm-up) | `model` | 9.796 s | 9.736 to 11.345 | | |
 | Plan several steps, after warm | `plan` | 2.869 s | 2.799 to 2.914 | | |

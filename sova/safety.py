@@ -1,7 +1,9 @@
 """What SOVA may touch. Every path and every name taken from a document goes through here."""
 import hashlib
 import json
+import os
 import re
+import stat
 import unicodedata
 from pathlib import Path
 
@@ -39,6 +41,11 @@ def _is_device(name):
     return name.split(".")[0].rstrip().upper() in DEVICES
 
 
+def _odd(name):
+    """A name that Windows would read as something else."""
+    return bool(ILLEGAL.search(name)) or any(ord(c) < 32 for c in name) or name[-1] in ". " or _is_device(name)
+
+
 def clean_name(text, limit=80):
     """Turn untrusted text into one file or folder name, or None if nothing usable is left."""
     text = unicodedata.normalize("NFC", plain(text))
@@ -64,7 +71,7 @@ class Folders:
         if not re.match(r"[A-Za-z]:[\\/]", raw):
             raise Refused(f"Not a full path on a drive: {plain(raw)}")
         for part in filter(None, re.split(r"[\\/]", raw[3:])):
-            if ILLEGAL.search(part) or any(ord(c) < 32 for c in part) or part[-1] in ". " or _is_device(part):
+            if _odd(part):
                 raise Refused(f"Name is not allowed: {plain(raw)}")
         real = Path(raw).resolve()
         if not any(real.is_relative_to(a) for a in self.allowed):
@@ -72,6 +79,23 @@ class Folders:
         if any(real.is_relative_to(p) or p.is_relative_to(real) and real not in self.allowed for p in self.protected):
             raise Refused(f"SOVA's own files are off limits: {plain(raw)}")
         return real
+
+    def check_each(self, folder, names):
+        """`check` for many files of one folder: yields (real path, os.stat_result) and leaves out what is refused or gone.
+        The folder is looked at once. A plain file in it needs only its name checked, because without a link it cannot be anywhere else."""
+        here = Path(folder).resolve()
+        plain_here = (str(here) == str(folder) and not any(map(_odd, here.parts[1:])) and any(here.is_relative_to(a) for a in self.allowed)
+                      and not any(here.is_relative_to(p) or p.parent == here for p in self.protected))
+        for name in names:
+            path = os.path.join(folder, name)
+            try:
+                info = os.lstat(path)
+                if not plain_here or _odd(name) or info.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+                    path = str(self.check(path))
+                    info = os.stat(path)
+            except (Refused, OSError):
+                continue
+            yield path, info
 
 
 def _key(tool, args):
