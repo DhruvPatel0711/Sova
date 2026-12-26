@@ -1,0 +1,821 @@
+{
+ "model": "qwen3:4b-instruct",
+ "right": 20,
+ "of": 22,
+ "loaded_before": [
+  "qwen3:4b-instruct"
+ ],
+ "rows": [
+  {
+   "text": "Find the phone bills from October, take out the provider and the amount and make an Excel file from them",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Extract provider and amount from phone bills changed in October and make an Excel file\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"phone bill\",\"changed\":\"October\",\"take\":\"1\"}},{\"do\":\"keep_only\",\"how\":{\"fact\":\"provider\",\"test\":\"text_has\",\"value\":\"provider\"}},{\"do\":\"keep_only\",\"how\":{\"fact\":\"amount\",\"test\":\"text_has\",\"value\":\"amount\"}},{\"do\":\"read_facts\",\"how\":{\"facts\":[{\"name\":\"provider\",\"type\":\"text\"},{\"name\":\"amount\",\"type\":\"text\"}]}},{\"do\":\"make_spreadsheet\",\"how\":{\"columns\":[\"provider\",\"amount\"]}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "phone bill",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "first"
+     },
+     {
+      "do": "keep_only",
+      "fact": "date",
+      "test": "date_in",
+      "value": "October"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "provider",
+        "type": "text"
+       },
+       {
+        "name": "amount",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "make_spreadsheet",
+      "columns": [
+       "provider",
+       "amount"
+      ],
+      "folder": "",
+      "name": "",
+      "sort_by": ""
+     }
+    ]
+   },
+   "seconds": 5.47,
+   "tokens": 1023
+  },
+  {
+   "text": "Move every screenshot in Downloads to Pictures",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Move screenshots from Downloads to Pictures\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"screenshot\",\"folder\":\"Downloads\",\"take\":\"all\"}},{\"do\":\"move_files\",\"how\":{\"into\":\"Pictures\",\"one_per\":\"\"}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "screenshot",
+      "changed": "",
+      "folder": "Downloads",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Pictures",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 2.01,
+   "tokens": 930
+  },
+  {
+   "text": "Organize the files in Downloads by type",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Group files by their type in the Downloads folder\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"file\",\"folder\":\"Downloads\",\"take\":\"all\"}},{\"do\":\"move_files\",\"how\":{\"one_per\":\"type\"}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "",
+      "folder": "Downloads",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "first"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "",
+      "folder_per": "type"
+     }
+    ]
+   },
+   "seconds": 2.0,
+   "tokens": 929
+  },
+  {
+   "text": "Rename all the photos in Pictures to the date they were taken",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Rename photos with their take date\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"photo\",\"folder\":\"Pictures\",\"take\":\"all\"}},{\"do\":\"rename_files\",\"how\":{\"parts\":[{\"is\":\"fact\",\"text\":\"date taken\"}]}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "",
+      "folder": "Pictures",
+      "endings": [
+       ".bmp",
+       ".gif",
+       ".heic",
+       ".jpeg",
+       ".jpg",
+       ".png",
+       ".webp"
+      ],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "rename_files",
+      "parts": [
+       "date taken"
+      ]
+     }
+    ]
+   },
+   "seconds": 2.26,
+   "tokens": 938
+  },
+  {
+   "text": "List the tenant and the monthly rent of every lease in a spreadsheet, sorted by rent",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"List the tenant and monthly rent from leases and sort by rent\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"lease\"}},{\"do\":\"read_facts\",\"how\":{\"facts\":[{\"name\":\"tenant\",\"type\":\"text\"},{\"name\":\"monthly rent\",\"type\":\"text\"}]}},{\"do\":\"make_spreadsheet\",\"how\":{\"columns\":[\"tenant\",\"monthly rent\"],\"sort_by\":\"monthly rent\"}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "lease",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "tenant",
+        "type": "text"
+       },
+       {
+        "name": "monthly rent",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "make_spreadsheet",
+      "columns": [
+       "tenant",
+       "monthly rent"
+      ],
+      "folder": "",
+      "name": "",
+      "sort_by": "monthly rent"
+     }
+    ]
+   },
+   "seconds": 3.38,
+   "tokens": 972
+  },
+  {
+   "text": "Find the insurance letters that expire after June 2027 and put them in Finance",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Find insurance letters expiring after June 2027 and move them to Finance\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"insurance letter\",\"endings\":[\".txt\",\".pdf\",\".docx\"],\"pick\":\"newest\",\"take\":\"100\"}},{\"do\":\"keep_only\",\"how\":{\"fact\":\"expire\",\"test\":\"date_after\",\"value\":\"June 2027\"}},{\"do\":\"move_files\",\"how\":{\"into\":\"Finance\",\"one_per\":\"\"}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "insurance letter",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "first"
+     },
+     {
+      "do": "keep_only",
+      "fact": "expiry date",
+      "test": "date_in",
+      "value": "after June 2027"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Finance",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 4.11,
+   "tokens": 994
+  },
+  {
+   "text": "Make a sheet called fuel with the station, litres and price from my petrol receipts",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Make a sheet called fuel with the station, litres and price from my petrol receipts\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"petrol receipt\"}},{\"do\":\"read_facts\",\"how\":{\"facts\":[{\"name\":\"station\",\"type\":\"text\"},{\"name\":\"litres\",\"type\":\"text\"},{\"name\":\"price\",\"type\":\"text\"}]}},{\"do\":\"make_spreadsheet\",\"how\":{\"columns\":[\"station\",\"litres\",\"price\"],\"name\":\"fuel\"}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "petrol receipt",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "station",
+        "type": "text"
+       },
+       {
+        "name": "litres",
+        "type": "text"
+       },
+       {
+        "name": "price",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "make_spreadsheet",
+      "columns": [
+       "station",
+       "litres",
+       "price"
+      ],
+      "folder": "",
+      "name": "fuel",
+      "sort_by": ""
+     }
+    ]
+   },
+   "seconds": 3.78,
+   "tokens": 985
+  },
+  {
+   "text": "move the three newest pdfs from downloads into reports",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Move the three newest PDFs from Downloads into Reports\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"pdf\",\"folder\":\"Downloads\",\"take\":\"3\"}},{\"do\":\"move_files\",\"how\":{\"into\":\"Reports\",\"one_per\":\"none\"}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "",
+      "folder": "Downloads",
+      "endings": [
+       ".pdf"
+      ],
+      "order": "newest",
+      "take": 3,
+      "look": "first"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Reports",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 2.22,
+   "tokens": 936
+  },
+  {
+   "text": "Rename scan one to birth certificate and scan two to passport",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Rename scan one to birth certificate and scan two to passport\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"scan one\",\"take\":\"1\"}},{\"do\":\"rename_files\",\"how\":{\"parts\":[{\"is\":\"fact\",\"text\":\"birth certificate\"},{\"is\":\"old name\"}]}},{\"do\":\"find_files\",\"how\":{\"about\":\"scan two\",\"take\":\"1\"}},{\"do\":\"rename_files\",\"how\":{\"parts\":[{\"is\":\"fact\",\"text\":\"passport\"},{\"is\":\"old name\"}]}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "scan one",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "first"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "birth certificate",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "rename_files",
+      "parts": [
+       "birth certificate"
+      ]
+     },
+     {
+      "do": "find_files",
+      "words": "scan two",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "first"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "passport",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "rename_files",
+      "parts": [
+       "passport"
+      ]
+     }
+    ]
+   },
+   "seconds": 3.78,
+   "tokens": 985
+  },
+  {
+   "text": "Sort the purchase orders by supplier into folders inside Projects",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Sort purchase orders by supplier into folders in Projects\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"purchase order\",\"folder\":\"Projects\",\"pick\":\"newest\",\"take\":\"all\"}},{\"do\":\"move_files\",\"how\":{\"into\":\"Projects\",\"one_per\":\"supplier\"}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "purchase order",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "first"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Projects",
+      "folder_per": "supplier"
+     }
+    ]
+   },
+   "seconds": 2.25,
+   "tokens": 941
+  },
+  {
+   "text": "Get all the certificates, write the name, course and date into certificates list and move them to a folder called Certificates",
+   "right": false,
+   "why": "0 x sheet",
+   "first": "plan",
+   "raw": "{\"because\":\"Get all certificates and extract name, course, date into a list then move to Certificates folder\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"certificate\",\"take\":\"all\"}},{\"do\":\"read_facts\",\"how\":{\"facts\":[{\"name\":\"name\",\"type\":\"text\"},{\"name\":\"course\",\"type\":\"text\"},{\"name\":\"date\",\"type\":\"text\"}]}},{\"do\":\"move_files\",\"how\":{\"into\":\"Certificates\",\"one_per\":\"none\"}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "certificate",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "name",
+        "type": "text"
+       },
+       {
+        "name": "course",
+        "type": "text"
+       },
+       {
+        "name": "date",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Certificates",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 3.56,
+   "tokens": 991
+  },
+  {
+   "text": "which invoices from Fabrikam are above 1000 dollars",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Find invoices from Fabrikam with amount above 1000 dollars\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"invoice\",\"changed\":\"Fabrikam\",\"endings\":[\".pdf\",\".txt\"]}},{\"do\":\"keep_only\",\"how\":{\"fact\":\"amount\",\"test\":\"text_has\",\"value\":\"1000\"}},{\"do\":\"read_facts\",\"how\":{\"facts\":[{\"name\":\"amount\",\"type\":\"text\"}]}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "invoice",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "sender",
+      "test": "text_has",
+      "value": "Fabrikam"
+     },
+     {
+      "do": "keep_only",
+      "fact": "amount",
+      "test": "amount_over",
+      "value": "1000"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "amount",
+        "type": "text"
+       }
+      ]
+     }
+    ]
+   },
+   "seconds": 3.76,
+   "tokens": 981
+  },
+  {
+   "text": "Zip all the reports and upload them",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Find invoices from Fabrikam with amount above 1000 dollars\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"invoice\",\"changed\":\"Fabrikam\",\"endings\":[\".pdf\",\".txt\"]}},{\"do\":\"keep_only\",\"how\":{\"fact\":\"amount\",\"test\":\"text_has\",\"value\":\"1000\"}},{\"do\":\"read_facts\",\"how\":{\"facts\":[{\"name\":\"amount\",\"type\":\"text\"}]}}]}",
+   "tool": "cannot_do",
+   "args": {
+    "reason": "part of it is not possible"
+   },
+   "seconds": 0.0,
+   "tokens": 981
+  },
+  {
+   "text": "Delete the duplicates in Downloads and move the rest to Documents",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Find invoices from Fabrikam with amount above 1000 dollars\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"invoice\",\"changed\":\"Fabrikam\",\"endings\":[\".pdf\",\".txt\"]}},{\"do\":\"keep_only\",\"how\":{\"fact\":\"amount\",\"test\":\"text_has\",\"value\":\"1000\"}},{\"do\":\"read_facts\",\"how\":{\"facts\":[{\"name\":\"amount\",\"type\":\"text\"}]}}]}",
+   "tool": "cannot_do",
+   "args": {
+    "reason": "part of it is not possible"
+   },
+   "seconds": 0.0,
+   "tokens": 981
+  },
+  {
+   "text": "Print every contract from last month",
+   "right": true,
+   "why": null,
+   "first": "one tool",
+   "raw": "{\"because\":\"Find invoices from Fabrikam with amount above 1000 dollars\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"invoice\",\"changed\":\"Fabrikam\",\"endings\":[\".pdf\",\".txt\"]}},{\"do\":\"keep_only\",\"how\":{\"fact\":\"amount\",\"test\":\"text_has\",\"value\":\"1000\"}},{\"do\":\"read_facts\",\"how\":{\"facts\":[{\"name\":\"amount\",\"type\":\"text\"}]}}]}",
+   "tool": "cannot_do",
+   "args": {
+    "reason": "Printing is not supported by any of the available tools."
+   },
+   "seconds": 1.64,
+   "tokens": 867
+  },
+  {
+   "text": "Move them all and make a list",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Move all files and create a list of them\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"all\",\"take\":\"all\"}},{\"do\":\"move_files\",\"how\":{\"one_per\":\"all\"}}]}",
+   "tool": "ask_user",
+   "args": {
+    "question": "Which files do you mean?"
+   },
+   "seconds": 1.84,
+   "tokens": 924
+  },
+  {
+   "text": "Put the Excel files I changed yesterday into Reports",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Move Excel files changed yesterday to Reports folder\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"Excel file\",\"changed\":\"yesterday\",\"endings\":[\".xlsx\",\".xls\"]}},{\"do\":\"move_files\",\"how\":{\"into\":\"Reports\",\"one_per\":\"none\"}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "yesterday",
+      "folder": "",
+      "endings": [
+       ".csv",
+       ".xls",
+       ".xlsx"
+      ],
+      "order": "name",
+      "take": 0,
+      "look": "first"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Reports",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 2.38,
+   "tokens": 941
+  },
+  {
+   "text": "Move notes to Archive, and move the timetable to Projects",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Move notes to Archive and timetable to Projects\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"notes\",\"folder\":\"Documents\"}},{\"do\":\"move_files\",\"how\":{\"into\":\"Archive\",\"one_per\":\"\"}},{\"do\":\"find_files\",\"how\":{\"about\":\"timetable\",\"folder\":\"Documents\"}},{\"do\":\"move_files\",\"how\":{\"into\":\"Projects\",\"one_per\":\"\"}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "notes",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Archive",
+      "folder_per": ""
+     },
+     {
+      "do": "find_files",
+      "words": "timetable",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "first"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Projects",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 3.14,
+   "tokens": 965
+  },
+  {
+   "text": "Add the customer in front of the name of every quote in Projects",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Add 'customer' before the name of every quote in Projects\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"quote\",\"folder\":\"Projects\"}},{\"do\":\"rename_files\",\"how\":{\"parts\":[{\"is\":\"fact\",\"text\":\"customer\"},{\"is\":\"old name\"}]}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "quote",
+      "changed": "",
+      "folder": "Projects",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "customer",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "rename_files",
+      "parts": [
+       "customer",
+       "old name"
+      ]
+     }
+    ]
+   },
+   "seconds": 2.32,
+   "tokens": 945
+  },
+  {
+   "text": "sort my december bills into folders by company and make a report of company, date and amount",
+   "right": false,
+   "why": "keep [{'do': 'keep_only', 'fact': 'date', 'test': 'date_in', 'value': 'december'}] was not asked for",
+   "first": "plan",
+   "raw": "{\"because\":\"Sort December bills by company and make a report of company, date and amount\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"bill\",\"changed\":\"December\",\"endings\":[\".pdf\",\".txt\"],\"take\":\"5\"}},{\"do\":\"keep_only\",\"how\":{\"fact\":\"date\",\"test\":\"date_in\",\"value\":\"December\"}},{\"do\":\"read_facts\",\"how\":{\"facts\":[{\"name\":\"company\",\"type\":\"text\"},{\"name\":\"date\",\"type\":\"text\"},{\"name\":\"amount\",\"type\":\"text\"}]}},{\"do\":\"move_files\",\"how\":{\"into\":\"Reports\",\"one_per\":\"company\"}},{\"do\":\"make_spreadsheet\",\"how\":{\"columns\":[\"company\",\"date\",\"amount\"],\"name\":\"bills_report\"}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "bill",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "date",
+      "test": "date_in",
+      "value": "december"
+     },
+     {
+      "do": "keep_only",
+      "fact": "date",
+      "test": "date_in",
+      "value": "december"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "company",
+        "type": "text"
+       },
+       {
+        "name": "date",
+        "type": "text"
+       },
+       {
+        "name": "amount",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "move_files",
+      "to_folder": "",
+      "folder_per": "company"
+     },
+     {
+      "do": "make_spreadsheet",
+      "columns": [
+       "company",
+       "date",
+       "amount"
+      ],
+      "folder": "",
+      "name": "",
+      "sort_by": ""
+     }
+    ]
+   },
+   "seconds": 5.99,
+   "tokens": 1040
+  },
+  {
+   "text": "Find medical letters dated between 1 March and 30 June and list the doctor and the diagnosis",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Find medical letters with dates between 1 March and 30 June and extract doctor and diagnosis\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"medical letter\",\"changed\":\"between 1 March and 30 June\",\"take\":\"1\"}},{\"do\":\"keep_only\",\"how\":{\"fact\":\"doctor\",\"test\":\"text_has\",\"value\":\"doctor\"}},{\"do\":\"keep_only\",\"how\":{\"fact\":\"diagnosis\",\"test\":\"text_has\",\"value\":\"diagnosis\"}},{\"do\":\"read_facts\",\"how\":{\"facts\":[{\"name\":\"doctor\",\"type\":\"text\"},{\"name\":\"diagnosis\",\"type\":\"text\"}]}},{\"do\":\"make_spreadsheet\",\"how\":{\"columns\":[\"doctor\",\"diagnosis\"]}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "medical letter",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "first"
+     },
+     {
+      "do": "keep_only",
+      "fact": "date",
+      "test": "date_in",
+      "value": "between 1 March and 30 June"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "doctor",
+        "type": "text"
+       },
+       {
+        "name": "diagnosis",
+        "type": "text"
+       }
+      ]
+     }
+    ]
+   },
+   "seconds": 5.52,
+   "tokens": 1038
+  },
+  {
+   "text": "Take the text files with todo in the name out of Projects and put them in Documents",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Take text files with 'todo' in their name from Projects and move them to Documents\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"text file\",\"endings\":[\".txt\"],\"folder\":\"Projects\",\"pick\":\"oldest\",\"take\":\"1\"}},{\"do\":\"move_files\",\"how\":{\"into\":\"Documents\",\"one_per\":\"todo\"}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "todo",
+      "changed": "",
+      "folder": "Projects",
+      "endings": [
+       ".md",
+       ".txt"
+      ],
+      "order": "name",
+      "take": 0,
+      "look": "names"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Documents",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 2.83,
+   "tokens": 962
+  }
+ ]
+}

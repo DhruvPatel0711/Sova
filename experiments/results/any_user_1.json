@@ -1,0 +1,59 @@
+[
+ {
+  "text": "show me all zip files in the download folder",
+  "right": null,
+  "seconds": 6.8,
+  "title": "Found 19 files",
+  "found": 19,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "find me the list of every zip files in the download folder",
+  "right": null,
+  "seconds": 3.6,
+  "title": "Found 19 files",
+  "found": 19,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "name every large file in the downloads folder",
+  "right": null,
+  "seconds": 4.7,
+  "title": "Found 6 files",
+  "found": 6,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "list every large files in the downloads folder",
+  "right": null,
+  "seconds": 4.9,
+  "title": "Found 6 files",
+  "found": 6,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "open the downloads folder",
+  "right": null,
+  "seconds": 1.4,
+  "title": "Opened Downloads",
+  "found": 0,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": [
+   "Downloads"
+  ]
+ }
+]
