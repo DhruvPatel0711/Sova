@@ -2,7 +2,7 @@
 
 A local-first Windows assistant. Hold a shortcut and say what you need, or type it. SOVA picks a tool with a small language model on your own computer, shows the exact change, and does it only after you click. No cloud, no account. See [the roadmap](docs/ROADMAP.md).
 
-It can find files, read a document (PDF, Word, Excel, PowerPoint, PNG or JPG), get facts out of one, move or rename files, make a spreadsheet, and undo its own moves. It can also do several of these in one request, for example "Find all receipts from November, sort them by shop and list the totals in Excel". It cannot delete, copy or print files.
+It can find files of any type, size or age, open them, read them (PDF, Word, Excel, PowerPoint, PNG, JPG and any file that holds text), and get facts out of one. It can move, rename, copy, zip or delete files, write a note, make a spreadsheet, set the volume, and undo its own moves and deletions. Deleted files go to the Recycle Bin, never further. It can also do several of these in one request, for example "Find all receipts from November, sort them by shop and list the totals in Excel". Copying, zipping and deleting are not part of such a list yet: ask for them on their own. It cannot print.
 
 It can open any app, and press and type in the apps you allow. It has its own browser window, where it opens and searches the web, reads a page, and fills in and sends a form.
 
@@ -40,6 +40,8 @@ The window also holds the apps SOVA may use, its browser, the shortcut, the micr
 - **Tap it** to type instead.
 - Press the line that shows what was heard to correct it.
 - Speech is sometimes misheard: 25 of 30 spoken test commands became the right request.
+- **Files:** "Show all zip files in Downloads", "Name every file over 1 GB", "Delete the installers in Downloads", "Zip my photos". Every change shows a card with each file. SOVA asks when it is not clear which files you mean. It never opens a file that could run a program.
+- **What SOVA cannot do** is kept as a list of test cases for improving it. See it with `uv run sova missed`.
 - Changes wait for a click on the card. Tap the shortcut to use the card with Tab and Enter. Voice can only say "stop".
 - With several steps, SOVA reads first, asks you to check doubtful values one file at a time, then shows every change on one card. Of 20 test requests, 17 were planned correctly, so read the card before you click.
 - **Apps:** "In Clock, go to Timer and press Start", "Use Calculator to add 15 and 27", "Type hello in Notepad". One card shows every step, and one click starts them. SOVA works in Notepad, Calculator, Clock and the apps you add. It never controls games, terminals or password managers. In Notepad it always takes a new tab.
@@ -49,7 +51,7 @@ The window also holds the apps SOVA may use, its browser, the shortcut, the micr
 - **Choices** you make on a card, such as "Which file?", come first the next time. SOVA still asks. You can delete them in the same place.
 - **SOVA's cursor** stays beside your mouse and shows what SOVA uses. It never moves your mouse and is hidden over full screen films and games.
 - What was pressed, typed or sent cannot be undone, and after a crash SOVA only says how far it came.
-- **Undo:** press the Undo button after a task, or say or type "undo" at any later time. A card shows every file going back and waits for your click. Each further "undo" goes one task back, up to 20 tasks. Files that you changed or moved since then stay where they are, and SOVA says which. New spreadsheets and emptied folders also stay, because SOVA cannot delete. An undo cannot itself be undone.
+- **Undo:** press the Undo button after a task, or say or type "undo" at any later time. A card shows every file going back and waits for your click. Each further "undo" goes one task back, up to 20 tasks. Files that you changed or moved since then stay where they are, and SOVA says which. Deleted files come back from the Recycle Bin if they are still in it. New files and emptied folders stay. An undo cannot itself be undone.
 - If SOVA or the laptop stops in the middle, the next start shows what is left and asks before it continues.
 - An unfinished task is saved on this computer, with the values read from your documents, and erased when it ends or you stop it. If you close SOVA in the middle, or press Escape on the card that asks to continue, it stays saved and SOVA asks again at the next start. "Leave it" erases it.
 - Escape or the square button stops. Stop in the SOVA window ends it.
@@ -72,6 +74,10 @@ uv run sova largest "D:\Downloads"
 
 ```powershell
 uv run sova log
+```
+
+```powershell
+uv run sova missed
 ```
 
 `sort` and `photos` show the exact list of changes and do nothing unless you type `yes`. To sort another kind of document, copy `sova/presets/invoices.toml`, change the labels, and add `--preset yourname`.

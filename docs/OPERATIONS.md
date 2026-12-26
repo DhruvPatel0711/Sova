@@ -1,10 +1,10 @@
 # What SOVA must be able to do
 
-Status: proposal of 2026-12-26, waiting for the user. Nothing here is built.
+Status: the rows on files, opening files and folders, and volume are built (the user's yes on 2026-12-26, [decision 36](DECISIONS.md)). The rest is a plan.
 
 **Why.** The user asked for "all zip files in the download folder" and got "No files found", and "open the downloads folder" was refused. Their rule: requests are endless, so nothing may be hard coded. SOVA has to recognise which general functions to use.
 
-**What is wrong today.** Word patterns in `planner.py`, `acting.py` and `assistant.py` choose the route before the model sees the request. The model then fills in fixed fields. `kind`, for example, allows only PDF, Word, Excel, PowerPoint, image and text.
+**What was wrong.** Word patterns in `planner.py`, `acting.py` and `assistant.py` chose the route before the model saw the request. The model then filled in fixed fields. `kind`, for example, allowed only PDF, Word, Excel, PowerPoint, image and text.
 
 ## 1. How others handle endless requests
 
@@ -26,17 +26,17 @@ Neither has a function for each request. Both have about 15 to 20 general action
 | Act: click, drag or scroll at a place | yes | yes | no | pywin32, installed |
 | Act: press keys such as Ctrl+T | yes | yes | no | pywin32, installed |
 | **Open:** app | yes | yes | yes | |
-| Open: folder, file | folder | through PowerShell | **no** | `os.startfile` |
+| Open: folder, file | folder | through PowerShell | yes, but no programs | `os.startfile` |
 | Open: web page, mail draft | yes | through PowerShell | page only | `os.startfile` |
 | Windows: switch, move, resize, close | in part | switch, move, resize | no | pywin32, installed |
-| **Files:** find by any ending, size, date or text | no | search | **fixed kinds only** | Python itself |
+| **Files:** find by any ending, size, date or text | no | search | yes | Python itself |
 | Files: read, move, rename | no | read, move | yes | |
-| Files: copy, make, change | no | yes | spreadsheet only | Python itself |
-| Files: delete to the Recycle Bin | no | yes | no | pywin32, tried for Milestone 6 |
-| Files: zip and unzip | no | through PowerShell | no | `zipfile` |
+| Files: copy, make, change | no | yes | copy, make a note or spreadsheet | Python itself |
+| Files: delete to the Recycle Bin | no | yes | yes | pywin32 |
+| Files: zip and unzip | no | through PowerShell | zip | `zipfile` |
 | **Clipboard:** read, write | copy a picture | yes | no | pywin32, installed |
 | **System:** running programs | no | list, stop | no | pywin32, read |
-| System: volume | no | through PowerShell | no | comtypes, read |
+| System: volume | no | through PowerShell | yes | comtypes |
 | System: brightness, dark mode | no | PowerShell, registry | no | pywin32 (WMI) and `winreg`, both read |
 | System: Wi-Fi, Bluetooth | no | PowerShell | no | needs one more package (`winrt-Windows.Devices.Radios`), or the Settings app through the screen |
 | System: notification | no | yes | no | pywin32 has the call, not tried |
@@ -70,11 +70,13 @@ Pretend files, the present model `qwen3:4b-instruct`, and requests written befor
 | Open fields: which files (any ending, name, size, age), then what to do with them | 10 of 20 | 3.7 s |
 | **Open fields with SOVA's guards** (nothing the user did not say, ask when no file is named) | **17 of 20** | 3.8 s |
 
+The larger `qwen2.5-coder:7b`, writing scripts, got 15 of 20 new requests and 24 of the first 30 right. The median was 4.7 s and the slowest 68 s. 2 of the 20 would have proposed a wrong change.
+
 Each row had its own 20 new requests, so the rows are not an exact comparison. On the first 30 requests, which were used for tuning, scripts got 15 and guarded open fields 23.
 
-**Recommendation:** point 2 above becomes open fields. Scripts stay an option for a stronger model. In the last round 1 of 20 requests would have put a wrong change on the card (copy instead of move).
+**Chosen:** point 2 above becomes open fields. Scripts stay an option for a stronger model. In the last round 1 of 20 requests would have put a wrong change on the card (copy instead of move).
 
-Not covered yet: duplicates, sorting into folders by type, and several different actions in one request. The existing planner for several steps would need the same open fields. Real files, speech and the screen were not part of this.
+Not covered yet: duplicates, sorting into folders by type, and requests that mix copying, zipping or deleting with other actions. Real files, speech and the screen were not part of this.
 
 ## 4. Test cases
 

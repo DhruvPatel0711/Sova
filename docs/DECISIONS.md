@@ -68,6 +68,7 @@ Voice is the main way to give a request, and typing is always available. Speech 
 
 The model writes one structured plan, and Python runs it. The model is called again only when a step fails or the plan no longer fits. This saves time and leaves fewer points where document text could influence the model.
 **Checked** in Milestone 3: 17 of 20 unseen plans were right, so single plans stay. The model is not called again when a step finds nothing: SOVA says so, and the user asks again.
+**Update, 2026-12-26:** a request with one action on many files no longer needs a plan (decision 36).
 
 ## 11. Hold a shortcut to talk
 
@@ -172,6 +173,7 @@ Results on prompts it had not been tuned on are in section 5 of the [roadmap](RO
 
 **Known risk:** when two programs take turns with one Ollama model, Ollama keeps a copy of each prompt in memory, up to 8 GB. Seen on 2026-12-24 while this milestone was scored beside another project: the model server reached 12.8 GB and Windows ran short of memory.
 **Update, Milestone 3:** requests with several steps go to a second prompt instead (decision 24). File names are still not in either prompt.
+**Update, 2026-12-26:** the fixed kinds of file and the separate choices for searching, reading and moving were replaced by one open form (decision 36).
 
 ## 19. The window
 
@@ -224,7 +226,7 @@ A plan is a plain list of up to six kinds of step that all work on one set of fi
 
 - **Python decides that a request needs a plan**, from its wording (`several` in `sova/planner.py`). When the model chose, it picked the plan too rarely and the first tuning score was 5 of 22. The wording rule also left the Milestone 2 prompt unchanged.
 - **The model copies the user's words for times**, such as "last month", and Python works out the dates.
-- **Python checks the plan against the request.** Filters, folders and names the user did not say are removed. A time or new name that the model lost is put back. Deleting, copying, sending and printing are refused without asking the model.
+- **Python checks the plan against the request.** Filters, folders and names the user did not say are removed. A time or new name that the model lost is put back. Sending and printing are refused without asking the model, and so are deleting, copying and zipping when they are mixed with other actions.
 - **Short answers.** Fields can be left out and the examples are compact. This cut a plan from 9 to 17 s down to about 3 to 5 s.
 
 Two other shapes were considered:
@@ -260,7 +262,8 @@ About 1 in 7 test plans was wrong, so an approved mistake must be easy to take b
 - **The model has no part in it.** Python recognises the words and builds the list from a table of finished changes: old place, new place, time and SHA-256 of the file. Nothing from inside a document is stored there. The last 20 tasks are kept.
 - **A finished change and its entry in that table are saved in one database step**, so a crash cannot separate them.
 - **A file goes back only if it is exactly the one SOVA moved.** One that was edited, removed or replaced stays, and so does one whose old place is taken. The card names each.
-- **New spreadsheets and emptied folders stay**, because SOVA has no way to delete.
+- **Deleted files come back** from the Recycle Bin, if they are still in it (decision 36).
+- **New files and emptied folders stay.**
 - **Voice can ask for undo but not approve it**, as in decision 21.
 
 The usual name for this is a compensating action, as in the saga pattern: the reverse steps run in reverse order. The other common way is to keep copies of everything (snapshots, versions). That is right when contents are overwritten, which SOVA never does to a file it did not make.
@@ -348,3 +351,24 @@ The user chose all three on 2026-12-25.
 - **Limit:** SQLite uses short-lived files beside the database and in the temporary folder. Windows deletes them but does not overwrite them, so special recovery software might find pieces. Backups made by other programs are not touched either.
 
 For an interview: the index is updated by triggers in the same transaction as the entry (an external-content table), so a crash cannot leave the two different. Deleting personal data from indexes, logs and backups is what the GDPR calls the right to erasure, and the index is the place people forget.
+
+## 36. One open form for files
+
+The user, 2026-12-26: requests are endless, so nothing may be hard coded. SOVA has to recognise which general functions to use. Before this, `kind` allowed six kinds of file, so "all zip files" found nothing.
+
+The model now fills in one form: **which files** (any ending, words in the name, folder, size, age, order, how many) and **what to do with them** (show, count, add up, open, read, move, rename, copy, zip, delete). A new type of file needs no code.
+
+- **The model proposes, Python checks against the request.** What the user did not say cannot narrow a search. Sizes and times are counted by Python. Common words such as "photo" have a list of endings, because the model forgets some. Any other type comes from the model.
+- **A change needs to be told which files.** A folder alone is not enough: "delete files in Downloads" becomes a question. So does a delete with a word Python cannot place, such as "the paid invoices".
+- **Deleting is moving to the Recycle Bin.** Windows sometimes deletes for good instead, for example on a USB stick. SOVA stops that and keeps the file.
+- **SOVA never opens a file that could run a program.** Windows' own list decides (`AssocIsDangerous`), with some additions.
+- **Every new tool goes through the same door:** a click, a check that it worked, a sign for crash recovery, and undo where there is one.
+- **A request SOVA cannot do is kept as a test case** (`sova missed`), except when it may hold something secret.
+
+| Other way | Why not here | Where it is right |
+|---|---|---|
+| The model writes a script | `qwen3:4b-instruct` got 7 of 20 new requests right. `qwen2.5-coder:7b` got 15 of 20, but 2 of 20 would have changed the wrong files. No card can show in advance what a free script does | A strong model and a sandbox, as in coding assistants. Know sandboxing, allow-lists and code review by a person |
+| A tool for each kind of request | Never complete | A small fixed product, such as a phone menu |
+
+The usual names are structured output (the form), semantic parsing (a sentence into a query) and guardrails (the checks). Scores are in [OPERATIONS.md](OPERATIONS.md).
+**Revisit** when a stronger model is used: then the model could combine the functions itself.
