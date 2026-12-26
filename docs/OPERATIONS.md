@@ -60,6 +60,22 @@ This would change decisions 10, 18, 24 and 29, and it brings part of Milestone 7
 
 **No design can promise every request.** The limits are what the functions can reach, what the safety rules allow, and how well the model combines them.
 
+### Tried on 2026-12-26 (`experiments/exp12_general`)
+
+Pretend files, the present model `qwen3:4b-instruct`, and requests written before each run. Nothing real was touched.
+
+| Design | New requests right | Median |
+|---|---|---|
+| The model writes a script, with examples and up to two corrections | 7 of 20 | 1.1 s |
+| Open fields: which files (any ending, name, size, age), then what to do with them | 10 of 20 | 3.7 s |
+| **Open fields with SOVA's guards** (nothing the user did not say, ask when no file is named) | **17 of 20** | 3.8 s |
+
+Each row had its own 20 new requests, so the rows are not an exact comparison. On the first 30 requests, which were used for tuning, scripts got 15 and guarded open fields 23.
+
+**Recommendation:** point 2 above becomes open fields. Scripts stay an option for a stronger model. In the last round 1 of 20 requests would have put a wrong change on the card (copy instead of move).
+
+Not covered yet: duplicates, sorting into folders by type, and several different actions in one request. The existing planner for several steps would need the same open fields. Real files, speech and the screen were not part of this.
+
 ## 4. Test cases
 
 At least three requests for each operation, worded differently. A second set is written by someone who has not seen the code and is scored once. None may be named in the code or the prompt.

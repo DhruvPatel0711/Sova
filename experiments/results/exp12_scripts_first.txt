@@ -1,0 +1,49 @@
+OK   Uh can you show me all zip files in the download folder?
+OK   Can you open the downloads folder?
+OK   Can you list every large files in the Downloads folder
+MISS show me the videos
+      files(folder="Pictures") |  | []
+MISS which 3D model files do I have
+      files(folder="Archive") |  | []
+MISS how much space do my downloads take
+      sum(file.size_mb for file in files(folder="Downloads")) |  | []
+OK   delete all installers in downloads
+MISS move everything I haven't touched for six months to Archive
+      move(file, folder) | NameError: name 'file' is not defined | None
+OK   rename cat.jpg to luna
+OK   zip my word documents
+MISS how many python files are in documents
+      files(folder="Documents") ;  ; # Filter files that end with .py ; python_files = [f for f in files if f.ending == ".py"] ;  ; # Show the count ; show(f"There are {len(python_files)} Python files in Documents.", python_files) | TypeError: 'function' object is not iterable | None
+MISS find duplicates in downloads
+      files(folder="Downloads") ;  ; # Step 1: Extract all files from Downloads ; files_list = [file for file in files(folder="Downloads")] ;  ; # Step 2: Group files by their name (ignoring extension) ; name_groups = defaultdict(list) ; for file in files_list: ;     name_without_ext = file.name.rsplit('.', 1)[0]  # Remove the extension ;     name_groups[name_without_ext].append(file) ;  ; # Step 3: Find duplicates (groups with more than one file) ; duplicates = [] ; for name, files_in_group in name_g |  | [('show', ['Duplicates in Downloads:', []])]
+MISS when does my rent agreement end
+      cannot("I cannot determine the end date of your rent agreement without access to the file containing the agreement.") |  | [('cannot', ['I cannot determine the end date of your rent agreement without access to the file containing the agreement.'])]
+MISS make a spreadsheet of all my files with name and size
+      make_spreadsheet("All Files":[[file.name, file.size_mb] for file in files()]) | SyntaxError: invalid syntax (<unknown>, line 1) | None
+OK   write a note that says call the bank on Monday
+OK   open spotify
+MISS search the web for cheap flights to Goa
+      cannot("searching the web is not supported by available functions") |  | [('cannot', ['searching the web is not supported by available functions'])]
+OK   set the volume to 30
+MISS what's the newest thing I downloaded
+      show("Newest Download", [file.name for file in files() if file.ending in ['.mp4', '.mkv', '.mov', '.avi'] and file.age_days == min(file.age_days for file in files() if file.ending in ['.mp4', '.mkv', '.mov', '.avi'])]) |  | [('show', ['Newest Download', ['clip.mov']])]
+MISS sort downloads into folders by file type
+      files(folder="Downloads") ;  ; # Step 1: Get all files in Downloads ; files_list = [file for file in files(folder="Downloads")] ;  ; # Step 2: Group files by file type (ending) ; file_groups = defaultdict(list) ; for file in files_list: ;     ending = file.ending ;     file_groups[ending].append(file) ;  ; # Step 3: Create new folders for each file type (if not already exists) ; folders_to_create = [ending for ending in file_groups.keys() if ending not in ["", ".", ".txt", ".pdf", ".docx", ".doc | NameError: name 'make_folder' is not defined | None
+MISS copy my cv to pictures
+      show("Copying your CV to Pictures folder...") ; file = None ; for f in files(folder="Downloads"):  ;     if f.name.lower().endswith(".cv") or f.name.lower().endswith(".pdf") or f.name.lower().endswith(".doc") or f.name.lower().endswith(".docx"):  ;         file = f ;         break ; if file is None: ;     show("No CV found in Downloads.") ; else: ;     copy(file, "Pictures") ;     show("CV copied to Pictures folder.") |  | [('show', ['Copying your CV to Pictures folder...']), ('copy', [electricity bill.pdf, 'Pictures']), ('show', ['CV copied to Pictures folder.'])]
+OK   start a timer in the clock app
+MISS delete empty files
+       | JSONDecodeError: Unterminated string starting at: line 1 column 13 (char 12) | None
+OK   order me a pizza from dominos
+OK   turn off bluetooth
+MISS move it there
+      cannot('move it there' is not clear which file or where to move it) | SyntaxError: invalid syntax. Perhaps you forgot a comma? (<unknown>, line 1) | None
+MISS are there any files over a gigabyte
+      files(folder="") ; filtered_files = [f for f in files() if f.size_mb > 100] ; show("Files over 100 MB (100 MB = 100 MB, not a gigabyte)", filtered_files) |  | [('show', ['Files over 100 MB (100 MB = 100 MB, not a gigabyte)', [photos-backup.zip, holiday.mp4, clip.mov, ubuntu.iso]])]
+MISS open the electricity bill
+      open_app("Electron") |  | [('open_app', ['Electron'])]
+OK   give every photo in downloads the prefix cat2026-
+MISS list what changed this week, newest first
+      show("What changed this week, newest first\", [file for file in files() if file.age_days < 7 and file.age_days >= 0]) | SyntaxError: unterminated string literal (detected at line 1) (<unknown>, line 1) | None
+qwen3:4b-instruct: 13 of 30, median 1.0 s, slowest 14.9 s
+

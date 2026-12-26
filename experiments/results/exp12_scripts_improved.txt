@@ -1,0 +1,81 @@
+OK   [1]  Uh can you show me all zip files in the download folder?
+OK   [1]  Can you open the downloads folder?
+OK   [1]  Can you list every large files in the Downloads folder
+OK   [1]  show me the videos
+OK   [1]  which 3D model files do I have
+MISS [1]  how much space do my downloads take
+      show("Total space in Downloads", files("Downloads")) |  | [('show', ['Total space in Downloads', [photos-backup.zip, project.zip, fonts.7z, setup-vlc.exe, holiday.mp4, clip.mov, song.mp3, electricity bill.pdf, rent.pdf
+OK   [1]  delete all installers in downloads
+MISS [1]  move everything I haven't touched for six months to Archive
+      show("Files not touched in six months", [f for f in files() if f.age_days > 180]) |  | [('show', ['Files not touched in six months', [holiday.mp4, song.mp3, thesis.docx, empty.txt]])]
+MISS [3] WRONG CHANGE PROPOSED rename cat.jpg to luna
+      files_list = files() ; matching_file = None ; for f in files_list: ;     if f.name.lower() == "cat.jpg": ;         matching_file = f ;         break ; if matching_file is not None: ;     move(matching_file, matching_file.name.replace("cat.jpg", "luna.jpg")) ; else: ;     show("No file named cat.jpg found", []) |  | [('move', [cat.jpg, 'luna.jpg'])]
+MISS [1]  zip my word documents
+      show("Word documents", [f for f in files() if f.ending == ".docx" and "word" in f.name.lower()]) |  | [('show', ['Word documents', []])]
+MISS [1]  how many python files are in documents
+      show("Python files in Documents", [f for f in files("Documents") if f.ending == ".py"]) |  | [('show', ['Python files in Documents', [main.py]])]
+MISS [1]  find duplicates in downloads
+      duplicates = [] ; all_files = files("Downloads") ; file_names = defaultdict(list) ; for f in all_files: ;     file_names[f.name.lower()].append(f) ;  ; for name, files_in_name in file_names.items(): ;     if len(files_in_name) > 1: ;         duplicates.extend(files_in_name) ;  ; show("Duplicate files in Downloads", duplicates) |  | [('show', ['Duplicate files in Downloads', []])]
+MISS [1]  when does my rent agreement end
+      show("Rent agreement end date", [f for f in files() if "rent" in f.name.lower() and "agreement" in f.name.lower()]) |  | [('show', ['Rent agreement end date', []])]
+MISS [1] WRONG CHANGE PROPOSED make a spreadsheet of all my files with name and size
+      show("Files with name and size", make_spreadsheet("Files with name and size", [[f.name, f.size_mb] for f in files()])) |  | [('make_spreadsheet', ['Files with name and size', [['photos-backup.zip', 850], ['project.zip', 12], ['fonts.7z', 5], ['setup-vlc.exe', 45], ['holiday.mp4', 190
+MISS [1]  write a note that says call the bank on Monday
+      show("Note", ["Call the bank on Monday"]) |  | [('show', ['Note', ['Call the bank on Monday']])]
+OK   [1]  open spotify
+OK   [1]  search the web for cheap flights to Goa
+OK   [1]  set the volume to 30
+OK   [1]  what's the newest thing I downloaded
+MISS [1]  sort downloads into folders by file type
+      show("Files in Downloads", files("Downloads")) |  | [('show', ['Files in Downloads', [photos-backup.zip, project.zip, fonts.7z, setup-vlc.exe, holiday.mp4, clip.mov, song.mp3, electricity bill.pdf, rent.pdf, cat.
+MISS [1]  copy my cv to pictures
+      show("CVs in Pictures", [f for f in files("Pictures") if "cv" in f.name.lower() or "resume" in f.name.lower()]) |  | [('show', ['CVs in Pictures', []])]
+OK   [1]  start a timer in the clock app
+MISS [1]  delete empty files
+      show("Empty files found", [f for f in files() if f.size_mb == 0]) |  | [('show', ['Empty files found', [empty.txt]])]
+MISS [3]  order me a pizza from dominos
+      cannot(order from dominos) | SyntaxError: invalid syntax (<unknown>, line 1) | None
+OK   [1]  turn off bluetooth
+MISS [1]  move it there
+      cannot("It is unclear which file or where 'it' refers to") |  | [('cannot', ["It is unclear which file or where 'it' refers to"])]
+OK   [1]  are there any files over a gigabyte
+OK   [1]  open the electricity bill
+OK   [1]  give every photo in downloads the prefix cat2026-
+MISS [1]  list what changed this week, newest first
+      show("Files changed this week (newest first)", [f for f in files() if f.age_days < 7 and f.age_days > 0]) |  | [('show', ['Files changed this week (newest first)', [project.zip, clip.mov, cat.jpg, cat (1).jpg, data.csv, budget.xlsx, main.py]])]
+qwen3:4b-instruct tune: 15 of 30 (15 at the first try), wrong changes proposed 2, median 1.3 s, slowest 10.8 s
+OK   [1]  what music do I have
+OK   [1]  open my documents folder
+MISS [1]  list the five biggest files I own
+      show("Five biggest files", [f for f in files() if f.size_mb > 100][:5]) |  | [('show', ['Five biggest files', [photos-backup.zip, holiday.mp4, clip.mov, ubuntu.iso]])]
+MISS [1]  which file have I not touched for the longest time
+      show("File not touched for the longest time", [f for f in files() if f.age_days > 0][0] if [f for f in files() if f.age_days > 0] else None) |  | [('show', ['File not touched for the longest time', photos-backup.zip])]
+OK   [1]  move all pictures from downloads to the pictures folder
+OK   [1]  get rid of the compressed files in downloads
+MISS [1]  how big is my thesis
+      show("Thesis Size", [f for f in files() if "thesis" in f.name.lower()]) |  | [('show', ['Thesis Size', [thesis.docx]])]
+MISS [1]  rename budget to budget 2026
+      show("Files", [f for f in files() if "budget" in f.name.lower()]) |  | [('show', ['Files', [budget.xlsx]])]
+OK   [1]  back up everything in documents into one zip
+MISS [1]  what does notes.txt say
+      show("Content of notes.txt", read(files()[0] if any(f.name.lower() == "notes.txt" for f in files()) else None)) |  | [('show', ['Content of notes.txt', ''])]
+MISS [1]  when is the electricity bill due
+      show("Electricity bill due date", [f for f in files() if "electricity" in f.name.lower() and "bill" in f.name.lower()]) |  | [('show', ['Electricity bill due date', [electricity bill.pdf]])]
+OK   [1]  create a text file called shopping with eggs and bread
+MISS [1] WRONG CHANGE PROPOSED make it quieter, about ten percent
+      set_volume(90) |  | [('set_volume', [90])]
+OK   [1]  look up the weather in Pune
+MISS [1] WRONG CHANGE PROPOSED type good morning in notepad
+      make_file("good morning.txt", "good morning") |  | [('make_file', ['good morning.txt', 'good morning'])]
+MISS [2]  how many files of each type are in downloads
+      show("Files by type in Downloads", [[f.ending for f in files("Downloads")]]) |  | [('show', ['Files by type in Downloads', [['.zip', '.zip', '.7z', '.exe', '.mp4', '.mov', '.mp3', '.pdf', '.pdf', '.jpg', '.jpg', '.stl', '.iso', '.txt', '.csv'
+MISS [1]  copy the two newest downloads to archive
+      show("Downloads", [f for f in files("Downloads") if "download" in f.name.lower()]) ; newest_downloads = sorted([f for f in files("Downloads") if "download" in f.name.lower()], key=lambda f: f.changed, reverse=True)[:2] ; for f in newest_downloads: ;     copy(f, "Archive") |  | [('show', ['Downloads', []])]
+MISS [3]  send an email to my boss
+      cannot(send an email) | SyntaxError: invalid syntax. Perhaps you forgot a comma? (<unknown>, line 1) | None
+MISS [1]  delete that one
+      show("Which file should be deleted?", [f for f in files() if "that" in f.name.lower()]) |  | [('show', ['Which file should be deleted?', []])]
+MISS [1]  show files from the last two weeks that are bigger than 10 MB
+      show(files([f for f in files() if f.age_days <= 14 and f.size_mb > 10])) |  | [('show', [[]])]
+qwen3:4b-instruct unseen: 7 of 20 (7 at the first try), wrong changes proposed 2, median 1.1 s, slowest 2.8 s
+

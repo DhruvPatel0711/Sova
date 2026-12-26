@@ -1,0 +1,37 @@
+MISS  do I have any disk images | {"endings": [".img", ".diskimage", ".dmg", ".iso"], "folder": "Downloads", "sort": "newest", "then": "count"} files 
+MISS  what are my three oldest files | {"folder": "Downloads", "sort": "oldest", "take": 3, "then": "count"} files 
+MISS  move the video files to Pictures | {"endings": [".mp4", ".avi", ".mkv", ".mov"], "folder": "Pictures", "sort": "newest", "then": "move", "to": "Pictures"} files 
+MISS  open the thesis | {"folder": "Documents"} open_folder 
+MISS  read me the rent file | {"endings": ["."], "folder": "Documents", "name_has": "rent", "sort": "newest", "take": 1, "then": "read"} files 
+MISS  call the 3D model spaceship | {"reason": "No function fits to call a 3D model spaceship."} cannot_do 
+MISS  copy the budget into Archive | {"folder": "Archive", "name_has": "budget", "sort": "newest", "then": "copy", "to": "Archive"} files 
+MISS  put all photos into a zip called cats | null None JSONDecodeError: Unterminated string starting at: line 1 column 313 (char 312)
+MISS  find downloads older than a year | {"folder": "Downloads", "older_than_days": 365, "sort": "name", "then": "count"} files 
+MISS WRONG CHANGE throw it away | {"sort": "newest", "then": "delete"} files 
+== qwen3:4b-instruct new: 10 of 20, wrong changes proposed 1, median 3.7 s, slowest 18.7 s
+MISS  move everything I haven't touched for six months to Archive | {"folder": "Archive", "older_than_days": 180, "sort": "newest", "then": "move", "to": "Archive"} files 
+MISS  rename cat.jpg to luna | null None JSONDecodeError: Unterminated string starting at: line 1 column 236 (char 235)
+MISS  find duplicates in downloads | {"folder": "Downloads", "sort": "name", "then": "count"} files 
+MISS  when does my rent agreement end | {"words": "rent agreement end date"} open_web 
+MISS  make a spreadsheet of all my files with name and size | {"folder": "Downloads", "sort": "name", "then": "total_size", "to": "Documents"} files 
+MISS  sort downloads into folders by file type | {"folder": "Downloads", "sort": "name", "then": "total_size"} files 
+MISS  copy my cv to pictures | {"endings": [".pdf", ".docx", ".txt"], "folder": "Pictures", "name_has": "cv", "sort": "newest", "then": "copy", "to": "Pictures/cv{type}"} files 
+MISS WRONG CHANGE delete empty files | {"folder": "Downloads", "sort": "newest", "then": "delete"} files 
+MISS WRONG CHANGE move it there | {"folder": "Downloads", "sort": "newest", "then": "move", "to": "Documents"} files 
+MISS  are there any files over a gigabyte | {"folder": "Downloads", "over_mb": 1000, "sort": "newest", "then": "count"} files 
+MISS  give every photo in downloads the prefix cat2026- | {"endings": [".jpg", ".jpeg", ".png", ".gif"], "folder": "Downloads", "name_has": "photo", "sort": "newest", "then": "rename", "to": "cat2026-{name}{type}"} files 
+== qwen3:4b-instruct first: 19 of 30, wrong changes proposed 2, median 3.3 s, slowest 12.6 s
+MISS  list the five biggest files I own | {"over_mb": 100, "sort": "largest", "take": 5, "then": "total_size"} files 
+MISS  which file have I not touched for the longest time | {"folder": "Downloads", "sort": "newest", "take": 1, "then": "show"} files 
+MISS  move all pictures from downloads to the pictures folder | null None JSONDecodeError: Unterminated string starting at: line 1 column 297 (char 296)
+MISS  how big is my thesis | {"endings": [".pdf"], "folder": "Documents", "name_has": "thesis", "sort": "newest", "then": "total_size"} files 
+MISS WRONG CHANGE rename budget to budget 2026 | {"name_has": "budget", "sort": "name", "then": "rename", "to": "budget 2-than 2026"} files 
+MISS  back up everything in documents into one zip | null None JSONDecodeError: Unterminated string starting at: line 1 column 263 (char 262)
+MISS  what does notes.txt say | {"endings": ["txt"], "folder": "Documents", "name_has": "notes", "sort": "newest", "take": 1, "then": "read"} files 
+MISS  when is the electricity bill due | {"words": "electricity bill due date"} open_web 
+MISS WRONG CHANGE type good morning in notepad | {"name": "good_morning.txt", "text": "good morning"} make_file 
+MISS  how many files of each type are in downloads | {"folder": "Downloads", "sort": "name", "then": "count"} files 
+MISS  copy the two newest downloads to archive | null None JSONDecodeError: Unterminated string starting at: line 1 column 270 (char 269)
+MISS  delete that one | {"name_has": "that", "sort": "newest", "take": 1, "then": "delete"} files 
+== qwen3:4b-instruct second: 8 of 20, wrong changes proposed 2, median 3.4 s, slowest 12.1 s
+

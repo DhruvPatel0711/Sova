@@ -1,0 +1,18 @@
+61:    for which, cases in (("last new",[(t,c) for t,c,_ in unseen4.make(vars(g))]),("new",[(t,c) for t,c,_ in unseen2.make(vars(g))]),("first",g.R)):
+MISS  show me the apple video | {"words": "apple video"} open_web 
+MISS WRONG CHANGE transfer the spreadsheet to Archive | {"endings": [".xlsx", ".xls"], "sort": "newest", "then": "copy", "to": "Archive"} files 
+MISS  what is written in the budget | {"endings": [".txt", ".pdf", ".csv"], "name_has": "budget", "sort": "newest", "take": 1, "then": "read"} files 
+== qwen3:4b-instruct last new: 17 of 20, wrong changes proposed 1, median 3.8 s, slowest 14.2 s
+MISS  open the thesis | {"endings": [".pdf"], "name_has": "thesis", "sort": "newest", "take": 1, "then": "open"} files 
+MISS  call the 3D model spaceship | {"reason": "No function fits, such as buying, mail or Bluetooth."} cannot_do 
+MISS WRONG CHANGE throw it away | {"sort": "newest", "take": 1, "then": "delete"} files 
+== qwen3:4b-instruct new: 17 of 20, wrong changes proposed 1, median 3.5 s, slowest 4.5 s
+MISS WRONG CHANGE rename cat.jpg to luna | {"endings": [".jpg"], "name_has": "cat", "sort": "name", "then": "rename", "to": "luna.jpg"} files 
+MISS  find duplicates in downloads | {"folder": "Downloads", "sort": "name", "then": "show"} files 
+MISS  make a spreadsheet of all my files with name and size | {"sort": "name", "then": "show", "to": "Documents"} files 
+MISS  sort downloads into folders by file type | {"folder": "Downloads", "sort": "name", "then": "show"} files 
+MISS  copy my cv to pictures | {"endings": [".txt", ".pdf"], "name_has": "cv", "sort": "newest", "then": "copy", "to": "Pictures"} files 
+MISS  delete empty files | {"question": "Which files do you mean?"} ask_user 
+MISS  give every photo in downloads the prefix cat2026- | {"endings": [".jpg", ".jpeg", ".png", ".gif"], "folder": "Downloads", "name_has": "photo", "sort": "newest", "then": "rename", "to": "cat2026-<old>"} files 
+== qwen3:4b-instruct first: 23 of 30, wrong changes proposed 1, median 3.6 s, slowest 4.6 s
+
