@@ -66,8 +66,11 @@ def test_every_tool_refuses_outside_paths(box, tmp_path):
     out = tmp_path / "secret.pdf"; out.write_text("x"); inside = box.folder / "a.pdf"; inside.write_text("x")
     calls = [("search_files", dict(folder=str(tmp_path))), ("read_document", dict(path=str(out))), ("extract_fields", dict(path=str(out), fields=[dict(name="a", labels=["a"])])),
              ("move_file", dict(source=str(out), destination=str(box.folder / "b.pdf"))), ("move_file", dict(source=str(inside), destination=str(tmp_path / "b.pdf"))),
-             ("write_spreadsheet", dict(path=str(tmp_path / "x.xlsx"), rows=[["a"]])), ("read_document", dict(path=str(tmp_path / "home" / "log.db")))]
-    assert {c[0] for c in calls} == {n for n, t in tools.TOOLS.items() if t.uses == "folders"} - {"open_app"}  # the others take no path; test_apps.py, test_acting.py and test_browser.py cover them
+             ("write_spreadsheet", dict(path=str(tmp_path / "x.xlsx"), rows=[["a"]])), ("read_document", dict(path=str(tmp_path / "home" / "log.db"))),
+             ("copy_file", dict(original=str(out), path=str(box.folder / "b.pdf"))), ("copy_file", dict(original=str(inside), path=str(tmp_path / "b.pdf"))), ("zip_files", dict(path=str(box.folder / "b.zip"), files=[str(out)])),
+             ("zip_files", dict(path=str(tmp_path / "b.zip"), files=[str(inside)])), ("write_text", dict(path=str(tmp_path / "b.txt"), text="x")), ("delete_file", dict(source=str(out), size=1, modified=out.stat().st_mtime_ns)),
+             ("restore_file", dict(path=str(out), proof="x")), ("open_item", dict(path=str(tmp_path)))]
+    assert {c[0] for c in calls} == {n for n, t in tools.TOOLS.items() if t.uses == "folders"} - {"open_app", "set_volume"}  # the others take no path; test_apps.py, test_acting.py and test_browser.py cover them
     for tool, args in calls:
         with pytest.raises(Refused):
             do(box, tool, **args)

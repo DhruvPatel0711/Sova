@@ -13,7 +13,7 @@ from typing import NamedTuple
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from . import apps, documents, recycle, sound
+from . import apps, documents, recycle
 from .browser import host
 from .safety import Approval, NotVerified, Refused, ToolError, Unknown, plain
 
@@ -394,9 +394,15 @@ def open_item(folders, a):
     return str(path)
 
 
+def _level():
+    from . import sound  # loading it claims Windows' COM mode for the thread, so never on the main one at the start
+    return sound.level()
+
+
 def set_volume(_, a):
+    from . import sound
     sound.set_level(a.percent)
-    if abs(sound.level() - a.percent) > 1:
+    if abs(_level() - a.percent) > 1:
         raise NotVerified("The volume did not change")
     return a.percent
 
@@ -430,7 +436,7 @@ TOOLS = {
     "delete_file": Tool(delete_file, DeleteFile, Risk.CHANGE, lambda folders, a: _sha(_file(folders, a.source)), lambda folders, a, proof: not folders.check(a.source).exists()),
     "restore_file": Tool(restore_file, RestoreFile, Risk.CHANGE, lambda folders, a: a.proof, _copied),
     "open_item": Tool(open_item, OpenItem, Risk.OPEN),
-    "set_volume": Tool(set_volume, SetVolume, Risk.CHANGE, lambda folders, a: "", lambda folders, a, proof: abs(sound.level() - a.percent) <= 1),
+    "set_volume": Tool(set_volume, SetVolume, Risk.CHANGE, lambda folders, a: "", lambda folders, a, proof: abs(_level() - a.percent) <= 1),
     "open_app": Tool(apps.open_app, OpenApp, Risk.OPEN),
     "press_button": Tool(apps.Desktop.press, PressButton, Risk.CHANGE, uses="desktop", checked=False),
     "type_text": Tool(apps.Desktop.type, TypeText, Risk.CHANGE, uses="desktop"),

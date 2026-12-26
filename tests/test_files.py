@@ -206,7 +206,7 @@ def test_open_a_folder_and_files(desk, bin):
 
 def test_the_volume_needs_a_click(desk, monkeypatch):
     now = [70]
-    monkeypatch.setattr(tools.sound, "level", lambda: now[0]); monkeypatch.setattr(tools.sound, "set_level", lambda p: now.__setitem__(0, p))
+    monkeypatch.setattr("sova.sound.level", lambda: now[0]); monkeypatch.setattr("sova.sound.set_level", lambda p: now.__setitem__(0, p))
     desk.plan.append(("set_volume", dict(percent=30)))
     view = say(desk)
     assert view["ask"]["title"] == "Set the volume to 30%?" and now == [70]

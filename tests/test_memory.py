@@ -144,7 +144,7 @@ def test_a_number_is_never_used_again(store):
 
 
 def test_only_the_window_can_delete_the_history():
-    assert not [n for n in TOOLS if re.search("delete|forget|erase", n)] and TOOLS["search_history"].risk is Risk.READ
+    assert [n for n in TOOLS if re.search("delete|forget|erase", n)] == ["delete_file"] and TOOLS["search_history"].risk is Risk.READ
     for file in (ROOT / "sova").glob("*.py"):
         text = file.read_text(encoding="utf-8")
         found = re.findall(r"\bstore\.(?:delete_\w+|_erase)\(.*?\)", text)
