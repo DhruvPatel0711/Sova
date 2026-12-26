@@ -1,0 +1,350 @@
+# Decisions
+
+Dated 2026-12-24. Each entry gives the choice, the reason, and what would change it.
+"Not tested" means the choice rests on reasoning only.
+
+| Technology in the brief | Verdict | Evidence |
+|-------------------------|---------|----------|
+| Python | Adopt, version 3.12 | Experiment 01 |
+| SQLite | Adopt, including FTS5 search | Experiment 04; FTS5 confirmed available in experiment 08 |
+| LangGraph | Not now | Experiment 04 |
+| pywinauto | Adopt in Milestone 4 | Experiment 02 |
+| Playwright | Adopt in Milestone 4, using installed Edge | Experiment 03 |
+| Ollama with a small Qwen model | Adopt in Milestone 2 | Experiment 06 |
+| MCP | Adopt in Milestone 6, SDK 2.x | Experiment 07 |
+| Local speech recognition | Adopted in Milestone 2: Parakeet on the CPU | Decision 17 |
+| FastAPI | Not used: the window talks to Python through a pipe | Decision 19 |
+| React | Adopted for the page inside the window | Decisions 15 and 19 |
+| Groq, Gemini | Defer, optional | Not tested; no keys found |
+
+## 1. Python 3.12
+
+All three installed versions passed. 3.12 has been out longest, so the later voice and image libraries are the most likely to support it.
+**Revisit** if a needed library requires something newer.
+
+## 2. Plain Python with SQLite instead of LangGraph
+
+SOVA's plans are short lists of steps with approvals, and that needs one table and one loop. In the test, LangGraph's default setting repeated a finished step after a crash, its `sync` setting did not. In another crash the default setting lost a recorded approval. Neither removed the need for each tool to check whether its action already happened. It also added about 4 s to start-up and 60 MB of memory.
+**Revisit** if plans need real branching, parallel steps or nested agents.
+
+## 3. Safety in code, from Milestone 1
+
+Allowed folders, approvals, logging and verification come before any model. A prompt can ask a model to behave but cannot enforce it.
+**Not open to revision** without the user's agreement.
+
+## 4. Text extraction first, then Windows OCR
+
+Text is read directly where it exists. Images and scanned PDFs use the OCR built into Windows through `winocr`, which needs no download and took 53 to 205 ms per page. It scored 92% of fields on clean images, so every field read by OCR is marked for review.
+**Revisit** if real samples score below 90%; Tesseract is the next candidate.
+
+## 5. UI Automation actions instead of mouse clicks
+
+pywinauto's `invoke()` worked without moving the pointer, so the user can keep working. Mouse clicks and screenshots are the fallback.
+**Revisit** per application, where accessibility support is missing.
+
+## 6. Installed Edge instead of a bundled browser
+
+This avoids another browser download. Automation runs in its own profile, away from the user's logins.
+**Revisit** if an Edge update breaks Playwright.
+
+## 7. Full-text search before embeddings
+
+SQLite FTS5 needs no model in memory, which matters with 4 GB of VRAM. Measured in Milestone 5: 29 of 30 (decision 33).
+**Revisit** if fewer than 90% of test queries find the right item in the top 3. Two suitable embedding models are already installed.
+
+## 8. Model and output format
+
+Use `qwen3:4b` at a 4096-token context, with a JSON schema that asks for one short reason, then the tool, then its arguments. It chose correctly in 92% of 25 prompts, against 68% without the reason. Native tool calling is not used, because `think: false` has no effect on it in this build.
+
+SOVA talks to the model through one small function, so changing the model means changing one setting. This choice is provisional: `llama3.2` is installed but was not compared, because Ollama was in use.
+**Revisited** in Milestone 2: the model is now `qwen3:4b-instruct` at a 2048-token context (decision 18).
+
+## 9. Voice first, approval on screen
+
+Voice is the main way to give a request, and typing is always available. Speech recognition runs on the CPU, so it does not compete with the language model for 4 GB of VRAM. Voice can never approve a change.
+**Revisit** the speech model after the Milestone 2 speed and accuracy test. Approval on screen is not open to revision without the user's agreement.
+
+## 10. One plan, then Python
+
+The model writes one structured plan, and Python runs it. The model is called again only when a step fails or the plan no longer fits. This saves time and leaves fewer points where document text could influence the model.
+**Checked** in Milestone 3: 17 of 20 unseen plans were right, so single plans stay. The model is not called again when a step finds nothing: SOVA says so, and the user asks again.
+
+## 11. Hold a shortcut to talk
+
+Chosen by the user on 2026-12-24 over a wake word. The microphone is on only while the shortcut is held, so SOVA uses no speech processing when idle and cannot start by accident. Typing in the same bar covers anyone who cannot hold keys.
+The default was going to be `Ctrl+Alt+Space`. It is taken on this laptop, so decision 20 changes it.
+**Revisit** if hands-free use matters later. A wake word would then be an extra option, off by default.
+
+## 12. General blocks instead of task screens
+
+Corrected by the user on 2026-12-24: SOVA cannot know in advance which task it will be given, so no screen, component or tool may be written for one task. The interface draws a list of typed blocks. The model never chooses the layout; Python maps the type of each result to a block, and anything unknown becomes a plain list. The showcase draws 12 very different examples with one renderer.
+**Revisit** the list of blocks when real data is repeatedly shown as a plain list.
+
+## 13. Grey-scale glass
+
+Chosen by the user on 2026-12-24. Every SOVA surface is black, grey or white and slightly transparent. How to get this effect over the real Windows desktop is settled in decision 15.
+
+## 14. One pill, like Skydive
+
+Chosen by the user on 2026-12-24. SOVA shows one pill, which opens into one card when it needs the user, and nothing when idle. OpenAI's Skydive is the reference for how little is on screen. SOVA differs in one way: it shows the exact action and asks before changing anything.
+The user also confirmed push to talk over active listening. A double-tap that keeps the microphone on may come later, off by default.
+
+The parts are adapted from three free components, fetched from their authors' own registries: Voice Orb (chatcn.dev), Dynamic Island (beui.dev) and Tool Approval (ui.tinkererslabs.com). All three are listed as MIT. Unchanged copies are in `showcase/app/src/raw/`, and SOVA's versions are in `showcase/app/src/sova/`. "Always allow" was left out so that every change is approved.
+**Before release:** add each author's MIT licence notice to the app.
+**Revisit** if a real task cannot be checked properly in a card 420px wide.
+
+## 15. Web interface in a small Windows window
+
+Tested on 2026-12-24 (`experiments/exp09_glass`, picture in `experiments/results/exp09_glass.png`). The interface stays a web page, shown by WebView2, which is already part of Windows 11. A small native window behind it asks the Windows compositor for the blurred desktop, removes the colour, adds the grey tint and rounds the corners.
+
+| Check | Result |
+|---|---|
+| Colour behind the glass (red, blue, green) | None left; the glass was pure grey in light and dark |
+| Corners | 22px, smooth |
+| Taking focus from the user's app | Did not, on opening or on a real click |
+| Real click on a button | Reached the page |
+| Page ready | 0.7 to 1.0 s, so the window should stay loaded and hidden |
+| Size change after new content | 0.08 to 0.18 s before the 0.28 s opening movement starts |
+| Memory while shown | about 200 MB private, one measurement |
+
+**Settled in Milestone 2 (decision 19):** the opening movement, typing in the pill, the thin edge and shadow, and transparency turned off. **Still not tested:** a second screen, and other scaling than 125%.
+**Revisit** if 200 MB is too much beside Qwen, or if the pill must open while the page is still loading.
+
+## 16. How Milestone 1 was built
+
+Decided on 2026-12-24.
+
+- **One door for tools.** Every tool runs through `Session.call` in `sova/tools.py`, which checks the arguments, the approval and the paths, then logs the start and the result. The planner in later milestones must use the same door.
+- **A move is one rename on one drive.** Windows does it in a single step and refuses to overwrite, so a crash cannot split it. No undo journal is needed: a rerun looks at where files are now.
+- **Paths in the log are kept.** A new folder can be named after text from a document, such as a vendor. The log needs the exact path to be useful, so that name appears there. Other document text is never logged.
+- **Two additions to the agreed layout.** `sova/tasks.py` holds the fixed step lists, and `sova/presets/` holds the words to look for in one kind of document. Tools and safety rules mention no kind of document, and a test checks that.
+- **`read_document` can skip the text** and return only when a photo was taken, so renaming photos does not run OCR.
+- **SOVA's own settings and log are off limits** to its tools, even inside an allowed folder.
+
+**Revisit** moves when someone needs to move files between drives: that needs copy, check, then remove.
+
+## 17. Speech recognition
+
+NVIDIA Parakeet TDT 0.6b v2 (CC-BY-4.0) runs on the CPU with 6 threads and 8-bit numbers, through `onnx-asr` (MIT). It never uses the network: the model must already be on the computer. English only.
+
+Measured on 30 commands spoken by the user on the laptop's own microphone, with nothing else busy (`evals/speech_compare.py`):
+
+| Model | Wrong words | Fully right | Median | Slowest | Memory |
+|---|---|---|---|---|---|
+| **Parakeet v2** | 6.8% | 21 of 30 | 0.21 s | 0.43 s | 934 MB |
+| Whisper `small.en` with file names as hints | 8.6% | 18 of 30 | 2.02 s | 2.88 s | 332 MB |
+| Whisper `base` with file names as hints | 15.0% | 13 of 30 | 0.70 s | 0.81 s | 139 MB |
+
+Parakeet got no hints. Neither invented words for silence or noise. The hints given to Whisper included the names in the commands, so its figures are on the kind side. Computer voices had said `base` was enough (3.6% wrong words): only a real voice showed the difference.
+
+The microphone stream is prepared when SOVA starts and left stopped. Preparing it takes 0.4 s, which would cut off the first word. Starting a prepared one takes 0.02 to 0.06 s. A stopped stream delivers no sound, checked with a counter.
+
+Sound is taken in Windows' raw mode, without the audio driver's noise filters. In the normal mode those filters send zeros when the room is quiet and sometimes swallow the start of a sentence. A microphone without raw mode is used the normal way. `microphone` in `config.toml` can name another microphone than the Windows default.
+
+**A bug worth remembering:** the first version kept a reference to the sound card's memory instead of a copy, so every recording was its last few milliseconds repeated. The app check did not notice, because it used sound files instead of the microphone. A test now covers it, and `evals/mic_modes.py` checks the real microphone.
+**Revisit** if the word error rate on a real voice is above 10%.
+
+## 18. How the model chooses
+
+The model fills in what the user said, such as "scan one" and "archive". Python then finds the real file and folder and builds the exact path. The model never sees file contents, full paths or a list of files, only the request, the names of the allowed folders and the date. One exception: a misheard name in a spoken request is replaced by the real name that sounds almost the same (decision 23). So text in a document cannot reach it in this milestone, and a file name can only when the user nearly said it.
+
+- **Field order matters.** Ollama 0.40 writes JSON fields in alphabetical order whatever the schema says. With `arguments`, `reason`, `tool` the model had to fill in the arguments first, and `qwen3:4b-instruct` got 54.5% of tools right. Renamed to `because`, `choice`, `details`, the same prompts gave 89.4%.
+- **Names must come from the user.** A file, target folder or new name that the user did not say becomes a question. In tuning this stopped all 3 wrong actions, one of them asked for only by document text, and no correct one.
+- **Python has the last word.** A choice without a file, a new name or cell contents becomes a question. A similar but not equal file name is always asked about. A new name never changes the type of file. Anything that changes a file, including making a new one, needs a click.
+- **Context is 2048 tokens**, enough for one request, because more of the model then fits on the graphics card.
+- **The model is loaded while the user is still speaking**, and Ollama unloads it after 10 minutes without use.
+
+**The model is `qwen3:4b-instruct`.** Compared on the same 66 tuning prompts:
+
+| Model | Right tool | Right details | Median |
+|---|---|---|---|
+| **`qwen3:4b-instruct`** | 92.4% | 90.9% | 2.53 s |
+| `qwen3:4b` | 84.8% | 84.8% | 3.43 s |
+| `llama3.2` | 77.3% | 72.7% | 0.86 s |
+
+Results on prompts it had not been tuned on are in section 5 of the [roadmap](ROADMAP.md).
+
+- **A folder the user did not say is dropped**, because a guess hides the file when it is somewhere else.
+- **Reading is decided by Python.** The model likes to search for a file when it was asked to read it. A search with a name becomes `read_document` when the user said "read", "what's in" or "what does X say".
+- **Dates and kinds of file need a word for them.** The model often added "this week" or "PDF" by itself, which hides files. Without such a word in the request they are dropped.
+- **Simple dates are counted by Python:** today, yesterday, this or last week or month, and "in October". The model was sometimes a day or a month off. Other dates still come from the model.
+- **A kind of file is not a folder.** "Find presentations about tea" does not look in a folder called Presentations unless the user calls it one.
+
+**Known risk:** when two programs take turns with one Ollama model, Ollama keeps a copy of each prompt in memory, up to 8 GB. Seen on 2026-12-24 while this milestone was scored beside another project: the model server reached 12.8 GB and Windows ran short of memory.
+**Update, Milestone 3:** requests with several steps go to a second prompt instead (decision 24). File names are still not in either prompt.
+
+## 19. The window
+
+`sova/window/Window.cs` is a small Windows program that draws the glass and shows `page.html`. Python starts it and the two exchange lines of text through a pipe. There is no local web server, so no other program can send SOVA an approval over a port. It is built with the C# compiler that is part of Windows, so nothing is downloaded. The three WebView2 files beside it are Microsoft's (BSD licence).
+
+Checked with `evals/window_check.py` and `evals/app_check.py` on the real desktop:
+
+| Open item from decision 15 | Result |
+|---|---|
+| Edge and shadow | Drawn by Windows. Visible on white, black and coloured backgrounds in light and dark. The shadow is a second window that clicks pass through |
+| Opening movement | One movement of 0.28 s that slows down, never backwards. Measured from about 20 pictures a second, so single dropped frames could have been missed |
+| Typing in the pill | The window takes the keyboard only for typing, then gives it back to the program the user was in |
+| Transparency off | Fully solid grey. Tested with SOVA's own switch, not by changing the Windows setting |
+| Focus | Kept by the user's program when the pill and cards open |
+
+**Not tested:** a second screen, other scaling than 125%, changing the Windows transparency setting while SOVA runs, and a screen reader.
+
+## 20. Shortcut: Ctrl+Shift+Space
+
+`Ctrl+Alt+Space` is already registered by another program on this laptop, so Windows refuses it (`experiments/exp11_hotkey.py`). `Ctrl+Shift+Space` was free. Some programs use it inside their own window, for example VS Code for hints, and SOVA then takes it first. It can be changed with `shortcut` in `config.toml`, and SOVA says so on screen if it is taken.
+
+A press shorter than 0.25 s opens the box to type in. One shortcut then covers both ways of asking.
+
+## 21. Voice cannot approve, by construction
+
+Words, spoken or typed, enter through `Assistant.say`. Approvals enter through `Assistant.answer`, which only the window's click and key messages reach, and which needs the random number of the card that is open. While a card waits for a decision, spoken words are compared with a short list of stop words and otherwise dropped. A single spoken word very close to "cancel" also stops, because "cancel" was once heard as "cancer". A test reads the source to check that no other path exists, and 24 phrases such as "yes" and "move 1 file" are tried against an open approval.
+**Not open to revision** without the user's agreement (see decision 9).
+
+## 22. What is written down
+
+`log.db` gets one line per request: outcome, tool, seconds for each part and memory in use. What the user said was not stored until Milestone 5 (now see decision 34), and recordings never are. Paths are in the action log, as in decision 16.
+
+**Since Milestone 3**, an unfinished task is also saved: its steps, file paths and the values read from documents, such as vendors and amounts. It is erased when the task ends or is stopped, or when the user clicks "Leave it", and SQLite overwrites the erased rows (`secure_delete`). It stays saved in two cases besides a crash: SOVA is closed in the middle, or the card after a crash is put off with Escape or a new request. SOVA then asks again at the next start. The user chose this on 2026-12-25 over keeping finished tasks.
+
+## 23. Misheard names
+
+Speech gets names slightly wrong: "electricity pill" for "electricity bill", "nodes" for "notes". `mend` in `sova/assistant.py` puts the real name back before the model sees the request.
+
+- **Spoken requests only.** Typed words stay as they are.
+- **Strict on purpose.** The heard words must be almost the same as exactly one file or folder name in the allowed folders. Together, two or more words must be 88% alike. Words shorter than 5 letters, months, weekdays and common command words are never changed. The corrected request is shown on screen, and every change still needs a click.
+- **At most 1000 different names.** With more, nothing is corrected, because ordinary words start to look like names. With random names from a large code folder, up to 1% of 198 requests were changed wrongly at 300 names and up to 3% at 1000 (three random draws each). An earlier, stricter version already reached 3% at 3000. SOVA then still offers similar names when a file is not found.
+- **Listing is slow in big folders**, about 0.6 ms for each file while the laptop was busy, and 38 s for 63,000 files. SOVA lists the names when it starts, and again for each spoken request only if that takes less than half a second. So in a big folder a file added after the start is not corrected until SOVA starts again.
+
+**Known limit:** finding a file still looks through the whole allowed folder for each request, so a folder with tens of thousands of files is slow whatever the way of asking. Allow smaller folders, not a whole drive.
+**Revisited** in Milestone 5: file names are not put in the index. It would need the same slow scan to stay correct, and it would add thousands of entries that the user must be able to see and delete. The limit stays.
+
+## 24. The shape of a plan
+
+A plan is a plain list of up to six kinds of step that all work on one set of files: find files, keep only some, read facts, move, rename, make a spreadsheet. A second "find files" starts a new part. The kinds are general, so receipts, photos and contracts use the same steps as invoices.
+
+- **Python decides that a request needs a plan**, from its wording (`several` in `sova/planner.py`). When the model chose, it picked the plan too rarely and the first tuning score was 5 of 22. The wording rule also left the Milestone 2 prompt unchanged.
+- **The model copies the user's words for times**, such as "last month", and Python works out the dates.
+- **Python checks the plan against the request.** Filters, folders and names the user did not say are removed. A time or new name that the model lost is put back. Deleting, copying, sending and printing are refused without asking the model.
+- **Short answers.** Fields can be left out and the examples are compact. This cut a plan from 9 to 17 s down to about 3 to 5 s.
+
+Two other shapes were considered:
+
+| Shape | Why not here | Where it is right |
+|---|---|---|
+| A graph of steps that refer to each other (LangGraph, Temporal, Airflow) | Too hard for a 4B model to write, and nothing here branches | Branching or parallel work, work across several services, and tasks that wait for days. Know nodes, edges, checkpoints and durable execution for an interview |
+| An agent loop, where the model sees each result and picks the next step | Slow on this laptop, and it puts document text in front of the model | Open-ended work with a large model, such as coding assistants. Know tool calling, stopping rules and prompt injection |
+
+**Revisit** if later milestones need steps that depend on what an earlier step found.
+
+## 25. Read first, ask once, then change
+
+Reading changes nothing, so it starts at once. SOVA then works out the exact list of changes and shows it on one card. Nothing changes before that click, and only the listed changes are made. The user chose this on 2026-12-25 over showing the steps first.
+
+Values read from an image, or found with doubt, are checked first, one file at a time beside a picture of the page. A misread vendor would otherwise become a folder.
+
+## 26. Resume after a crash
+
+Before each change SOVA saves that it is about to start, with a fingerprint (SHA-256) of the file. After a crash every tool checks for itself whether its change already happened (`happened` in `sova/tools.py`). A finished change is not repeated, and an unfinished one goes back on the list. This is the lesson of experiment 04: a saved position alone is not enough.
+
+- **Saved data never counts as permission.** At the next start a card shows what is left, and nothing moves until the user clicks. The user chose this over continuing by itself.
+- **Only one SOVA runs at a time**, through a locked file. Windows frees the lock even after a crash. Two copies could otherwise resume the same task.
+- **Reading is not resumed.** After a crash during reading the task starts from the reading again, which took 1.2 s for 30 files.
+
+The general names for this are write-ahead intent, idempotency and exactly-once effects. Temporal and similar tools offer the saving, but the check for each action still has to be written by hand.
+
+## 27. Undo
+
+About 1 in 7 test plans was wrong, so an approved mistake must be easy to take back.
+
+- **Undo is a list of moves like any other.** It uses the same card, the same single approval, the same checks and the same resume after a crash. There is no second way to change files.
+- **The model has no part in it.** Python recognises the words and builds the list from a table of finished changes: old place, new place, time and SHA-256 of the file. Nothing from inside a document is stored there. The last 20 tasks are kept.
+- **A finished change and its entry in that table are saved in one database step**, so a crash cannot separate them.
+- **A file goes back only if it is exactly the one SOVA moved.** One that was edited, removed or replaced stays, and so does one whose old place is taken. The card names each.
+- **New spreadsheets and emptied folders stay**, because SOVA has no way to delete.
+- **Voice can ask for undo but not approve it**, as in decision 21.
+
+The usual name for this is a compensating action, as in the saga pattern: the reverse steps run in reverse order. The other common way is to keep copies of everything (snapshots, versions). That is right when contents are overwritten, which SOVA never does to a file it did not make.
+**Revisit** in Milestone 4: a sent form or a click in another program often has no reverse step.
+
+## 28. A SOVA window for Run, settings and style
+
+The user asked for this on 2026-12-25, ahead of Milestone 9, with the rules and colours of the user's project Nina. The user chose one page over a sidebar, grey plus Nina's five colours, SOVA staying on when the window is closed, and icons on the desktop and in the Start menu.
+
+- **The same small window program as the pill** (decision 15), started a second time with another page. No new framework. For a job: Electron is right when an app must look the same on Windows, Mac and Linux and the team writes web code; Tauri is the lighter choice for the same need. Both would add a second runtime beside Python here.
+- **Folders are allowed only through Windows' own folder window.** The page can ask to open it, but no message from a page, the model or speech can name a folder. This is the same idea as decision 21: a permission comes from the user's hand.
+- **Settings are locked while SOVA is on,** because it reads them when it starts. Otherwise a removed folder would look closed and still be open. Style can change at any time.
+- **Stop waits for the file in hand,** and Run is refused until then. Two copies could otherwise work on one task.
+- **`config.toml` stays the only place for settings.** Comments and unknown lines are kept. A file that cannot be read is shown as a problem and never replaced.
+- **The window opens before the rest of SOVA is loaded.** The first version loaded everything first, and its first start took 13 s with nothing on screen. Now the window program starts after 0.3 s.
+- **Colour is only on the main button, the voice mark and focus.** Glass and text stay grey, so the pill can be read over any desktop. `tests/test_style.py` checks the contrast of every colour.
+
+The icons start Python from this project folder. A real installer is still part of Milestone 9.
+
+## 29. Apps and web pages: Python finds, the model only copies words
+
+Milestone 4 adds six tools: press a button, type text, open a page, read a page, fill in boxes, and press a button on a page.
+
+- **Requests are told apart by their wording, in Python.** An app name together with "press" or "type", a web address, or "search the web for" is enough. Everything else reaches the model with the same prompt as before, so the results of Milestones 2 and 3 stay as they were.
+- **The model gets only the user's sentence**, with a small prompt of its own. It answers "press this, type that". It never sees a page or a window, so text on a page cannot give it orders. Python then looks up the words among the real buttons and boxes, and drops every word the user did not say.
+- **Apps are used through UI Automation**, the way screen readers use them. No keys and no mouse are sent, so the user can go on working and a stray key can never reach another window. The other way is screenshots with clicks at a position. That is right for programs that show nothing to screen readers, and it needs a much larger model.
+- **Pages are used through Playwright**, with Edge as it is on the computer and a profile of SOVA's own. For a job: Playwright and Selenium are the usual tools for testing web sites. Playwright waits for elements by itself, Selenium is older and supports more browsers.
+
+**Limits:** Windows and button names in English, no pages inside frames, no apps that hide their buttons from screen readers.
+**Revisit** when requests must combine a page or an app with files.
+
+## 30. What SOVA may use, and what always needs a click
+
+- **Only apps on a list.** Notepad, Calculator and Clock at first. The user adds others in the SOVA window. SOVA checks which program a window belongs to, because any program can call its window "Calculator".
+- **Never, whatever the list says:** games and game launchers, terminals, Registry Editor and Windows' own settings, password managers, other browsers, and SOVA's own windows. A game may only be opened. Its anti-cheat could take a helper for cheating.
+- **One click approves one exact list** of presses and texts, or of boxes with their values. The list stops at the first step that fails, because the next one needs it.
+- **Pressing a button on a page is always its own card**, with a picture of the form, and must be held. SOVA cannot know which button sends something. While boxes are filled in, everything the page tries to send is stopped, because some pages send as soon as a box changes.
+- **The page is checked again right before the press.** If a value, a button or the address it goes to is no longer the one on the card, nothing is sent.
+- **Passwords, codes and card numbers are refused** by the kind of box, by its name in the page and by the number itself. A request to sign in opens the page and says so. The user signs in by hand in SOVA's browser.
+
+## 31. No undo and no resume for apps and pages
+
+A press or a sent form has no reverse step, so "undo" says so and then reaches the file task before it. After a crash SOVA only shows how far it came. If a page gives no answer after the press, the result counts as unknown: SOVA says to check it and never presses again.
+
+This is the opposite choice from decision 26. A moved file can be recognised later by its fingerprint. A form that may have arrived cannot, and sending it twice could mean two bookings. The usual names are at-most-once here and exactly-once effects there.
+
+## 32. SOVA's cursor
+
+The user picked it from 37 drawings on 2026-12-25: four corners around a pane of glass, always beside the mouse. It flies to what SOVA uses next and closes around it. It is drawn by the window program in a window that clicks pass through (`sova/window/Cursor.cs`, the same movement as `showcase/app/src/sova/cursors.ts`).
+
+- **It is only a drawing.** SOVA waits for it at most 1.5 s, so that the user can see what comes next, and works the same with the cursor switched off.
+- **It is hidden over anything that fills the screen**, such as a film, a talk or a game.
+
+## 33. Searching the history: SQLite FTS5, no embeddings
+
+The search puts each word in quotes, joins them with "or", and ranks with bm25, which favours entries with more and rarer words. Word endings are cut ("bikes" finds "bike"), a word that is in no entry is replaced by the ones most like it, and "yesterday" or "last month" choose by date in Python. No model is used.
+
+| Step, on the tuning set of 30 | In the top 3 |
+|---|---|
+| FTS5, every word must fit | 10 |
+| Any word may fit, ranked with bm25 | 28 |
+| With misspelt words and dates | 30 |
+
+The 30 frozen queries, scored once: 29 in the top 3. The miss was "restaurant booking form" for a site called bistro: another word with the same meaning.
+
+**For a job, know both ways.** Full-text search (FTS5, Elasticsearch, Postgres `tsvector`) finds the words themselves. It is fast, needs no model and can explain each result. It is right for names, codes and logs. Embeddings (a vector for the meaning, in pgvector, FAISS or Qdrant) also find "restaurant" for "bistro", but miss exact names and codes, need a model in memory and must be made again when the model changes. Large systems use both and merge the two lists (hybrid search, often with reciprocal rank fusion), which is the usual base of RAG. Here the words were enough, and the 4 GB graphics card is taken by the language model.
+**Revisit** if real use shows many misses on words with the same meaning. An embedding holds what was said too, so deleting must then cover it.
+
+## 34. What SOVA remembers
+
+The user chose all three on 2026-12-25.
+
+- **One entry for each request:** the user's words, the time, how it ended, and the names of the files, folders, apps or sites used. Never text or values from documents and pages.
+- **What is typed in apps or filled in on forms is not kept**, only the app or site. A password there looks like any other word. A request that mentions a password, a code or a card number gets no entry at all, remembers no choice, and its log lines hold only the tool and how it went, because a new file name or an error message can repeat the secret. Only the undo list keeps the real file name of a file it changed, since undo cannot work without it. This is judged by the words, so a harmless request with "passport" in it is left out too, and a password that is not called one, in a request about files, is not noticed.
+- **Preferences are only the choices made on cards** ("Which file?", "Which folder?", "Which app?", where a new spreadsheet goes). Next time the same choice comes first. It is still asked, and it approves nothing.
+- **What is remembered is never given to the model.** The history is searched and shown by Python, so an old entry cannot steer a new request.
+- **Questions about the history** ("When did I move the lease?") are recognised by their words and leave no entry. "Which files did I change last week?" still searches the files, as before.
+
+## 35. Deleting is real
+
+- **Only a click in the SOVA window deletes.** There is no tool for it, so neither the model nor a voice can.
+- **An entry goes with everything written down for it:** log lines, measurements, its undo, the choices made in it, and a task that waits to be continued. The window says so before it deletes. "Delete all" also takes log lines that belong to no entry.
+- **Nothing is deleted in the middle of a request.** SOVA could still need it, or write it down again.
+- **The file is written again after each deletion** (`vacuum`). A test found why this is needed: with `secure_delete` for the database and for the index, words of deleted entries still stood in the unused part of pages after 300 deletions. If SOVA is killed in between, the next start does it.
+- **Limit:** SQLite uses short-lived files beside the database and in the temporary folder. Windows deletes them but does not overwrite them, so special recovery software might find pieces. Backups made by other programs are not touched either.
+
+For an interview: the index is updated by triggers in the same transaction as the entry (an external-content table), so a crash cannot leave the two different. Deleting personal data from indexes, logs and backups is what the GDPR calls the right to erasure, and the index is the place people forget.

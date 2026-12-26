@@ -1,0 +1,57 @@
+{
+ "fields": {
+  "pdf": "24/24",
+  "docx": "24/24",
+  "xlsx": "24/24",
+  "png": "22/24",
+  "scan.pdf": "22/24",
+  "poor.png": "22/24"
+ },
+ "avg_ms": {
+  "pdf": 30,
+  "docx": 45,
+  "xlsx": 36,
+  "png": 85,
+  "scan.pdf": 205,
+  "poor.png": 53
+ },
+ "xlsx_roundtrip": true,
+ "misses": [
+  {
+   "kind": "png",
+   "field": "number",
+   "want": "INV-1041",
+   "got": null
+  },
+  {
+   "kind": "png",
+   "field": "total",
+   "want": "1284.50",
+   "got": null
+  },
+  {
+   "kind": "scan.pdf",
+   "field": "number",
+   "want": "INV-1041",
+   "got": null
+  },
+  {
+   "kind": "scan.pdf",
+   "field": "total",
+   "want": "1284.50",
+   "got": null
+  },
+  {
+   "kind": "poor.png",
+   "field": "vendor",
+   "want": "Northwind Traders",
+   "got": "Nortnwind Traders"
+  },
+  {
+   "kind": "poor.png",
+   "field": "total",
+   "want": "15730.25",
+   "got": null
+  }
+ ]
+}

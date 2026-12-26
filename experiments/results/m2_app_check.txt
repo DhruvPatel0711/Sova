@@ -1,0 +1,15 @@
+PASS a tap opens the box and takes focus 
+PASS typed request reaches an approval 2.6 s [{"name": "Documents\\notes.txt", "to": "Documents\\final.txt"}]
+PASS focus went back to the other program 
+PASS a tap on an open card brings it to the front 
+PASS Enter on a fresh card approves nothing 
+PASS Tab then Enter on the button approves 
+PASS spoken request becomes an approval transcript after 0.36 s, card after 4.19 s: 'Move scan One into archive folder.' [{"name": "Documents\\scan1.txt", "to": "Documents\\Archive\\scan1.txt"}]
+PASS a spoken yes approves nothing 'Please answer on screen. By voice you can only say stop.'
+PASS a click on the button approves ['Archive/scan1.txt', 'budget.txt', 'final.txt', 'user guide.docx']
+PASS reading a file shows its text as a quote {"id": "", "title": "user guide.docx", "text": null, "quote": "Page one of user guide"}
+PASS saying stop clears the screen None
+{"time": "2026-12-25T13:56:03+05:30", "how": "typed", "outcome": "done", "tool": "move_file", "approved": true, "seconds": {"choice": 2.6, "tools": 0.03, "total": 4.4}, "memory": {"sova": 813, "model": 3078, "model_gpu": 2222}}
+{"time": "2026-12-25T13:56:11+05:30", "how": "spoken", "outcome": "done", "tool": "move_file", "approved": true, "seconds": {"heard": 0.32, "choice": 3.78, "tools": 0.05, "total": 6.11}, "memory": {"sova": 885, "model": 3078, "model_gpu": 2222}}
+{"time": "2026-12-25T13:56:15+05:30", "how": "spoken", "outcome": "done", "tool": "read_document", "seconds": {"heard": 0.27, "choice": 2.81, "tools": 0.08, "total": 2.92}, "memory": {"sova": 897, "model": 3078, "model_gpu": 2222}}
+The window closed.

@@ -1,0 +1,17 @@
+{
+ "stdio": {
+  "tools": [
+   "add"
+  ],
+  "result": "5",
+  "bad_input_rejected": true,
+  "seconds": 2.9
+ },
+ "streamable_http": {
+  "tools": [
+   "add"
+  ],
+  "result": "5",
+  "bad_input_rejected": true
+ }
+}

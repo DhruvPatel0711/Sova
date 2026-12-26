@@ -1,0 +1,17 @@
+/* The six colours of SOVA. Grey is the default; the other five are Nina's (D:\Nina, frontend/src/ui.css), without its marker, which means "evidence" there.
+   --c-accent is for what is selected and for focus, --c-fill for the one main button. tests/test_style.py checks that all of it can be read. */
+:root { --c-page: #F4F4F4; --c-card: #FFFFFF; --c-soft: #E6E6E6; --c-ink: #111111; --c-quiet: #575757; --c-line: #DBDBDB; --c-edge: #7E7E7E; --c-accent: #161616; --c-fill: #161616; --c-on-fill: #FFFFFF; --c-tint: #E9E9E9; }
+[data-colour=titan] { --c-page: #F3F4F8; --c-card: #FFFFFF; --c-soft: #E4E6EB; --c-ink: #13161C; --c-quiet: #575B63; --c-line: #D8DBDF; --c-edge: #7C8088; --c-accent: #7A5B01; --c-fill: #F7CC43; --c-on-fill: #111113; --c-tint: #F9EBCF; }
+[data-colour=lagoon] { --c-page: #F1F5F6; --c-card: #FFFFFF; --c-soft: #E1E7E9; --c-ink: #101719; --c-quiet: #525D60; --c-line: #D6DCDE; --c-edge: #788285; --c-accent: #006A77; --c-fill: #43DBEA; --c-on-fill: #111113; --c-tint: #CFF5FC; }
+[data-colour=sierra] { --c-page: #F4F4F8; --c-card: #FFFFFF; --c-soft: #E5E6EB; --c-ink: #15151B; --c-quiet: #5A5A63; --c-line: #DADADF; --c-edge: #7F7F88; --c-accent: #4D3DDD; --c-fill: #5448E8; --c-on-fill: #FFFFFF; --c-tint: #E8ECFF; }
+[data-colour=ember] { --c-page: #F7F3F2; --c-card: #FFFFFF; --c-soft: #EAE5E2; --c-ink: #1B1412; --c-quiet: #625954; --c-line: #DFD9D7; --c-edge: #877E7A; --c-accent: #AE390C; --c-fill: #FE894E; --c-on-fill: #111113; --c-tint: #FFE7E0; }
+[data-colour=olive] { --c-page: #F4F5F1; --c-card: #FFFFFF; --c-soft: #E6E7E2; --c-ink: #161711; --c-quiet: #5A5C53; --c-line: #DADBD6; --c-edge: #808179; --c-accent: #526319; --c-fill: #C8E445; --c-on-fill: #111113; --c-tint: #E8F2D4; }
+.dark { --c-page: #0C0C0C; --c-card: #191919; --c-soft: #2A2A2A; --c-ink: #F5F5F5; --c-quiet: #B0B0B0; --c-line: #323232; --c-edge: #7A7A7A; --c-accent: #F2F2F2; --c-fill: #F2F2F2; --c-on-fill: #111111; --c-tint: #303030; }
+.dark[data-colour=titan] { --c-page: #0B0C0F; --c-card: #18191D; --c-soft: #282A2F; --c-ink: #F0F2F4; --c-quiet: #AEB1B8; --c-line: #313338; --c-edge: #767A82; --c-accent: #F6D156; --c-fill: #F7CC43; --c-on-fill: #111113; --c-tint: #362D11; }
+.dark[data-colour=lagoon] { --c-page: #090D0E; --c-card: #161A1B; --c-soft: #252B2D; --c-ink: #EFF2F3; --c-quiet: #AAB3B5; --c-line: #2E3436; --c-edge: #727C7F; --c-accent: #5DE0EE; --c-fill: #43DBEA; --c-on-fill: #111113; --c-tint: #0A3438; }
+.dark[data-colour=sierra] { --c-page: #0C0C0F; --c-card: #19191D; --c-soft: #292A2E; --c-ink: #F1F1F4; --c-quiet: #B0B0B8; --c-line: #323237; --c-edge: #797982; --c-accent: #A6A6FF; --c-fill: #635AEA; --c-on-fill: #FFFFFF; --c-tint: #2B2B44; }
+.dark[data-colour=ember] { --c-page: #0E0B0A; --c-card: #1C1817; --c-soft: #2E2926; --c-ink: #F4F1F0; --c-quiet: #B7AFAB; --c-line: #37312F; --c-edge: #817874; --c-accent: #FF9A6B; --c-fill: #FE894E; --c-on-fill: #111113; --c-tint: #41261A; }
+.dark[data-colour=olive] { --c-page: #0C0D0A; --c-card: #191A16; --c-soft: #2A2B26; --c-ink: #F1F2EF; --c-quiet: #B1B2AA; --c-line: #33332E; --c-edge: #7A7B73; --c-accent: #D2E963; --c-fill: #C8E445; --c-on-fill: #111113; --c-tint: #2C3116; }
+/* The glass in SOVA's logo and cursor, and the words on it. Grey keeps the blue the user chose with them; every other Style uses its own colour. */
+html { --c-glass: #0EA5E9; --c-on-glass: #111113; }
+html[data-colour]:not([data-colour=grey]) { --c-glass: var(--c-fill); --c-on-glass: var(--c-on-fill); }

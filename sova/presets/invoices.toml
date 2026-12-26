@@ -1,0 +1,22 @@
+# What to look for in one kind of document. Copy this file and change it to sort something else.
+title = "Invoices"
+group = "vendor"   # one folder per value of this field
+date = "date"      # the field that decides the month
+
+[[fields]]
+name = "vendor"
+labels = ["Vendor", "Vendor Name", "From", "Seller", "Supplier", "Sold by", "Billed by"]
+
+[[fields]]
+name = "number"
+labels = ["Invoice No", "Invoice Number", "Invoice #", "Invoice ID"]
+
+[[fields]]
+name = "date"
+type = "date"
+labels = ["Date", "Invoice Date", "Issued", "Issue Date", "Date of issue"]
+
+[[fields]]
+name = "total"
+type = "money"
+labels = ["Total", "Grand Total", "Invoice Total", "Total Amount", "Total Due", "Amount Due"]

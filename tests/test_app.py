@@ -1,0 +1,164 @@
+import json
+import queue
+
+import numpy as np
+import pytest
+
+from sova import app as M
+from sova.safety import ToolError
+
+
+@pytest.mark.parametrize("text,want", [("ctrl+shift+space", (6, 0x20)), ("Ctrl + Alt + F9", (3, 0x78)), ("f8", (0, 0x77)), ("win+k", (8, 0x4B))])
+def test_shortcuts(text, want):
+    assert M.parse_shortcut(text) == want
+
+
+@pytest.mark.parametrize("text", ["", "a", "space", "ctrl+", "ctrl+f25", "hyper+a", "ctrl+f0", "ctrl+é"])
+def test_bad_shortcuts(text):
+    with pytest.raises(ToolError):
+        M.parse_shortcut(text)
+
+
+class FakeWindow:
+    def __init__(self, *a): self.sent = []
+    def do(self, line): self.sent.append(line)
+    def page(self, **data): self.sent.append(data)
+    def close(self): pass
+
+
+class FakeMicrophone:
+    on, level, device, sound = False, 0, "Test mic", 0.1
+    def __init__(self, name=""): pass
+    def start(self): self.on = True
+    def stop(self): self.on = False; return np.full(16000, self.sound, np.float32)
+    def close(self): pass
+
+
+@pytest.fixture
+def app(tmp_path, monkeypatch):
+    folder = tmp_path / "Documents"; folder.mkdir(); (folder / "a.txt").write_text("x")
+    home = tmp_path / "home"; home.mkdir(); (home / "config.toml").write_text(f"folders = ['{folder}']")
+    monkeypatch.setattr(M, "Window", FakeWindow); monkeypatch.setattr(M, "Microphone", FakeMicrophone)
+    app = M.App(home)
+    app.assistant.planner.warm = lambda: None
+    calls = queue.Queue()
+    for name in ("say", "answer", "stop"):
+        monkeypatch.setattr(app.assistant, name, lambda *a, name=name: calls.put((name, *a)))
+    app.calls = lambda: [calls.get() for _ in range(calls.qsize())]
+    app.recognizer = type("R", (), {"text": lambda self, audio: app.words})()
+    return app
+
+
+def talk(app, words, seconds=1.0):
+    app.words = words
+    app.press(); app.release(seconds)
+    return app.calls()
+
+
+def test_words_go_to_the_assistant_and_silence_does_not(app):
+    assert [c[:3] for c in talk(app, "find my notes")] == [("say", "find my notes", "spoken")]
+    assert talk(app, "") == [] and app.view["line"] == "Nothing was heard"
+
+
+def test_a_dead_microphone_is_named(app):
+    app.microphone.sound = 0
+    assert talk(app, "invented words") == [] and app.view["line"] == "No sound from Test mic"
+
+
+def test_a_tap_opens_the_box(app):
+    assert talk(app, "ignored", 0) == [] and app.view["typing"] == "" and "focus" in app.window.sent
+
+
+@pytest.mark.parametrize("words", ["yes", "approve", "Move 1 file", "go ahead", ""])
+def test_speech_during_an_approval_reaches_nothing(app, words):
+    app.view = {"line": "x", "ask": {"id": "1", "title": "Move 1 file?", "yes": "Move 1 file"}}
+    app.assistant._card = "1"
+    assert talk(app, words) == [] and "on screen" in app.window.sent[-1]["view"]["line"] and app.window.sent[-1]["view"]["ask"]["id"] == "1"
+    assert [c[0] for c in talk(app, "stop")] == ["say"]
+
+
+def test_messages_from_the_page(app):
+    for m in ({"id": "1", "answer": "yes"}, {"stop": True}, {"text": "hello"}, {"w": "x"}, {"text": 5}, {}):
+        app._message(json.loads(json.dumps(m)))
+    assert app.calls() == [("answer", "1", "yes"), ("stop",), ("say", "hello")]
+
+
+def test_a_tap_on_a_question_goes_to_its_box(app):
+    app.view = {"line": "x", "ask": {"id": "", "title": "Which file?", "write": ""}}
+    talk(app, "", 0)
+    assert "ask" in app.view and app.window.sent[-1] == "focus"
+
+
+def test_an_old_line_does_not_clear_a_new_one(app, monkeypatch):
+    monkeypatch.setattr(M, "STAY", 0.05)
+    import time
+    app._say("one"); app.show({"line": "two", "mark": "thinking"}); time.sleep(0.15)
+    assert app.view["line"] == "two"
+    app._say("three"); time.sleep(0.15)
+    assert app.view is None
+
+
+def test_the_microphone_keeps_every_part_of_the_sound():
+    from sova.voice import Microphone
+    mic, memory = Microphone(), bytearray(4)
+    mic.on = True
+    for n in (100, 200, 300):  # the sound card writes each part into the same memory
+        memory[:] = np.array([n, n], np.int16).tobytes()
+        mic._take(memory, 2, None, None)
+    assert (mic.stop() * 32768).tolist() == [100, 100, 200, 200, 300, 300]
+
+
+def test_changes_being_made_are_not_disturbed(app, monkeypatch):
+    app.view = {"line": "Moving 4 of 8", "stop": True}
+    monkeypatch.setattr(type(app.assistant), "changing", True)
+    assert talk(app, "", 0) == [] and app.view["line"] == "Moving 4 of 8"  # a tap
+    app._message({"text": "hello"}); app._message({"edit": "hello"})
+    assert app.calls() == []
+    app._message({"stop": True})
+    assert app.calls() == [("stop",)]
+
+
+def test_a_card_that_came_before_the_window_is_drawn_again(app, monkeypatch):
+    monkeypatch.setattr(M, "Recognizer", lambda: app.recognizer)
+    monkeypatch.setattr(app.assistant, "quit", lambda: None)
+    app.microphone.prepare = lambda: None
+    card = {"line": "Interrupted last time", "ask": {"id": "1", "title": "Finish what was interrupted?", "yes": "Do the other 5"}}
+    monkeypatch.setattr(app.assistant, "start", lambda: setattr(app, "view", card))
+    app.lines.put("ready"); app.lines.put("closed")
+    assert app.run() == 1 and app.window.sent[-1]["view"]["ask"]["yes"] == "Do the other 5"
+
+
+def test_a_second_sova_does_not_start(app, tmp_path, monkeypatch):
+    monkeypatch.setattr(M, "App", lambda home: type("A", (), {"run": lambda self: M.run(home)})())
+    with pytest.raises(M.ToolError, match="already running"):
+        M.run(tmp_path / "home")
+
+
+# --- SOVA's cursor -------------------------------------------------------------
+
+def test_the_cursor_goes_to_a_place_and_sova_waits_for_it(app):
+    import threading, time
+    threading.Timer(.1, lambda: app._line("cursor there")).start()
+    begin = time.monotonic(); app.point((10.4, 20, 110.6, 60))
+    assert app.window.sent[-1] == "cursor go 10 20 111 60" and .05 < time.monotonic() - begin < 1.2 and app.lines.empty()
+    app.point((0, 0, 1, 1), True); app.point(None)
+    assert app.window.sent[-2:] == ["cursor press", "cursor home"]
+
+
+def test_a_cursor_that_never_answers_stops_nothing(app):
+    import time
+    begin = time.monotonic(); app.point((1, 2, 3, 4))
+    assert time.monotonic() - begin < 2
+
+
+def test_the_cursor_shows_that_sova_is_working(app):
+    for view in ({"line": "a", "mark": "thinking"}, {"line": "b", "mark": "thinking"}, {"line": "c", "mark": "idle"}, None):
+        app.show(view)
+    assert [s for s in app.window.sent if isinstance(s, str) and s.startswith("cursor")] == ["cursor work on", "cursor work off"]
+
+
+def test_the_cursor_can_be_switched_off(app):
+    from sova.window.program import look
+    for config, want in (({}, "on"), ({"cursor": "off"}, "off"), ({"cursor": "x\nfocus"}, "on")):
+        look(app.window, config)
+        assert [s for s in app.window.sent if isinstance(s, str) and s.startswith("cursor")][-1] == f"cursor {want}"

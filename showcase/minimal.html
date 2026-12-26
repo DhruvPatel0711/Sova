@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SOVA, minimal</title>
+<style>
+:root{color-scheme:light;--glass:rgb(250 250 250/.8);--ink:#111;--dim:#424242;--line:rgb(0 0 0/.14);--fill:rgb(0 0 0/.06);--main:#161616;--on:#fff;--edge:rgb(255 255 255/.7);
+--wall:linear-gradient(160deg,#a9c4d8 0%,#dfe6df 45%,#8ea77f 75%,#5d7a55 100%);--win:#fff;--wintext:#333}
+:root[data-theme=dark]{color-scheme:dark;--glass:rgb(20 20 20/.8);--ink:#f5f5f5;--dim:#c6c6c6;--line:rgb(255 255 255/.18);--fill:rgb(255 255 255/.1);--main:#f2f2f2;--on:#111;--edge:rgb(255 255 255/.14);
+--wall:linear-gradient(160deg,#1b2740 0%,#3a3350 45%,#27433c 75%,#14231d 100%);--win:#202225;--wintext:#d5d5d5}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100dvh;background:var(--wall) fixed;color:var(--ink);font:15px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+.app{position:fixed;inset:110px 8% 110px;background:var(--win);color:var(--wintext);border-radius:10px;padding:28px 36px;box-shadow:0 20px 60px rgb(0 0 0/.25);overflow:hidden}
+.app b{display:block;font-size:22px;margin-bottom:12px}
+#sova{position:relative;z-index:1;width:min(420px,calc(100vw - 24px));margin:0 auto;padding:18px 0 150px;display:grid;justify-items:center;gap:8px}
+.glass{background:var(--glass);backdrop-filter:blur(28px) saturate(0);-webkit-backdrop-filter:blur(28px) saturate(0);border:1px solid var(--edge);box-shadow:0 8px 28px rgb(0 0 0/.22)}
+#pill{display:flex;align-items:center;gap:10px;min-height:44px;max-width:100%;border-radius:22px;padding:5px 6px 5px 14px}
+#line{min-width:0;overflow-wrap:anywhere;padding-right:8px}
+#mark{display:flex;gap:3px;align-items:center;height:18px;flex:none}
+#mark i{width:3px;height:18px;border-radius:2px;background:var(--ink);transform:scaleY(.25);transition:transform 90ms ease-out}
+#mark.work i{animation:work 1.1s cubic-bezier(.45,0,.55,1) infinite}
+#mark i:nth-child(2){animation-delay:.12s!important}#mark i:nth-child(3){animation-delay:.24s!important}#mark i:nth-child(4){animation-delay:.36s!important}
+@keyframes work{0%,100%{transform:scaleY(.25)}40%{transform:scaleY(.8)}}
+#stop{width:32px;height:32px;min-height:0;padding:0;border-radius:50%;flex:none;display:grid;place-items:center}
+#stop::before{content:"";width:10px;height:10px;border-radius:2px;background:currentColor}
+#card{width:100%;border-radius:14px;padding:16px 18px;transform-origin:50% 0}
+#pill,#card{transition:opacity 180ms ease-out,transform 220ms cubic-bezier(.16,1,.3,1)}
+@starting-style{#pill,#card{opacity:0;transform:translateY(-6px) scale(.97)}}
+[hidden]{display:none!important}
+h2{font-size:16px;font-weight:600;margin:0 0 10px;outline:0;overflow-wrap:anywhere}
+p{margin:0;overflow-wrap:anywhere}
+.row{padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.row small{display:block;font-size:13.5px;color:var(--dim)}
+label.row{display:block}
+input[type=text]{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--fill);border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-top:4px}
+#line input{width:260px;max-width:100%;margin:0;background:none;border:0;padding:4px 0;outline-offset:6px}
+button{font:inherit;color:inherit;min-height:36px;border:1px solid transparent;background:var(--fill);border-radius:8px;padding:6px 14px;cursor:pointer;user-select:none;touch-action:manipulation;transition:transform 120ms ease-out}
+button:active{transform:scale(.97)}
+button.main{background:var(--main);color:var(--on);font-weight:600}
+button.pick{display:block;width:100%;text-align:left;margin-top:6px}
+button.more{background:none;padding-inline:0;color:var(--dim);text-decoration:underline;text-underline-offset:3px}
+.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(hover:hover) and (pointer:fine){button:hover{border-color:var(--line)}}
+#demo{position:fixed;z-index:2;inset:auto 0 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;background:var(--win);color:var(--wintext);border-top:1px solid var(--line)}
+#demo select{font:inherit;font-size:16px;color:inherit;background:var(--fill);border:1px solid var(--line);border-radius:8px;padding:6px 10px;max-width:100%}
+#talk{touch-action:none}
+@media(prefers-reduced-motion:reduce){#pill,#card,button{transition:opacity 120ms}@starting-style{#pill,#card{transform:none}}#mark.work i{animation:none;transform:scaleY(.6)}button:active{transform:none}}
+@media(max-width:600px){.app{inset:80px 12px 150px;padding:18px}}
+</style>
+</head>
+<body>
+<div class="app" aria-hidden="true"><b>Any app you have open</b>SOVA sits over it and stays out of the way. When it has nothing to say, it isn't on screen.</div>
+<div id="sova">
+  <div id="pill" class="glass" hidden><span id="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="line" role="status"></span><button id="stop" aria-label="Stop"></button></div>
+  <div id="card" class="glass" role="group" aria-labelledby="title" hidden></div>
+</div>
+<div id="demo">
+  <button id="talk" class="main">Hold to talk</button><button id="type">Type instead</button>
+  <select id="task" aria-label="Example task"></select><button id="theme">Light / dark</button>
+</div>
+<script>
+// Data only. The interface knows these kinds of ask and nothing about any task:
+//   rows: [{name, from?, to?, edit?, note?}]   pick: [text]   text: string
+const TASKS=[
+ {say:'Sort last month\'s invoices by vendor',run:['Reading 16 files','Checking amounts'],ask:{title:'Move 14 files into 5 folders?',rows:[{name:'INV-2041.pdf',to:'Northwind Traders'},{name:'scan_0093.pdf',to:'Contoso'},{name:'invoice(3).pdf',to:'Fabrikam'},...Array.from({length:11},(_,i)=>({name:`INV-20${50+i}.pdf`,to:'Adventure Works'}))],yes:'Move files'},then:['Moving files','Checking the result'],done:'Moved 14 files'},
+ {say:'Fill in the delivery form from this email',run:['Reading the email','Finding the form'],ask:{title:'Fill in these values?',rows:[{name:'Name',edit:'Ada Lovelace'},{name:'Delivery date',edit:'12 January',note:'Check this. The email gives two dates.'}],yes:'Fill in form'},then:['Filling in the form'],done:'Form filled in, not sent'},
+ {say:'Open the budget',run:['Looking for it'],ask:{title:'Which one?',pick:['Budget 2026.xlsx','Budget 2027 draft.xlsx','Household budget.xlsx']},then:['Opening it'],done:'Opened'},
+ {say:'Turn the volume down a little',run:['Changing the volume'],done:'Volume is 40%'},
+ {say:'When is the rent due?',run:['Looking through your documents'],ask:{title:'On the 5th of each month',text:'From page 2 of Lease agreement.pdf.'}},
+ {say:'Rename my holiday photos by date',run:['Reading dates','Renaming photos'],ask:{title:'1 photo is open in another app',text:'31 of 32 photos are renamed. IMG_4410.jpg has not changed.',pick:['Try that photo again','Leave it as it is']},then:['Checking the result'],done:'Finished'},
+ {say:'Very long names',run:['Reading a_file_with_an_extremely_long_name_that_never_seems_to_end_and_has_no_spaces_v12_final.docx'],ask:{title:'Rename 1 file?',rows:[{name:'a_file_with_an_extremely_long_name_that_never_seems_to_end_and_has_no_spaces_v12_final.docx',from:'a_file_with_an_extremely_long_name_that_never_seems_to_end_and_has_no_spaces_v12_final.docx',to:'Report.docx'}],yes:'Rename file'},then:['Renaming'],done:'Renamed 1 file'}];
+const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const pill=$('pill'),line=$('line'),card=$('card'),mark=$('mark'),bars=[...mark.children];
+let run=0,level; // run: raising it cancels whatever is in progress
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const show=(t,work)=>{pill.hidden=$('stop').hidden=false;line.replaceChildren(t);mark.classList.toggle('work',!!work)};
+const quiet=()=>{clearInterval(level);bars.forEach(b=>b.style.transform='')};
+const hide=()=>{pill.hidden=card.hidden=true;quiet()};
+const task=()=>TASKS[$('task').value];
+async function finish(t,id){card.hidden=true;show(t);$('stop').hidden=true;await wait(3500);if(id===run)hide()}
+async function steps(list,id){for(const s of list||[]){show(s,true);await wait(1100);if(id!==run)return false}return true}
+async function start(t){const id=++run;quiet();card.hidden=true;
+  if(!await steps(t.run,id))return;
+  if(t.ask){if(await ask(t.ask)===false||id!==run)return;card.hidden=true;if(!t.then){run++;hide();return}if(!await steps(t.then,id))return}
+  finish(t.done,id)}
+function ask(a){return new Promise(ok=>{
+  const actions=a.yes||a.pick;show(actions?'Needs you':'Answer');$('stop').hidden=!actions;
+  const h=el('h2',{id:'title',tabIndex:-1,textContent:a.title}),out=[h];
+  if(a.text)out.push(el('p',{textContent:a.text}));
+  const rows=(a.rows||[]).map(r=>{
+    if(r.edit!==undefined)return el('label',{className:'row'},r.name,el('input',{type:'text',value:r.edit}),...(r.note?[el('small',{textContent:r.note})]:[]));
+    return el('div',{className:'row'},r.name,...(r.to?[el('small',{textContent:'to '+r.to})]:[]))});
+  const LIMIT=3;rows.forEach((r,i)=>r.hidden=i>=LIMIT);out.push(...rows);
+  if(rows.length>LIMIT)out.push(el('button',{className:'more',textContent:`Show ${rows.length-LIMIT} more`,onclick(){rows.forEach(r=>r.hidden=false);this.remove();h.focus()}}));
+  (a.pick||[]).forEach(p=>out.push(el('button',{className:'pick',textContent:p,onclick:()=>ok(p)})));
+  if(!a.pick)out.push(el('div',{className:'acts'},...(a.yes?[el('button',{className:'main',textContent:a.yes,onclick:()=>ok(true)}),el('button',{textContent:'Cancel',onclick:stop})]:[el('button',{textContent:'Close',onclick:()=>ok(true)})])));
+  card.replaceChildren(...out);card.hidden=false;h.focus({preventScroll:true}); // focus the title, so a stray Enter approves nothing
+})}
+function stop(){if(pill.hidden)return;if($('stop').hidden){run++;hide();return} // nothing left to stop
+  const id=++run;quiet();finish('Stopped',id)}
+function listen(){run++;card.hidden=true;show('Listening');const w=task().say.split(' ');let n=0,t=0;
+  level=setInterval(()=>{bars.forEach(b=>b.style.transform=`scaleY(${.25+Math.random()*.75})`);if(++t%3===0&&n<w.length)line.textContent=w.slice(0,++n).join(' ')},110)}
+let held=false;
+const down=()=>{if(!held){held=true;listen()}},up=()=>{if(held){held=false;quiet();show(task().say);const id=run;wait(500).then(()=>id===run&&start(task()))}};
+$('talk').onpointerdown=e=>{e.target.setPointerCapture(e.pointerId);down()};$('talk').onpointerup=$('talk').onpointercancel=up;
+$('talk').onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();down()}};$('talk').onkeyup=e=>{if(e.key===' '||e.key==='Enter')up()};$('talk').onblur=up;
+$('type').onclick=()=>{run++;quiet();card.hidden=true;const i=el('input',{type:'text',value:task().say});i.setAttribute('aria-label','What should SOVA do?');
+  i.onkeydown=e=>{if(e.key==='Enter'&&i.value.trim())start(task())};show(i);i.focus();i.select()};
+$('stop').onclick=stop;addEventListener('keydown',e=>{if(e.key==='Escape'){held=false;stop()}});
+TASKS.forEach((t,i)=>$('task').append(el('option',{value:i,textContent:t.say})));$('task').onchange=()=>{run++;hide()};
+$('theme').onclick=()=>{const d=document.documentElement.dataset;d.theme=d.theme==='dark'?'light':'dark'};
+if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark';
+</script>
+</body>
+</html>

@@ -1,0 +1,942 @@
+{
+ "folders": {
+  "word_error_pct": 11.4,
+  "all_right": 15,
+  "median_s": 2.77,
+  "slowest_s": 3.9,
+  "rows": [
+   {
+    "want": "Find all PDF files in my Documents folder",
+    "got": "Find all PDF files in my document folder",
+    "wrong": 1,
+    "s": 3.82
+   },
+   {
+    "want": "Show me the largest files in Downloads",
+    "got": "Show me the largest file in downloads",
+    "wrong": 1,
+    "s": 3.17
+   },
+   {
+    "want": "Which Excel files are in the Reports folder?",
+    "got": "which excel files are in the Reports folder.",
+    "wrong": 0,
+    "s": 3.9
+   },
+   {
+    "want": "Read the file contract.docx in Documents",
+    "got": "Read the file contact.docs in Documents",
+    "wrong": 2,
+    "s": 2.79
+   },
+   {
+    "want": "What does the receipt in Downloads say?",
+    "got": "What does the receipt and downloads say?",
+    "wrong": 1,
+    "s": 2.99
+   },
+   {
+    "want": "Move scan one into the Archive folder",
+    "got": "Move Scan 1 into archive folder",
+    "wrong": 1,
+    "s": 2.73
+   },
+   {
+    "want": "Rename notes.txt to meeting notes.txt",
+    "got": "Rename nodes.txt to eatingNodes.txt",
+    "wrong": 3,
+    "s": 2.29
+   },
+   {
+    "want": "Find every photo I changed last week",
+    "got": "Find every photo I changed last week.",
+    "wrong": 0,
+    "s": 2.58
+   },
+   {
+    "want": "Look for files named budget in Reports",
+    "got": "Look for the files named budget in rewards",
+    "wrong": 2,
+    "s": 2.67
+   },
+   {
+    "want": "Create a spreadsheet called totals in Documents",
+    "got": "Create a spreadsheet called Totals in Documents",
+    "wrong": 0,
+    "s": 2.82
+   },
+   {
+    "want": "Find all Word documents changed since the first of December",
+    "got": "Find all Word documents changed since the 1st of December",
+    "wrong": 0,
+    "s": 2.99
+   },
+   {
+    "want": "What is the total amount in invoice 2041?",
+    "got": "What is the total amount in invoice 2041?",
+    "wrong": 0,
+    "s": 3.4
+   },
+   {
+    "want": "Get the vendor name and date from the Contoso invoice",
+    "got": "Get the vendor name and date from Contoso invoice",
+    "wrong": 1,
+    "s": 2.64
+   },
+   {
+    "want": "Search Pictures for files starting with IMG",
+    "got": "Search Pictures for files starting with .ing",
+    "wrong": 1,
+    "s": 2.92
+   },
+   {
+    "want": "Move the lease agreement to the Housing folder",
+    "got": "Move the lease agreement to the housing folder",
+    "wrong": 0,
+    "s": 2.69
+   },
+   {
+    "want": "Read the first page of the user guide",
+    "got": "Read the first page of the User Guide",
+    "wrong": 0,
+    "s": 3.17
+   },
+   {
+    "want": "Find presentations about the new product",
+    "got": "Find presentations about the new product",
+    "wrong": 0,
+    "s": 2.62
+   },
+   {
+    "want": "List all images in the Pictures folder",
+    "got": "List all images in the Pictures folder",
+    "wrong": 0,
+    "s": 2.69
+   },
+   {
+    "want": "Rename my report to final report",
+    "got": "Rename my report to Final Report",
+    "wrong": 0,
+    "s": 2.53
+   },
+   {
+    "want": "Which files did I change yesterday?",
+    "got": "Which files did I change yesterday?",
+    "wrong": 0,
+    "s": 2.67
+   },
+   {
+    "want": "Open the lease agreement and tell me what it says",
+    "got": "Open the news agreement and tell me what it says.",
+    "wrong": 1,
+    "s": 2.41
+   },
+   {
+    "want": "Find the file called passport scan",
+    "got": "Find the file called Asportscap",
+    "wrong": 2,
+    "s": 2.77
+   },
+   {
+    "want": "Move all of last month's invoices into December",
+    "got": "Move all of the last months in voices into December.",
+    "wrong": 3,
+    "s": 2.79
+   },
+   {
+    "want": "Make an Excel file with two columns, name and price",
+    "got": "Make an excel file with two columns, name and price.",
+    "wrong": 0,
+    "s": 2.76
+   },
+   {
+    "want": "Find text files in the Projects folder",
+    "got": "Find text files in the projects folder",
+    "wrong": 0,
+    "s": 2.62
+   },
+   {
+    "want": "What is the due date on the electricity bill?",
+    "got": "What is the due date on electricity pay?",
+    "wrong": 2,
+    "s": 2.4
+   },
+   {
+    "want": "Read the slides for Monday's presentation",
+    "got": "Create the slides for Monday's presentation.",
+    "wrong": 1,
+    "s": 3.24
+   },
+   {
+    "want": "Look for spreadsheets in my Finance folder",
+    "got": "Look for Spreadsheets in my Finance folder.",
+    "wrong": 0,
+    "s": 3.47
+   },
+   {
+    "want": "Put the photo from the beach into Holidays",
+    "got": "Close the photo from the beach and do holidays.",
+    "wrong": 3,
+    "s": 3.39
+   },
+   {
+    "want": "Stop",
+    "got": "Stop",
+    "wrong": 0,
+    "s": 2.61
+   }
+  ]
+ },
+ "folders, beam 5": {
+  "word_error_pct": 11.4,
+  "all_right": 15,
+  "median_s": 2.81,
+  "slowest_s": 4.19,
+  "rows": [
+   {
+    "want": "Find all PDF files in my Documents folder",
+    "got": "Find all PDF files in my document folder",
+    "wrong": 1,
+    "s": 3.19
+   },
+   {
+    "want": "Show me the largest files in Downloads",
+    "got": "Show me the largest files and downloads.",
+    "wrong": 1,
+    "s": 3.55
+   },
+   {
+    "want": "Which Excel files are in the Reports folder?",
+    "got": "which excel files are in the Reports folder.",
+    "wrong": 0,
+    "s": 2.99
+   },
+   {
+    "want": "Read the file contract.docx in Documents",
+    "got": "Read the file contact.docs in Documents",
+    "wrong": 2,
+    "s": 4.19
+   },
+   {
+    "want": "What does the receipt in Downloads say?",
+    "got": "What does the receipt and downloads say?",
+    "wrong": 1,
+    "s": 2.66
+   },
+   {
+    "want": "Move scan one into the Archive folder",
+    "got": "Move scan1 into archive folder",
+    "wrong": 3,
+    "s": 3.42
+   },
+   {
+    "want": "Rename notes.txt to meeting notes.txt",
+    "got": "Rename Nodes.txt to EatingNodes.txt",
+    "wrong": 3,
+    "s": 3.77
+   },
+   {
+    "want": "Find every photo I changed last week",
+    "got": "Find every photo I changed last week.",
+    "wrong": 0,
+    "s": 2.86
+   },
+   {
+    "want": "Look for files named budget in Reports",
+    "got": "Look for the files named budget and rewards.",
+    "wrong": 3,
+    "s": 3.63
+   },
+   {
+    "want": "Create a spreadsheet called totals in Documents",
+    "got": "Create a spreadsheet called Totals in Documents",
+    "wrong": 0,
+    "s": 2.42
+   },
+   {
+    "want": "Find all Word documents changed since the first of December",
+    "got": "Find all Word documents changed since the 1st of December",
+    "wrong": 0,
+    "s": 3.73
+   },
+   {
+    "want": "What is the total amount in invoice 2041?",
+    "got": "What is the total amount in invoice 2041?",
+    "wrong": 0,
+    "s": 2.79
+   },
+   {
+    "want": "Get the vendor name and date from the Contoso invoice",
+    "got": "Get the vendor name and date from Contoso invoice",
+    "wrong": 1,
+    "s": 2.56
+   },
+   {
+    "want": "Search Pictures for files starting with IMG",
+    "got": "Search pictures for files starting with ing.",
+    "wrong": 1,
+    "s": 2.78
+   },
+   {
+    "want": "Move the lease agreement to the Housing folder",
+    "got": "Move the lease agreement to the housing folder.",
+    "wrong": 0,
+    "s": 2.82
+   },
+   {
+    "want": "Read the first page of the user guide",
+    "got": "Read the first page of the user guide.",
+    "wrong": 0,
+    "s": 2.75
+   },
+   {
+    "want": "Find presentations about the new product",
+    "got": "Find presentations about the new product",
+    "wrong": 0,
+    "s": 2.84
+   },
+   {
+    "want": "List all images in the Pictures folder",
+    "got": "List all images in the Pictures folder",
+    "wrong": 0,
+    "s": 2.64
+   },
+   {
+    "want": "Rename my report to final report",
+    "got": "Rename my report to Final Report",
+    "wrong": 0,
+    "s": 2.35
+   },
+   {
+    "want": "Which files did I change yesterday?",
+    "got": "Which files did I change yesterday?",
+    "wrong": 0,
+    "s": 2.53
+   },
+   {
+    "want": "Open the lease agreement and tell me what it says",
+    "got": "Open the news agreement and tell me what it says.",
+    "wrong": 1,
+    "s": 2.49
+   },
+   {
+    "want": "Find the file called passport scan",
+    "got": "Find the file called Asport scan",
+    "wrong": 1,
+    "s": 2.46
+   },
+   {
+    "want": "Move all of last month's invoices into December",
+    "got": "Move all of the last months invoices into December.",
+    "wrong": 1,
+    "s": 2.71
+   },
+   {
+    "want": "Make an Excel file with two columns, name and price",
+    "got": "Make an excel file with two columns, name and price.",
+    "wrong": 0,
+    "s": 2.81
+   },
+   {
+    "want": "Find text files in the Projects folder",
+    "got": "Find text files in the projects folder",
+    "wrong": 0,
+    "s": 2.55
+   },
+   {
+    "want": "What is the due date on the electricity bill?",
+    "got": "What is the due date on electricity pay?",
+    "wrong": 2,
+    "s": 3.38
+   },
+   {
+    "want": "Read the slides for Monday's presentation",
+    "got": "Create the slides for Monday's presentation.",
+    "wrong": 1,
+    "s": 2.73
+   },
+   {
+    "want": "Look for spreadsheets in my Finance folder",
+    "got": "Look for Spreadsheets in my Finance folder.",
+    "wrong": 0,
+    "s": 2.95
+   },
+   {
+    "want": "Put the photo from the beach into Holidays",
+    "got": "Close the photo from the beach and do holidays.",
+    "wrong": 3,
+    "s": 3.93
+   },
+   {
+    "want": "Stop",
+    "got": "Stop!",
+    "wrong": 0,
+    "s": 2.62
+   }
+  ]
+ },
+ "names": {
+  "word_error_pct": 10.5,
+  "all_right": 17,
+  "median_s": 3.0,
+  "slowest_s": 4.78,
+  "rows": [
+   {
+    "want": "Find all PDF files in my Documents folder",
+    "got": "find all PDF files in my document folder",
+    "wrong": 1,
+    "s": 2.79
+   },
+   {
+    "want": "Show me the largest files in Downloads",
+    "got": "Show me the largest file and downloads",
+    "wrong": 2,
+    "s": 2.75
+   },
+   {
+    "want": "Which Excel files are in the Reports folder?",
+    "got": "which excel files are in the reports folder",
+    "wrong": 0,
+    "s": 2.57
+   },
+   {
+    "want": "Read the file contract.docx in Documents",
+    "got": "read the file, contact, dot docs, in documents.",
+    "wrong": 3,
+    "s": 3.1
+   },
+   {
+    "want": "What does the receipt in Downloads say?",
+    "got": "What does the receipt and downloads say?",
+    "wrong": 1,
+    "s": 3.16
+   },
+   {
+    "want": "Move scan one into the Archive folder",
+    "got": "move scan 1 into archive folder",
+    "wrong": 1,
+    "s": 3.12
+   },
+   {
+    "want": "Rename notes.txt to meeting notes.txt",
+    "got": "rename notes.txt to eating notes.txt",
+    "wrong": 1,
+    "s": 2.68
+   },
+   {
+    "want": "Find every photo I changed last week",
+    "got": "find every photo I changed last week",
+    "wrong": 0,
+    "s": 4.16
+   },
+   {
+    "want": "Look for files named budget in Reports",
+    "got": "look for the files named budget and rewards",
+    "wrong": 3,
+    "s": 3.36
+   },
+   {
+    "want": "Create a spreadsheet called totals in Documents",
+    "got": "create a spreadsheet called Totals in Documents",
+    "wrong": 0,
+    "s": 3.18
+   },
+   {
+    "want": "Find all Word documents changed since the first of December",
+    "got": "Find all Word documents changed since 1st December",
+    "wrong": 2,
+    "s": 2.62
+   },
+   {
+    "want": "What is the total amount in invoice 2041?",
+    "got": "What is the total amount in invoice 2041?",
+    "wrong": 0,
+    "s": 4.12
+   },
+   {
+    "want": "Get the vendor name and date from the Contoso invoice",
+    "got": "kit, the vendor name and date from Contoso invoice",
+    "wrong": 2,
+    "s": 4.78
+   },
+   {
+    "want": "Search Pictures for files starting with IMG",
+    "got": "search pictures for files starting with IMG",
+    "wrong": 0,
+    "s": 3.0
+   },
+   {
+    "want": "Move the lease agreement to the Housing folder",
+    "got": "move the lease agreement to the housing folder",
+    "wrong": 0,
+    "s": 4.02
+   },
+   {
+    "want": "Read the first page of the user guide",
+    "got": "Read the first page of the user guide.",
+    "wrong": 0,
+    "s": 3.3
+   },
+   {
+    "want": "Find presentations about the new product",
+    "got": "find presentations about the new product",
+    "wrong": 0,
+    "s": 4.17
+   },
+   {
+    "want": "List all images in the Pictures folder",
+    "got": "list all images in the pictures folder",
+    "wrong": 0,
+    "s": 3.22
+   },
+   {
+    "want": "Rename my report to final report",
+    "got": "rename my report to final report",
+    "wrong": 0,
+    "s": 2.95
+   },
+   {
+    "want": "Which files did I change yesterday?",
+    "got": "which files did I change yesterday?",
+    "wrong": 0,
+    "s": 2.93
+   },
+   {
+    "want": "Open the lease agreement and tell me what it says",
+    "got": "Open the lease agreement and tell me what it says.",
+    "wrong": 0,
+    "s": 2.88
+   },
+   {
+    "want": "Find the file called passport scan",
+    "got": "find the file called passport scan",
+    "wrong": 0,
+    "s": 2.72
+   },
+   {
+    "want": "Move all of last month's invoices into December",
+    "got": "Move all of the last months invoices into December.",
+    "wrong": 1,
+    "s": 2.61
+   },
+   {
+    "want": "Make an Excel file with two columns, name and price",
+    "got": "make an excel file with two columns, name and price",
+    "wrong": 0,
+    "s": 3.4
+   },
+   {
+    "want": "Find text files in the Projects folder",
+    "got": "find text files in the projects folder",
+    "wrong": 0,
+    "s": 3.16
+   },
+   {
+    "want": "What is the due date on the electricity bill?",
+    "got": "What is the due date on electricity bill?",
+    "wrong": 1,
+    "s": 2.83
+   },
+   {
+    "want": "Read the slides for Monday's presentation",
+    "got": "Create the slides for Monday's presentation.",
+    "wrong": 1,
+    "s": 2.87
+   },
+   {
+    "want": "Look for spreadsheets in my Finance folder",
+    "got": "look for spreadsheets in my finance folder",
+    "wrong": 0,
+    "s": 2.71
+   },
+   {
+    "want": "Put the photo from the beach into Holidays",
+    "got": "photo from the beach and to holidays",
+    "wrong": 4,
+    "s": 2.67
+   },
+   {
+    "want": "Stop",
+    "got": "Stop",
+    "wrong": 0,
+    "s": 2.76
+   }
+  ]
+ },
+ "names, beam 5": {
+  "word_error_pct": 8.6,
+  "all_right": 18,
+  "median_s": 3.15,
+  "slowest_s": 5.16,
+  "rows": [
+   {
+    "want": "Find all PDF files in my Documents folder",
+    "got": "find all PDF files in my document folder",
+    "wrong": 1,
+    "s": 3.08
+   },
+   {
+    "want": "Show me the largest files in Downloads",
+    "got": "show me the largest file in downloads",
+    "wrong": 1,
+    "s": 3.4
+   },
+   {
+    "want": "Which Excel files are in the Reports folder?",
+    "got": "which excel files are in the reports folder",
+    "wrong": 0,
+    "s": 3.54
+   },
+   {
+    "want": "Read the file contract.docx in Documents",
+    "got": "read the file, contact.docs in documents.",
+    "wrong": 2,
+    "s": 5.1
+   },
+   {
+    "want": "What does the receipt in Downloads say?",
+    "got": "What does the receipt and downloads say?",
+    "wrong": 1,
+    "s": 3.11
+   },
+   {
+    "want": "Move scan one into the Archive folder",
+    "got": "move scan 1 into archive folder",
+    "wrong": 1,
+    "s": 3.52
+   },
+   {
+    "want": "Rename notes.txt to meeting notes.txt",
+    "got": "rename notes.txt to meetingnotes.txt",
+    "wrong": 2,
+    "s": 4.01
+   },
+   {
+    "want": "Find every photo I changed last week",
+    "got": "Find every photo I changed last week.",
+    "wrong": 0,
+    "s": 3.27
+   },
+   {
+    "want": "Look for files named budget in Reports",
+    "got": "Look for the files named budget and rewards.",
+    "wrong": 3,
+    "s": 3.98
+   },
+   {
+    "want": "Create a spreadsheet called totals in Documents",
+    "got": "create a spreadsheet called Totals in Documents",
+    "wrong": 0,
+    "s": 3.69
+   },
+   {
+    "want": "Find all Word documents changed since the first of December",
+    "got": "find all Word documents changed since the 1st of December",
+    "wrong": 0,
+    "s": 4.06
+   },
+   {
+    "want": "What is the total amount in invoice 2041?",
+    "got": "What is the total amount in invoice 2041?",
+    "wrong": 0,
+    "s": 3.58
+   },
+   {
+    "want": "Get the vendor name and date from the Contoso invoice",
+    "got": "kit, the vendor name and date from Contoso invoice.",
+    "wrong": 2,
+    "s": 5.16
+   },
+   {
+    "want": "Search Pictures for files starting with IMG",
+    "got": "search pictures for files starting with IMG",
+    "wrong": 0,
+    "s": 2.93
+   },
+   {
+    "want": "Move the lease agreement to the Housing folder",
+    "got": "move the lease agreement to the housing folder",
+    "wrong": 0,
+    "s": 3.09
+   },
+   {
+    "want": "Read the first page of the user guide",
+    "got": "Read the first page of the user guide.",
+    "wrong": 0,
+    "s": 2.87
+   },
+   {
+    "want": "Find presentations about the new product",
+    "got": "find presentations about the new product",
+    "wrong": 0,
+    "s": 3.04
+   },
+   {
+    "want": "List all images in the Pictures folder",
+    "got": "list all images in the pictures folder",
+    "wrong": 0,
+    "s": 3.17
+   },
+   {
+    "want": "Rename my report to final report",
+    "got": "rename my report to final report",
+    "wrong": 0,
+    "s": 3.17
+   },
+   {
+    "want": "Which files did I change yesterday?",
+    "got": "which files did I change yesterday?",
+    "wrong": 0,
+    "s": 3.09
+   },
+   {
+    "want": "Open the lease agreement and tell me what it says",
+    "got": "Open the lease agreement and tell me what it says.",
+    "wrong": 0,
+    "s": 3.08
+   },
+   {
+    "want": "Find the file called passport scan",
+    "got": "find the file called passport scan",
+    "wrong": 0,
+    "s": 2.93
+   },
+   {
+    "want": "Move all of last month's invoices into December",
+    "got": "Move all of the last months invoices into December.",
+    "wrong": 1,
+    "s": 3.54
+   },
+   {
+    "want": "Make an Excel file with two columns, name and price",
+    "got": "make an excel file with two columns, name and price",
+    "wrong": 0,
+    "s": 3.09
+   },
+   {
+    "want": "Find text files in the Projects folder",
+    "got": "find text files in the projects folder",
+    "wrong": 0,
+    "s": 3.15
+   },
+   {
+    "want": "What is the due date on the electricity bill?",
+    "got": "What is the due date on electricity bill?",
+    "wrong": 1,
+    "s": 2.95
+   },
+   {
+    "want": "Read the slides for Monday's presentation",
+    "got": "Create the slides for Monday's presentation.",
+    "wrong": 1,
+    "s": 2.93
+   },
+   {
+    "want": "Look for spreadsheets in my Finance folder",
+    "got": "look for spreadsheets in my finance folder",
+    "wrong": 0,
+    "s": 3.08
+   },
+   {
+    "want": "Put the photo from the beach into Holidays",
+    "got": "Close the photo from the beach and do holidays.",
+    "wrong": 3,
+    "s": 3.04
+   },
+   {
+    "want": "Stop",
+    "got": "stop.",
+    "wrong": 0,
+    "s": 2.68
+   }
+  ]
+ },
+ "only other names, beam 5": {
+  "word_error_pct": 11.4,
+  "all_right": 15,
+  "median_s": 5.89,
+  "slowest_s": 8.82,
+  "rows": [
+   {
+    "want": "Find all PDF files in my Documents folder",
+    "got": "find all PDF files in my document folder",
+    "wrong": 1,
+    "s": 2.82
+   },
+   {
+    "want": "Show me the largest files in Downloads",
+    "got": "show me the largest file and downloads",
+    "wrong": 2,
+    "s": 2.8
+   },
+   {
+    "want": "Which Excel files are in the Reports folder?",
+    "got": "which excel files are in the reports folder.",
+    "wrong": 0,
+    "s": 2.9
+   },
+   {
+    "want": "Read the file contract.docx in Documents",
+    "got": "read the file contact.docs in documents.",
+    "wrong": 2,
+    "s": 2.75
+   },
+   {
+    "want": "What does the receipt in Downloads say?",
+    "got": "What does the receipt and downloads say?",
+    "wrong": 1,
+    "s": 2.97
+   },
+   {
+    "want": "Move scan one into the Archive folder",
+    "got": "move scan 1 into archive folder",
+    "wrong": 1,
+    "s": 2.88
+   },
+   {
+    "want": "Rename notes.txt to meeting notes.txt",
+    "got": "rename notes.txt to meetingnotes.txt",
+    "wrong": 2,
+    "s": 2.95
+   },
+   {
+    "want": "Find every photo I changed last week",
+    "got": "Find every photo I changed last week.",
+    "wrong": 0,
+    "s": 2.98
+   },
+   {
+    "want": "Look for files named budget in Reports",
+    "got": "Look for the files named budget and rewards.",
+    "wrong": 3,
+    "s": 3.3
+   },
+   {
+    "want": "Create a spreadsheet called totals in Documents",
+    "got": "Create a spreadsheet called Totals in Documents",
+    "wrong": 0,
+    "s": 3.18
+   },
+   {
+    "want": "Find all Word documents changed since the first of December",
+    "got": "Find all Word documents changed since the 1st of December",
+    "wrong": 0,
+    "s": 7.76
+   },
+   {
+    "want": "What is the total amount in invoice 2041?",
+    "got": "What is the total amount in invoice 2041?",
+    "wrong": 0,
+    "s": 8.53
+   },
+   {
+    "want": "Get the vendor name and date from the Contoso invoice",
+    "got": "kit, the vendor name and date from Contoso invoice",
+    "wrong": 2,
+    "s": 8.82
+   },
+   {
+    "want": "Search Pictures for files starting with IMG",
+    "got": "search pictures for file starting with ing",
+    "wrong": 2,
+    "s": 7.52
+   },
+   {
+    "want": "Move the lease agreement to the Housing folder",
+    "got": "Move the lease agreement to the housing folder.",
+    "wrong": 0,
+    "s": 6.52
+   },
+   {
+    "want": "Read the first page of the user guide",
+    "got": "Read the first page of the user guide.",
+    "wrong": 0,
+    "s": 6.61
+   },
+   {
+    "want": "Find presentations about the new product",
+    "got": "find presentations about the new product",
+    "wrong": 0,
+    "s": 7.0
+   },
+   {
+    "want": "List all images in the Pictures folder",
+    "got": "list all images in the pictures folder",
+    "wrong": 0,
+    "s": 4.85
+   },
+   {
+    "want": "Rename my report to final report",
+    "got": "rename my report to final report.",
+    "wrong": 0,
+    "s": 3.1
+   },
+   {
+    "want": "Which files did I change yesterday?",
+    "got": "which files did I change yesterday?",
+    "wrong": 0,
+    "s": 2.67
+   },
+   {
+    "want": "Open the lease agreement and tell me what it says",
+    "got": "Open the release agreement and tell me what it says.",
+    "wrong": 1,
+    "s": 3.01
+   },
+   {
+    "want": "Find the file called passport scan",
+    "got": "find the file called Asport scan",
+    "wrong": 1,
+    "s": 4.64
+   },
+   {
+    "want": "Move all of last month's invoices into December",
+    "got": "Move all of the last month's invoices into December.",
+    "wrong": 1,
+    "s": 8.36
+   },
+   {
+    "want": "Make an Excel file with two columns, name and price",
+    "got": "make an excel file with two columns, name and price.",
+    "wrong": 0,
+    "s": 8.26
+   },
+   {
+    "want": "Find text files in the Projects folder",
+    "got": "find text files in the projects folder",
+    "wrong": 0,
+    "s": 6.93
+   },
+   {
+    "want": "What is the due date on the electricity bill?",
+    "got": "What is the due date on electricity pay?",
+    "wrong": 2,
+    "s": 6.51
+   },
+   {
+    "want": "Read the slides for Monday's presentation",
+    "got": "Create the slides for Monday's presentation.",
+    "wrong": 1,
+    "s": 7.04
+   },
+   {
+    "want": "Look for spreadsheets in my Finance folder",
+    "got": "look for spreadsheets in my finance folder",
+    "wrong": 0,
+    "s": 7.05
+   },
+   {
+    "want": "Put the photo from the beach into Holidays",
+    "got": "Close the photo from the beach and do holidays.",
+    "wrong": 3,
+    "s": 6.61
+   },
+   {
+    "want": "Stop",
+    "got": "stop.",
+    "wrong": 0,
+    "s": 5.89
+   }
+  ]
+ }
+}

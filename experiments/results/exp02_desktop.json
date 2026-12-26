@@ -1,0 +1,26 @@
+[
+ {
+  "expr": "7*8",
+  "got": 56,
+  "ok": true,
+  "open_s": 3.59,
+  "act_s": 3.24,
+  "mouse_unmoved": true
+ },
+ {
+  "expr": "12*34",
+  "got": 408,
+  "ok": true,
+  "open_s": 2.23,
+  "act_s": 1.26,
+  "mouse_unmoved": true
+ },
+ {
+  "expr": "99*9",
+  "got": 891,
+  "ok": true,
+  "open_s": 1.54,
+  "act_s": 0.91,
+  "mouse_unmoved": true
+ }
+]

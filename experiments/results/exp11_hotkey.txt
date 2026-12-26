@@ -1,0 +1,11 @@
+ctrl+alt+space     taken (error 1409)
+ctrl+shift+space   free
+alt+space          free
+win+space          taken (error 1409)
+ctrl+space         free
+alt+`              free
+ctrl+alt+/         free
+ctrl+alt+.         free
+ctrl+alt+enter     free
+f8                 free
+f9                 free

@@ -1,0 +1,17 @@
+.venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+showcase/app/dist*/
+.env*
+*.log
+
+# settings of one computer
+.claude/settings.local.json
+
+# recordings of the user's own voice
+evals/voice*/
+
+# built from the .cs files when SOVA starts
+sova/window/bin/*.exe

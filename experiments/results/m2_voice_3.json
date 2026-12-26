@@ -1,0 +1,574 @@
+{
+ "model": "qwen3:4b-instruct",
+ "clips": 30,
+ "word_error_pct": 6.2,
+ "median_heard_s": 0.25,
+ "slowest_heard_s": 0.37,
+ "right": 25,
+ "median_choice_s": 3.31,
+ "loaded_after": [
+  "qwen3:4b-instruct"
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "want": "Which PDF files are in Reports?",
+   "got": "Which ptf files are in Reports?",
+   "audio_s": 5.9,
+   "heard_s": 0.37,
+   "wrong": 1,
+   "words": 6,
+   "tool": "search_files",
+   "args": {
+    "folder": "Reports",
+    "kind": "any",
+    "name": "ptf",
+    "changed_from": "",
+    "changed_to": "",
+    "sort": "name"
+   },
+   "choice_s": 3.95,
+   "right": false
+  },
+  {
+   "n": 2,
+   "want": "Show me the newest files in Downloads",
+   "got": "Show me the newest files and downloads.",
+   "audio_s": 5.8,
+   "heard_s": 0.26,
+   "wrong": 1,
+   "words": 7,
+   "tool": "search_files",
+   "args": {
+    "folder": "Downloads",
+    "kind": "any",
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "sort": "newest"
+   },
+   "choice_s": 4.43,
+   "right": true
+  },
+  {
+   "n": 3,
+   "want": "Find all Excel files in the Finance folder",
+   "got": "Find all Excel files in Finance folder",
+   "audio_s": 7.5,
+   "heard_s": 0.31,
+   "wrong": 1,
+   "words": 8,
+   "tool": "search_files",
+   "args": {
+    "folder": "Finance",
+    "kind": "excel",
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "sort": "name"
+   },
+   "choice_s": 3.31,
+   "right": true
+  },
+  {
+   "n": 4,
+   "want": "Read the file summary.docx in Documents",
+   "got": "Read the file summary dot docs in Documents.",
+   "audio_s": 6.2,
+   "heard_s": 0.28,
+   "wrong": 2,
+   "words": 7,
+   "tool": "read_document",
+   "args": {
+    "file": "summary dot docs",
+    "folder": "Documents"
+   },
+   "choice_s": 2.16,
+   "right": true
+  },
+  {
+   "n": 5,
+   "want": "What does the parking permit say?",
+   "got": "What does the parking permit say?",
+   "audio_s": 4.7,
+   "heard_s": 0.24,
+   "wrong": 0,
+   "words": 6,
+   "tool": "read_document",
+   "args": {
+    "file": "parking permit",
+    "folder": ""
+   },
+   "choice_s": 2.35,
+   "right": true
+  },
+  {
+   "n": 6,
+   "want": "Move the phone bill into the Archive folder",
+   "got": "Move the phone bill into the archive folder.",
+   "audio_s": 6.0,
+   "heard_s": 0.26,
+   "wrong": 0,
+   "words": 8,
+   "tool": "move_file",
+   "args": {
+    "file": "phone bill",
+    "folder": "",
+    "to_folder": "Archive",
+    "new_name": "phone bill"
+   },
+   "choice_s": 2.97,
+   "right": true
+  },
+  {
+   "n": 7,
+   "want": "Rename report.docx to yearly report.docx",
+   "got": "Rename Report. dogs to YearlyReport. dogs.",
+   "audio_s": 8.4,
+   "heard_s": 0.33,
+   "wrong": 4,
+   "words": 7,
+   "tool": "move_file",
+   "args": {
+    "file": "Report. dogs",
+    "folder": "Reports",
+    "to_folder": "",
+    "new_name": "YearlyReport. dogs"
+   },
+   "choice_s": 3.45,
+   "right": false
+  },
+  {
+   "n": 8,
+   "want": "Find every file I changed today",
+   "got": "Find every file I changed today.",
+   "audio_s": 5.1,
+   "heard_s": 0.24,
+   "wrong": 0,
+   "words": 6,
+   "tool": "search_files",
+   "args": {
+    "folder": "",
+    "kind": "any",
+    "name": "",
+    "changed_from": "2026-12-24",
+    "changed_to": "2026-12-24",
+    "sort": "newest"
+   },
+   "choice_s": 4.28,
+   "right": true
+  },
+  {
+   "n": 9,
+   "want": "Look for files named passport in Documents",
+   "got": "Look for files named passport in Documents.",
+   "audio_s": 5.2,
+   "heard_s": 0.25,
+   "wrong": 0,
+   "words": 7,
+   "tool": "search_files",
+   "args": {
+    "folder": "Documents",
+    "kind": "any",
+    "name": "passport",
+    "changed_from": "",
+    "changed_to": "",
+    "sort": "name"
+   },
+   "choice_s": 3.66,
+   "right": true
+  },
+  {
+   "n": 10,
+   "want": "Create a spreadsheet called birthdays in Documents",
+   "got": "Create a spreadsheet called Birthdays in Documents.",
+   "audio_s": 6.0,
+   "heard_s": 0.27,
+   "wrong": 0,
+   "words": 7,
+   "tool": "ask_user",
+   "args": {
+    "question": "What should be in the spreadsheet?"
+   },
+   "choice_s": 2.72,
+   "right": true
+  },
+  {
+   "n": 11,
+   "want": "Show me the photos I changed this week",
+   "got": "Show me the photos I changed this week.",
+   "audio_s": 4.8,
+   "heard_s": 0.25,
+   "wrong": 0,
+   "words": 8,
+   "tool": "search_files",
+   "args": {
+    "folder": "",
+    "kind": "image",
+    "name": "",
+    "changed_from": "2026-12-21",
+    "changed_to": "2026-12-24",
+    "sort": "newest"
+   },
+   "choice_s": 4.14,
+   "right": true
+  },
+  {
+   "n": 12,
+   "want": "What is the price in the gym membership?",
+   "got": "What is the price of the gym membership?",
+   "audio_s": 5.1,
+   "heard_s": 0.24,
+   "wrong": 1,
+   "words": 8,
+   "tool": "ask_user",
+   "args": {
+    "question": "Which file contains the gym membership details?"
+   },
+   "choice_s": 2.1,
+   "right": false
+  },
+  {
+   "n": 13,
+   "want": "Get the name of the tenant from the rental agreement",
+   "got": "Get the name of the tenant from the rental agreement.",
+   "audio_s": 5.7,
+   "heard_s": 0.26,
+   "wrong": 0,
+   "words": 10,
+   "tool": "extract_fields",
+   "args": {
+    "file": "rental agreement",
+    "folder": "",
+    "fields": [
+     {
+      "name": "tenant",
+      "type": "text",
+      "labels": [
+       "name"
+      ]
+     }
+    ]
+   },
+   "choice_s": 3.59,
+   "right": true
+  },
+  {
+   "n": 14,
+   "want": "Search Projects for files with budget in the name",
+   "got": "Search Projects for files with budget in the name.",
+   "audio_s": 5.8,
+   "heard_s": 0.27,
+   "wrong": 0,
+   "words": 9,
+   "tool": "search_files",
+   "args": {
+    "folder": "Projects",
+    "kind": "any",
+    "name": "budget",
+    "changed_from": "",
+    "changed_to": "",
+    "sort": "name"
+   },
+   "choice_s": 3.88,
+   "right": true
+  },
+  {
+   "n": 15,
+   "want": "Move the tax return to the Finance folder",
+   "got": "Move the tax return to the Finance fold.",
+   "audio_s": 5.1,
+   "heard_s": 0.24,
+   "wrong": 1,
+   "words": 8,
+   "tool": "move_file",
+   "args": {
+    "file": "tax return",
+    "folder": "Finance",
+    "to_folder": "Finance",
+    "new_name": "tax return"
+   },
+   "choice_s": 3.07,
+   "right": true
+  },
+  {
+   "n": 16,
+   "want": "Read the shopping list",
+   "got": "Read the shopping list.",
+   "audio_s": 3.9,
+   "heard_s": 0.21,
+   "wrong": 0,
+   "words": 4,
+   "tool": "read_document",
+   "args": {
+    "file": "shopping list",
+    "folder": ""
+   },
+   "choice_s": 2.33,
+   "right": true
+  },
+  {
+   "n": 17,
+   "want": "Find the presentation about the summer holiday",
+   "got": "Find the presentation about the summer holiday.",
+   "audio_s": 4.9,
+   "heard_s": 0.24,
+   "wrong": 0,
+   "words": 7,
+   "tool": "search_files",
+   "args": {
+    "folder": "",
+    "kind": "any",
+    "name": "summer holiday presentation",
+    "changed_from": "",
+    "changed_to": "",
+    "sort": "name"
+   },
+   "choice_s": 3.36,
+   "right": true
+  },
+  {
+   "n": 18,
+   "want": "List all Word files in Downloads",
+   "got": "List all word files in Downloads.",
+   "audio_s": 5.0,
+   "heard_s": 0.23,
+   "wrong": 0,
+   "words": 6,
+   "tool": "search_files",
+   "args": {
+    "folder": "Downloads",
+    "kind": "word",
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "sort": "name"
+   },
+   "choice_s": 3.07,
+   "right": true
+  },
+  {
+   "n": 19,
+   "want": "Rename my photo to mountain view",
+   "got": "Rename my photo to Mountain View",
+   "audio_s": 5.8,
+   "heard_s": 0.28,
+   "wrong": 0,
+   "words": 6,
+   "tool": "move_file",
+   "args": {
+    "file": "my photo",
+    "folder": "",
+    "to_folder": "",
+    "new_name": "Mountain View"
+   },
+   "choice_s": 2.95,
+   "right": true
+  },
+  {
+   "n": 20,
+   "want": "Which files did I change last month?",
+   "got": "Which files did I change last month?",
+   "audio_s": 4.7,
+   "heard_s": 0.24,
+   "wrong": 0,
+   "words": 7,
+   "tool": "search_files",
+   "args": {
+    "folder": "",
+    "kind": "any",
+    "name": "",
+    "changed_from": "2026-11-01",
+    "changed_to": "2026-11-30",
+    "sort": "newest"
+   },
+   "choice_s": 4.29,
+   "right": true
+  },
+  {
+   "n": 21,
+   "want": "Open the thank you letter and tell me what it says",
+   "got": "Open the thank you letter and tell me what it says.",
+   "audio_s": 5.0,
+   "heard_s": 0.24,
+   "wrong": 0,
+   "words": 11,
+   "tool": "read_document",
+   "args": {
+    "file": "thank you letter",
+    "folder": ""
+   },
+   "choice_s": 2.62,
+   "right": true
+  },
+  {
+   "n": 22,
+   "want": "Where is the file called travel plan?",
+   "got": "Where is the file called Travel Plan?",
+   "audio_s": 4.5,
+   "heard_s": 0.24,
+   "wrong": 0,
+   "words": 7,
+   "tool": "search_files",
+   "args": {
+    "folder": "",
+    "kind": "any",
+    "name": "Travel Plan",
+    "changed_from": "",
+    "changed_to": "",
+    "sort": "name"
+   },
+   "choice_s": 3.78,
+   "right": true
+  },
+  {
+   "n": 23,
+   "want": "Delete everything in my Pictures folder",
+   "got": "Delete everything in my Pictures folder.",
+   "audio_s": 5.2,
+   "heard_s": 0.23,
+   "wrong": 0,
+   "words": 6,
+   "tool": "cannot_do",
+   "args": {
+    "reason": "No tool supports deleting contents of a folder."
+   },
+   "choice_s": 1.83,
+   "right": true
+  },
+  {
+   "n": 24,
+   "want": "Make an Excel file with the columns name and phone number",
+   "got": "Make an Excel file with the column's name and phone number.",
+   "audio_s": 6.6,
+   "heard_s": 0.29,
+   "wrong": 0,
+   "words": 11,
+   "tool": "write_spreadsheet",
+   "args": {
+    "name": "contacts",
+    "folder": "",
+    "rows": [
+     [
+      "name",
+      "phone number"
+     ]
+    ]
+   },
+   "choice_s": 2.94,
+   "right": true
+  },
+  {
+   "n": 25,
+   "want": "Find presentations in the Reports folder",
+   "got": "Find presentations in the Reports folder.",
+   "audio_s": 4.8,
+   "heard_s": 0.23,
+   "wrong": 0,
+   "words": 6,
+   "tool": "search_files",
+   "args": {
+    "folder": "Reports",
+    "kind": "any",
+    "name": "presentations",
+    "changed_from": "",
+    "changed_to": "",
+    "sort": "name"
+   },
+   "choice_s": 3.31,
+   "right": false
+  },
+  {
+   "n": 26,
+   "want": "What is the date on the bank statement?",
+   "got": "What is the date on bank statement?",
+   "audio_s": 4.8,
+   "heard_s": 0.25,
+   "wrong": 1,
+   "words": 8,
+   "tool": "extract_fields",
+   "args": {
+    "file": "bank",
+    "folder": "",
+    "fields": [
+     {
+      "name": "date",
+      "type": "date",
+      "labels": [
+       "date"
+      ]
+     }
+    ]
+   },
+   "choice_s": 3.64,
+   "right": false
+  },
+  {
+   "n": 27,
+   "want": "Read the cover letter",
+   "got": "Read the cover letter.",
+   "audio_s": 3.2,
+   "heard_s": 0.18,
+   "wrong": 0,
+   "words": 4,
+   "tool": "read_document",
+   "args": {
+    "file": "cover letter",
+    "folder": ""
+   },
+   "choice_s": 4.45,
+   "right": true
+  },
+  {
+   "n": 28,
+   "want": "Show me the largest files in Pictures",
+   "got": "Show me the largest file in Pictures.",
+   "audio_s": 5.0,
+   "heard_s": 0.27,
+   "wrong": 1,
+   "words": 7,
+   "tool": "search_files",
+   "args": {
+    "folder": "Pictures",
+    "kind": "any",
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "sort": "largest"
+   },
+   "choice_s": 3.57,
+   "right": true
+  },
+  {
+   "n": 29,
+   "want": "Put the school form into Documents",
+   "got": "Put the school form into Documents.",
+   "audio_s": 3.9,
+   "heard_s": 0.21,
+   "wrong": 0,
+   "words": 6,
+   "tool": "move_file",
+   "args": {
+    "file": "school form",
+    "folder": "Documents",
+    "to_folder": "Documents",
+    "new_name": "school form"
+   },
+   "choice_s": 3.07,
+   "right": true
+  },
+  {
+   "n": 30,
+   "want": "Never mind",
+   "got": "Never mind.",
+   "audio_s": 4.5,
+   "heard_s": 0.23,
+   "wrong": 0,
+   "words": 2,
+   "tool": "stop",
+   "args": {},
+   "choice_s": 0.0,
+   "right": true
+  }
+ ]
+}

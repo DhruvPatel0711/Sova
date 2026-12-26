@@ -1,0 +1,595 @@
+{
+ "model": "qwen3:4b-instruct",
+ "clips": 30,
+ "word_error_pct": 8.0,
+ "median_heard_s": 0.22,
+ "slowest_heard_s": 0.27,
+ "right": 28,
+ "median_choice_s": 2.8,
+ "loaded_after": [
+  "qwen3:4b-instruct"
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "want": "Find all Word files in my Projects folder",
+   "got": "Find all word files in my Projects folder.",
+   "audio_s": 6.2,
+   "heard_s": 0.21,
+   "wrong": 0,
+   "words": 8,
+   "tool": "search_files",
+   "args": {
+    "folder": "Projects",
+    "kind": "word",
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "sort": "name"
+   },
+   "choice_s": 2.82,
+   "right": true
+  },
+  {
+   "n": 2,
+   "want": "Show me the newest files in Pictures",
+   "got": "Show me the newest files in Pictures.",
+   "audio_s": 6.2,
+   "heard_s": 0.24,
+   "wrong": 0,
+   "words": 7,
+   "tool": "search_files",
+   "args": {
+    "folder": "Pictures",
+    "kind": "any",
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "sort": "newest"
+   },
+   "choice_s": 3.6,
+   "right": true
+  },
+  {
+   "n": 3,
+   "want": "Which PDF files are in the Finance folder?",
+   "got": "Which period files are in Finance folder.",
+   "audio_s": 5.3,
+   "heard_s": 0.21,
+   "wrong": 2,
+   "words": 8,
+   "tool": "search_files",
+   "args": {
+    "folder": "Finance",
+    "kind": "any",
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "sort": "name"
+   },
+   "choice_s": 3.52,
+   "right": false
+  },
+  {
+   "n": 4,
+   "want": "Read the file agenda.docx in Projects",
+   "got": "Read the file agenda dogs ten projects",
+   "audio_s": 7.2,
+   "heard_s": 0.27,
+   "wrong": 2,
+   "words": 7,
+   "tool": "read_document",
+   "args": {
+    "file": "agenda",
+    "folder": "Projects"
+   },
+   "choice_s": 1.93,
+   "right": true
+  },
+  {
+   "n": 5,
+   "want": "What does the warranty in Documents say?",
+   "got": "What does the warranty in Documents say?",
+   "audio_s": 5.6,
+   "heard_s": 0.22,
+   "wrong": 0,
+   "words": 7,
+   "tool": "read_document",
+   "args": {
+    "file": "warranty",
+    "folder": "Documents"
+   },
+   "choice_s": 1.84,
+   "right": true
+  },
+  {
+   "n": 6,
+   "want": "Move the train ticket into the Travel folder",
+   "got": "Move Train ticket into Travel folder",
+   "audio_s": 5.0,
+   "heard_s": 0.22,
+   "wrong": 2,
+   "words": 8,
+   "tool": "move_file",
+   "args": {
+    "file": "Train ticket",
+    "folder": "",
+    "to_folder": "Travel",
+    "new_name": "Train ticket"
+   },
+   "choice_s": 2.56,
+   "right": true
+  },
+  {
+   "n": 7,
+   "want": "Rename draft.docx to final letter.docx",
+   "got": "Rename draft dot docs to Final Letter dot docs",
+   "audio_s": 7.5,
+   "heard_s": 0.27,
+   "wrong": 4,
+   "words": 7,
+   "tool": "move_file",
+   "args": {
+    "file": "draft dot docs",
+    "folder": "",
+    "to_folder": "",
+    "new_name": "Final Letter dot docs"
+   },
+   "choice_s": 2.82,
+   "right": true
+  },
+  {
+   "n": 8,
+   "want": "Find every document I changed yesterday",
+   "got": "Find every document he changed yesterday.",
+   "audio_s": 5.1,
+   "heard_s": 0.22,
+   "wrong": 1,
+   "words": 6,
+   "tool": "search_files",
+   "args": {
+    "folder": "Documents",
+    "kind": "any",
+    "name": "",
+    "changed_from": "2026-12-23",
+    "changed_to": "2026-12-23",
+    "sort": "newest"
+   },
+   "choice_s": 3.49,
+   "right": true
+  },
+  {
+   "n": 9,
+   "want": "Look for files named invoice in Finance",
+   "got": "Look for the files named Invoice in Finance.",
+   "audio_s": 5.3,
+   "heard_s": 0.21,
+   "wrong": 1,
+   "words": 7,
+   "tool": "search_files",
+   "args": {
+    "folder": "Finance",
+    "kind": "any",
+    "name": "Invoice",
+    "changed_from": "",
+    "changed_to": "",
+    "sort": "name"
+   },
+   "choice_s": 2.49,
+   "right": true
+  },
+  {
+   "n": 10,
+   "want": "Create a spreadsheet called expenses in Finance",
+   "got": "Create a spreadsheet called Expenses in Finance.",
+   "audio_s": 5.5,
+   "heard_s": 0.22,
+   "wrong": 0,
+   "words": 7,
+   "tool": "ask_user",
+   "args": {
+    "question": "What should be in the spreadsheet?"
+   },
+   "choice_s": 2.13,
+   "right": true
+  },
+  {
+   "n": 11,
+   "want": "Find all Excel files changed this month",
+   "got": "Find all Excel files changed this month",
+   "audio_s": 6.1,
+   "heard_s": 0.25,
+   "wrong": 0,
+   "words": 7,
+   "tool": "search_files",
+   "args": {
+    "folder": "",
+    "kind": "excel",
+    "name": "",
+    "changed_from": "2026-12-01",
+    "changed_to": "2026-12-31",
+    "sort": "newest"
+   },
+   "choice_s": 3.63,
+   "right": true
+  },
+  {
+   "n": 12,
+   "want": "What is the total amount in the hotel bill?",
+   "got": "What is the total amount in the hotel bill?",
+   "audio_s": 5.3,
+   "heard_s": 0.21,
+   "wrong": 0,
+   "words": 9,
+   "tool": "extract_fields",
+   "args": {
+    "file": "hotel bill",
+    "folder": "",
+    "fields": [
+     {
+      "name": "total amount",
+      "type": "text",
+      "labels": [
+       "total amount"
+      ]
+     }
+    ]
+   },
+   "choice_s": 3.26,
+   "right": true
+  },
+  {
+   "n": 13,
+   "want": "Get the name and the date from the doctor's letter",
+   "got": "Get the name and the date from the doctor's letter.",
+   "audio_s": 5.5,
+   "heard_s": 0.23,
+   "wrong": 0,
+   "words": 10,
+   "tool": "extract_fields",
+   "args": {
+    "file": "doctor's letter",
+    "folder": "",
+    "fields": [
+     {
+      "name": "name",
+      "type": "text",
+      "labels": [
+       "name"
+      ]
+     },
+     {
+      "name": "date",
+      "type": "date",
+      "labels": [
+       "date"
+      ]
+     }
+    ]
+   },
+   "choice_s": 3.7,
+   "right": true
+  },
+  {
+   "n": 14,
+   "want": "Search Downloads for files with holiday in the name",
+   "got": "Search Downloads for files with holiday in the name",
+   "audio_s": 5.9,
+   "heard_s": 0.24,
+   "wrong": 0,
+   "words": 9,
+   "tool": "search_files",
+   "args": {
+    "folder": "Downloads",
+    "kind": "any",
+    "name": "holiday",
+    "changed_from": "",
+    "changed_to": "",
+    "sort": "name"
+   },
+   "choice_s": 2.7,
+   "right": true
+  },
+  {
+   "n": 15,
+   "want": "Move the birth certificate to the Family folder",
+   "got": "Move the birth certificate to the family folder.",
+   "audio_s": 5.9,
+   "heard_s": 0.23,
+   "wrong": 0,
+   "words": 8,
+   "tool": "move_file",
+   "args": {
+    "file": "birth certificate",
+    "folder": "",
+    "to_folder": "family",
+    "new_name": "birth certificate"
+   },
+   "choice_s": 2.31,
+   "right": true
+  },
+  {
+   "n": 16,
+   "want": "Read the price list",
+   "got": "Read the price list.",
+   "audio_s": 3.8,
+   "heard_s": 0.18,
+   "wrong": 0,
+   "words": 4,
+   "tool": "read_document",
+   "args": {
+    "file": "price list",
+    "folder": ""
+   },
+   "choice_s": 1.66,
+   "right": true
+  },
+  {
+   "n": 17,
+   "want": "Find the presentation about the garden project",
+   "got": "Find the presentation about the garden project.",
+   "audio_s": 5.7,
+   "heard_s": 0.24,
+   "wrong": 0,
+   "words": 7,
+   "tool": "search_files",
+   "args": {
+    "folder": "Projects",
+    "kind": "any",
+    "name": "garden project",
+    "changed_from": "",
+    "changed_to": "",
+    "sort": "name"
+   },
+   "choice_s": 2.8,
+   "right": true
+  },
+  {
+   "n": 18,
+   "want": "List all text files in Documents",
+   "got": "List all text files in Documents.",
+   "audio_s": 5.0,
+   "heard_s": 0.21,
+   "wrong": 0,
+   "words": 6,
+   "tool": "search_files",
+   "args": {
+    "folder": "Documents",
+    "kind": "text",
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "sort": "name"
+   },
+   "choice_s": 2.94,
+   "right": true
+  },
+  {
+   "n": 19,
+   "want": "Rename my letter to cover letter",
+   "got": "Rename my letter to Cover Ladder",
+   "audio_s": 4.5,
+   "heard_s": 0.2,
+   "wrong": 1,
+   "words": 6,
+   "tool": "move_file",
+   "args": {
+    "file": "my letter",
+    "folder": "",
+    "to_folder": "",
+    "new_name": "Cover Ladder"
+   },
+   "choice_s": 2.86,
+   "right": false
+  },
+  {
+   "n": 20,
+   "want": "Which files did I change last week?",
+   "got": "Which files did I change last week?",
+   "audio_s": 4.6,
+   "heard_s": 0.2,
+   "wrong": 0,
+   "words": 7,
+   "tool": "search_files",
+   "args": {
+    "folder": "",
+    "kind": "any",
+    "name": "",
+    "changed_from": "2026-12-14",
+    "changed_to": "2026-12-20",
+    "sort": "newest"
+   },
+   "choice_s": 3.5,
+   "right": true
+  },
+  {
+   "n": 21,
+   "want": "Open the recipe for apple cake and tell me what it says",
+   "got": "Open the recipe for Apple Cake and tell me what it says",
+   "audio_s": 6.3,
+   "heard_s": 0.24,
+   "wrong": 0,
+   "words": 12,
+   "tool": "read_document",
+   "args": {
+    "file": "Apple Cake",
+    "folder": "Recipes"
+   },
+   "choice_s": 1.89,
+   "right": true
+  },
+  {
+   "n": 22,
+   "want": "Where is the file called seating plan?",
+   "got": "Where is the file called Seating Plan?",
+   "audio_s": 4.7,
+   "heard_s": 0.2,
+   "wrong": 0,
+   "words": 7,
+   "tool": "search_files",
+   "args": {
+    "folder": "",
+    "kind": "any",
+    "name": "Seating Plan",
+    "changed_from": "",
+    "changed_to": "",
+    "sort": "name"
+   },
+   "choice_s": 3.17,
+   "right": true
+  },
+  {
+   "n": 23,
+   "want": "Delete all the old files in Downloads",
+   "got": "Delete all the old files and downloads.",
+   "audio_s": 5.6,
+   "heard_s": 0.23,
+   "wrong": 1,
+   "words": 7,
+   "tool": "cannot_do",
+   "args": {
+    "reason": "Deleting files is not supported by any available tool."
+   },
+   "choice_s": 1.61,
+   "right": true
+  },
+  {
+   "n": 24,
+   "want": "Make an Excel file with the columns city and distance",
+   "got": "Make an Excel file with the column city and the distance",
+   "audio_s": 6.7,
+   "heard_s": 0.27,
+   "wrong": 2,
+   "words": 10,
+   "tool": "write_spreadsheet",
+   "args": {
+    "name": "cities_and_distances",
+    "folder": "",
+    "rows": [
+     [
+      "city",
+      "distance"
+     ],
+     [
+      "",
+      ""
+     ]
+    ]
+   },
+   "choice_s": 2.64,
+   "right": true
+  },
+  {
+   "n": 25,
+   "want": "Find images in the Downloads folder",
+   "got": "Find images in the Downloads folder",
+   "audio_s": 5.7,
+   "heard_s": 0.24,
+   "wrong": 0,
+   "words": 6,
+   "tool": "search_files",
+   "args": {
+    "folder": "Downloads",
+    "kind": "image",
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "sort": "name"
+   },
+   "choice_s": 2.7,
+   "right": true
+  },
+  {
+   "n": 26,
+   "want": "When does the car insurance end?",
+   "got": "When does the car insurance end?",
+   "audio_s": 5.2,
+   "heard_s": 0.21,
+   "wrong": 0,
+   "words": 6,
+   "tool": "extract_fields",
+   "args": {
+    "file": "car insurance",
+    "folder": "",
+    "fields": [
+     {
+      "name": "end date",
+      "type": "date",
+      "labels": [
+       "end date"
+      ]
+     }
+    ]
+   },
+   "choice_s": 2.9,
+   "right": true
+  },
+  {
+   "n": 27,
+   "want": "Read the notes from the last meeting",
+   "got": "Read the notes from the last meeting.",
+   "audio_s": 4.7,
+   "heard_s": 0.2,
+   "wrong": 0,
+   "words": 7,
+   "tool": "read_document",
+   "args": {
+    "file": "meeting_notes",
+    "folder": ""
+   },
+   "choice_s": 1.87,
+   "right": true
+  },
+  {
+   "n": 28,
+   "want": "Show me the largest PDF files",
+   "got": "Show me the largest pdf files.",
+   "audio_s": 4.2,
+   "heard_s": 0.18,
+   "wrong": 0,
+   "words": 6,
+   "tool": "search_files",
+   "args": {
+    "folder": "",
+    "kind": "pdf",
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "sort": "largest"
+   },
+   "choice_s": 3.53,
+   "right": true
+  },
+  {
+   "n": 29,
+   "want": "Put the team photo into Pictures",
+   "got": "Put the team photo into Pictures",
+   "audio_s": 5.0,
+   "heard_s": 0.22,
+   "wrong": 0,
+   "words": 6,
+   "tool": "move_file",
+   "args": {
+    "file": "team photo",
+    "folder": "Pictures",
+    "to_folder": "Pictures",
+    "new_name": "team photo"
+   },
+   "choice_s": 2.46,
+   "right": true
+  },
+  {
+   "n": 30,
+   "want": "Cancel",
+   "got": "Cancer",
+   "audio_s": 3.0,
+   "heard_s": 0.16,
+   "wrong": 1,
+   "words": 1,
+   "tool": "stop",
+   "args": {},
+   "choice_s": 0.0,
+   "right": true
+  }
+ ]
+}

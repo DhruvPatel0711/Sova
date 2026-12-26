@@ -1,0 +1,146 @@
+// The SOVA window: Run, Settings and Style on one page. The app and the showcase both draw this. It decides nothing: Python sends the state and gets what was pressed.
+import { Eyes } from "./eyes"
+import { type CSSProperties, type KeyboardEvent, useState } from "react"
+import { History, type HistoryMessage, type HistoryState } from "./memory"
+import "./palettes.css"
+import "./desk.css"
+
+export const COLOURS = { grey: ["#161616", "Grey"], titan: ["#F7CC43", "Titan"], lagoon: ["#43DBEA", "Lagoon"], sierra: ["#5448E8", "Sierra"], ember: ["#FE894E", "Ember"], olive: ["#C8E445", "Olive"] } as const
+const THEMES = { auto: "System", light: "Light", dark: "Dark" }
+const PILLS = { glass: "Glass", solid: "Solid" }
+const CURSORS = { on: "On", off: "Off" }
+
+type App = { id: string; name: string }
+export type DeskState = {
+  status: "off" | "starting" | "on" | "stopping"
+  problem?: string | null
+  folders: { path: string; missing: boolean }[]
+  /** Apps SOVA may press and type in, and the others in the Start menu. */
+  apps: App[]
+  more: App[]
+  shortcut: string
+  /** Empty for the one Windows uses. */
+  microphone: string
+  microphones: string[]
+  theme: keyof typeof THEMES; colour: keyof typeof COLOURS; pill: keyof typeof PILLS; cursor: keyof typeof CURSORS
+}
+/** `add` opens Windows' folder window. The page cannot name a folder itself. */
+export type DeskMessage = { run: true } | { stop: true } | { add: true } | { remove: string } | { allow: string } | { disallow: string } | { browser: true } | { shortcut: string } | { microphone: string } | { theme: string } | { colour: string } | { pill: string } | { cursor: string }
+type Send = (m: DeskMessage | HistoryMessage) => void
+const PAGES = { settings: "Settings", history: "History" }
+
+const PATHS = {
+  play: "M8 5.5v13l10.5-6.5z", folder: "M3.5 6.5a1 1 0 0 1 1-1h4.6l2 2.2h8.4a1 1 0 0 1 1 1v8.8a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z", plus: "M12 5v14M5 12h14", close: "M6 6l12 12M18 6L6 18",
+  tick: "M5 12.5l4.5 4.5L19 7", alert: "M12 7v6M12 16.6v.1M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z",
+}
+const Icon = ({ name }: { name: keyof typeof PATHS }) => <svg className="desk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={PATHS[name]} /></svg>
+/** The logo on a dark tile. The same drawing as sova.ico, which icon.py makes. */
+export const Logo = () => <span className="desk-logo"><Eyes size={32} line={4} /></span>
+
+const nameOf = (key: string) => key.trim().replace(/^./, (c) => c.toUpperCase())
+export const Keys = ({ shortcut }: { shortcut: string }) => <span className="desk-keys">{shortcut.split("+").map((k) => <kbd key={k}>{nameOf(k)}</kbd>)}</span>
+
+/** Press it, then press the new keys. Tab leaves it, Escape keeps the old keys. */
+function Shortcut({ value, disabled, onChange }: { value: string; disabled: boolean; onChange: (keys: string) => void }) {
+  const [asking, setAsking] = useState(false)
+  const [hint, setHint] = useState("")
+  const end = () => { setAsking(false); setHint("") }
+  const down = (e: KeyboardEvent) => {
+    if (!asking || e.key === "Tab") return
+    e.preventDefault()
+    if (e.key === "Escape") return end()
+    if (["Control", "Alt", "Shift", "Meta"].includes(e.key) || e.repeat) return
+    const key = e.code === "Space" ? "space" : /^(Key[A-Z]|Digit\d)$/.test(e.code) ? e.code.slice(-1).toLowerCase() : /^F\d+$/.test(e.code) ? e.code.toLowerCase() : ""
+    const held = [e.ctrlKey && "ctrl", e.altKey && "alt", e.shiftKey && "shift", e.metaKey && "win"].filter(Boolean)
+    if (!key) return setHint("Use a letter, a number, an F key or Space.")
+    if (!held.length && !/^f\d/.test(key)) return setHint("Hold Ctrl, Alt or Shift as well.")
+    end()
+    onChange([...held, key].join("+"))
+  }
+  return (
+    <>
+      <div className="desk-name"><h3 id="desk-shortcut">Shortcut</h3><small role="status">{hint || "Hold it to talk, tap it to type."}</small></div>
+      <button type="button" className={asking ? "desk-press" : undefined} disabled={disabled} aria-describedby="desk-shortcut" onClick={() => setAsking(true)} onKeyDown={down} onKeyUp={(e) => { if (asking) e.preventDefault() }} onBlur={end}>
+        {asking ? "Press the new keys" : <><Keys shortcut={value} /> Change</>}
+      </button>
+    </>
+  )
+}
+
+function Segments<T extends string>({ name, options, value, onChange }: { name: string; options: Record<T, string>; value: T; onChange: (v: T) => void }) {
+  const all = Object.entries(options) as [T, string][]
+  return (
+    <div className="desk-segments" role="radiogroup" aria-label={name} style={{ "--n": all.length, "--at": all.findIndex(([v]) => v === value) } as CSSProperties}>
+      {all.map(([v, text]) => <label key={v}><input type="radio" name={name} checked={v === value} onChange={() => onChange(v)} />{text}</label>)}
+    </div>
+  )
+}
+
+const TITLE = { off: "SOVA is off", starting: "SOVA is starting", on: "SOVA is on", stopping: "SOVA is stopping" }
+
+export function Desk({ state: s, history, send }: { state: DeskState; history: HistoryState | null; send: Send }) {
+  const [page, setPage] = useState<keyof typeof PAGES>("settings")
+  const off = s.status === "off", busy = s.status === "starting" || s.status === "stopping", empty = off && !s.folders.length
+  const words = s.shortcut.split("+").map(nameOf).join(" + ")
+  const about = empty ? "Add a folder below, then press Run." : off ? "Press Run to use it." : s.status === "on" ? `Hold ${words} to talk, tap it to type.` : s.status === "starting" ? "This takes a few seconds." : "It finishes the file in hand first."
+  return (
+    <div className="desk">
+      <header className="desk-bar"><div>
+        <Logo />
+        <div className="desk-status" role="status"><h1>{TITLE[s.status]}</h1><p>{about}</p></div>
+        {/* One button that changes its name, so it keeps the keyboard focus. */}
+        <button type="button" className="desk-run" data-on={s.status === "on" || undefined} aria-disabled={busy || empty} onClick={() => { if (!busy && !empty) send(off ? { run: true } : { stop: true }) }}>
+          {busy ? <i className="desk-wait" /> : off ? <Icon name="play" /> : <i />}{busy ? "Wait" : off ? "Run" : "Stop"}
+        </button>
+      </div></header>
+      <main className="desk-main">
+        {s.problem && <div className="desk-problem" role="alert"><Icon name="alert" /><p>{s.problem}</p></div>}
+        <Segments name="Page" options={PAGES} value={page} onChange={(p) => { setPage(p); if (p === "history") send({ history: "", count: 20 }) }} />
+        {page === "history" ? <section aria-labelledby="desk-history"><h2 id="desk-history">History</h2>{history && <History state={history} send={send} />}</section> : <>
+        <section aria-labelledby="desk-settings">
+          <h2 id="desk-settings">Settings</h2>
+          <p>{off ? "Changes are saved at once." : "Stop SOVA to change these."}</p>
+          <div className="desk-group">
+            <div className="desk-row wide">
+              <div><h3>Folders</h3><small>SOVA works only in the folders you add here, and in what is inside them.</small></div>
+              {s.folders.length > 0 && <ul className="desk-folders">{s.folders.map((f) => (
+                <li key={f.path}><Icon name={f.missing ? "alert" : "folder"} /><span>{f.path}{f.missing && <small>This folder is gone. Remove it, or bring it back.</small>}</span>
+                  <button type="button" className="desk-remove" disabled={!off} title="Remove from the list" aria-label={`Remove ${f.path} from the list`} onClick={() => send({ remove: f.path })}><Icon name="close" /></button></li>))}</ul>}
+              <button type="button" disabled={!off} onClick={() => send({ add: true })}><Icon name="plus" />Add a folder</button>
+            </div>
+            <div className="desk-row wide">
+              <div><h3 id="desk-apps">Apps SOVA may use</h3><small>SOVA can open any app. It presses and types only in these. Leave games out: their anti-cheat could ban you.</small></div>
+              {s.apps.length > 0 && <ul className="desk-folders">{s.apps.map((a) => (
+                <li key={a.id}><span>{a.name}</span>
+                  <button type="button" className="desk-remove" disabled={!off} title="Remove from the list" aria-label={`Remove ${a.name} from the list`} onClick={() => send({ disallow: a.id })}><Icon name="close" /></button></li>))}</ul>}
+              <select disabled={!off} aria-labelledby="desk-apps" value="" onChange={(e) => send({ allow: e.target.value })}>
+                <option value="">Add an app</option>
+                {s.more.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+              </select>
+            </div>
+            <div className="desk-row"><div className="desk-name"><h3>Browser</h3><small>SOVA has its own browser window. Open it here to sign in to a site yourself. Close it before you press Run.</small></div>
+              <button type="button" disabled={!off} onClick={() => send({ browser: true })}>Open browser</button></div>
+            <div className="desk-row"><Shortcut value={s.shortcut} disabled={!off} onChange={(shortcut) => send({ shortcut })} /></div>
+            <label className="desk-row"><span className="desk-name"><h3>Microphone</h3><small>It is on only while you hold the shortcut.</small></span>
+              <select disabled={!off} value={s.microphone} onChange={(e) => send({ microphone: e.target.value })}>
+                <option value="">The one Windows uses</option>
+                {s.microphone && !s.microphones.includes(s.microphone) && <option value={s.microphone}>{s.microphone} (not connected)</option>}
+                {[...new Set(s.microphones)].map((m) => <option key={m} value={m}>{m}</option>)}
+              </select></label>
+          </div>
+        </section>
+        <section aria-labelledby="desk-style">
+          <h2 id="desk-style">Style</h2>
+          <div className="desk-group">
+            <div className="desk-row"><div className="desk-name"><h3>Mode</h3></div><Segments name="Mode" options={THEMES} value={s.theme} onChange={(theme) => send({ theme })} /></div>
+            <div className="desk-row wide"><div><h3>Colour</h3><small>For this window and for the pill.</small></div>
+              <div className="desk-colours" role="radiogroup" aria-label="Colour">{(Object.keys(COLOURS) as (keyof typeof COLOURS)[]).map((c) => (
+                <label key={c}><input type="radio" name="Colour" checked={c === s.colour} onChange={() => send({ colour: c })} /><i style={{ background: COLOURS[c][0] }} />{COLOURS[c][1]}{c === s.colour && <Icon name="tick" />}</label>))}</div></div>
+            <div className="desk-row"><div className="desk-name"><h3>Pill</h3><small>Glass lets the desktop shine through.</small></div><Segments name="Pill" options={PILLS} value={s.pill} onChange={(pill) => send({ pill })} /></div>
+            <div className="desk-row"><div className="desk-name"><h3>Cursor</h3><small>SOVA's own cursor stays beside your mouse and shows what SOVA uses.</small></div><Segments name="Cursor" options={CURSORS} value={s.cursor} onChange={(cursor) => send({ cursor })} /></div>
+          </div>
+        </section></>}
+      </main>
+    </div>
+  )
+}

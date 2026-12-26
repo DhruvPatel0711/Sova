@@ -1,0 +1,5 @@
+node_modules/
+dist/
+dist-window/
+dist-approved/
+dist-desk/

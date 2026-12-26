@@ -1,0 +1,14 @@
+/* The one colour the raw Voice Orb needs from its author's theme */
+@theme inline { --color-chatcn-fg: var(--foreground); }
+.wall { background: linear-gradient(160deg, #a9c4d8 0%, #dfe6df 45%, #8ea77f 75%, #5d7a55 100%); }
+.dark .wall { background: linear-gradient(160deg, #1b2740 0%, #3a3350 45%, #27433c 75%, #14231d 100%); }
+.pair { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
+.cell { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; min-width: 0; }
+.cell > h3 { padding: 8px 14px; font-size: 14px; font-weight: 600; border-bottom: 1px solid var(--border); }
+.cell > div { min-height: 340px; padding: 24px 16px; display: flex; justify-content: center; align-items: flex-start; }
+.ctl { min-height: 36px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); transition: transform 120ms ease-out; cursor: pointer; user-select: none; }
+.ctl:active { transform: scale(0.97); }
+.ctl[aria-pressed="true"] { background: var(--foreground); color: var(--background); }
+select.ctl { font-size: 16px; max-width: 100%; }
+@media (hover: hover) and (pointer: fine) { .ctl:hover { border-color: var(--foreground); } }
+.frame { height: 760px; max-width: 100%; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px var(--border), 0 8px 28px rgb(0 0 0 / 0.18); }

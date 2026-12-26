@@ -1,0 +1,95 @@
+# SOVA
+
+A local-first Windows assistant. Hold a shortcut and say what you need, or type it. SOVA picks a tool with a small language model on your own computer, shows the exact change, and does it only after you click. No cloud, no account. See [the roadmap](docs/ROADMAP.md).
+
+It can find files, read a document (PDF, Word, Excel, PowerPoint, PNG or JPG), get facts out of one, move or rename files, make a spreadsheet, and undo its own moves. It can also do several of these in one request, for example "Find all receipts from November, sort them by shop and list the totals in Excel". It cannot delete, copy or print files.
+
+It can open any app, and press and type in the apps you allow. It has its own browser window, where it opens and searches the web, reads a page, and fills in and sends a form.
+
+## Set up
+
+You need Windows 11, [uv](https://docs.astral.sh/uv/) and [Ollama](https://ollama.com).
+
+```powershell
+uv sync --extra test
+```
+
+```powershell
+ollama pull qwen3:4b-instruct
+```
+
+```powershell
+uv run python -c "from sova.voice import MODEL, MODEL_FILES; from huggingface_hub import snapshot_download as d; d(MODEL, allow_patterns=MODEL_FILES)"
+```
+
+The last two download the language model (2.5 GB) and the speech model (650 MB). After that SOVA works offline.
+
+```powershell
+uv run sova icons
+```
+
+This puts a SOVA icon on the desktop and in the Start menu. Both use this copy of the project, so run it again if you move the folder.
+
+## Use
+
+Open **SOVA** from its icon. Add the folders it may use, then press **Run**. Nothing is allowed by default. Choose folders with up to a few thousand files: SOVA looks through them for each request.
+
+The window also holds the apps SOVA may use, its browser, the shortcut, the microphone and the style: light or dark, six colours, a glass or solid pill, and SOVA's cursor on or off. A second page holds the history. The style changes at once. The rest can be changed while SOVA is off. Closing the window while SOVA is on leaves it on: the icon near the clock opens the window again or quits SOVA.
+
+- **Hold `Ctrl+Shift+Space`** and speak, then let go.
+- **Tap it** to type instead.
+- Press the line that shows what was heard to correct it.
+- Speech is sometimes misheard: 25 of 30 spoken test commands became the right request.
+- Changes wait for a click on the card. Tap the shortcut to use the card with Tab and Enter. Voice can only say "stop".
+- With several steps, SOVA reads first, asks you to check doubtful values one file at a time, then shows every change on one card. Of 20 test requests, 17 were planned correctly, so read the card before you click.
+- **Apps:** "In Clock, go to Timer and press Start", "Use Calculator to add 15 and 27", "Type hello in Notepad". One card shows every step, and one click starts them. SOVA works in Notepad, Calculator, Clock and the apps you add. It never controls games, terminals or password managers. In Notepad it always takes a new tab.
+- **Web:** "Search the web for red shoes", "When is example.com open on Saturday?", "On example.com fill in the name Ada and 4 guests". Opening and reading start at once. Filling in needs a click. SOVA uses its own Edge window, not Chrome, and asks for the site if you name none. If no box has the name you used, SOVA asks which one you mean. Every button on a page has its own card with a picture of the form, and you hold it to send.
+- **Signing in** is yours: press Open browser in the SOVA window, sign in, then close that browser window. SOVA never enters passwords, codes or card numbers.
+- **History:** SOVA keeps your requests on this computer: your words, the time, how it ended, and the names of files, apps and sites. Ask "When did I move the lease?" or "Show my history", or open History in the SOVA window to search and delete. It never keeps what it typed for you, text from documents or pages, or requests that mention passwords, codes or card numbers. If such a request renames a file, the undo list still holds the new file name. Deleting an entry also deletes its log and its undo.
+- **Choices** you make on a card, such as "Which file?", come first the next time. SOVA still asks. You can delete them in the same place.
+- **SOVA's cursor** stays beside your mouse and shows what SOVA uses. It never moves your mouse and is hidden over full screen films and games.
+- What was pressed, typed or sent cannot be undone, and after a crash SOVA only says how far it came.
+- **Undo:** press the Undo button after a task, or say or type "undo" at any later time. A card shows every file going back and waits for your click. Each further "undo" goes one task back, up to 20 tasks. Files that you changed or moved since then stay where they are, and SOVA says which. New spreadsheets and emptied folders also stay, because SOVA cannot delete. An undo cannot itself be undone.
+- If SOVA or the laptop stops in the middle, the next start shows what is left and asks before it continues.
+- An unfinished task is saved on this computer, with the values read from your documents, and erased when it ends or you stop it. If you close SOVA in the middle, or press Escape on the card that asks to continue, it stays saved and SOVA asks again at the next start. "Leave it" erases it.
+- Escape or the square button stops. Stop in the SOVA window ends it.
+
+The window saves to `.sova\config.toml` in your user folder. The one setting it does not show is `model` (an Ollama model). `uv run sova start` runs SOVA from a terminal without the window, with the same settings.
+
+Fixed tasks without a model:
+
+```powershell
+uv run sova sort "D:\Documents\Invoices" --month 2026-12
+```
+
+```powershell
+uv run sova photos "D:\Pictures\Trip"
+```
+
+```powershell
+uv run sova largest "D:\Downloads"
+```
+
+```powershell
+uv run sova log
+```
+
+`sort` and `photos` show the exact list of changes and do nothing unless you type `yes`. To sort another kind of document, copy `sova/presets/invoices.toml`, change the labels, and add `--preset yourname`.
+
+## Test
+
+```powershell
+uv run pytest
+```
+
+`evals/` holds the slower checks that need the real model, window or voice. Each file says how to run it.
+
+## Change the interface
+
+The page is built from `showcase/app/src/window.tsx`, with the same parts as [the showcase](showcase/approved.html). In `showcase/app`:
+
+```powershell
+$env:PAGE='window.html'; npx vite build --outDir dist-window; Copy-Item dist-window/window.html ../../sova/window/page.html
+```
+
+The SOVA window is `desk.html` in the same way: `showcase/app/src/desk-window.tsx`, built with `$env:PAGE='desk.html'` and copied to `sova/window/desk.html`. `Window.cs`, `Desk.cs` and `Cursor.cs` in `sova/window` are rebuilt by itself the next time SOVA starts.

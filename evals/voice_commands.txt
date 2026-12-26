@@ -1,0 +1,30 @@
+Find all PDF files in my Documents folder
+Show me the largest files in Downloads
+Which Excel files are in the Reports folder?
+Read the file contract.docx in Documents
+What does the receipt in Downloads say?
+Move scan one into the Archive folder
+Rename notes.txt to meeting notes.txt
+Find every photo I changed last week
+Look for files named budget in Reports
+Create a spreadsheet called totals in Documents
+Find all Word documents changed since the first of December
+What is the total amount in invoice 2041?
+Get the vendor name and date from the Contoso invoice
+Search Pictures for files starting with IMG
+Move the lease agreement to the Housing folder
+Read the first page of the user guide
+Find presentations about the new product
+List all images in the Pictures folder
+Rename my report to final report
+Which files did I change yesterday?
+Open the lease agreement and tell me what it says
+Find the file called passport scan
+Move all of last month's invoices into December
+Make an Excel file with two columns, name and price
+Find text files in the Projects folder
+What is the due date on the electricity bill?
+Read the slides for Monday's presentation
+Look for spreadsheets in my Finance folder
+Put the photo from the beach into Holidays
+Stop

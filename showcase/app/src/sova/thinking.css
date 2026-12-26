@@ -1,0 +1,14 @@
+.sova-think { position: relative; isolation: isolate; border-radius: 22px; }
+.sova-think[data-on] { padding: 0 5px 5px; }
+.sova-think-line { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 10px; max-width: 410px; font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--c-on-glass); }
+.sova-think-line > span { min-width: 0; overflow-wrap: anywhere; }
+.sova-think[data-on] > .sova-pill { justify-content: space-between; border-radius: 17px; background: #fafafa; }
+.dark .sova-think[data-on] > .sova-pill { background: #141414; }
+.sova-think[data-on] > .sova-pill > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.sova-think-frame { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; opacity: 0; transition: opacity 160ms ease-out; }
+.sova-think[data-on] > .sova-think-frame { opacity: 1; transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1); }
+/* twice as wide as the frame, so that it can slide without an end */
+.sova-think-frame > i { position: absolute; inset: 0 -100% 0 0; --deep: color-mix(in oklab, var(--c-glass) 88%, black); /* any darker and the text on Grey and Ember is hard to read */ background: linear-gradient(90deg, var(--c-glass), var(--deep) 25%, var(--c-glass) 50%, var(--deep) 75%, var(--c-glass)); }
+.sova-think[data-on] > .sova-think-frame > i { animation: sova-think 4s linear infinite; }
+@keyframes sova-think { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .sova-think[data-on] > .sova-think-frame > i { animation: none; } }

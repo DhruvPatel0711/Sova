@@ -1,0 +1,16 @@
+{
+ "msedge": {
+  "ok": true,
+  "version": "159.0.4402.72",
+  "seconds": 2.15
+ },
+ "chrome": {
+  "ok": true,
+  "version": "159.0.8154.113",
+  "seconds": 2.31
+ },
+ "bundled": {
+  "ok": false,
+  "error": "BrowserType.launch: Executable doesn't exist at C:\\Users\\DHRUV\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1260\\chrome-headless-shell-win64\\chrome-headl"
+ }
+}

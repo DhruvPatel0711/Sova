@@ -1,0 +1,89 @@
+/* The SOVA window. Rules from Nina's DESIGN.md: quiet surfaces, depth is lightness, one filled button, glass only where content scrolls under it. */
+.desk {
+  --out: cubic-bezier(0.16, 1, 0.3, 1); --move: cubic-bezier(0.32, 0.72, 0, 1);
+  height: 100%; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: var(--c-edge) transparent; scroll-padding: 110px 0 20px; overscroll-behavior: contain;
+  background: var(--c-page); color: var(--c-ink); font: 15px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; container-type: inline-size;
+}
+.desk :is(h1, h2, h3, p, ul, fieldset) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.desk ul { list-style: none; }
+.desk-icon { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.desk-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.desk :focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+.desk ::selection { background: var(--c-fill); color: var(--c-on-fill); }
+
+.desk button { flex: none; min-height: 36px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 10px; background: var(--c-soft); color: inherit; font: inherit; font-weight: 500; cursor: pointer; user-select: none; touch-action: manipulation; transition: transform 120ms var(--out), background-color 120ms ease-out; }
+.desk button:active:not(:disabled, [aria-disabled=true]) { transform: scale(0.97); }
+.desk button:disabled { opacity: 0.45; cursor: not-allowed; }
+.desk button.desk-remove { width: 36px; padding: 0; background: none; color: var(--c-quiet); }
+
+/* The bar stays in sight, so SOVA can always be started and stopped. */
+.desk-bar { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--c-card) 80%, transparent); backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 1px 0 var(--c-line); }
+.desk-bar > div, .desk-main { width: 100%; max-width: 640px; margin-inline: auto; padding-inline: 24px; }
+.desk-bar > div { display: flex; align-items: center; gap: 14px; min-height: 88px; padding-block: 14px; }
+.desk-logo { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: #161616; color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22); }
+.desk-status { flex: 1; }
+.desk h1 { font-size: 22px; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
+.desk-status p { color: var(--c-quiet); }
+.desk button.desk-run { position: relative; min-width: 116px; min-height: 44px; border-radius: 22px; padding-inline: 20px; background: var(--c-fill); color: var(--c-on-fill); font-weight: 600; }
+.desk button.desk-run[data-on] { background: var(--c-soft); color: var(--c-ink); }
+.desk button.desk-run[aria-disabled=true] { background: var(--c-soft); color: var(--c-quiet); cursor: not-allowed; }
+.desk-run > i { width: 11px; height: 11px; border-radius: 2px; background: currentColor; }
+.desk-run > .desk-icon { width: 16px; height: 16px; fill: currentColor; }
+.desk-run > .desk-wait { width: 16px; height: 16px; border-radius: 50%; border: 2px solid transparent; border-top-color: currentColor; border-right-color: currentColor; background: none; animation: desk-turn 1.2s linear infinite; }
+@keyframes desk-turn { to { transform: rotate(1turn); } }
+
+.desk-main { display: grid; gap: 28px; padding-block: 24px 40px; }
+.desk-problem { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 14px; background: var(--c-card); box-shadow: 0 0 0 1px var(--c-edge); overflow-wrap: anywhere; animation: desk-in 200ms var(--out); }
+@keyframes desk-in { from { opacity: 0; transform: translateY(-6px); } }
+.desk-problem p { min-width: 0; }
+.desk h2 { margin-bottom: 10px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.desk section > h2 + p { margin: -6px 0 10px; color: var(--c-quiet); }
+.desk-group { border-radius: 14px; background: var(--c-card); box-shadow: 0 0 0 1px var(--c-line); }
+.desk-row { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 60px; padding: 12px 16px; }
+.desk-row + .desk-row::before { content: ''; position: absolute; inset: 0 0 auto 16px; height: 1px; background: var(--c-line); }
+.desk-name { flex: 1 1 150px; min-width: 0; }
+.desk h3 { font-size: 15px; font-weight: 600; }
+.desk small { display: block; font-size: 13px; color: var(--c-quiet); overflow-wrap: anywhere; }
+.desk-row.wide { display: grid; grid-template-columns: minmax(0, 1fr); }
+.desk-folders { display: grid; gap: 2px; }
+.desk-folders li { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.desk-folders li > .desk-icon { color: var(--c-quiet); }
+.desk-folders li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.desk-folders button { margin-right: -8px; }
+.desk-row > button { justify-self: start; }
+.desk select { max-width: 100%; width: 280px; min-height: 36px; padding: 0 10px; border: 1px solid var(--c-edge); border-radius: 10px; background: var(--c-card); color: inherit; font: inherit; text-overflow: ellipsis; touch-action: manipulation; }
+.desk select:disabled { opacity: 0.45; }
+.desk-keys { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.desk kbd { padding: 2px 7px; border-radius: 6px; background: var(--c-card); box-shadow: 0 0 0 1px var(--c-line); font: 600 13px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+.desk button.desk-press { box-shadow: 0 0 0 2px var(--c-accent); background: var(--c-tint); }
+
+/* Choices of the same width, and one field that slides to the chosen one. */
+.desk-segments { position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr); width: 280px; max-width: 100%; padding: 2px; border-radius: 10px; background: var(--c-soft); }
+.desk-segments::before { content: ''; position: absolute; inset: 2px auto 2px 2px; width: calc((100% - 4px) / var(--n)); border-radius: 8px; background: var(--c-card); box-shadow: 0 1px 3px rgb(0 0 0 / 0.16); transform: translateX(calc(var(--at) * 100%)); transition: transform 280ms var(--move); }
+.dark .desk-segments::before { background: color-mix(in srgb, var(--c-ink) 22%, var(--c-card)); }
+.desk-segments label { position: relative; display: grid; place-items: center; min-height: 32px; border-radius: 8px; color: var(--c-quiet); font-weight: 500; cursor: pointer; user-select: none; touch-action: manipulation; transition: color 120ms ease-out; }
+.desk-segments label:has(:checked) { color: var(--c-ink); font-weight: 600; }
+.desk :is(.desk-segments, .desk-colours) label:has(:focus-visible) { outline: 2px solid var(--c-accent); outline-offset: 1px; }
+.desk :is(.desk-segments, .desk-colours) input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.desk-colours { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.desk-colours label { position: relative; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--c-line); font-weight: 500; cursor: pointer; user-select: none; touch-action: manipulation; transition: background-color 120ms ease-out; }
+.desk-colours label:has(:checked) { background: var(--c-tint); box-shadow: inset 0 0 0 2px var(--c-accent); font-weight: 600; }
+.desk-colours i { flex: none; width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 0 0 1px var(--c-edge); }
+.desk-colours .desk-icon { width: 16px; height: 16px; margin-left: auto; color: var(--c-accent); stroke-width: 2.2; }
+
+@media (hover: hover) and (pointer: fine) {
+  .desk button:hover:not(:disabled, [aria-disabled=true]) { background: color-mix(in srgb, var(--c-soft) 88%, var(--c-ink)); }
+  .desk button.desk-remove:hover:not(:disabled) { background: var(--c-soft); }
+  .desk button.desk-run:hover:not([aria-disabled=true], [data-on]) { background: color-mix(in srgb, var(--c-fill) 90%, var(--c-on-fill)); }
+  .desk-colours label:hover:not(:has(:checked)) { background: var(--c-soft); }
+}
+@container (max-width: 480px) {
+  .desk-bar > div, .desk-main { padding-inline: 14px; }
+  .desk-logo { display: none; }
+  .desk-colours { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .desk *, .desk ::before { animation: none !important; transition-property: background-color, color !important; } .desk button:active { transform: none !important; } }
+@media (prefers-reduced-transparency: reduce) { .desk-bar { background: var(--c-card); backdrop-filter: none; } }
+@media (prefers-contrast: more) { .desk { --c-quiet: var(--c-ink); --c-line: var(--c-edge); } .desk-bar { background: var(--c-card); } }
+/* In the app the page is the whole window */
+html.desk-window :is(body, #root), html.desk-window { height: 100%; margin: 0; overflow: hidden; background: var(--c-page); }

@@ -1,0 +1,16 @@
+{
+ "paths": {
+  "normal": "allowed",
+  "parent": "refused",
+  "junction": "refused",
+  "absolute": "refused",
+  "unc": "refused",
+  "device_prefix": "refused",
+  "drive_relative": "allowed",
+  "stream": "allowed",
+  "device_name": "allowed",
+  "trailing_dot_space": "allowed"
+ },
+ "sqlite": "3.54.1",
+ "fts5": true
+}

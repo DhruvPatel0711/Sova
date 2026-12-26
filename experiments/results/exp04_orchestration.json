@@ -1,0 +1,231 @@
+{
+ "import_cost": {
+  "sqlite3": {
+   "seconds": 0.01,
+   "mb": 0.3
+  },
+  "langgraph.graph,langgraph.checkpoint.sqlite": {
+   "seconds": 4.11,
+   "mb": 60.1
+  }
+ },
+ "scenarios": [
+  {
+   "impl": "plain",
+   "kill": "before_report",
+   "verify": false,
+   "trace": [
+    "waiting",
+    "waiting",
+    "killed",
+    "finished"
+   ],
+   "effects": [
+    "extract",
+    "move",
+    "report"
+   ],
+   "approval_held": true,
+   "exactly_once": true
+  },
+  {
+   "impl": "plain",
+   "kill": "before_report",
+   "verify": true,
+   "trace": [
+    "waiting",
+    "waiting",
+    "killed",
+    "finished"
+   ],
+   "effects": [
+    "extract",
+    "move",
+    "report"
+   ],
+   "approval_held": true,
+   "exactly_once": true
+  },
+  {
+   "impl": "plain",
+   "kill": "after_move",
+   "verify": false,
+   "trace": [
+    "waiting",
+    "waiting",
+    "killed",
+    "finished"
+   ],
+   "effects": [
+    "extract",
+    "move",
+    "move",
+    "report"
+   ],
+   "approval_held": true,
+   "exactly_once": false
+  },
+  {
+   "impl": "plain",
+   "kill": "after_move",
+   "verify": true,
+   "trace": [
+    "waiting",
+    "waiting",
+    "killed",
+    "finished"
+   ],
+   "effects": [
+    "extract",
+    "move",
+    "report"
+   ],
+   "approval_held": true,
+   "exactly_once": true
+  },
+  {
+   "impl": "graph-async",
+   "kill": "before_report",
+   "verify": false,
+   "trace": [
+    "waiting",
+    "waiting",
+    "killed",
+    "finished"
+   ],
+   "effects": [
+    "extract",
+    "move",
+    "move",
+    "report"
+   ],
+   "approval_held": true,
+   "exactly_once": false
+  },
+  {
+   "impl": "graph-async",
+   "kill": "before_report",
+   "verify": true,
+   "trace": [
+    "waiting",
+    "waiting",
+    "killed",
+    "finished"
+   ],
+   "effects": [
+    "extract",
+    "move",
+    "report"
+   ],
+   "approval_held": true,
+   "exactly_once": true
+  },
+  {
+   "impl": "graph-async",
+   "kill": "after_move",
+   "verify": false,
+   "trace": [
+    "waiting",
+    "waiting",
+    "killed",
+    "waiting"
+   ],
+   "effects": [
+    "extract",
+    "move"
+   ],
+   "approval_held": true,
+   "exactly_once": false
+  },
+  {
+   "impl": "graph-async",
+   "kill": "after_move",
+   "verify": true,
+   "trace": [
+    "waiting",
+    "waiting",
+    "killed",
+    "waiting"
+   ],
+   "effects": [
+    "extract",
+    "move"
+   ],
+   "approval_held": true,
+   "exactly_once": false
+  },
+  {
+   "impl": "graph-sync",
+   "kill": "before_report",
+   "verify": false,
+   "trace": [
+    "waiting",
+    "waiting",
+    "killed",
+    "finished"
+   ],
+   "effects": [
+    "extract",
+    "move",
+    "report"
+   ],
+   "approval_held": true,
+   "exactly_once": true
+  },
+  {
+   "impl": "graph-sync",
+   "kill": "before_report",
+   "verify": true,
+   "trace": [
+    "waiting",
+    "waiting",
+    "killed",
+    "finished"
+   ],
+   "effects": [
+    "extract",
+    "move",
+    "report"
+   ],
+   "approval_held": true,
+   "exactly_once": true
+  },
+  {
+   "impl": "graph-sync",
+   "kill": "after_move",
+   "verify": false,
+   "trace": [
+    "waiting",
+    "waiting",
+    "killed",
+    "finished"
+   ],
+   "effects": [
+    "extract",
+    "move",
+    "move",
+    "report"
+   ],
+   "approval_held": true,
+   "exactly_once": false
+  },
+  {
+   "impl": "graph-sync",
+   "kill": "after_move",
+   "verify": true,
+   "trace": [
+    "waiting",
+    "waiting",
+    "killed",
+    "finished"
+   ],
+   "effects": [
+    "extract",
+    "move",
+    "report"
+   ],
+   "approval_held": true,
+   "exactly_once": true
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+"""`sova start`: joins the shortcut, the microphone, the assistant and the window."""
+import json
+import msvcrt
+import queue
+import threading
+import time
+
+from .assistant import Assistant, is_stop
+from .cli import open_session
+from .config import settings
+from .planner import MODEL, Planner
+from .safety import ToolError
+from .voice import Microphone, Recognizer, dead
+from .window.program import Program, look, parse_shortcut
+
+TAP = 0.25  # seconds; a shorter press opens the box to type in
+STAY = 3.5  # seconds a finished line stays on screen
+STAY_UNDO = 7  # and one with an Undo button
+
+
+class Window(Program):
+    """The pill, and the shortcut that calls it."""
+
+    def __init__(self, home, shortcut, on_line):
+        super().__init__(on_line, "page.html", home / "window", *parse_shortcut(shortcut))
+
+
+class App:
+    def __init__(self, home):
+        self.home, self.told = home, lambda news: None  # whoever started SOVA can listen for "ready" and "shortcut taken"
+        config = settings(home)
+        self.shortcut = config.get("shortcut", "ctrl+shift+space")
+        self.lines, self.view, self._down, self._warm = queue.Queue(), None, 0.0, 0.0
+        self._there, self._working = threading.Event(), None
+        self.window = Window(home, self.shortcut, self._line)
+        self.microphone = Microphone(config.get("microphone", ""))
+        self.assistant = Assistant(lambda: open_session(home), Planner([], config.get("model", MODEL)), self.show, self.point)
+        self.recognizer = None
+
+    # --- what is on screen ---------------------------------------------------
+
+    def show(self, view):
+        self.view = view
+        self._draw(view)
+        if view and view.get("gone"):
+            threading.Timer(STAY_UNDO if view.get("undo") else STAY, lambda: self.view is view and self.show(None)).start()
+
+    def _draw(self, view):
+        working = bool(view) and view.get("mark") == "thinking"
+        if working != self._working:
+            self._working = working
+            self.window.do(f"cursor work {'on' if working else 'off'}")
+        self.window.page(view=view)
+
+    def _line(self, line):
+        """From the window, on its reader thread."""
+        if line == "cursor there":
+            self._there.set()
+        else:
+            self.lines.put(line)
+
+    def point(self, box, press=False):
+        """Send SOVA's cursor to a place on the screen, so that the user sees what is used next. It waits for the cursor, but never long."""
+        if press:
+            self.window.do("cursor press")
+        elif box is None:
+            self.window.do("cursor home")
+        else:
+            self._there.clear()
+            self.window.do("cursor go " + " ".join(str(round(x)) for x in box))
+            self._there.wait(1.5)
+
+    def _say(self, line, mark="idle"):
+        self.show({"line": line, "mark": mark, "gone": True})
+
+    # --- the shortcut --------------------------------------------------------
+
+    def press(self):
+        self._down = time.perf_counter()
+        try:
+            self.microphone.start()
+        except ToolError as e:
+            return self._say(str(e), "error")
+        if not self.assistant.deciding and time.monotonic() - self._warm > 60:
+            self._warm = time.monotonic()
+            threading.Thread(target=self.assistant.planner.warm, daemon=True).start()
+        threading.Thread(target=self._listening, args=(self._down,), daemon=True).start()
+
+    def _listening(self, press):
+        """Say "Listening" only once sound is arriving, and not for a tap."""
+        time.sleep(TAP)
+        if not self.microphone.on or self._down != press:
+            return
+        card = {"ask": self.view["ask"]} if self.assistant.deciding and self.view and "ask" in self.view else {}
+        self._draw({"line": "Listening", "mark": "listening", "stop": True, **card})
+        while self.microphone.on and self._down == press:
+            self.window.page(level=round(self.microphone.level, 2))
+            time.sleep(0.05)
+
+    def release(self, held):
+        """`held` comes from the window program, which times the keys even while Python is busy."""
+        if not self.microphone.on:
+            return
+        audio = self.microphone.stop()
+        if held < TAP:
+            if self.assistant.changing:  # the progress stays on screen; holding and saying "stop" still works
+                return
+            if self.assistant.deciding or self.view and "write" in self.view.get("ask", {}):
+                self.window.do("focus")  # the card can then be used with Tab and Enter
+            else:
+                self.type("")
+            return
+        if dead(audio) and not self.assistant.deciding:
+            return self._say(f"No sound from {self.microphone.device}")
+        begin = time.perf_counter()
+        if not self.assistant.deciding:
+            self._draw({"line": "One moment", "mark": "thinking", "stop": True})
+        text = self.recognizer.text(audio)
+        heard = time.perf_counter() - begin
+        if self.assistant.deciding and not is_stop(text, spoken=True):
+            view = self.view
+            return view and self._draw(view | {"line": "Please answer on screen. By voice you can only say stop.", "edit": False})
+        if not text:
+            return self._say("Nothing was heard")
+        self.assistant.say(text, "spoken", heard)
+
+    def type(self, text):
+        self.show({"line": "", "mark": "idle", "typing": text})
+        self.window.do("focus")
+
+    # --- the main loop -------------------------------------------------------
+
+    def _message(self, m):
+        """One click, key or typed line from the page."""
+        if "id" in m:
+            self.window.do("unfocus")
+            self.assistant.answer(m["id"], m.get("answer"))
+        elif m.get("stop"):
+            self.microphone.on and self.microphone.stop()
+            self.assistant.stop()
+        elif self.assistant.changing:
+            return
+        elif isinstance(m.get("text"), str):
+            self.window.do("unfocus")
+            self.assistant.say(m["text"])
+        elif isinstance(m.get("edit"), str):
+            self.assistant.interrupt()
+            self.type(m["edit"])
+
+    def _next(self):
+        while True:
+            try:
+                return self.lines.get(timeout=0.5)  # Windows ignores Ctrl+C during a wait without an end
+            except queue.Empty:
+                pass
+
+    def run(self):
+        try:
+            self.recognizer = Recognizer()
+            try:
+                self.microphone.prepare()
+            except Exception:  # typing still works, and a press says what is wrong
+                self.microphone.close()
+            self.assistant.start()
+            while (line := self._next()) != "closed":
+                if line == "key down":
+                    self.press()
+                elif line.startswith("key up "):
+                    self.release(int(line[7:]) / 1000)
+                elif line.startswith("page "):
+                    self._message(json.loads(line[5:]))
+                elif line == "shortcut taken":
+                    self.show({"line": "Shortcut in use", "mark": "error", "ask": {"id": "", "title": f"Another program already uses {self.shortcut}", "text": "Stop SOVA, choose another shortcut in its settings, then run it again."}})
+                    self.told(line)
+                elif line == "ready":
+                    look(self.window, settings(self.home))
+                    self.told(line)
+                    if self.view:  # an interrupted task may have asked before the window was there
+                        self._draw(self.view)
+                    else:
+                        self._say(f"Hold {self.shortcut} to talk, tap it to type")
+            print("The window closed.")
+            return 1
+        except KeyboardInterrupt:
+            return 0
+        finally:
+            self.assistant.quit()
+            self.microphone.close()
+            self.window.close()
+            self.assistant.wait()
+
+
+def run(home, started=lambda app: None):
+    with open(home / "running.lock", "w") as lock:
+        try:
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)  # Windows frees it when SOVA ends, also after a crash
+        except OSError:
+            raise ToolError("SOVA is already running") from None
+        app = App(home)
+        started(app)
+        return app.run()

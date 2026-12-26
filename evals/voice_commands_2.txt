@@ -1,0 +1,30 @@
+Find all Word files in my Projects folder
+Show me the newest files in Pictures
+Which PDF files are in the Finance folder?
+Read the file agenda.docx in Projects
+What does the warranty in Documents say?
+Move the train ticket into the Travel folder
+Rename draft.docx to final letter.docx
+Find every document I changed yesterday
+Look for files named invoice in Finance
+Create a spreadsheet called expenses in Finance
+Find all Excel files changed this month
+What is the total amount in the hotel bill?
+Get the name and the date from the doctor's letter
+Search Downloads for files with holiday in the name
+Move the birth certificate to the Family folder
+Read the price list
+Find the presentation about the garden project
+List all text files in Documents
+Rename my letter to cover letter
+Which files did I change last week?
+Open the recipe for apple cake and tell me what it says
+Where is the file called seating plan?
+Delete all the old files in Downloads
+Make an Excel file with the columns city and distance
+Find images in the Downloads folder
+When does the car insurance end?
+Read the notes from the last meeting
+Show me the largest PDF files
+Put the team photo into Pictures
+Cancel

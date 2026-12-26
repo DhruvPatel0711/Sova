@@ -1,0 +1,223 @@
+import json
+import threading
+import time
+import tomllib
+
+import pytest
+
+from sova import desk as M
+from sova.config import EXAMPLE, save, settings
+from sova.safety import ToolError
+
+
+class FakeWindow:
+    def __init__(self, on_line=None, *a): self.sent, self.closed = [], False
+    def do(self, line): self.sent.append(line)
+    def page(self, **data): self.sent.append(data)
+    def close(self): self.closed = True
+
+
+@pytest.fixture
+def desk(tmp_path, monkeypatch):
+    monkeypatch.setattr(M, "Program", FakeWindow)
+    monkeypatch.setattr(M, "microphones", lambda: ["Microphone Array (Realtek)", "Headset"])
+    monkeypatch.setattr(M, "ollama", lambda: True)
+    (tmp_path / "home").mkdir(); (tmp_path / "Work").mkdir()
+    d = M.Desk(tmp_path / "home")
+    d.microphones = M.microphones()
+    d.state = lambda: [s["state"] for s in d.window.sent if isinstance(s, dict) and "state" in s][-1]
+    d.press = lambda **m: d.line("page " + json.dumps(m))
+    d.line("ready")
+    return d
+
+
+# --- the settings file ---------------------------------------------------
+
+def test_saving_keeps_comments_and_unknown_settings(tmp_path):
+    config = tmp_path / "config.toml"
+    config.write_text("# mine\nmodel = 'other'  # why\nfolders = [\n  'D:\\Old',  # gone\n]\nshortcut='f9'\n\n[later]\nshortcut = 'not this one'\n", encoding="utf-8")
+    save(tmp_path, folders=["D:\\It's here", "D:\\Ünï \\x"], theme="dark")
+    now = config.read_text(encoding="utf-8")
+    assert settings(tmp_path) == {"model": "other", "folders": ["D:\\It's here", "D:\\Ünï \\x"], "shortcut": "f9", "theme": "dark", "later": {"shortcut": "not this one"}}
+    assert "# mine" in now and "# why" in now
+    save(tmp_path, shortcut="f8", folders=[])
+    assert settings(tmp_path)["shortcut"] == "f8" and settings(tmp_path)["later"]["shortcut"] == "not this one"
+
+
+def test_the_first_file_can_be_changed(tmp_path):
+    save(tmp_path, folders=["D:\\A"], microphone='Say "hi"', colour="olive")
+    assert settings(tmp_path) == tomllib.loads(EXAMPLE) | {"folders": ["D:\\A"], "microphone": 'Say "hi"', "colour": "olive"}
+
+
+def test_a_broken_file_is_never_replaced(tmp_path):
+    (tmp_path / "config.toml").write_text("folders = [", encoding="utf-8")
+    with pytest.raises(ToolError):
+        save(tmp_path, theme="dark")
+    assert (tmp_path / "config.toml").read_text() == "folders = ["
+
+
+# --- the window ------------------------------------------------------------
+
+def test_a_folder_is_allowed_only_by_windows_own_window(desk, tmp_path):
+    work = str(tmp_path / "Work")
+    for m in ({"folder": work}, {"folders": [work]}, {"add": work}, {"path": work}):
+        desk.press(**m)
+    assert desk.state()["folders"] == []
+    desk.line("folder " + work); desk.line("folder " + work)
+    assert desk.state()["folders"] == [{"path": work, "missing": False}]
+    desk.line("folder " + str(tmp_path / "home"))
+    assert "off limits" in desk.state()["problem"] and len(desk.state()["folders"]) == 1
+
+
+def test_a_folder_that_is_gone_is_shown_stops_run_and_can_be_removed(desk, tmp_path):
+    save(desk.home, folders=[str(tmp_path / "Gone")])
+    desk.press(run=True)
+    s = desk.state()
+    assert s["folders"][0]["missing"] and s["status"] == "off" and "does not exist" in s["problem"] and desk.jobs.empty()
+    desk.press(remove=str(tmp_path / "Gone"))
+    assert desk.state()["folders"] == [] and desk.state()["problem"] is None
+    desk.press(run=True)
+    assert "Add a folder first" in desk.state()["problem"]
+
+
+def test_only_known_values_are_saved(desk):
+    desk.press(theme="dark"); desk.press(theme="x"); desk.press(colour="ember"); desk.press(colour=["olive"]); desk.press(pill="solid")
+    desk.press(microphone="Headset"); desk.press(microphone="Other"); desk.press(shortcut="a")
+    s = desk.state()
+    assert (s["theme"], s["colour"], s["pill"], s["microphone"], s["shortcut"]) == ("dark", "ember", "solid", "Headset", "ctrl+shift+space")
+    assert "Shortcut not understood" in s["problem"]
+    assert "theme dark" in desk.window.sent and "solid on" in desk.window.sent and {"colour": "ember"} in desk.window.sent
+
+
+def test_part_of_a_microphones_name_finds_it(desk):
+    save(desk.home, microphone="microphone array"); desk.draw()
+    assert desk.state()["microphone"] == "Microphone Array (Realtek)"
+
+
+def test_settings_are_locked_while_sova_is_on_but_style_is_not(desk, tmp_path):
+    save(desk.home, folders=[str(tmp_path / "Work")])
+    desk.status, desk.app = "on", type("A", (), {"window": FakeWindow()})()
+    desk.press(remove=str(tmp_path / "Work")); desk.press(shortcut="f9"); desk.press(microphone="Headset"); desk.line("folder " + str(tmp_path)); desk.press(colour="olive")
+    assert settings(desk.home) == tomllib.loads(EXAMPLE) | {"folders": [str(tmp_path / "Work")], "colour": "olive"}
+    assert {"colour": "olive"} in desk.app.window.sent
+
+
+def test_a_broken_file_is_shown(desk):
+    (desk.home / "config.toml").write_text("folders = [")
+    desk.press(theme="dark")
+    assert "Cannot read" in desk.state()["problem"]
+
+
+class FakeApp:
+    def __init__(self): self.lines, self.window = M.queue.Queue(), FakeWindow()
+
+
+@pytest.fixture
+def working(desk, tmp_path, monkeypatch):
+    """The main loop on a thread, with a SOVA that runs until it is told to stop."""
+    save(desk.home, folders=[str(tmp_path / "Work")])
+    desk.runs = []
+
+    def run(home, started):
+        app = FakeApp(); desk.runs.append("begin"); started(app); app.told("ready")
+        while app.lines.get(timeout=5) != "closed": pass
+        time.sleep(.1); desk.runs.append("end")  # the file in hand is finished first
+        return 1
+    monkeypatch.setattr(M, "run", run)
+    desk.thread = threading.Thread(target=desk.work, daemon=True); desk.thread.start()
+
+    def until(status):
+        end = time.time() + 5
+        while desk.status != status:
+            assert time.time() < end, (status, desk.status); time.sleep(.005)
+        with desk.lock: pass  # until it is drawn as well
+    desk.until = until
+    yield desk
+    desk.line("quit"); desk.thread.join(5)
+    assert not desk.thread.is_alive() and desk.window.closed
+
+
+def test_run_stop_and_run_again(working):
+    working.press(run=True); working.press(run=True); working.until("on")
+    working.press(stop=True); working.press(run=True)  # still stopping, so this does nothing
+    assert working.runs == ["begin"]
+    working.until("off")
+    assert working.state()["problem"] is None and working.runs == ["begin", "end"]
+    working.press(run=True); working.until("on")
+    assert working.runs == ["begin", "end", "begin"]
+
+
+def test_a_shortcut_in_use_and_a_sudden_end_are_said(working):
+    working.press(run=True); working.until("on")
+    working.app.told("shortcut taken")
+    assert "already uses" in working.state()["problem"]
+    working.app.lines.put("closed")
+    working.until("off")
+    assert "by itself" in working.state()["problem"]
+
+
+def test_closing_hides_while_on_and_quits_while_off(working):
+    working.press(run=True); working.until("on")
+    working.line("close")
+    assert working.window.sent[-1] == "stay" and working.status == "on"
+    working.press(stop=True); working.until("off")
+    working.line("close"); working.thread.join(5)
+    assert working.window.closed
+
+
+def test_quit_waits_for_the_file_in_hand(working):
+    working.press(run=True); working.until("on")
+    working.line("quit"); working.thread.join(5)
+    assert working.runs == ["begin", "end"]
+
+
+def test_ollama_that_is_off_is_said(working, monkeypatch):
+    monkeypatch.setattr(M, "ollama", lambda: False)
+    working.press(run=True); working.until("on")
+    assert "Ollama is not running" in working.problem
+
+
+# --- apps, the browser and the cursor ----------------------------------------
+
+@pytest.fixture
+def apps_desk(desk, monkeypatch):
+    monkeypatch.setattr(M, "refusal", lambda app: "it is a game or starts games" if app == "game" else None)
+    desk.opened = []; monkeypatch.setattr(M, "open_browser", desk.opened.append)
+    desk.start_menu = dict(zip(M.ALLOWED, ("Notepad", "Calculator", "Clock"))) | {"game": "VALORANT", "paint!App": "Paint"}
+    desk.names = lambda: [a["name"] for a in desk.state()["apps"]]
+    desk.draw()
+    return desk
+
+
+def test_apps_are_added_from_the_start_menu_only(apps_desk):
+    d = apps_desk
+    assert d.names() == ["Notepad", "Calculator", "Clock"] and [a["name"] for a in d.state()["more"]] == ["Paint", "VALORANT"]
+    for bad in ("C:\\x\\evil.exe", "", None, ["paint!App"], {"id": "paint!App"}, True, M.ALLOWED[0]):
+        d.press(allow=bad)
+    assert "apps" not in settings(d.home)
+    d.press(allow="paint!App")
+    assert d.names() == ["Notepad", "Calculator", "Clock", "Paint"] and settings(d.home)["apps"] == [*M.ALLOWED, "paint!App"]
+    d.press(disallow=M.ALLOWED[0]); d.press(disallow="unknown")
+    assert d.names() == ["Calculator", "Clock", "Paint"]
+
+
+def test_a_game_cannot_be_added(apps_desk):
+    apps_desk.press(allow="game")
+    assert "never controls VALORANT" in apps_desk.state()["problem"] and "apps" not in settings(apps_desk.home)
+
+
+def test_the_last_app_can_be_removed_and_an_app_that_is_gone_is_named(apps_desk):
+    save(apps_desk.home, apps=["old.app_x!App"]); apps_desk.draw()
+    assert apps_desk.names() == ["old.app (not found)"]
+    apps_desk.press(disallow="old.app_x!App")
+    assert apps_desk.names() == [] and settings(apps_desk.home)["apps"] == []
+
+
+def test_apps_and_browser_are_locked_while_sova_is_on_but_the_cursor_is_not(apps_desk):
+    d = apps_desk
+    d.press(browser="yes"); d.press(browser=True)
+    assert d.opened == [d.home]
+    d.status, d.app = "on", type("A", (), {"window": FakeWindow()})()
+    d.press(allow="paint!App"); d.press(disallow=M.ALLOWED[0]); d.press(browser=True); d.press(cursor="off"); d.press(cursor="big")
+    assert d.opened == [d.home] and settings(d.home) == tomllib.loads(EXAMPLE) | {"cursor": "off"}
+    assert "cursor off" in d.app.window.sent and d.state()["cursor"] == "off"

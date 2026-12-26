@@ -1,0 +1,253 @@
+[
+ {
+  "model": "base",
+  "load_s": 4.0,
+  "clips": 30,
+  "median_s": 0.6,
+  "slowest_s": 0.82,
+  "word_error_pct": 3.6,
+  "exact": 24,
+  "rows": [
+   {
+    "want": "Find all PDF files in my Documents folder",
+    "got": "Find all PDF files in my documents folder.",
+    "audio_s": 3.7,
+    "seconds": 0.79,
+    "wrong": 0,
+    "words": 8
+   },
+   {
+    "want": "Show me the largest files in Downloads",
+    "got": "Show me the largest files in downloads.",
+    "audio_s": 3.2,
+    "seconds": 0.59,
+    "wrong": 0,
+    "words": 7
+   },
+   {
+    "want": "Which Excel files are in the Reports folder?",
+    "got": "which Excel files are in the Reports folder.",
+    "audio_s": 3.1,
+    "seconds": 0.62,
+    "wrong": 0,
+    "words": 8
+   },
+   {
+    "want": "Read the file contract.docx in Documents",
+    "got": "Read the file contract.docs and documents.",
+    "audio_s": 3.6,
+    "seconds": 0.59,
+    "wrong": 2,
+    "words": 7
+   },
+   {
+    "want": "What does the receipt in Downloads say?",
+    "got": "What does the receipt and downloads say?",
+    "audio_s": 2.8,
+    "seconds": 0.57,
+    "wrong": 1,
+    "words": 7
+   },
+   {
+    "want": "Move scan one into the Archive folder",
+    "got": "Move scan 1 into the archive folder.",
+    "audio_s": 3.0,
+    "seconds": 0.57,
+    "wrong": 0,
+    "words": 7
+   },
+   {
+    "want": "Rename notes.txt to meeting notes.txt",
+    "got": "Rename notes.text to meeting notes.text",
+    "audio_s": 3.7,
+    "seconds": 0.63,
+    "wrong": 2,
+    "words": 7
+   },
+   {
+    "want": "Find every photo I changed last week",
+    "got": "Find every photo I changed last week.",
+    "audio_s": 3.2,
+    "seconds": 0.59,
+    "wrong": 0,
+    "words": 7
+   },
+   {
+    "want": "Look for files named budget in Reports",
+    "got": "Look for files named Budget & Reports.",
+    "audio_s": 3.2,
+    "seconds": 0.56,
+    "wrong": 1,
+    "words": 7
+   },
+   {
+    "want": "Create a spreadsheet called totals in Documents",
+    "got": "Create a spreadsheet called totals in documents.",
+    "audio_s": 3.6,
+    "seconds": 0.59,
+    "wrong": 0,
+    "words": 7
+   },
+   {
+    "want": "Find all Word documents changed since the first of December",
+    "got": "Find all word documents changed since 1st of December.",
+    "audio_s": 4.2,
+    "seconds": 0.59,
+    "wrong": 1,
+    "words": 10
+   },
+   {
+    "want": "What is the total amount in invoice 2041?",
+    "got": "What is the total amount in invoice 2041?",
+    "audio_s": 3.8,
+    "seconds": 0.59,
+    "wrong": 0,
+    "words": 8
+   },
+   {
+    "want": "Get the vendor name and date from the Contoso invoice",
+    "got": "Get the vendor name and date from the Contasso invoice.",
+    "audio_s": 3.7,
+    "seconds": 0.61,
+    "wrong": 1,
+    "words": 10
+   },
+   {
+    "want": "Search Pictures for files starting with IMG",
+    "got": "Search pictures for files starting with IMG.",
+    "audio_s": 3.6,
+    "seconds": 0.57,
+    "wrong": 0,
+    "words": 7
+   },
+   {
+    "want": "Move the lease agreement to the Housing folder",
+    "got": "Move the lease agreement to the housing folder.",
+    "audio_s": 3.0,
+    "seconds": 0.57,
+    "wrong": 0,
+    "words": 8
+   },
+   {
+    "want": "Read the first page of the user guide",
+    "got": "Read the first page of the user guide.",
+    "audio_s": 2.8,
+    "seconds": 0.65,
+    "wrong": 0,
+    "words": 8
+   },
+   {
+    "want": "Find presentations about the new product",
+    "got": "Find presentations about the new product.",
+    "audio_s": 3.2,
+    "seconds": 0.6,
+    "wrong": 0,
+    "words": 6
+   },
+   {
+    "want": "List all images in the Pictures folder",
+    "got": "List all images in the pictures folder.",
+    "audio_s": 3.0,
+    "seconds": 0.6,
+    "wrong": 0,
+    "words": 7
+   },
+   {
+    "want": "Rename my report to final report",
+    "got": "Rename my report to Final Report.",
+    "audio_s": 2.9,
+    "seconds": 0.6,
+    "wrong": 0,
+    "words": 6
+   },
+   {
+    "want": "Which files did I change yesterday?",
+    "got": "which files did I change yesterday?",
+    "audio_s": 2.8,
+    "seconds": 0.57,
+    "wrong": 0,
+    "words": 6
+   },
+   {
+    "want": "Open the lease agreement and tell me what it says",
+    "got": "Open the lease agreement and tell me what it says.",
+    "audio_s": 3.2,
+    "seconds": 0.64,
+    "wrong": 0,
+    "words": 10
+   },
+   {
+    "want": "Find the file called passport scan",
+    "got": "Find the file called Passport Scan.",
+    "audio_s": 3.1,
+    "seconds": 0.69,
+    "wrong": 0,
+    "words": 6
+   },
+   {
+    "want": "Move all of last month's invoices into December",
+    "got": "Move all of last month's invoices into December.",
+    "audio_s": 3.5,
+    "seconds": 0.6,
+    "wrong": 0,
+    "words": 8
+   },
+   {
+    "want": "Make an Excel file with two columns, name and price",
+    "got": "Make an Excel file with two columns, name and price.",
+    "audio_s": 4.2,
+    "seconds": 0.63,
+    "wrong": 0,
+    "words": 10
+   },
+   {
+    "want": "Find text files in the Projects folder",
+    "got": "Find text files in the project's folder.",
+    "audio_s": 3.2,
+    "seconds": 0.7,
+    "wrong": 0,
+    "words": 7
+   },
+   {
+    "want": "What is the due date on the electricity bill?",
+    "got": "What is the due date on the electricity bill?",
+    "audio_s": 3.1,
+    "seconds": 0.77,
+    "wrong": 0,
+    "words": 9
+   },
+   {
+    "want": "Read the slides for Monday's presentation",
+    "got": "Read the slides for Monday's presentation.",
+    "audio_s": 3.1,
+    "seconds": 0.82,
+    "wrong": 0,
+    "words": 6
+   },
+   {
+    "want": "Look for spreadsheets in my Finance folder",
+    "got": "Look for spreadsheets in my finance folder.",
+    "audio_s": 3.2,
+    "seconds": 0.66,
+    "wrong": 0,
+    "words": 7
+   },
+   {
+    "want": "Put the photo from the beach into Holidays",
+    "got": "Put the photo from the beach into holidays.",
+    "audio_s": 3.1,
+    "seconds": 0.6,
+    "wrong": 0,
+    "words": 8
+   },
+   {
+    "want": "Stop",
+    "got": "Stop",
+    "audio_s": 1.4,
+    "seconds": 0.64,
+    "wrong": 0,
+    "words": 1
+   }
+  ]
+ }
+]

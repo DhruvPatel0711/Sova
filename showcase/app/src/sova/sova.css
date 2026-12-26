@@ -1,0 +1,72 @@
+/* SOVA's look, from DESIGN.md. Surfaces and text are black, grey and white. The colour picked in the SOVA window is only on the main button, the voice mark and the focus ring. */
+.sova {
+  --glass: rgb(250 250 250 / 0.8); --ink: #111; --dim: #424242; --line: rgb(0 0 0 / 0.14); --fill: rgb(0 0 0 / 0.06);
+  --main: var(--c-fill); --on-main: var(--c-on-fill); --edge: rgb(255 255 255 / 0.7);
+  color: var(--ink); font: 15px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+.dark .sova {
+  --glass: rgb(20 20 20 / 0.8); --ink: #f5f5f5; --dim: #c6c6c6; --line: rgb(255 255 255 / 0.18); --fill: rgb(255 255 255 / 0.1);
+  --edge: rgb(255 255 255 / 0.14);
+}
+.sova-glass {
+  background: var(--glass); backdrop-filter: blur(28px) saturate(0); border-radius: 22px; overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--edge), 0 8px 28px rgb(0 0 0 / 0.22);
+}
+.sova-pill { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 5px 6px 5px 12px; font-variant-numeric: tabular-nums; }
+.sova-pill > :nth-child(2) { min-width: 0; overflow-wrap: anywhere; padding-right: 8px; }
+.sova-card { width: min(420px, 100cqw); padding: 6px 18px 18px; }
+.sova-card h2 { font-size: 16px; font-weight: 600; margin: 0 0 10px; outline: 0; overflow-wrap: anywhere; }
+.sova-card p { margin: 0; overflow-wrap: anywhere; }
+.sova-row { display: block; padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.sova-row.edit { display: grid; grid-template-columns: 7em 1fr; align-items: center; column-gap: 10px; padding: 6px 0; }
+.sova-row.edit > :is(input, small) { grid-column: 2; margin: 0; }
+.sova-row small { display: block; font-size: 13.5px; color: var(--dim); }
+.sova input { width: 100%; font: inherit; font-size: 16px; background: var(--fill); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; margin-top: 4px; }
+.sova-body { max-height: var(--room, 50vh); overflow: auto; scrollbar-width: thin; scrollbar-color: var(--dim) transparent; overscroll-behavior: contain; margin-top: 8px; }
+.sova-page { margin-top: 8px; max-height: 190px; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--dim) transparent; overscroll-behavior: contain; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line); }
+.sova-page img { display: block; width: 100%; height: auto; }
+.sova-body.under-page { max-height: calc(var(--room, 50vh) - 190px); }
+.sova-body figure { margin: 0; }
+.sova-body figcaption { font-size: 13.5px; color: var(--dim); }
+.sova-body blockquote { margin: 4px 0 0; padding-left: 12px; border-left: 2px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.sova-body table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+.sova-body :is(th, td) { text-align: left; vertical-align: top; padding: 6px 10px 6px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; min-width: 4em; }
+.sova-body th { font-weight: 600; overflow-wrap: break-word; }
+.sova-body :is(th, td):first-child { min-width: 7.5em; }
+.sova-line { min-width: 0; padding: 4px 8px 4px 0; text-align: left; cursor: text; border-radius: 8px; overflow-wrap: anywhere; }
+.sova-button {
+  position: relative; isolation: isolate; overflow: hidden; min-height: 36px; padding: 6px 14px; border-radius: 8px; background: var(--fill);
+  cursor: pointer; user-select: none; transition: transform 120ms ease-out;
+}
+.sova-button:active { transform: scale(0.97); }
+.sova-button.main { background: var(--main); color: var(--on-main); font-weight: 600; }
+.sova-button.pick { display: block; width: 100%; text-align: left; margin-top: 6px; }
+.sova-button.more { background: none; padding-inline: 0; color: var(--dim); text-decoration: underline; text-underline-offset: 3px; }
+.sova-button.stop { width: 32px; height: 32px; min-height: 0; padding: 0; border-radius: 50%; flex: none; display: grid; place-items: center; }
+.sova-button.stop::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: currentColor; }
+.sova :is(button, input) { touch-action: manipulation; }
+.sova-hold { touch-action: none; -webkit-touch-callout: none; }
+.sova-hold > i { position: absolute; inset: 0; z-index: -1; background: currentColor; opacity: 0.28; transform-origin: left; }
+.sova-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.sova :focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+.sova h2:focus-visible { outline: 0; } /* focus rests on the title so that Enter does nothing; it is not a control */
+@media (hover: hover) and (pointer: fine) { .sova-button:hover { box-shadow: inset 0 0 0 1px var(--line); } .sova-line:hover { text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 3px; } }
+@media (prefers-reduced-motion: reduce) { .sova-button { transition: none; } .sova-button:active { transform: none; } }
+/* Panels measure themselves against this, so they fit any window */
+.sova-space { container-type: inline-size; width: 100%; display: flex; justify-content: center; }
+/* In the app Windows draws the glass, so the page adds none of its own */
+html.sova-window { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+html.sova-window, html.sova-window body { background: transparent; overflow: hidden; margin: 0; }
+.sova-window-box { width: max-content; flex: none; }
+.sova-window-box :is(.sova-pill, .sova-card) { max-width: 420px; }
+.sova-window-box .sova-card { width: 420px; }
+/* The pill itself is the field, so the box inside it has no frame. The caret shows where typing goes. */
+.sova .sova-pill > input { width: 300px; margin: 0; background: none; border: 0; outline: 0; }
+.sova-enter { animation: sova-enter 200ms cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes sova-enter { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .sova-enter { animation-name: sova-fade; } }
+@keyframes sova-fade { from { opacity: 0; } }
+@media (prefers-reduced-transparency: reduce) { .sova { --glass: rgb(250 250 250); } .dark .sova { --glass: rgb(20 20 20); } .sova-glass { backdrop-filter: none; } }
+
+/* the browser's blue is the only colour that could get in */
+.sova ::selection { background: rgb(128 128 128 / .55); color: inherit; }

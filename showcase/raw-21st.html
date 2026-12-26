@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>21st.dev candidates</title>
+<style>
+:root{color-scheme:light;--bg:#f1f1f1;--card:#fff;--ink:#171717;--dim:#595959;--line:#d4d4d4}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--card:#1d1d1d;--ink:#f2f2f2;--dim:#a8a8a8;--line:#383838}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI Variable","Segoe UI",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+h1{font-size:18px;margin:0 auto 0 0}
+main{padding:8px 24px 80px;max-width:1700px;margin:auto}
+h2{font-size:20px;margin:40px 0 2px}
+p{margin:0 0 12px;color:var(--dim);max-width:75ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:16px}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+article.kept{outline:2px solid var(--ink)}
+.stage{height:480px;background:var(--bg);border-bottom:1px solid var(--line)}
+iframe{width:100%;height:100%;border:0;display:block}
+.info{padding:12px;display:flex;gap:8px;align-items:flex-start}
+.info div{flex:1;min-width:0}
+.info small{display:block;color:var(--dim);font-size:13px}
+a{color:inherit}
+button,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;touch-action:manipulation;transition:transform 120ms ease-out}
+select{font-size:16px;max-width:100%}
+button{cursor:pointer;user-select:none}
+button:active{transform:scale(.97)}
+button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(hover:hover) and (pointer:fine){button:hover{border-color:var(--ink)}}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
+@media(max-width:600px){header,main{padding-inline:12px}}
+</style>
+</head>
+<body>
+<header>
+<h1>21st.dev candidates</h1>
+<select id="jump" aria-label="Go to group"></select>
+<button id="copy">Copy my picks (0)</button>
+<button id="clear">Clear</button>
+<button id="theme">Light / dark</button>
+</header>
+<main>
+<p style="margin-top:16px">Live previews hosted by 21st.dev, so this page needs internet. Try each one, press Keep on the ones you want, then Copy my picks. The light / dark button changes this page only. My suggestion comes first in each group.</p>
+<p id="status" role="status"></p>
+<div id="out"></div>
+</main>
+<script>
+// slot id | name | what it is for
+const SLOTS=`listening|Listening|Voice level and what was heard
+bar|Speaking and typing bar|Start a task
+steps|Steps|The plan and its progress
+approval|Approval|Say yes to exact actions
+changes|Changes|Old value to new value
+panel|Glass panel|The surface everything sits on
+table|Table|Any rows and columns
+fields|Fields|Check or correct values
+choice|Choice|Pick one option
+progress|Progress|How far along
+notifications|Notifications|Finished, or needs you
+preview|File preview|Part of a document
+image|Image preview|Look at a picture
+quote|Quote|Text from a document, marked with its source
+text|Text|An answer or explanation
+transcript|Transcript|What you said, to correct
+history|History|Past tasks
+settings|Settings|Preferences
+notice|Notice|A problem and what to do
+list|Plain list|Data nothing else fits
+buttons|Buttons|Actions that show their state
+more|Show more|Long content
+shortcut|Shortcut|Shows keys. No component that records a new shortcut was found
+tray|Tray menu|Menu from the tray icon
+empty|Empty state|Nothing to show`.split('\n').map(l=>l.split('|'));
+// slot | id | name | 21st page | preview path | note
+const ITEMS=`listening|47449|Dictation Dune|louisstudios/dictation-dune|louisstudios/dictation-dune/default/bundle.1795648422396-f576002e-8ccf-4dcc-8cf1-860f8950fb86|Words appear live
+listening|44790|Voice Orb|aadixc0de/voice-orb|aadixc0de/voice-orb/default/bundle.1794298088583-087ba959-b811-48e2-956d-b78484d4f9b8|8 states
+listening|39934|AI Recorder|mirukullacode/tweenly-ai-recorder|mirukullacode/tweenly-ai-recorder/default/bundle.1792498742937-bcb5d3e3-f00a-4445-a072-d5af15975c15|Waveform pill
+bar|43111|AI Prompt Input Box|kedhareswer/prompt-composer|kedhareswer/prompt-composer/default/bundle.1793202999883-e81c2696-e2c1-4182-9a31-3fbcbd36dae8|Dark glass
+bar|31253|AI Prompt Input|wensity/liquid-multimodal-input|wensity/liquid-multimodal-input/default/bundle.1790299780649-37eae2fa-fa99-42d8-9e30-6732bebab31e|Liquid
+bar|48606|Prompt Box|ds-spec/prompt-box|ds-spec/prompt-box/default/bundle.1796203620865-0f614ea4-b1cf-4c87-a561-950fb4b3044c|
+bar|46285|Command Palette with preview|vovalopuh13/command-palette|vovalopuh13/command-palette/default/bundle.1794563352868-58efadd2-5abb-489b-aba9-4f51011e8a7c|
+bar|47858|Command Palette|emiralbayrak038/command-palette|emiralbayrak038/command-palette/default/bundle.1795791831784-bb6cce4a-253a-4d8f-b83e-180f9440b9ff|
+steps|45507|Plan|aadixc0de/plan|aadixc0de/plan/default/bundle.1794439117396-327e5405-c32d-49c0-ac2b-e362fd70f1e3|Draft, approve, run
+steps|52974|AI Plan|kokonutd/kokonut-ai-plan|larsen66/kokonut-ai-plan/default/bundle.1796922644240-5103c3bd-a084-449d-9232-6de53079a520|
+steps|2127|Agent Plan|isaiahbjork/agent-plan|bundled/2127|Nested steps
+steps|55475|Plan Builder|moonshot/plan-builder|moonshot/plan-builder/default/bundle.1797776357619-9ecd62fc-3272-460b-9d62-7f2a8bc56781|
+steps|50224|AI Agent Lanes|kokonutd/kokonut-ai-agent-lanes|larsen66/kokonut-ai-agent-lanes/default/bundle.1796396816402-7a3f73f7-1380-4115-859e-8dbd89155a37|Work in parallel
+approval|49848|Tool Approval|tinkerers-labs/mischief-tool-approval|larsen66/mischief-tool-approval/default/bundle.1796367737174-07fc7217-272e-4554-9ec6-8b1a148d7a20|Press and hold for risky actions
+approval|47773|Approval Queue|my/approval-queue|my/approval-queue/default/bundle.1795756283135-b6fc5e83-8753-423d-8f2e-08a00ccf082c|Many items at once
+approval|26580|Tool Approval, details table|starc007/tool-approval|saurabh10102/tool-approval/default/bundle.1788818675565-86e9b21e-3394-401f-aa6f-1762bb16bc81|
+approval|39558|AI Tool Approval|kokonutd/ai-tool-approval|kokonutd/ai-tool-approval/default/bundle.1792483307400-80a88a7e-7c86-4c0e-a310-2fc92b1862b2|
+changes|48611|Diff Review|ds-spec/diff-review|ds-spec/diff-review/default/bundle.1796204563549-58b57c85-fbf5-42f0-9edd-5d5cb5d88627|Made for code
+changes|45484|Diff Viewer|aadixc0de/diff-viewer|aadixc0de/diff-viewer/default/bundle.1794433950358-a9babfd5-6914-4ea1-b91c-6e127cb58e2b|Made for code
+panel|28259|Glass Card|educalvolpz/glass-card|educalvolpz/glass-card/default/bundle.1789957050110-8a214c1e-4b66-4425-9bac-7060045c9d4f|Highlight follows the pointer
+panel|52939|Liquid Glass Card|kokonutd/kokonut-liquid-glass-card|larsen66/kokonut-liquid-glass-card/default/bundle.1796920034420-1b09e230-e20e-46dc-8efc-5f0e67c83bd6|
+panel|3042|Liquid Glass|paceui/liquid-glass|larsen66/liquid-glass/default/bundle.1750437048273|
+table|29311|Editable Data Table|starc007/table-editable|starc007/table-editable/default/bundle.1790063401674-fbaccc01-fa07-4e09-bada-28bc1082fca0|
+table|35036|Sortable Data Table|kuratlielia/sortable-data-table|kuratlielia/sortable-data-table/default/bundle.1790966622859-b6fff748-0cc9-4104-ae83-ead699459e4f|
+table|22169|Expanding Sub-Rows Table|felipemenezes098/table-19|felipemenezes098/table-19/default/bundle.1785128841798-998f9345-2e8b-4b0b-9ed8-c44b9886a9b9|
+fields|28377|Inline Edit Settings|felipemenezes098/settings-3|felipemenezes098/settings-3/default/bundle.1789972639492-b55bad98-c4b8-480c-a254-8485ac9c13f6|
+fields|38181|Inline Edit|ebnsina/inline-edit|ebnsina/inline-edit/default/bundle.1791987273628-af882812-c739-43d7-96b1-4b16de8d59bc|
+fields|47276|Inline Edit (my)|my/inline-edit|my/inline-edit/default/bundle.1795594403165-9fcbfb20-4929-49c9-ae9a-9f015b0812bd|
+choice|50086|Approval Card|shehryarali8709/approval-card|shehryarali8709/approval-card/default/bundle.1796388199884-7e1605bd-3616-4983-85e9-ea0b3a28d91f|Options plus something else
+choice|23595|Approval Card (Shane Levine)|theshanelevine/approval-card|theshanelevine/approval-card/default/bundle.1785483085506-b838cdcf-642f-4a86-a19f-d813a89a2bc2|
+choice|12420|Question Tool|serafimcloud/question-tool|21st.dev/question-tool/default/bundle.1778272438892|
+choice|36517|Follow Up Suggestions|syeddhasnainn/follow-up-suggestions|syeddhasnainn/follow-up-suggestions/default/bundle.1791910812618-8a796086-fe2b-4130-867b-351d5b090d09|
+progress|47826|Upload Queue|infiniterraetincelle/upload-queue|infiniterraetincelle/upload-queue/default/bundle.1795783245090-a55b1b69-2951-4bc8-b50b-50968071033a|Per file, pause, retry
+progress|29444|File Upload Progress List|sean0205/c-progress-5|sean0205/c-progress-5/default/bundle.1790079529036-25abb550-cbca-42d7-b2e4-ff034ab9244e|
+notifications|45134|Expandable Notification Stack|themeocean/interactive-expandable-notification-stack|themeocean/interactive-expandable-notification-stack/default/bundle.1794380968394-bd13ea72-b8a8-4ca1-a7a3-9984bbe74f47|
+notifications|27701|Dynamic Island|arihantcodes_1f7b8c4d/dynamic-island|arihantcodes_1f7b8c4d/dynamic-island/default/bundle.1789797646994-1b7468b3-f3db-4ff0-9c11-90a552302d37|
+notifications|16252|BeUI Dynamic Island|starc007/be-ui-dynamic-island|larsen66/be-ui-dynamic-island/default/bundle.1782488922489|
+preview|45627|Document Viewer|aadixc0de/document-viewer|aadixc0de/document-viewer/default/bundle.1794450677709-e1614f40-e9ee-49ec-a3e7-b08ed4559b91|Highlights the source passage
+preview|39082|PDF Viewer|mohammadshehadeh/pdf-viewer|mohammadshehadeh/pdf-viewer/default/bundle.1792434936808-20633ed4-abdd-40b4-b2d2-fbfb5984f2ad|
+preview|12023|File Card Collections|urmauur/file-card-collections|urmauur/file-card-collections/default/bundle.1776005744862|
+image|52690|Image Viewer|goosen-x/gooseui-image-viewer|larsen66/gooseui-image-viewer/default/bundle.1796905860052-295a0dea-3881-4038-b7ac-20ec88138d76|
+image|47312|Image Zoom|infiniterraetincelle/image-zoom|infiniterraetincelle/image-zoom/default/bundle.1795741030395-2a146e2c-a273-47e2-b1fb-620cb720ef4c|
+image|18992|Image Metadata Preview|educalvolpz/image-metadata-preview|educlopez/image-metadata-preview/default/bundle.1784410837382-6825bc8d-f7f3-42a0-83d0-25573705b839|
+quote|46360|Citation|aadixc0de/citation|aadixc0de/citation/default/bundle.1794598300516-18fe48dd-c617-4009-b859-bd464340f580|Hover to see the passage
+quote|39090|AI Citations|kokonutd/ai-citations|kokonutd/ai-citations/default/bundle.1792436394032-2a49444d-7cbd-4813-a199-939027726c25|
+quote|29355|Source Citation Rail|rmahammad/source-citation-rail|rmahammad/source-citation-rail/default/bundle.1790068153047-4e92b988-aa42-47a8-b5ba-9cb356199d95|
+text|23593|Streaming Text|theshanelevine/streaming-text|theshanelevine/streaming-text/default/bundle.1785483052316-efbe4f6a-7ce7-43d2-be9b-032d08a251de|Sources and follow-ups
+text|1748|Response Stream|ibelick/response-stream|bundled/1748|
+transcript|45555|Transcript|aadixc0de/transcript|aadixc0de/transcript/default/bundle.1794443969101-ed0050f9-ce19-4066-95a5-df118a4e0f33|Follows audio word by word
+transcript|44036|Live Transcript|mmrahmanbappi/live-transcript|mmrahmanbappi/live-transcript/default/bundle.1793472609717-28f9d219-786d-44b3-9426-5c65bf55ac8c|
+history|25163|Audit Log|corr/audit-log|corr/audit-log/default/bundle.1787190208435-bada1e39-cde7-423a-91de-e5778ee577a6|
+history|29318|Agent Activity|starc007/agent-activity|starc007/agent-activity/default/bundle.1790063812973-6253e0e8-fb55-4566-b8bb-9db64165aacd|
+history|35051|Timeline|kuratlielia/timeline|kuratlielia/timeline/default/bundle.1790970468046-81538546-e0c0-4a67-9618-a5d4eb69774d|
+history|28340|Activity Timeline|olewandowski1/timeline-3|7ovr/timeline-3/default/bundle.1789968931098-69c41f2e-b623-4ef3-b00a-236b60b8e1a2|
+settings|45613|Settings Panel|aadixc0de/settings-panel|aadixc0de/settings-panel/default/bundle.1794449123013-880827f2-9558-46d8-b3b9-b5c33a4adece|
+settings|45936|Outline Inspector Panel|aloksivastava1025/outline-inspector-panel|aloksivastava1025/outline-inspector-panel/default/bundle.1794508817871-7761394a-0b20-4525-b2d1-4b51ed7b004c|
+settings|46564|Quick Panel|louisstudios/quick-panel|louisstudios/quick-panel/default/bundle.1795226648338-4b450664-b05c-487a-aade-831f302a0dd9|
+notice|19161|AI Error Handler|preetsuthar17/ai-error-handler|preetsuthar17/ai-error-handler/default/bundle.1783696548825|Only good match found
+list|25162|Key Value List|corr/key-value-list|corr/key-value-list/default/bundle.1787189617848-bb669db1-507e-4735-98b1-cb353d268401|
+list|28477|JSON Viewer|mohammadshehadeh/json-viewer|hirael/json-viewer/default/bundle.1789979408091-72e0bdc7-e7fd-4bf2-91ec-137dadd77ad2|
+buttons|49611|Status Button|erictsai83/ericts-status-button|larsen66/ericts-status-button/default/bundle.1796350000078-331c7cc4-31bc-416d-a3f9-3b0b9ca4d6f4|
+buttons|29948|Morph Button|arihantcodes_1f7b8c4d/morph-button|arihantcodes_1f7b8c4d/morph-button/default/bundle.1790144222577-86cc0fca-32a7-4280-9a20-c9636e83b693|
+more|39194|Show More|agusmayol/show-more|agusmayol/show-more/default/bundle.1792450838364-10866fc5-dd5a-49d5-b7e3-31295d50bc50|
+more|23556|Show More (ddoemonn)|ddoemonn/show-more|ddoemonn/show-more/default/bundle.1785478250195-29949437-d513-4759-b66d-6ad7900c7148|
+shortcut|46395|Keyboard Shortcuts|aadixc0de/keyboard-shortcuts|aadixc0de/keyboard-shortcuts/default/bundle.1794606662743-80b00e74-b621-470c-bbbf-11ccf52d822e|
+shortcut|12237|Kbd listener|tom_ui/kbd|tom_ui/kbd/keyboard-listener/bundle.1776939455490|Shows the keys you hold
+tray|11561|Menu|coss.com/menu|coss.com/menu/open-on-hover/bundle.1774275779058|
+tray|9093|App Menu Bar|ruixen.ui/app-menu-bar|ruixen.ui/app-menu-bar/default/bundle.1760588177198|
+empty|19377|Empty State with Marquee|shadcnui-blocks/empty-state-04|shadcnui-blocks/empty-state-04/default/bundle.1783732164200|
+empty|27024|Empty State Kit|laziekiki/empty-state-kit|laziekiki/empty-state-kit/default/bundle.1789224779108-0845da13-7c56-4bfb-9528-ef9a767831e9|
+empty|1435|Empty State|serafimcloud/empty-state|bundled/1435|`.split('\n').map(l=>l.split('|'));
+
+const $=i=>document.getElementById(i), el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+let keep=new Set();try{keep=new Set(JSON.parse(localStorage.getItem('21st-keep')||'[]'))}catch{}
+const save=()=>{try{localStorage.setItem('21st-keep',JSON.stringify([...keep]))}catch{};$('copy').textContent=`Copy my picks (${keep.size})`};
+const load=s=>{s.replaceChildren();const f=el('iframe',{title:s.dataset.name,src:s.dataset.src});f.sandbox='allow-scripts allow-same-origin allow-forms';f.allow="microphone 'none'; camera 'none'";s.append(f)};
+// Only previews near the screen run, so 70 animations never play at once.
+const io=new IntersectionObserver(es=>es.forEach(e=>{const s=e.target;if(e.isIntersecting){if(!s.firstChild)load(s)}else s.replaceChildren()}),{rootMargin:'900px 0px'});
+for(const [slot,name,use] of SLOTS){
+  $('jump').append(el('option',{value:slot,textContent:name}));
+  const grid=el('div',{className:'grid'});
+  for(const [,id,n,page,path,note] of ITEMS.filter(i=>i[0]===slot)){
+    const stage=el('div',{className:'stage'});stage.dataset.name=n;stage.dataset.src=`https://cdn.21st.dev/${path}.html`;
+    const k=el('button',{textContent:'Keep'}),r=el('button',{textContent:'Replay',onclick:()=>load(stage)});
+    k.setAttribute('aria-label','Keep '+n);r.setAttribute('aria-label','Replay '+n);
+    const info=el('div',{},el('a',{href:`https://21st.dev/@${page.replace('/','/components/')}`,target:'_blank',rel:'noopener noreferrer',textContent:n}),el('small',{textContent:`by ${page.split('/')[0]}${note?'. '+note:''}`}));
+    const card=el('article',{},stage,el('div',{className:'info'},info,r,k));card.dataset.id=id;
+    const paint=()=>{const on=keep.has(id);card.classList.toggle('kept',on);k.setAttribute('aria-pressed',on);k.textContent=on?'Kept':'Keep'};
+    k.onclick=()=>{keep.has(id)?keep.delete(id):keep.add(id);paint();save()};card.paint=paint;paint();
+    grid.append(card);io.observe(stage);
+  }
+  $('out').append(el('section',{id:slot},el('h2',{textContent:name}),el('p',{textContent:use}),grid));
+}
+save();
+$('jump').onchange=e=>$(e.target.value).scrollIntoView();
+$('clear').onclick=()=>{keep.clear();document.querySelectorAll('article').forEach(a=>a.paint());save()};
+$('theme').onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark'};
+if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark';
+$('copy').onclick=async()=>{
+  const t=ITEMS.filter(i=>keep.has(i[1])).map(i=>`${i[0]}: ${i[2]} (${i[1]})`).join('\n');
+  if(!t){$('status').textContent='Nothing kept yet.';return}
+  try{await navigator.clipboard.writeText(t);$('status').textContent='Copied. Paste it in the chat.'}catch{prompt('Copy this:',t)}
+};
+</script>
+</body>
+</html>

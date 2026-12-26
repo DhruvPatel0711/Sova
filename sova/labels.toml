@@ -1,0 +1,49 @@
+# Words printed beside common facts, in any kind of document. {it} stands for what the user called the document,
+# so "bills" also looks for "Bill date". `also` is only tried when none of `labels` is there.
+[[fact]]
+names = ["vendor", "seller", "supplier", "company", "shop", "store", "sender", "provider", "merchant", "issuer", "from", "station"]
+type = "text"
+labels = ["Vendor", "Seller", "Supplier", "Company", "Shop", "Store", "Sender", "Provider", "Merchant", "Issuer", "Issued by", "Sold by", "Billed by", "From"]
+
+[[fact]]
+names = ["customer", "client", "buyer", "recipient"]
+type = "text"
+labels = ["Customer", "Client", "Buyer", "Bill to", "Billed to", "Sold to", "Recipient", "Prepared for", "To"]
+
+[[fact]]
+names = ["date", "issue date", "document date"]
+type = "date"
+labels = ["Date", "Date of issue", "Issue Date", "Issued", "Issued on", "{it} Date", "Date of {it}"]
+also = ["Purchase Date", "Order Date", "Statement Date", "Signed", "Signed on", "Start Date"]
+
+[[fact]]
+names = ["due date", "payment date", "deadline"]
+type = "date"
+labels = ["Due Date", "Due", "Due by", "Payment Due", "Pay by", "Payable by", "Deadline"]
+
+[[fact]]
+names = ["end date", "end", "ends", "expiry", "expiry date", "expiration date", "expires", "valid until"]
+type = "date"
+labels = ["End Date", "Ends", "Ends on", "Expiry Date", "Expiration Date", "Expires", "Expires on", "Expiry", "Valid until", "Valid to", "Until"]
+
+[[fact]]
+names = ["start date", "start", "starts", "valid from"]
+type = "date"
+labels = ["Start Date", "Starts", "Starts on", "Valid from", "Begins", "Effective Date"]
+
+[[fact]]
+names = ["total", "amount", "total amount", "sum", "price", "cost"]
+type = "money"
+labels = ["Total", "Grand Total", "Total Amount", "Total Due", "Amount Due", "Total to pay", "{it} Total", "{it} Amount"]
+also = ["Amount", "Price", "Sum", "Cost", "Balance Due", "Paid"]
+
+[[fact]]
+names = ["number", "reference", "{it} number"]
+type = "text"
+labels = ["{it} Number", "{it} No", "{it} No.", "{it} #", "{it} ID", "Reference", "Reference Number", "Ref"]
+also = ["Number", "No.", "ID"]
+
+[[fact]]
+names = ["order number"]
+type = "text"
+labels = ["Order Number", "Order No", "Order No.", "Order #", "Order ID", "Purchase Order", "PO Number"]
