@@ -8,7 +8,6 @@ from fnmatch import fnmatch
 from pathlib import Path
 from typing import NamedTuple
 
-import openpyxl
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from . import apps, documents
@@ -179,6 +178,7 @@ def _same(value):
 
 
 def read_rows(path):
+    import openpyxl  # slow to load
     book = openpyxl.load_workbook(path)
     try:
         return [[_same(c) for c in row] for row in book.active.values]
@@ -194,6 +194,7 @@ def tidy_rows(rows):
 
 def write_spreadsheet(folders, a):
     """Write beside the target, check the copy, then swap it in. After a crash the next run replaces the leftover copy."""
+    import openpyxl
     target, rows = folders.check(a.path), tidy_rows(a.rows)
     if target.suffix.lower() != ".xlsx":
         raise ToolError("Spreadsheets must end in .xlsx")

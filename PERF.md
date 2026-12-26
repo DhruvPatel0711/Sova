@@ -7,7 +7,7 @@
 | 1 | **Not kept.** Tool choice took a median of 1.41 instead of 2.42 s (198 requests). 248 of 264 tool choices were right both before and after (4 got worse, 4 better), but only 36 instead of 38 of 42 plans. Each setting gave the same answers in every repeat, so this is a real change and not chance. It would only have been kept with equal scores | The user decides. The finished change is on the branch `perf/whole-model-on-card` |
 | 2 | **Kept.** Same files, sizes and dates as the old code on three real folder trees | Done. With 3000 files a spoken request now lists the names again each time (2 scans instead of 1), because that takes less than half a second. So a new file is recognised at once |
 | 3 | **Kept.** Speaking right after the start still waits for the speech model, with "One moment" on screen. A missing speech model still ends SOVA with the same message | Done. The start benchmark uses a stand-in for the window, so it does not include the time the real window needs |
-| 4 | Not started | Load the document libraries on first use |
+| 4 | **Kept.** The assistant also loads the libraries in the background, or the first document would have become up to 0.9 s slower. Reading an image and using pywinauto on one thread works in both orders | Done. Measured in turns with the version before it, because the processor was slowed down for some minutes: `sova log` 1.683 to 0.646 s, the assistant's code 2.202 to 1.108 s, first typed request 1.897 to 1.208 s |
 
 Computer: i7-12650H, RTX 3050 Laptop with 4 GB, Windows 11, balanced power plan. "Before" version: commit `8caf198`.
 

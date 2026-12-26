@@ -15,7 +15,7 @@ from pathlib import Path
 
 from . import acting, apps, steps as _steps, tasks
 from .browser import HELP, fitting, host, search_address
-from .documents import IMAGES, FieldSpec, Found, parse
+from .documents import IMAGES, FieldSpec, Found, load_libraries, parse
 from .labels import OUTWARD, find, key
 from .planner import QUOTED, _key
 from .safety import NotVerified, Refused, ToolError, Unknown, clean_name, plain
@@ -210,7 +210,7 @@ class Assistant:
             self.roots[name if name not in self.roots else f"{root.parent.name} {name}"] = root
         self.planner.folders = [plain(n) for n in self.roots]
         self._known, self._took = set(self.roots), 0
-        threading.Thread(target=apps.installed, daemon=True).start()  # so that the first "open" is quick
+        threading.Thread(target=lambda: (load_libraries(), apps.installed()), daemon=True).start()  # so that the first document and the first "open" are quick
         with suppress(ToolError):  # a request will report it
             self._names()
         self.session.store.close_entries()

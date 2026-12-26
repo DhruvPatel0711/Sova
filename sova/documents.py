@@ -8,11 +8,6 @@ from datetime import date, datetime
 from decimal import Decimal
 from typing import Literal
 
-import docx
-import openpyxl
-import pdfplumber
-import pptx
-import winocr
 from PIL import Image, ImageOps
 from pydantic import BaseModel
 
@@ -52,7 +47,13 @@ class Found:
 
 # --- reading ---------------------------------------------------------------
 
+def load_libraries():
+    """They take a second together, so each is loaded where it is used, and SOVA calls this in the background so that the first document is quick as well."""
+    import docx, openpyxl, pdfplumber, pptx, winocr  # noqa: E401, F401
+
+
 def _ocr(image):
+    import winocr
     image = ImageOps.exif_transpose(image).convert("RGBA")
     image.thumbnail((MAX_SIDE, MAX_SIDE))
     return "\n".join(line["text"] for line in winocr.recognize_pil_sync(image, "en-US")["lines"])
@@ -82,6 +83,7 @@ def _pdf_lines(page):
 
 
 def _pdf(path):
+    import pdfplumber
     with pdfplumber.open(path) as pdf:
         if len(pdf.pages) > MAX_PAGES:
             raise Unreadable(f"More than {MAX_PAGES} pages")
@@ -96,6 +98,7 @@ def _pdf(path):
 
 
 def _docx(path):
+    import docx
     lines = []
     for block in docx.Document(path).iter_inner_content():
         lines += [_row(c.text for c in r.cells) for r in block.rows] if hasattr(block, "rows") else [block.text]
@@ -103,6 +106,7 @@ def _docx(path):
 
 
 def _xlsx(path):
+    import openpyxl
     book = openpyxl.load_workbook(path, read_only=True, data_only=True)
     try:
         return Document("\n".join(_row(r) for sheet in book.worksheets for r in sheet.values))
@@ -111,6 +115,7 @@ def _xlsx(path):
 
 
 def _pptx(path):
+    import pptx
     lines = []
     for slide in pptx.Presentation(path).slides:
         for shape in slide.shapes:
@@ -162,6 +167,7 @@ def picture(path, size=760):
             with Image.open(path, formats=("PNG", "JPEG", "MPO")) as image:
                 image = ImageOps.exif_transpose(image).convert("RGBA")
         elif path.suffix.lower() == ".pdf":
+            import pdfplumber
             with pdfplumber.open(path) as pdf:
                 image = pdf.pages[0].to_image(resolution=110).original.convert("RGBA")
         else:
