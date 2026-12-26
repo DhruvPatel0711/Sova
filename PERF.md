@@ -1,11 +1,11 @@
 # Performance
 
-**Status, 2026-12-26: changes 1 to 4 approved by the user, 5 left alone. In progress on branch `perf/optimize`.**
+**Status, 2026-12-26: finished on branch `perf/optimize`, not merged. Changes 2, 3 and 4 are kept. Change 1 waits for the user's decision. 5 was left alone.**
 
 | # | State | Next step |
 |---|---|---|
 | 1 | **Not kept.** Tool choice took a median of 1.41 instead of 2.42 s (198 requests). 248 of 264 tool choices were right both before and after (4 got worse, 4 better), but only 36 instead of 38 of 42 plans. Each setting gave the same answers in every repeat, so this is a real change and not chance. It would only have been kept with equal scores | The user decides. The finished change is on the branch `perf/whole-model-on-card` |
-| 2 | **Kept.** Same files, sizes and dates as the old code on three real folder trees | Done. With 3000 files a spoken request now lists the names again each time (2 scans instead of 1), because that takes less than half a second. So a new file is recognised at once |
+| 2 | **Kept.** Same files, sizes and dates as the old code on three real folder trees | Done. Listing 3000 files now takes less than the limit of 0.5 s (`QUICK`), so a spoken request usually lists the names again, as it always did with fewer files |
 | 3 | **Kept.** Speaking right after the start still waits for the speech model, with "One moment" on screen. A missing speech model still ends SOVA with the same message | Done. The start benchmark uses a stand-in for the window, so it does not include the time the real window needs |
 | 4 | **Kept.** The assistant also loads the libraries in the background, or the first document would have become up to 0.9 s slower. Reading an image and using pywinauto on one thread works in both orders | Done. Measured in turns with the version before it, because the processor was slowed down for some minutes: `sova log` 1.683 to 0.646 s, the assistant's code 2.202 to 1.108 s, first typed request 1.897 to 1.208 s |
 
@@ -15,28 +15,29 @@ Computer: i7-12650H, RTX 3050 Laptop with 4 GB, Windows 11, balanced power plan.
 
 Command: `.venv\Scripts\python scripts\bench\bench.py NAME`. One warm-up, then 5 measured runs, on made-up files in a temporary folder. Raw numbers are in `scripts/bench/baseline/`. The runner waits while the computer is more than 25% busy.
 
-| Operation | NAME | Baseline median | Spread | Current | Change |
-|---|---|---|---|---|---|
-| Find a file among 600, typed | `files` | 0.252 s | 0.231 to 0.268 | 0.084 s | -67% |
-| the same, folder named | `files` | 0.351 s | 0.341 to 0.358 | 0.177 s | -50% |
-| the same, spoken | `files` | 0.499 s | 0.484 to 0.588 | 0.160 s | -68% |
-| Find a file among 3000, typed | `files` | 1.061 s | 0.715 to 1.160 | 0.219 s | -79% |
-| the same, folder named | `files` | 1.498 s | 1.348 to 1.703 | 0.678 s | -55% |
-| the same, spoken | `files` | 1.071 s | 0.795 to 1.148 | 0.509 s | -52% |
-| List names at the start, 600 files | `files` | 0.236 s | 0.232 to 0.238 | 0.083 s | -65% |
-| List names at the start, 3000 files | `files` | 1.109 s | 1.059 to 1.242 | 0.285 s | -74% |
-| Choose a tool, model loaded | `model` | 2.356 s | 2.340 to 2.437 | | |
-| Load the model (3 runs, no warm-up) | `model` | 9.796 s | 9.736 to 11.345 | | |
-| Plan several steps, after warm | `plan` | 2.869 s | 2.799 to 2.914 | | |
-| Plan several steps, after another plan | `plan` | 2.895 s | 2.851 to 2.912 | | |
-| `sova log` | `startup` | 1.624 s | 1.502 to 1.717 | | |
-| Load the SOVA window's code | `startup` | 0.276 s | 0.256 to 0.309 | | |
-| Load the assistant's code | `startup` | 2.194 s | 1.981 to 2.372 | | |
-| Load the speech model | `startup` | 3.975 s | 3.847 to 4.053 | | |
-| Sort 30 invoices, whole task | `sort` | 4.351 s | 1.773 to 5.739 | | |
-| Start to the first typed request answered (added before change 3) | `start.py` | 5.317 s | 5.085 to 5.374 | 1.888 s | -64% |
-| Start to the first spoken request answered | `start.py` | 5.366 s | 5.264 to 5.521 | 4.986 s | -7% |
+| Operation | NAME | Baseline median | Spread | Before, final sitting | After, final sitting | Change |
+|---|---|---|---|---|---|---|
+| Find a file among 600, typed | `files` | 0.252 s | 0.231 to 0.268 | 0.239 s | 0.083 s | -65% |
+| the same, folder named | `files` | 0.351 s | 0.341 to 0.358 | 0.372 s | 0.184 s | -51% |
+| the same, spoken | `files` | 0.499 s | 0.484 to 0.588 | 0.478 s | 0.173 s | -64% |
+| Find a file among 3000, typed | `files` | 1.061 s | 0.715 to 1.160 | 1.112 s | 0.235 s | -79% |
+| the same, folder named | `files` | 1.498 s | 1.348 to 1.703 | 1.524 s | 0.680 s | -55% |
+| the same, spoken | `files` | 1.071 s | 0.795 to 1.148 | 1.104 s | 0.252 s, uneven: 0.217 to 0.813 | -77% |
+| List names at the start, 600 files | `files` | 0.236 s | 0.232 to 0.238 | 0.241 s | 0.104 s | -57% |
+| List names at the start, 3000 files | `files` | 1.109 s | 1.059 to 1.242 | 1.101 s | 0.289 s | -74% |
+| Choose a tool, model loaded | `model` | 2.356 s | 2.340 to 2.437 | 2.343 s | 2.305 s | none |
+| Load the model (3 runs, no warm-up) | `model` | 9.796 s | 9.736 to 11.345 | 9.766 s | 9.849 s | none |
+| Plan several steps, after warm | `plan` | 2.869 s | 2.799 to 2.914 | 2.864 s | 2.780 s | none (-3%, model code unchanged) |
+| Plan several steps, after another plan | `plan` | 2.895 s | 2.851 to 2.912 | 2.890 s | 2.825 s | none (-2%, model code unchanged) |
+| `sova log` | `startup` | 1.624 s | 1.502 to 1.717 | 1.595 s | 0.721 s | -55% |
+| Load the SOVA window's code | `startup` | 0.276 s | 0.256 to 0.309 | 0.286 s | 0.269 s | none |
+| Load the assistant's code | `startup` | 2.194 s | 1.981 to 2.372 | 2.194 s | 1.012 s | -54% |
+| Load the speech model | `startup` | 3.975 s | 3.847 to 4.053 | 3.847 s | 3.717 s | none |
+| Sort 30 invoices, whole task | `sort` | 4.351 s | 1.773 to 5.739 | 1.925 s | 1.940 s | none |
+| Start to the first typed request answered (added before change 3) | `start.py` | 5.317 s | 5.085 to 5.374 | 4.921 s | 1.072 s | -78% |
+| Start to the first spoken request answered | `start.py` | 5.366 s | 5.264 to 5.521 | 5.216 s | 4.211 s | -19% |
 
+- "Final sitting": the original and the final code, one after the other on the same day. For `files` and `sort` it is the second of two rounds, and both rounds agree within the spread. The two start rows and the first `sova log` comparison ran in turns.
 - The file times leave out the model. The folder really allowed on this computer holds 560 files. The README allows "a few thousand".
 - `sort` was run twice, because the first set was just as uneven (median 2.474 s, 1.596 to 5.402). The second set is kept. The unevenness is real: see bottleneck 5. Its median says little, so compare the fastest runs too.
 - "Cold" here means a new process or an unloaded model. The Windows file cache was always warm.
@@ -72,3 +73,15 @@ Sorted by what a user gains over a day: 1 and 2 count on every request, 3 and 4 
 | `tsc --noEmit` in `showcase/app` | 3 errors that already existed: `compare.tsx:39`, `placeholders-and-vanish-input.tsx:18`, `AnimatedList.tsx:575` |
 | Page builds | Both work. The results differ from the committed `page.html` and `desk.html`, which were left alone |
 | Lint, Python type check, CI | None configured |
+
+## Second look, after the changes
+
+A search among 3000 files takes 0.24 s under the profiler. The largest part left is one look at each file for its size and date (0.04 s), which is needed. The language model is now almost the whole wait of a typed request, so only change 1, a smaller model or shorter answers could still make a large difference, and each of them can change the answers. Nothing else was found that is worth its risk.
+
+## Checks after the changes
+
+| Check | Result |
+|---|---|
+| Tests, in parts, `test_resume.py` not beside the others | 667 passed: the 660 from before and 7 new ones |
+| `tsc --noEmit` and page builds | The same 3 old errors. Both builds work |
+| Not checked | The real window, shortcut and microphone (`evals/app_check.py` takes over the keyboard), and a start without a speech model on the real program. Tests with stand-ins cover both |
