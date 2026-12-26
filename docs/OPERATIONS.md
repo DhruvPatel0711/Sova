@@ -15,7 +15,7 @@ Neither has a function for each request. Both have about 15 to 20 general action
 
 ## 2. The operations, compared
 
-"Library" is what could do it in Python. "Installed" means the package is here already, not that the operation was tried.
+"Library" is what could do it in Python. "Installed" means the package is here already, not that the operation was tried. "Read" means that reading the present value was tried on 2026-12-26. Changing it was not.
 
 | Operation | Freefall | Windows-MCP | SOVA today | Library |
 |---|---|---|---|---|
@@ -35,10 +35,11 @@ Neither has a function for each request. Both have about 15 to 20 general action
 | Files: delete to the Recycle Bin | no | yes | no | pywin32, tried for Milestone 6 |
 | Files: zip and unzip | no | through PowerShell | no | `zipfile` |
 | **Clipboard:** read, write | copy a picture | yes | no | pywin32, installed |
-| **System:** running programs | no | list, stop | no | pywin32, installed |
-| System: volume | no | through PowerShell | no | comtypes, installed |
-| System: brightness, Wi-Fi, Bluetooth, dark mode | no | PowerShell, registry | no | not checked; the Settings app through the screen is the way that always exists |
-| System: notification | no | yes | no | not checked |
+| **System:** running programs | no | list, stop | no | pywin32, read |
+| System: volume | no | through PowerShell | no | comtypes, read |
+| System: brightness, dark mode | no | PowerShell, registry | no | pywin32 (WMI) and `winreg`, both read |
+| System: Wi-Fi, Bluetooth | no | PowerShell | no | needs one more package (`winrt-Windows.Devices.Radios`), or the Settings app through the screen |
+| System: notification | no | yes | no | pywin32 has the call, not tried |
 | **Web:** read, fill in, send | through the screen | read a page | yes | |
 | Answer, ask the user | yes | through its client | yes | |
 | Any command (PowerShell), registry | no | yes | **no, on purpose** | |
