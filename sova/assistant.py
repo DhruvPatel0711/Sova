@@ -15,23 +15,23 @@ from pathlib import Path
 
 from . import acting, apps, steps as _steps, tasks
 from .browser import HELP, fitting, host, search_address
-from .documents import IMAGES, FieldSpec, Found, load_libraries, parse
+from .documents import FieldSpec, Found, load_libraries, parse
 from .labels import OUTWARD, find, key
-from .planner import QUOTED, _key
+from .planner import CHANGES, GROUPS, QUOTED, SHAPES, _key, read_document, search_files, use_files, move_file
 from .safety import NotVerified, Refused, ToolError, Unknown, clean_name, plain
-from .tools import TOOLS
+from .tools import TOOLS, Risk, in_bin, runs
 
-KINDS = {"pdf": {".pdf"}, "word": {".docx", ".doc"}, "excel": {".xlsx", ".xls", ".csv"}, "powerpoint": {".pptx", ".ppt"},
-         "image": IMAGES | {".gif", ".heic", ".webp", ".bmp"}, "text": {".txt", ".md"}}
 SPOKEN = {"text": "txt", "docs": "docx", "doc": "docx", "jpeg": "jpg", "excel": "xlsx"}  # how speech writes file endings
-ENDINGS = {e for group in KINDS.values() for e in group}
+ENDINGS = {e for group in GROUPS.values() for e in group}
 SORTS = set("pdf word excel spreadsheet sheet powerpoint presentation slides image photo picture scan text".split())
 STOP = {"stop", "cancel", "never mind", "nevermind", "stop it", "stop that"}
 UNDO = re.compile(r"\s*(please |can you |could you )?(undo\b.*|(put|move) (it|them|that|those|everything|all of them) back( please)?\W*)", re.I)
 OPEN = re.compile(r"\s*(?:(?:please|hey|ok|okay|now|sova|can you|could you|would you|i want to|let's)[, ]+)*(open(?: up)?|launch|start(?: up)?|run|fire up|boot up|play|switch to)\s+(?:the |my )?(.+?)"
                   r"(?P<sort>\s+(?:app|application|game|program))?(?:\s+(?:for me|now|please|again))*\W*", re.I)
-CAN = ("SOVA can open apps, press and type in the apps you allowed, open, search and read web pages, and fill in and send a web form. With files it can find, read, move and rename them, get facts out of them, make a spreadsheet, "
-       "and undo its own moves. It cannot delete, copy, email or print. Nothing was changed.")
+CAN = ("Nothing was changed. The request is kept, so that it can become a test for a later version: “sova missed” lists them. With files SOVA can find, open, read, move, copy, rename, zip and delete them, get facts out of them, and make spreadsheets and notes. "
+       "It can also open apps and folders, press and type in the apps you allowed, use web pages, and set the volume. It cannot email or print.")
+UNDOABLE = {"move_file", "delete_file"}
+OPEN_AT_ONCE = 5
 SECRET = "SOVA never fills in passwords, codes or card numbers. "
 LOCKED = "Left alone: it is open in another app. Try again later"
 SHOWN = 200  # rows sent to the card
@@ -55,17 +55,17 @@ def _plural(n, word, many=None):
     return f"{n} {word if n == 1 else many or word + 's'}"
 
 
-def _split(name):
-    """(name, ending) with endings such as '.text' or ' dot docx' put right. The ending is '' if none was said."""
+def _split(name, there=()):
+    """(name, ending) with endings such as '.text' or ' dot docx' put right. The ending is '' if none was said. `there` are more endings to know."""
     name = re.sub(r"(\s+dot\s+|\.\s+)(\w+)$", r".\2", plain(name).strip(), flags=re.I)
     stem, dot, end = name.rpartition(".")
     end = "." + SPOKEN.get(end.casefold(), end.casefold())
-    return (stem, end) if dot and stem and end in ENDINGS else (name, "")
+    return (stem, end) if dot and stem and (end in ENDINGS or end in there) else (name, "")
 
 
 def match(name, paths):
     """(paths that fit the name, True if it was only a similar name). The closest kind of match wins."""
-    stem, end = _split(name)
+    stem, end = _split(name, {p.suffix.lower() for p in paths})
     want = _key(stem)
     if not want:
         return [], False
@@ -290,8 +290,10 @@ class Assistant:
         """Remember which file, app or site was used. Never what was in it."""
         if tool == "move_file":
             self._used.append((True, f"{self._short(a['source'])} → {self._short(a['destination'])}"))
-        elif tool in ("read_document", "extract_fields", "write_spreadsheet"):
-            self._used.append((tool == "write_spreadsheet", self._short(a["path"])))
+        elif tool == "delete_file":
+            self._used.append((True, f"{self._short(a['source'])} → Recycle Bin"))
+        elif "path" in a:
+            self._used.append((TOOLS[tool].risk not in (Risk.READ, Risk.OPEN), self._short(a["path"])))
         elif tool in ("open_app", "press_button", "type_text"):
             self._used.append((True, plain(a["title"])))
         elif "address" in a:
@@ -462,13 +464,14 @@ class Assistant:
             raise ToolError(f"There is no folder called {plain(name)} in the folders SOVA may use")
         return found
 
-    def _file(self, name, folder):
-        """The one file the user meant. Similar names and several matches are always asked about."""
+    def _file(self, name, folder, endings=()):
+        """The one file the user meant. Similar names and several matches are always asked about. `endings` only help to choose between several."""
         self._view(f"Looking for {name}", mark="thinking")
         files = {}
         for place in self._where(folder):
             files |= {f["path"]: Path(f["path"]) for f in self._call("search_files", folder=str(place))}
         found, similar = match(name, list(files.values()))
+        found = [p for p in found if p.suffix.lower() in endings] or found
         if not found:
             raise ToolError(f"No file called {plain(name)} was found")
         if similar:
@@ -477,35 +480,98 @@ class Assistant:
 
     # --- the tools -----------------------------------------------------------
 
-    def _search_files(self, folder, kind, name, changed_from, changed_to, sort):
+    def _select(self, folder, endings, name, changed_from, changed_to, over_mb, under_mb, sort, take):
+        """(the files that fit, True if their names are only similar)."""
         self._view("Looking through your files")
         when = {}
-        try:
-            if changed_from:
-                when["modified_from"] = datetime.combine(date.fromisoformat(changed_from), datetime.min.time())
-            if changed_to:
-                when["modified_to"] = datetime.combine(date.fromisoformat(changed_to) + timedelta(days=1), datetime.min.time()) - timedelta(microseconds=1)
-        except ValueError:
-            raise ToolError("That date does not exist") from None
-        files = {}
+        if changed_from:
+            when["modified_from"] = datetime.combine(date.fromisoformat(changed_from), datetime.min.time())
+        if changed_to:
+            when["modified_to"] = datetime.combine(date.fromisoformat(changed_to) + timedelta(days=1), datetime.min.time()) - timedelta(microseconds=1)
+        files, similar = {}, False
         for place in self._where(folder):
             files |= {f["path"]: f for f in self._call("search_files", folder=str(place), **when)}
-        files = [f for f in files.values() if kind == "any" or Path(f["path"]).suffix.lower() in KINDS[kind]]
-        note = {}
+        files = [f for f in files.values() if (not over_mb or f["size"] > over_mb * 1e6) and (not under_mb or f["size"] < under_mb * 1e6)]
+        kind = [f for f in files if not endings or Path(f["path"]).suffix.lower() in endings]
         if name.strip("* "):
             # stars are only a way to say "starts with", which the same loose match covers
-            found, similar = match(name.replace("*", " "), [Path(f["path"]) for f in files])
-            files = [f for f in files if Path(f["path"]) in set(found)]
-            if similar and files:
-                note = {"text": "No exact match. These names are similar."}
-        files.sort(key={"name": lambda f: Path(f["path"]).name.casefold(), "largest": lambda f: -f["size"], "newest": lambda f: -f["modified"].timestamp()}[sort])
+            fits = lambda some: match(name.replace("*", " "), [Path(f["path"]) for f in some])
+            found, similar = fits(kind)
+            if not found or similar:  # the kind was the model's guess, and the name says more
+                more, close = fits(files)
+                if more and not (found and close):
+                    kind, found, similar = files, more, close
+            found = set(found)
+            kind = [f for f in kind if Path(f["path"]) in found]
+        order = {"name": lambda f: Path(f["path"]).name.casefold(), "largest": lambda f: -f["size"], "smallest": lambda f: f["size"], "newest": lambda f: -f["modified"].timestamp(), "oldest": lambda f: f["modified"].timestamp()}
+        return sorted(kind, key=order[sort])[:take or None], similar
+
+    def _search_files(self, **which):
+        files, similar = self._select(**which)
         rows = [{"name": plain(Path(f["path"]).name), "note": f"{self._short(Path(f['path']).parent)}, {_size(f['size'])}, {_day(f['modified'])}"} for f in files[:SHOWN]]
-        if len(files) > SHOWN:
-            note = {"text": f"Showing the first {SHOWN}."}
-        return self._result({"title": f"Found {_plural(len(files), 'file')}" if files else "No files found", "rows": rows, **note})
+        notes = [f"{_size(sum(f['size'] for f in files))} together."] * (len(files) > 1) + ["No exact match. These names are similar."] * bool(similar and files) + [f"Showing the first {SHOWN}."] * (len(files) > SHOWN)
+        return self._result({"title": f"Found {_plural(len(files), 'file')}" if files else "No files found", "rows": rows, **({"text": " ".join(notes)} if notes else {})})
+
+    def _use_files(self, do, to, one, **which):
+        """Everything else that can be done with the files that were chosen. Changes are only worked out here; `_change` asks for them."""
+        if one:
+            path = self._file(which["name"], which["folder"], which["endings"])
+            info = path.stat()
+            files = [{"path": str(path), "size": info.st_size}]
+        else:
+            files, similar = self._select(**which)
+            if not files:
+                return self._result({"title": "No files found", "text": "Nothing was changed." if do in CHANGES else None})
+            if similar:
+                only = self._choose("No exact match. Did you mean one of these?", [Path(f["path"]) for f in files], "file", which["name"])
+                files = [f for f in files if Path(f["path"]) == only]
+        paths = [Path(f["path"]) for f in files]
+        if do == "read":
+            return self._read(paths[0] if len(paths) == 1 else self._choose("Which file?", paths))
+        if do == "open":
+            if len(paths) > OPEN_AT_ONCE:
+                raise ToolError(f"These are {len(paths)} files. SOVA opens at most {OPEN_AT_ONCE} at once")
+            if bad := next((p for p in paths if runs(p)), None):
+                raise Refused(f"{plain(bad.name)} can run a program. SOVA opens no such files")
+            for p in paths:
+                self._call("open_item", path=str(p))
+            self._done(f"Opened {plain(paths[0].name)}" if len(paths) == 1 else f"Opened {len(paths)} files")
+            return "done"
+        if do == "delete":
+            actions = [("delete_file", {"source": str(p), "size": p.stat().st_size, "modified": p.stat().st_mtime_ns}) for p in paths]
+            return self._change(actions, {"text": f"{_size(sum(f['size'] for f in files))} together. " * (len(files) > 1) + "They go to the Recycle Bin. Say undo to get them back." if len(files) > 1 else "It goes to the Recycle Bin. Say undo to get it back."})
+        taken = {}
+        there = lambda folder: taken.setdefault(folder, {str(p).casefold() for p in folder.iterdir()} if folder.is_dir() else set())
+        if do in ("zip", "spreadsheet"):
+            into = self.home([next(r for r in self.roots.values() if p.is_relative_to(r)) for p in paths])
+            name = clean_name(re.sub(r"\.(zip|xlsx)$", "", to, flags=re.I)) or clean_name(which["name"]) or "Files"
+            if do == "zip":
+                return self._change([("zip_files", {"path": str(tasks.free_name(into, name + ".zip", there(into))), "files": [str(p) for p in paths]})])
+            rows = [["Name", "Folder", "Size in MB", "Changed"]] + [[p.name, self._short(p.parent), round(p.stat().st_size / 1e6, 3), datetime.fromtimestamp(p.stat().st_mtime).date()] for p in paths]
+            return self._change([("write_spreadsheet", {"path": str(tasks.free_name(into, name + ".xlsx", there(into))), "rows": rows, "replace": False})])
+        if do == "rename":
+            if len(paths) > 1 and "<" not in to:
+                paths = [self._choose("Which file?", paths)]  # one new name can only be meant for one file
+            actions = []
+            for p in paths:
+                new = to.replace("<old>", p.stem).replace("<type>", p.suffix[1:]).replace("<month>", f"{datetime.fromtimestamp(p.stat().st_mtime):%Y-%m}")
+                stem = clean_name(new[:-len(p.suffix)] if p.suffix and new.casefold().endswith(p.suffix.casefold()) else new)
+                if stem is None:
+                    raise ToolError("That cannot be used as a file name")
+                if stem != p.stem:
+                    actions.append(("move_file", {"source": str(p), "destination": str(tasks.free_name(p.parent, stem + p.suffix, there(p.parent)))}))
+        else:
+            into = self.target(to, next(r for r in self.roots.values() if paths[0].is_relative_to(r)))
+            keys = ("source", "destination") if do == "move" else ("original", "path")
+            actions = [(f"{do}_file", dict(zip(keys, (str(p), str(tasks.free_name(into, p.name, there(into))))))) for p in paths if one or not p.is_relative_to(into)]
+        if not actions or one and do == "move" and paths[0].parent == into:
+            return self._result({"title": "Nothing to change", "text": "The files are already there." if do != "rename" else "They have that name already."})
+        return self._change(actions)
 
     def _read_document(self, file, folder):
-        path = self._file(file, folder)
+        return self._read(self._file(file, folder))
+
+    def _read(self, path):
         self._view(f"Reading {path.name}")
         found = self._call("read_document", path=str(path))
         text = "\n".join(line.rstrip() for line in map(plain, found.text.splitlines()) if line.strip())
@@ -559,6 +625,36 @@ class Assistant:
         path = tasks.free_name(into, stem + ".xlsx", there)
         return self._change([("write_spreadsheet", {"path": str(path), "rows": [[_cell(c) for c in r] for r in rows], "replace": False})])
 
+    def _write_text(self, folder, name, text):
+        places = self._where(folder)
+        into = places[0] if len(places) == 1 else self._choose("Where should it go?", places, "new file", folder)
+        stem = clean_name(re.sub(r"\.(txt|md)$", "", name, flags=re.I)) or "Note"
+        text = "\n".join(plain(line).rstrip() for line in text.replace("\\n", "\n").splitlines())
+        path = tasks.free_name(into, stem + ".txt", {str(p).casefold() for p in into.iterdir()})
+        return self._change([("write_text", {"path": str(path), "text": text})])
+
+    def _open_folder(self, folder):
+        places = self._where(folder)
+        path = places[0] if len(places) == 1 else self._choose("Which folder?", places, "folder", folder)
+        self._call("open_item", path=str(path))
+        self._done(f"Opened {self._short(path)}")
+        return "done"
+
+    def _open_app(self, name):
+        return self._app(f"launch {name}") or self._result({"title": f"There is no app called {plain(name)} in the Start menu"})
+
+    def _search_web(self, words):
+        """The model chose this, so the words leave this computer only after a click. A request that names the web itself never gets here."""
+        if not self.session.web:
+            raise ToolError("SOVA has no browser here")
+        if self._wait({"title": "Search the web for this?", "rows": [{"name": plain(words)}], "text": "SOVA found nothing in your request that it can do with your files.", "yes": "Search the web", "no": "Do not search"}) != "yes":
+            self._done("Nothing was searched")
+            return "declined"
+        return self._web(self._text, {"site": "", "search": words, "fill": False, "read": None})
+
+    def _set_volume(self, percent):
+        return self._change([("set_volume", {"percent": int(percent)})])
+
     def _app(self, text):
         """"Open Spotify" needs no model. Returns None if this is no such request, or if a file fits the name better."""
         said = OPEN.fullmatch(text)
@@ -590,9 +686,9 @@ class Assistant:
             self.session.store.keep_pick("app", _key(name), plain(name), picked)
         else:
             picked = next(iter(names))
-        return self._open_app(names[picked], picked)
+        return self._start_app(names[picked], picked)
 
-    def _open_app(self, app, name):
+    def _start_app(self, app, name):
         self._view(f"Opening {name}")
         seen = self._call("open_app", app=app, title=name)
         self._done(f"Opened {name}" if seen else f"Windows is starting {name}. There is no window yet")
@@ -897,8 +993,6 @@ class Assistant:
 
     # --- several steps -------------------------------------------------------
 
-    kinds = KINDS
-
     def _several_steps(self, steps, today=None, checked=None):
         """Read everything first, then show one exact list of changes. `today` and `checked` come from a saved task."""
         today = today or self.planner.today or date.today()
@@ -1017,23 +1111,23 @@ class Assistant:
         self._did |= {"changes": total, "changed": before}
         self._changing = True
         for n, tool, a in todo:
-            self._view("Doing it, then checking the result" if total == 1 else f"{'Moving' if tool == 'move_file' else 'Writing'} {self._did['changed'] + len(failed) + 1} of {total}")
+            self._view("Doing it, then checking the result" if total == 1 else f"{DOING.get(tool, 'Writing')} {self._did['changed'] + len(failed) + 1} of {total}")
             try:
                 store.mark(self._task, n, "started", self.session.proof(tool, **a))
                 self.session.call(tool, approval, **a)
                 store.mark(self._task, n, "done")
                 self._use(tool, a)
                 self._did["changed"] += 1
-                self._can_undo = self._can_undo or tool == "move_file" and not self._undoing
+                self._can_undo = self._can_undo or tool in UNDOABLE and not self._undoing
             except ToolError as e:
                 store.mark(self._task, n, "failed")
-                failed.append({"name": self._short(a.get("source") or a["path"]), "note": f"Not done: {plain(e)}"})
+                failed.append({"name": self._short(a.get("source") or a["path"]) if "percent" not in a else "The volume", "note": f"Not done: {plain(e)}"})
         self._changing = False
         self._did["failed"] = len(failed)
         if total == 1 and failed:
             raise ToolError(failed[0]["note"].removeprefix("Not done: "))
         tool, a = todo[0][1:]
-        line = (f"Now at {self._short(a['destination'])}" if tool == "move_file" else f"Saved {self._short(a['path'])}") if total == 1 else f"{_plural(self._did['changed'], 'file')} put back" if self._undoing else f"Done: {_plural(self._did['changed'], 'change')} made and checked"
+        line = _ended(tool, a, self._short) if total == 1 else f"{_plural(self._did['changed'], 'file')} put back" if self._undoing else f"Done: {_plural(self._did['changed'], 'change')} made and checked"
         if failed or left or table:
             self._result({"title": f"{self._did['changed']} of {total} changes made" if failed else line, "rows": [*failed, *left], **(table or {})})
             return "partly" if failed else "done"
@@ -1056,14 +1150,22 @@ class Assistant:
         batch, rows = store.last_task()
         if not rows:
             return self._result({"title": "Nothing to undo", "text": "SOVA has no move left to take back."})
-        if not any(destination for _, _, _, destination, _ in rows):  # an app or a page: there is nothing to put back
+        if not any(source or destination for _, _, source, destination, _ in rows):  # an app, a page or the volume: there is nothing to put back
             store.drop([i for i, *_ in rows])
             more = " Say undo again to go back to the task before it." if store.last_task()[1] else ""
-            return self._result({"title": "That cannot be undone", "text": f"The last thing SOVA did was in {plain(rows[0][-1])}. SOVA cannot take back what it pressed, typed or sent.{more}"})
+            return self._result({"title": "That cannot be undone", "text": f"The last thing SOVA did was in {plain(rows[0][-1]) or 'the sound settings'}. SOVA cannot take back what it pressed, typed or sent.{more}"})
         actions, left, over, freed, new = [], [], [], set(), 0
         for i, _, source, destination, proof in rows:  # newest first, so a place is free again before it is needed
             self._check()
-            why = "Stays, because SOVA cannot delete files" if not source else self._stuck(Path(source), Path(destination), proof, freed)
+            if source and not destination:  # it was deleted
+                why = self._not_back(Path(source), proof, freed)
+                if why:
+                    left.append({"name": self._short(source), "note": why})
+                    over.append(i)
+                else:
+                    actions.append(("restore_file", {"path": source, "proof": proof}))
+                continue
+            why = "Stays: it is a new file, and undo only puts files back" if not source else self._stuck(Path(source), Path(destination), proof, freed)
             if why:
                 left.append({"name": self._short(destination), "note": why})
                 new += not source
@@ -1074,7 +1176,7 @@ class Assistant:
         when = datetime.fromisoformat(rows[0][1])
         notes = [f"SOVA made these changes on {_day(when)} at {when.astimezone():%H:%M}."]
         if new:
-            notes.append(f"The {'spreadsheet it made stays' if new == 1 else 'spreadsheets it made stay'}, because SOVA cannot delete files.")
+            notes.append(f"The {'file it made stays' if new == 1 else 'files it made stay'}. You can ask SOVA to delete {'it' if new == 1 else 'them'}.")
         if len(left) > new:
             notes.append(f"{_plural(len(left) - new, 'file')} left alone, listed at the end.")
         if not actions:
@@ -1086,6 +1188,18 @@ class Assistant:
         if outcome != "declined":
             store.drop(over)
         return outcome
+
+    def _not_back(self, path, proof, freed):
+        """Why this file cannot come back from the Recycle Bin, or None."""
+        try:
+            self.session.folders.check(path)
+            if path.exists() and path not in freed:
+                return "Left alone: its old place is taken"
+            return None if in_bin(path, proof) else "Left alone: it is not in the Recycle Bin any more"
+        except Refused:
+            return "Left alone: SOVA may not use that folder now"
+        except OSError:
+            return LOCKED
 
     def _stuck(self, old, now, proof, freed):
         """Why this file cannot go back to its old place, or None."""
@@ -1127,7 +1241,7 @@ class Assistant:
             elif state != "failed":
                 todo.append((n, tool, a))
         self._did["resumed_after"] = over
-        self._can_undo = not self._undoing and any(state != "failed" and tool == "move_file" for _, tool, _, state, _ in actions) and not todo
+        self._can_undo = not self._undoing and any(state != "failed" and tool in UNDOABLE for _, tool, _, state, _ in actions) and not todo
         if not todo:
             self._done(f"Finished: {_plural(over, 'change')} made")
             return "done"
@@ -1168,6 +1282,18 @@ def describe(tool, a):
     return {"name": f"Press {plain(a['button'])} on {host(a['address'])}"}
 
 
+DOING = {"move_file": "Moving", "copy_file": "Copying", "delete_file": "Deleting", "restore_file": "Putting back"}
+
+
+def _ended(tool, a, short):
+    """One finished change, in words."""
+    if tool == "set_volume":
+        return f"The volume is {a['percent']}%"
+    if tool == "delete_file":
+        return f"{short(a['source'])} is in the Recycle Bin"
+    return f"Now at {short(a['destination'])}" if tool == "move_file" else f"{'Put back' if tool == 'restore_file' else 'Saved'} {short(a['path'])}"
+
+
 def card_for(actions, short):
     """The approval card. It shows every action in full; nothing on it comes from the model's own words."""
     rows, tables, new = [], [], set()
@@ -1180,6 +1306,21 @@ def card_for(actions, short):
         elif tool == "write_spreadsheet":
             rows.append({"name": short(a["path"]), "note": "Replaces the file that is there now" if a["replace"] else "New file"})
             tables.append([[plain("" if c is None else c) for c in r] for r in a["rows"]])
+        elif tool == "copy_file":
+            target = Path(a["path"])
+            fresh = "" if target.parent.exists() or target.parent in new else " (new folder)"
+            new.add(target.parent)
+            rows.append({"name": short(a["original"]), "to": short(target) + fresh})
+        elif tool == "delete_file":
+            rows.append({"name": short(a["source"]), "note": _size(a["size"])})
+        elif tool == "restore_file":
+            rows.append({"name": short(a["path"]), "note": "From the Recycle Bin"})
+        elif tool == "zip_files":
+            rows += [{"name": short(a["path"]), "note": "New file"}, *({"name": short(f), "note": "Goes into it. The file itself stays"} for f in a["files"])]
+        elif tool == "write_text":
+            rows.append({"name": short(a["path"]), "note": "New file"})
+        elif tool == "set_volume":
+            rows.append({"name": "Volume", "to": f"{a['percent']}%"})
         else:
             rows.append({"name": plain(tool), "note": plain(a)})
     n = _plural(len(actions), "file")
@@ -1190,11 +1331,23 @@ def card_for(actions, short):
     elif {t for t, _ in actions} == {"write_spreadsheet"}:
         verb = "Replace" if a["replace"] else "Create"
         title, yes = f"{verb} {n}?", f"{verb} {n}"
+    elif tool in WHOLE and {t for t, _ in actions} == {tool}:
+        title, yes = (w.format(n=n, of=_plural(len(a.get("files", ())), "file"), percent=a.get("percent")) for w in WHOLE[tool])
+        if tool == "delete_file":
+            return {"title": title, "yes": yes, "rows": rows, "hold": True}
+        if tool == "write_text":
+            return {"title": title, "yes": yes, "rows": rows, "quote": a["text"]}
+    elif {t for t, _ in actions} - {"move_file", "write_spreadsheet"}:
+        title, yes = f"Do {_plural(len(actions), 'thing')}?", f"Do all {len(actions)}"
     else:
         moves = sum(t == "move_file" for t, _ in actions)
         title = f"Move {_plural(moves, 'file')} and create {len(actions) - moves}?"
         yes = f"Do all {len(actions)}"
     return {"title": title, "yes": yes, "rows": rows, **({"table": tables[0]} if len(tables) == 1 else {})}
+
+
+WHOLE = {"copy_file": ("Copy {n}?", "Copy {n}"), "delete_file": ("Delete {n}?", "Hold to delete {n}"), "restore_file": ("Put {n} back?", "Put {n} back"), "zip_files": ("Zip {of}?", "Zip {of}"),
+         "write_text": ("Create {n}?", "Create {n}"), "set_volume": ("Set the volume to {percent}%?", "Set it to {percent}%")}
 
 
 def _size(n):
@@ -1215,4 +1368,4 @@ def _day(when):
     return f"{when.day} {when:%b %Y}"
 
 
-assert {n for n, t in TOOLS.items() if t.uses == "folders"} == {n[1:] for n in vars(Assistant) if n[1:] in TOOLS}  # every tool the model can choose has a way in
+assert all(hasattr(Assistant, "_" + n) for n in {*SHAPES, *(c.__name__ for c in (search_files, use_files, read_document, move_file))} - {"files", "ask_user", "cannot_do"})  # everything the model can choose has a way in

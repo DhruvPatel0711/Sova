@@ -78,7 +78,7 @@ class Store:
                 tool, args, before, data = self.db.execute("select tool, args, proof, data from actions join tasks on id = task where task = ? and n = ?", (task, n)).fetchone()
                 args, undone = load(args), load(data).get("undo")
                 if undone:
-                    self.db.execute("delete from history where batch = ? and destination = ?", (undone, args["source"]))
+                    self.db.execute("delete from history where batch = ? and destination = ?" + ("" if "source" in args else " and source = ?"), (undone, args["source"]) if "source" in args else (undone, "", args["path"]))  # back from another place, or from the Recycle Bin
                 else:
                     self.remember(task, args, before)
             self.db.execute("update actions set state = ?, proof = ? where task = ? and n = ?", (state, proof, task, n))
@@ -176,6 +176,10 @@ class Store:
             entry = dict(zip(("id", "time", "said", "did", "names", "outcome"), self.db.execute("select id, time, said, did, names, outcome from entries where id = ?", (i,)).fetchone()))
             rows.append(entry | {"names": entry["names"].splitlines(), "undo": bool(self.db.execute("select 1 from history where entry = ? and source != '' limit 1", (i,)).fetchone())})
         return len(found), rows
+
+    def missed(self):
+        """What the user asked for and SOVA could not do, oldest first. These are the test cases for a later version."""
+        return self.db.execute("select time, said from entries where outcome = 'cannot' and said != '' order by id").fetchall()
 
     def _erase(self, *steps):
         self.db.execute("begin immediate")

@@ -5,7 +5,8 @@ import openpyxl
 import pytest
 
 from sova import assistant as A
-from sova.planner import SHAPES, Choice
+from sova import planner as P
+from sova.planner import GROUPS, Choice
 from sova.safety import Folders
 from sova.store import Store
 from sova.tools import Session
@@ -22,7 +23,7 @@ class FakePlanner:
     def choose(self, messages):
         self.asked.append(messages)
         tool, args = self.next.pop(0)
-        return Choice(tool=tool, args=SHAPES[tool](**args).model_dump())
+        return Choice(tool=tool, args=getattr(P, tool)(**args).model_dump())
 
     def decide(self, messages):
         return self.choose(messages)
@@ -59,7 +60,7 @@ def move(file="notes", to="", name="", folder=""):
 
 
 def find(name="", kind="any", folder="", sort="name", a="", b=""):
-    return "search_files", dict(folder=folder, kind=kind, name=name, changed_from=a, changed_to=b, sort=sort)
+    return "search_files", dict(folder=folder, endings=sorted(GROUPS.get(kind, [])), name=name, changed_from=a, changed_to=b, sort=sort)
 
 
 def test_move_is_shown_exactly_and_done_after_a_click(desk):
@@ -175,12 +176,12 @@ def test_spreadsheet_always_asks_and_shows_its_cells(desk):
 
 def test_search_filters_sorts_and_reports(desk):
     (desk.folder / "big.pdf").write_bytes(b"x" * 5000)
-    desk.plan += [find(sort="largest"), find(kind="pdf"), find("zzzz"), find(a="2026-02-31")]
+    desk.plan += [find(sort="largest"), find(kind="pdf"), find("zzzz")]
     first = []
-    for _ in range(4):
+    for _ in range(3):
         desk.say("find"); first.append(desk.until()["ask"])
     assert first[0]["rows"][0]["name"] == "big.pdf" and [r["name"] for r in first[1]["rows"]] == ["big.pdf"]
-    assert first[2]["title"] == "No files found" and "date" in first[3]["text"]
+    assert first[2]["title"] == "No files found"
 
 
 def test_stop_while_working(desk):

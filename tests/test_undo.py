@@ -96,7 +96,7 @@ def test_a_new_spreadsheet_stays_and_is_named(desk):
     desk.plan.append(("write_spreadsheet", dict(name="scores", folder="", rows=[["a"], ["1"]])))
     assert yes(desk, say(desk, "make it"))["undo"] is False
     view = say(desk, "undo")
-    assert view["ask"]["title"] == "Nothing could be put back" and "cannot delete" in view["ask"]["text"] and "scores.xlsx" in desk.files()
+    assert view["ask"]["title"] == "Nothing could be put back" and "it made stays" in view["ask"]["text"] and "scores.xlsx" in desk.files()
     assert say(desk, "undo")["ask"]["title"] == "Nothing to undo"
 
 

@@ -49,9 +49,9 @@ FIND = ("find_files", {"about": "bill"})
 
 
 def test_what_nobody_said_is_taken_out():
-    got = checked("move all bills to Finance", ("find_files", {"about": "bill", "folder": "Documents", "kind": "pdf", "pick": "newest", "take": "3", "changed": "last week"}), ("keep_only", {"fact": "company", "test": "text_has", "value": "Acme"}),
+    got = checked("move all bills to Finance", ("find_files", {"about": "bill", "folder": "Documents", "endings": [".pdf"], "pick": "newest", "take": "3", "changed": "last week"}), ("keep_only", {"fact": "company", "test": "text_has", "value": "Acme"}),
                   ("move_files", {"into": "Finance", "one_per": "company"}), ("rename_files", {"parts": [{"is": "fact", "text": "date"}]}), ("make_spreadsheet", {"name": "bills"}))
-    assert got == [{"do": "find_files", "words": "bill", "changed": "", "folder": "", "kind": "any", "order": "name", "take": 0, "look": "all"}, {"do": "move_files", "to_folder": "Finance", "folder_per": ""}]
+    assert got == [{"do": "find_files", "words": "bill", "changed": "", "folder": "", "endings": [], "order": "name", "take": 0, "look": "all"}, {"do": "move_files", "to_folder": "Finance", "folder_per": ""}]
 
 
 def test_a_time_that_was_said_is_never_lost():
@@ -90,11 +90,11 @@ def test_the_plan_sets_are_well_formed():
 
 
 def test_the_scorer_counts_anything_extra_as_wrong():
-    find = {"do": "find_files", "words": "bill", "changed": "", "folder": "", "kind": "any", "order": "name", "take": 0}
+    find = {"do": "find_files", "words": "bill", "changed": "", "folder": "", "endings": [], "order": "name", "take": 0}
     move = {"do": "move_files", "to_folder": "Finance", "folder_per": ""}
     want, span = [dict(find=dict(words="bill"), move=dict(to_folder="finance"))], lambda t: S.period(t, TODAY)
     assert wrong([find, move], want, span) is None
-    for bad in ([find], [find | {"kind": "pdf"}, move], [find | {"folder": "Documents"}, move], [find, move | {"folder_per": "company"}], [find, move, {"do": "read_facts", "facts": [{"name": "total", "type": "money"}]}],
+    for bad in ([find], [find | {"endings": [".pdf"]}, move], [find | {"folder": "Documents"}, move], [find, move | {"folder_per": "company"}], [find, move, {"do": "read_facts", "facts": [{"name": "total", "type": "money"}]}],
                 [find, {"do": "keep_only", "fact": "date", "test": "date_in", "value": "May"}, move], [find, move, find, move]):
         assert wrong(bad, want, span)
 
@@ -117,7 +117,7 @@ def paper(folder, name, *lines):
 
 
 def find(words="", **more):
-    return {"do": "find_files", "words": words, "changed": "", "folder": "", "kind": "any", "order": "name", "take": 0, "look": "all"} | more
+    return {"do": "find_files", "words": words, "changed": "", "folder": "", "endings": [], "order": "name", "take": 0, "look": "all"} | more
 
 
 def go(desk, *steps):

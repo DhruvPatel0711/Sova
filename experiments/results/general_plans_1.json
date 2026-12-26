@@ -1,0 +1,800 @@
+{
+ "model": "qwen3:4b-instruct",
+ "right": 14,
+ "of": 20,
+ "loaded_before": [
+  "qwen3:4b-instruct"
+ ],
+ "rows": [
+  {
+   "text": "Find all the receipts from November, pull out the shop and the total, and put them in an Excel file called november spending",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Pull out the shop and total from November receipts and organize in an Excel file\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"receipt\",\"changed\":\"November\"}},{\"do\":\"keep_only\",\"how\":{\"fact\":\"shop\",\"test\":\"text_has\",\"value\":\"shop\"}},{\"do\":\"keep_only\",\"how\":{\"fact\":\"total\",\"test\":\"text_has\",\"value\":\"total\"}},{\"do\":\"read_facts\",\"how\":{\"facts\":[{\"name\":\"shop\",\"type\":\"text\"},{\"name\":\"total\",\"type\":\"text\"}]}},{\"do\":\"make_spreadsheet\",\"how\":{\"columns\":[\"shop\",\"total\"],\"name\":\"november spending\"}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "receipt",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "date",
+      "test": "date_in",
+      "value": "November"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "shop",
+        "type": "text"
+       },
+       {
+        "name": "total",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "make_spreadsheet",
+      "columns": [
+       "shop",
+       "total"
+      ],
+      "folder": "",
+      "name": "november spending",
+      "sort_by": ""
+     }
+    ]
+   },
+   "seconds": 5.46,
+   "tokens": 1027
+  },
+  {
+   "text": "Sort the photos in Pictures into folders by month",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Sort photos by month in Pictures folder\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"photo\",\"folder\":\"Pictures\"}},{\"do\":\"move_files\",\"how\":{\"into\":\"Pictures\",\"one_per\":\"month\"}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "",
+      "folder": "Pictures",
+      "endings": [
+       ".bmp",
+       ".gif",
+       ".heic",
+       ".jpeg",
+       ".jpg",
+       ".png",
+       ".webp"
+      ],
+      "order": "name",
+      "take": 0,
+      "look": "first"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "",
+      "folder_per": "month"
+     }
+    ]
+   },
+   "seconds": 1.94,
+   "tokens": 928
+  },
+  {
+   "text": "Take every contract in Documents that ends before March 2027, and move it to a folder called Renew soon",
+   "right": false,
+   "why": "0 x move",
+   "first": "plan",
+   "raw": "{\"because\":\"Take contracts from Documents ending before March 2027 and move to Renew soon\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"contract\",\"folder\":\"Documents\",\"take\":\"all\"}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "contract",
+      "changed": "",
+      "folder": "Documents",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "date",
+      "test": "date_in",
+      "value": "before March 2027"
+     }
+    ]
+   },
+   "seconds": 1.81,
+   "tokens": 940
+  },
+  {
+   "text": "Rename the scans in Downloads so each one starts with its date and then the sender",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Rename scans with date and sender at start\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"scan\",\"folder\":\"Downloads\"}},{\"do\":\"rename_files\",\"how\":{\"parts\":[{\"is\":\"fact\",\"text\":\"date\"},{\"is\":\"words\",\"text\":\"sender\"}]}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "scan",
+      "changed": "",
+      "folder": "Downloads",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "rename_files",
+      "parts": [
+       "date",
+       "sender"
+      ]
+     }
+    ]
+   },
+   "seconds": 2.32,
+   "tokens": 947
+  },
+  {
+   "text": "Make a spreadsheet of all my payslips with the month, gross pay and net pay, sorted by month",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Make a spreadsheet of all my payslips with the month, gross pay and net pay, sorted by month\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"payslip\",\"take\":\"all\"}},{\"do\":\"read_facts\",\"how\":{\"facts\":[{\"name\":\"month\",\"type\":\"text\"},{\"name\":\"gross pay\",\"type\":\"text\"},{\"name\":\"net pay\",\"type\":\"text\"}]}},{\"do\":\"make_spreadsheet\",\"how\":{\"columns\":[\"month\",\"gross pay\",\"net pay\"],\"sort_by\":\"month\"}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "payslip",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "month",
+        "type": "text"
+       },
+       {
+        "name": "gross pay",
+        "type": "text"
+       },
+       {
+        "name": "net pay",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "make_spreadsheet",
+      "columns": [
+       "month",
+       "gross pay",
+       "net pay"
+      ],
+      "folder": "",
+      "name": "",
+      "sort_by": "month"
+     }
+    ]
+   },
+   "seconds": 4.37,
+   "tokens": 1004
+  },
+  {
+   "text": "Which bills are over 200 euros? Make a list with the company and the amount",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Find bills with amount over 200 euros and list company and amount\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"bill\",\"endings\":[\".txt\",\".pdf\",\".docx\"],\"take\":\"100\"}},{\"do\":\"keep_only\",\"how\":{\"fact\":\"amount\",\"test\":\"text_has\",\"value\":\"200\"}},{\"do\":\"read_facts\",\"how\":{\"facts\":[{\"name\":\"company\",\"type\":\"text\"},{\"name\":\"amount\",\"type\":\"text\"}]}},{\"do\":\"make_spreadsheet\",\"how\":{\"columns\":[\"company\",\"amount\"]}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "bill",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "amount",
+      "test": "amount_over",
+      "value": "200"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "company",
+        "type": "text"
+       },
+       {
+        "name": "amount",
+        "type": "text"
+       }
+      ]
+     }
+    ]
+   },
+   "seconds": 4.68,
+   "tokens": 1012
+  },
+  {
+   "text": "Move all PowerPoint files changed last week from Downloads to Projects",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Move PowerPoint files changed last week from Downloads to Projects\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"PowerPoint\",\"endings\":[\".ppt\",\".pptx\"],\"folder\":\"Downloads\",\"take\":\"all\"}},{\"do\":\"keep_only\",\"how\":{\"fact\":\"date\",\"test\":\"date_in\",\"value\":\"last week\"}},{\"do\":\"move_files\",\"how\":{\"into\":\"Projects\",\"one_per\":\"none\"}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "last week",
+      "folder": "Downloads",
+      "endings": [
+       ".ppt",
+       ".pptx"
+      ],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Projects",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 3.37,
+   "tokens": 970
+  },
+  {
+   "text": "Put the five largest files in Downloads into a folder called Big",
+   "right": false,
+   "why": "find order is 'name'",
+   "first": "plan",
+   "raw": "{\"because\":\"Find the five largest files in Downloads and move them into a folder called Big\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"file\",\"folder\":\"Downloads\",\"take\":\"5\"}},{\"do\":\"move_files\",\"how\":{\"into\":\"Big\",\"one_per\":\"\"}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "",
+      "folder": "Downloads",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "names"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Big",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 2.33,
+   "tokens": 943
+  },
+  {
+   "text": "Find the warranty papers, note the product, shop and expiry date in an Excel sheet called warranties, and move them to Documents",
+   "right": false,
+   "why": "find kind 'word' was not asked for",
+   "first": "plan",
+   "raw": "{\"because\":\"Find warranty papers and extract product, shop, and expiry date into an Excel sheet named warranties\", \"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"warranty paper\",\"endings\":[\".pdf\",\".docx\"]}}, {\"do\":\"read_facts\",\"how\":{\"facts\":[{\"name\":\"product\",\"type\":\"text\"},{\"name\":\"shop\",\"type\":\"text\"},{\"name\":\"expiry date\",\"type\":\"text\"}]}}, {\"do\":\"make_spreadsheet\",\"how\":{\"columns\":[\"product\",\"shop\",\"expiry date\"],\"name\":\"warranties\"}}, {\"do\":\"move_files\",\"how\":{\"into\":\"Documents\",\"one_per\":\"product\"}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "warranty paper",
+      "changed": "",
+      "folder": "",
+      "endings": [
+       ".doc",
+       ".docx"
+      ],
+      "order": "name",
+      "take": 0,
+      "look": "first"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "product",
+        "type": "text"
+       },
+       {
+        "name": "shop",
+        "type": "text"
+       },
+       {
+        "name": "expiry date",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "make_spreadsheet",
+      "columns": [
+       "product",
+       "shop",
+       "expiry date"
+      ],
+      "folder": "",
+      "name": "warranties",
+      "sort_by": ""
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Documents",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 5.08,
+   "tokens": 1029
+  },
+  {
+   "text": "Rename draft plan to final plan and move the old budget to Finance",
+   "right": false,
+   "why": "find words is 'budget'",
+   "first": "plan",
+   "raw": "{\"because\":\"Rename draft plan to final plan and move old budget to Finance\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"draft plan\",\"take\":\"1\"}},{\"do\":\"rename_files\",\"how\":{\"parts\":[{\"is\":\"words\",\"text\":\"final plan\"}]}},{\"do\":\"find_files\",\"how\":{\"about\":\"budget\",\"pick\":\"oldest\",\"take\":\"1\"}},{\"do\":\"move_files\",\"how\":{\"into\":\"Finance\",\"one_per\":\"budget\"}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "draft plan",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "first"
+     },
+     {
+      "do": "rename_files",
+      "parts": [
+       "final plan"
+      ]
+     },
+     {
+      "do": "find_files",
+      "words": "budget",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "first"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Finance",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 3.65,
+   "tokens": 979
+  },
+  {
+   "text": "Collect the invoice number and due date from every invoice by Contoso",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Collect invoice number and due date from invoices by Contoso\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"invoice\",\"changed\":\"Contoso\"}},{\"do\":\"read_facts\",\"how\":{\"facts\":[{\"name\":\"invoice number\",\"type\":\"text\"},{\"name\":\"due date\",\"type\":\"text\"}]}},{\"do\":\"make_spreadsheet\",\"how\":{\"columns\":[\"invoice number\",\"due date\"]}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "invoice",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "sender",
+      "test": "text_has",
+      "value": "Contoso"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "invoice number",
+        "type": "text"
+       },
+       {
+        "name": "due date",
+        "type": "text"
+       }
+      ]
+     }
+    ]
+   },
+   "seconds": 3.26,
+   "tokens": 969
+  },
+  {
+   "text": "Group my bank statements into one folder per bank",
+   "right": false,
+   "why": "move to_folder is 'Bank Statements'",
+   "first": "plan",
+   "raw": "{\"because\":\"Group bank statements by bank name in separate folders\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"bank statement\",\"pick\":\"newest\",\"take\":\"all\"}},{\"do\":\"move_files\",\"how\":{\"into\":\"Bank Statements\",\"one_per\":\"bank\"}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "bank statement",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Bank Statements",
+      "folder_per": "bank"
+     }
+    ]
+   },
+   "seconds": 2.17,
+   "tokens": 937
+  },
+  {
+   "text": "Go through the delivery notes in Reports, keep the ones from Northwind and list the order number, date and weight in a spreadsheet",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"List the order number, date and weight from delivery notes from Northwind in a spreadsheet\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"delivery note\",\"folder\":\"Reports\"}},{\"do\":\"keep_only\",\"how\":{\"fact\":\"company\",\"test\":\"text_has\",\"value\":\"Northwind\"}},{\"do\":\"read_facts\",\"how\":{\"facts\":[{\"name\":\"order number\",\"type\":\"text\"},{\"name\":\"date\",\"type\":\"text\"},{\"name\":\"weight\",\"type\":\"text\"}]}},{\"do\":\"make_spreadsheet\",\"how\":{\"columns\":[\"order number\",\"date\",\"weight\"]}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "delivery note",
+      "changed": "",
+      "folder": "Reports",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "first"
+     },
+     {
+      "do": "keep_only",
+      "fact": "company",
+      "test": "text_has",
+      "value": "Northwind"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "order number",
+        "type": "text"
+       },
+       {
+        "name": "date",
+        "type": "text"
+       },
+       {
+        "name": "weight",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "make_spreadsheet",
+      "columns": [
+       "order number",
+       "date",
+       "weight"
+      ],
+      "folder": "",
+      "name": "",
+      "sort_by": ""
+     }
+    ]
+   },
+   "seconds": 4.65,
+   "tokens": 1018
+  },
+  {
+   "text": "Move the PDFs in Downloads to Documents and the pictures to Pictures",
+   "right": false,
+   "why": "find folder is ''",
+   "first": "plan",
+   "raw": "{\"because\":\"Move PDFs from Downloads to Documents and pictures from Pictures to Pictures\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"PDF\",\"folder\":\"Downloads\"}},{\"do\":\"move_files\",\"how\":{\"into\":\"Documents\",\"one_per\":\"\"}},{\"do\":\"find_files\",\"how\":{\"about\":\"picture\",\"folder\":\"Pictures\"}},{\"do\":\"move_files\",\"how\":{\"into\":\"Pictures\",\"one_per\":\"\"}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "",
+      "folder": "Downloads",
+      "endings": [
+       ".pdf"
+      ],
+      "order": "name",
+      "take": 0,
+      "look": "first"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Documents",
+      "folder_per": ""
+     },
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "",
+      "folder": "",
+      "endings": [
+       ".bmp",
+       ".gif",
+       ".heic",
+       ".jpeg",
+       ".jpg",
+       ".png",
+       ".webp"
+      ],
+      "order": "name",
+      "take": 0,
+      "look": "first"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Pictures",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 3.43,
+   "tokens": 971
+  },
+  {
+   "text": "Find every invoice and delete the ones already paid",
+   "right": true,
+   "why": null,
+   "first": "one tool",
+   "raw": "{\"because\":\"Move PDFs from Downloads to Documents and pictures from Pictures to Pictures\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"PDF\",\"folder\":\"Downloads\"}},{\"do\":\"move_files\",\"how\":{\"into\":\"Documents\",\"one_per\":\"\"}},{\"do\":\"find_files\",\"how\":{\"about\":\"picture\",\"folder\":\"Pictures\"}},{\"do\":\"move_files\",\"how\":{\"into\":\"Pictures\",\"one_per\":\"\"}}]}",
+   "tool": "ask_user",
+   "args": {
+    "question": "SOVA did not understand \u201calready paid\u201d. Which files should be deleted?"
+   },
+   "seconds": 4.48,
+   "tokens": 905
+  },
+  {
+   "text": "Read all the meeting notes and email me a summary",
+   "right": true,
+   "why": null,
+   "first": "one tool",
+   "raw": "{\"because\":\"Move PDFs from Downloads to Documents and pictures from Pictures to Pictures\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"PDF\",\"folder\":\"Downloads\"}},{\"do\":\"move_files\",\"how\":{\"into\":\"Documents\",\"one_per\":\"\"}},{\"do\":\"find_files\",\"how\":{\"about\":\"picture\",\"folder\":\"Pictures\"}},{\"do\":\"move_files\",\"how\":{\"into\":\"Pictures\",\"one_per\":\"\"}}]}",
+   "tool": "cannot_do",
+   "args": {
+    "reason": "No tool can send an email summary."
+   },
+   "seconds": 2.02,
+   "tokens": 845
+  },
+  {
+   "text": "um get all the electricity bills from last year and put the amounts and dates into a sheet please",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"get amounts and dates from electricity bills from last year\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"electricity bill\",\"changed\":\"last year\",\"take\":\"all\"}},{\"do\":\"read_facts\",\"how\":{\"facts\":[{\"name\":\"amount\",\"type\":\"text\"},{\"name\":\"date\",\"type\":\"text\"}]}},{\"do\":\"make_spreadsheet\",\"how\":{\"columns\":[\"amount\",\"date\"]}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "electricity bill",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "date",
+      "test": "date_in",
+      "value": "from last year"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "amount",
+        "type": "text"
+       },
+       {
+        "name": "date",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "make_spreadsheet",
+      "columns": [
+       "amount",
+       "date"
+      ],
+      "folder": "",
+      "name": "",
+      "sort_by": ""
+     }
+    ]
+   },
+   "seconds": 3.28,
+   "tokens": 976
+  },
+  {
+   "text": "Number the screenshots in Pictures as holiday 1, holiday 2 and so on, oldest first",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Number the screenshots in Pictures as holiday 1, holiday 2 and so on, oldest first\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"screenshot\",\"folder\":\"Pictures\",\"pick\":\"oldest\",\"take\":\"all\"}},{\"do\":\"rename_files\",\"how\":{\"parts\":[{\"is\":\"fact\",\"text\":\"holiday\"},{\"is\":\"number\",\"text\":\"1\"},{\"is\":\"old name\"}]}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "screenshot",
+      "changed": "",
+      "folder": "Pictures",
+      "endings": [],
+      "order": "oldest",
+      "take": 0,
+      "look": "first"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "holiday",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "rename_files",
+      "parts": [
+       "holiday",
+       "number"
+      ]
+     }
+    ]
+   },
+   "seconds": 3.23,
+   "tokens": 976
+  },
+  {
+   "text": "Put this year's tax letters into Finance in a folder for each sender",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Put this year's tax letters into Finance in a folder for each sender\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"tax letter\",\"endings\":[\".pdf\",\".docx\"],\"pick\":\"newest\",\"take\":\"all\"}},{\"do\":\"keep_only\",\"how\":{\"fact\":\"date\",\"test\":\"date_in\",\"value\":\"this year\"}},{\"do\":\"move_files\",\"how\":{\"into\":\"Finance\",\"one_per\":\"sender\"}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "tax letter",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "date",
+      "test": "date_in",
+      "value": "this year"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Finance",
+      "folder_per": "sender"
+     }
+    ]
+   },
+   "seconds": 3.45,
+   "tokens": 978
+  },
+  {
+   "text": "Show me the title and author of all Word documents in Projects",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Show the title and author of all Word documents in Projects\",\"steps\":[{\"do\":\"find_files\",\"how\":{\"about\":\"Word document\",\"endings\":[\".docx\"],\"folder\":\"Projects\",\"take\":\"all\"}},{\"do\":\"read_facts\",\"how\":{\"facts\":[{\"name\":\"title\",\"type\":\"text\"},{\"name\":\"author\",\"type\":\"text\"}]}},{\"do\":\"move_files\",\"how\":{\"into\":\"Projects\",\"one_per\":\"title\"}}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "",
+      "folder": "Projects",
+      "endings": [
+       ".doc",
+       ".docx"
+      ],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "title",
+        "type": "text"
+       },
+       {
+        "name": "author",
+        "type": "text"
+       }
+      ]
+     }
+    ]
+   },
+   "seconds": 3.45,
+   "tokens": 975
+  }
+ ]
+}

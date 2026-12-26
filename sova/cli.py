@@ -1,4 +1,4 @@
-"""Command line: sova app | start | sort | photos | largest | log | icons"""
+"""Command line: sova app | start | sort | photos | largest | log | missed | icons"""
 import argparse
 import os
 import sys
@@ -102,6 +102,7 @@ def main(argv=None):
     s = sub.add_parser("photos", help="rename photos by the date they were taken"); s.add_argument("folder")
     s = sub.add_parser("largest", help="list the largest files"); s.add_argument("folder"); s.add_argument("--count", type=int, default=10)
     s = sub.add_parser("log", help="show what SOVA did"); s.add_argument("--count", type=int, default=50)
+    sub.add_parser("missed", help="list the requests SOVA could not do, to make tests of them")
     a = p.parse_args(argv)
     session = None
     try:
@@ -116,6 +117,10 @@ def main(argv=None):
         if a.command == "log":
             for x in session.store.lines(a.count):
                 print("  ".join(plain(x[k]) for k in ("time", "tool", "result", "verified", "approval", "args")))
+            return 0
+        if a.command == "missed":
+            for when, said in session.store.missed():
+                print(f"{when[:16]}  {plain(said)}")
             return 0
         folder, store = session.folders.check(os.path.abspath(a.folder)), session.store
         store.open_entry()

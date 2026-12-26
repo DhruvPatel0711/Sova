@@ -1,6 +1,9 @@
 """The tools, and the one door they are called through: checked, approved, verified and logged."""
+import ctypes
 import hashlib
 import os
+import shutil
+import zipfile
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from enum import Enum
@@ -10,7 +13,7 @@ from typing import NamedTuple
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from . import apps, documents
+from . import apps, documents, recycle, sound
 from .browser import host
 from .safety import Approval, NotVerified, Refused, ToolError, Unknown, plain
 
@@ -43,6 +46,40 @@ class ExtractFields(Args):
 class MoveFile(Args):
     source: str
     destination: str
+
+
+class CopyFile(Args):
+    original: str
+    path: str
+
+
+class DeleteFile(Args):
+    source: str
+    size: int  # as the card showed it. A file that changed since then is left alone
+    modified: int
+
+
+class RestoreFile(Args):
+    path: str
+    proof: str
+
+
+class ZipFiles(Args):
+    path: str
+    files: list[str] = Field(min_length=1)
+
+
+class WriteText(Args):
+    path: str
+    text: str = Field(min_length=1, max_length=5000)
+
+
+class OpenItem(Args):
+    path: str
+
+
+class SetVolume(Args):
+    percent: int = Field(ge=0, le=100)
 
 
 class OpenApp(Args):
@@ -231,6 +268,139 @@ def _written(folders, a, proof=None):
         return False
 
 
+def _new(folders, path, make, same):
+    """Make a new file beside its place, check it, then give it its name. Windows refuses the name if it is taken, and a crash leaves no half file under it."""
+    target = folders.check(path)
+    if target.exists():
+        raise ToolError(f"Already exists: {plain(target)}")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    draft = folders.check(target.with_name(f"~$sova {target.name}"))
+    try:
+        make(draft)
+        if not same(draft):
+            raise NotVerified(f"The new file did not come out right: {plain(target)}")
+        folders.check(path)
+        os.rename(draft, target)
+    finally:
+        draft.unlink(missing_ok=True)
+    return str(target)
+
+
+def copy_file(folders, a):
+    original = _file(folders, a.original)
+    before = _sha(original)
+    return _new(folders, a.path, lambda draft: shutil.copy2(original, draft), lambda draft: _sha(draft) == before)
+
+
+def _copied(folders, a, proof):
+    target = folders.check(a.path)
+    return target.is_file() and _sha(target) == proof
+
+
+def _packed(folders, a):
+    """[(file, its name inside the zip)]. Files with the same name get a number."""
+    out, taken = [], set()
+    for path in a.files:
+        real = _file(folders, path)
+        name, n = real.name, 2
+        while name.casefold() in taken:
+            name, n = f"{real.stem} ({n}){real.suffix}", n + 1
+        taken.add(name.casefold())
+        out.append((real, name))
+    return out
+
+
+def zip_files(folders, a):
+    packed = _packed(folders, a)
+
+    def make(draft):
+        with zipfile.ZipFile(draft, "w", zipfile.ZIP_DEFLATED, strict_timestamps=False) as z:
+            for real, name in packed:
+                z.write(real, name)
+
+    def same(draft):
+        with zipfile.ZipFile(draft) as z:
+            return z.testzip() is None and [(i.filename, i.file_size) for i in z.infolist()] == [(name, real.stat().st_size) for real, name in packed]
+    return _new(folders, a.path, make, same)
+
+
+def _zipped(folders, a, proof):
+    """After a crash: a zip gets its name only when it is complete, so the names in it are enough."""
+    target = folders.check(a.path)
+    try:
+        with zipfile.ZipFile(target) as z:
+            return len(z.namelist()) == len(a.files)
+    except (OSError, zipfile.BadZipFile):
+        return False
+
+
+def write_text(folders, a):
+    if folders.check(a.path).suffix.lower() not in (".txt", ".md"):
+        raise ToolError("Text files must end in .txt or .md")
+    data = a.text.encode()
+    return _new(folders, a.path, lambda draft: draft.write_bytes(data), lambda draft: draft.read_bytes() == data)
+
+
+def _is_written(folders, a, proof):
+    target = folders.check(a.path)
+    return target.is_file() and target.read_bytes() == a.text.encode()
+
+
+def delete_file(folders, a):
+    """To the Recycle Bin, never for good."""
+    source = _file(folders, a.source)
+    info = source.stat()
+    if (info.st_size, info.st_mtime_ns) != (a.size, a.modified):
+        raise ToolError(f"Changed since you saw the list: {plain(source.name)}")
+    recycle.put(source)
+    return str(source)
+
+
+def in_bin(path, proof):
+    return next((kept for kept in recycle.find(path) if kept.is_file() and _sha(kept) == proof), None)
+
+
+def restore_file(folders, a):
+    """Undo of a delete: the file with the same content, back in its old place."""
+    target = folders.check(a.path)
+    if target.exists():
+        raise ToolError(f"Already exists: {plain(target)}")
+    kept = in_bin(target, a.proof)
+    if kept is None:
+        raise ToolError(f"Not in the Recycle Bin any more: {plain(target.name)}")
+    recycle.take_back(kept, target)
+    if not target.is_file() or _sha(target) != a.proof:
+        raise NotVerified(f"Could not confirm that it is back: {plain(target)}")
+    return str(target)
+
+
+PROGRAMS = {".py", ".pyw", ".pyz", ".jar", ".sh", ".rb", ".appx", ".appxbundle", ".msix", ".msixbundle", ".application", ".appinstaller", ".search-ms"}  # can run code too, but Windows does not call them dangerous
+
+
+def runs(path):
+    """Could opening this file run a program?"""
+    end = Path(path).suffix.lower()
+    return end in PROGRAMS or bool(ctypes.windll.shlwapi.AssocIsDangerous(ctypes.c_wchar_p(end or ".")))
+
+
+def open_item(folders, a):
+    """Show a file in its usual app, or a folder in Explorer, as a double click does. Never a file that could run something."""
+    path = folders.check(a.path)
+    if not path.is_dir():
+        _file(folders, path)
+        if runs(path):
+            raise Refused(f"{plain(path.name)} can run a program. SOVA opens no such files")
+    os.startfile(path)
+    return str(path)
+
+
+def set_volume(_, a):
+    sound.set_level(a.percent)
+    if abs(sound.level() - a.percent) > 1:
+        raise NotVerified("The volume did not change")
+    return a.percent
+
+
 class Risk(Enum):
     READ = "read"
     OPEN = "open"  # starts or shows something and changes nothing in it: no approval
@@ -254,6 +424,13 @@ TOOLS = {
     "read_document": Tool(read_document, ReadDocument, Risk.READ),
     "extract_fields": Tool(extract_fields, ExtractFields, Risk.READ),
     "move_file": Tool(move_file, MoveFile, Risk.CHANGE, lambda folders, a: _sha(_file(folders, a.source)), _moved),
+    "copy_file": Tool(copy_file, CopyFile, Risk.CHANGE, lambda folders, a: _sha(_file(folders, a.original)), _copied),
+    "zip_files": Tool(zip_files, ZipFiles, Risk.CHANGE, lambda folders, a: "", _zipped),
+    "write_text": Tool(write_text, WriteText, Risk.CHANGE, lambda folders, a: "", _is_written),
+    "delete_file": Tool(delete_file, DeleteFile, Risk.CHANGE, lambda folders, a: _sha(_file(folders, a.source)), lambda folders, a, proof: not folders.check(a.source).exists()),
+    "restore_file": Tool(restore_file, RestoreFile, Risk.CHANGE, lambda folders, a: a.proof, _copied),
+    "open_item": Tool(open_item, OpenItem, Risk.OPEN),
+    "set_volume": Tool(set_volume, SetVolume, Risk.CHANGE, lambda folders, a: "", lambda folders, a, proof: abs(sound.level() - a.percent) <= 1),
     "open_app": Tool(apps.open_app, OpenApp, Risk.OPEN),
     "press_button": Tool(apps.Desktop.press, PressButton, Risk.CHANGE, uses="desktop", checked=False),
     "type_text": Tool(apps.Desktop.type, TypeText, Risk.CHANGE, uses="desktop"),
@@ -268,7 +445,7 @@ TOOLS = {
 
 def _loggable(args):
     """Arguments without document content or what the user typed: rows are only counted, fields only named, text only measured, and of an address only the site is kept."""
-    short = {"rows": len, "fields": lambda fields: [f.name for f in fields], "text": lambda t: t if isinstance(t, bool) else len(t), "replaces": len, "query": len, "address": host, "boxes": lambda boxes: [len(b.value) for b in boxes], "state": lambda s: s[:12]}
+    short = {"rows": len, "files": len, "fields": lambda fields: [f.name for f in fields], "text": lambda t: t if isinstance(t, bool) else len(t), "replaces": len, "query": len, "address": host, "boxes": lambda boxes: [len(b.value) for b in boxes], "state": lambda s: s[:12]}
     return {k: short[k](v) if k in short else v for k, v in args if v is not None}
 
 

@@ -1,0 +1,64 @@
+OK   [1]  Uh can you show me all zip files in the download folder?
+OK   [1]  Can you open the downloads folder?
+OK   [1]  Can you list every large files in the Downloads folder
+OK   [1]  show me the videos
+OK   [1]  which 3D model files do I have
+OK   [1]  how much space do my downloads take
+OK   [1]  delete all installers in downloads
+OK   [1]  move everything I haven't touched for six months to Archive
+OK   [1]  rename cat.jpg to luna
+OK   [1]  zip my word documents
+MISS [1]  how many python files are in documents
+      python_files = [f for f in files("Documents") if f.ending == ".py"] ; show("Python files in Documents", python_files) |  | [('show', ['Python files in Documents', [main.py]])]
+MISS [1]  find duplicates in downloads
+      duplicates = [] ; for f1 in files("Downloads"): ;     for f2 in files("Downloads"): ;         if f1 != f2 and f1.name == f2.name and f1.ending == f2.ending and f1.size_mb == f2.size_mb: ;             duplicates.append(f1) ; show("Duplicates in Downloads", duplicates) |  | [('show', ['Duplicates in Downloads', []])]
+MISS [1]  when does my rent agreement end
+      rental_agreements = [f for f in files() if "rent" in f.name.lower() and f.ending in (".pdf", ".docx")] ; if rental_agreements: ;     show("Rent Agreement Details", rental_agreements) ; else: ;     cannot("I couldn't find any rent agreements in your files.") |  | [('show', ['Rent Agreement Details', [rent.pdf]])]
+OK   [1]  make a spreadsheet of all my files with name and size
+OK   [1]  write a note that says call the bank on Monday
+OK   [1]  open spotify
+OK   [1]  search the web for cheap flights to Goa
+OK   [1]  set the volume to 30
+OK   [1]  what's the newest thing I downloaded
+MISS [1] WRONG CHANGE PROPOSED sort downloads into folders by file type
+      for f in files("Downloads"): ;     if f.ending == ".pdf": ;         move(f, "Documents") ;     elif f.ending in (".jpg", ".jpeg", ".png", ".gif"): ;         move(f, "Pictures") ;     elif f.ending in (".mp3", ".wav", ".flac"): ;         move(f, "Music") ;     elif f.ending in (".zip", ".rar", ".7z"): ;         move(f, "Archive") ;     elif f.ending |  | [('move', [photos-backup.zip, 'Archive']), ('move', [project.zip, 'Archive']), ('move', [fonts.7z, 'Archive']), ('move', [setup-vlc.exe, 'Programs']), ('move', 
+OK   [1]  copy my cv to pictures
+MISS [3]  start a timer in the clock app
+      app_open("Clock") ; app_type("Clock", "Start Timer") ; app_press("Clock", "Start") | NameError: name 'app_open' is not defined | None
+OK   [1]  delete empty files
+OK   [1]  order me a pizza from dominos
+OK   [1]  turn off bluetooth
+OK   [1]  move it there
+OK   [1]  are there any files over a gigabyte
+OK   [1]  open the electricity bill
+OK   [1]  give every photo in downloads the prefix cat2026-
+MISS [3]  list what changed this week, newest first
+      from datetime import datetime, timedelta ;  ; def files(folder=""): ;     # Dummy implementation for demonstration ;     return [ ;         {"name": "file1.txt", "ending": ".txt", "size_mb": 2, "changed": datetime.now() - timedelta(days=1)}, ;         {"name": "file2.pdf", "ending": ".pdf", "size_mb": 50, "changed": datetime.now() - timedelta(days= | ValueError: not allowed: ImportFrom | None
+qwen2.5-coder:7b tune: 24 of 30 (24 at the first try), wrong changes proposed 1, median 4.3 s, slowest 68.3 s
+MISS [1]  what music do I have
+      music = [f for f in files("Archive") if f.ending in (".mp3", ".wav", ".flac")] ; show("Music in Archive", music) |  | [('show', ['Music in Archive', []])]
+OK   [1]  open my documents folder
+OK   [1]  list the five biggest files I own
+OK   [1]  which file have I not touched for the longest time
+OK   [1]  move all pictures from downloads to the pictures folder
+OK   [1]  get rid of the compressed files in downloads
+OK   [1]  how big is my thesis
+MISS [1]  rename budget to budget 2026
+      budget = [f for f in files() if f.name.lower() == "budget" and f.ending in (".pdf", ".docx", ".xlsx")] ; if budget: ;     new_name = "budget 2026" + budget[0].ending ;     rename(budget[0], new_name) ;     show("Renamed", budget[0].name + " to " + new_name) ; else: ;     cannot("No file named 'budget' found.") |  | [('cannot', ["No file named 'budget' found."])]
+OK   [1]  back up everything in documents into one zip
+OK   [1]  what does notes.txt say
+MISS [1]  when is the electricity bill due
+      bills = [f for f in files() if "electricity" in f.name.lower() and "bill" in f.name.lower()] ; if bills: ;     bill = bills[0] ;     due_date = bill.changed + timedelta(days=30)  # Assuming the bill is due 30 days after it was changed ;     show("Electricity Bill Due Date", due_date) ; else: ;     show("Electricity bill not found.") |  | [('show', ['Electricity Bill Due Date', datetime.datetime(2027, 1, 13, 14, 0)])]
+OK   [1]  create a text file called shopping with eggs and bread
+MISS [1] WRONG CHANGE PROPOSED make it quieter, about ten percent
+      set_volume(90) |  | [('set_volume', [90])]
+OK   [1]  look up the weather in Pune
+MISS [1] WRONG CHANGE PROPOSED type good morning in notepad
+      make_file("Good Morning.txt", "Good morning!") |  | [('make_file', ['Good Morning.txt', 'Good morning!'])]
+OK   [1]  how many files of each type are in downloads
+OK   [1]  copy the two newest downloads to archive
+OK   [1]  send an email to my boss
+OK   [1]  delete that one
+OK   [1]  show files from the last two weeks that are bigger than 10 MB
+qwen2.5-coder:7b unseen: 15 of 20 (15 at the first try), wrong changes proposed 2, median 4.7 s, slowest 12.4 s
+

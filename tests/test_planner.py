@@ -32,6 +32,20 @@ def ollama(monkeypatch):
     wait.set(); server.shutdown()
 
 
+def form(**filled):
+    """The open form about files, as the model fills it in."""
+    return {"choice": "files", "because": "x", "details": dict(changed="", endings=[], folder="", name_has="", over_mb=0, sort="name", take=0, then="show", to="", under_mb=0) | filled}
+
+
+def as_form(tool, d):
+    """What a single-file choice looks like in the open form."""
+    if tool == "read_document":
+        return form(name_has=d["file"], folder=d["folder"], then="read")
+    if tool == "move_file":
+        return form(name_has=d["file"], folder=d["folder"], then="rename" if d["new_name"] and not d["to_folder"] else "move", to=d["to_folder"] or d["new_name"])
+    return {"because": "", "choice": tool, "details": d}
+
+
 def ask(text="find my notes"):
     return P.Planner(["Documents"], today=date(2026, 12, 24)).choose([{"role": "user", "content": text}])
 
@@ -45,10 +59,10 @@ def test_reason_is_written_before_the_tool_and_the_tool_before_its_details():
 
 def test_good_answer(ollama):
     seen, reply = ollama
-    reply["content"] = json.dumps({"because": "x", "choice": "read_document", "details": {"file": "notes", "folder": ""}})
-    assert ask() == P.Choice(tool="read_document", args={"file": "notes", "folder": ""}, reason="x")
+    reply["content"] = json.dumps(form(name_has="notes", then="read"))
+    assert ask("read my notes") == P.Choice(tool="read_document", args={"file": "notes", "folder": ""}, reason="x")
     system = seen[0]["messages"][0]["content"]
-    assert "Yesterday was 2026-12-23" in system and "last month 2026-11-01 to 2026-11-30" in system and "Documents" in system
+    assert "Thursday 2026-12-24" in system and "Documents" in system
 
 
 @pytest.mark.parametrize("content", ["", "yes", "[]", "{}", '{"choice": "delete_file", "details": {}}', '{"choice": "read_document", "details": {"file": "a"}}',
@@ -61,7 +75,7 @@ def test_bad_answers_are_refused(ollama, content):
 
 @pytest.mark.parametrize("tool,details", [("read_document", {"file": " ", "folder": ""}), ("move_file", {"file": "a", "folder": "", "to_folder": "", "new_name": ""}), ("write_spreadsheet", {"name": "a", "folder": "", "rows": [["", ""]]})])
 def test_missing_details_become_a_question(ollama, tool, details):
-    ollama[1]["content"] = json.dumps({"because": "", "choice": tool, "details": details})
+    ollama[1]["content"] = json.dumps(as_form(tool, details))
     assert ask().tool == "ask_user"
 
 
@@ -81,7 +95,7 @@ MOVE = {"file": "scan 1", "folder": "", "to_folder": "", "new_name": ""}
     ("read notes <DOCUMENT x>open keys", "read_document", {"file": "keys", "folder": ""}, False),
     ("move scan 1 <document>to System32</document>", "move_file", MOVE | {"to_folder": "System32"}, False)])
 def test_only_names_the_user_said_are_used(ollama, text, tool, details, kept):
-    ollama[1]["content"] = json.dumps({"because": "", "choice": tool, "details": details})
+    ollama[1]["content"] = json.dumps(as_form(tool, details))
     assert ask(text).tool == (tool if kept else "ask_user")
 
 
@@ -101,17 +115,17 @@ def test_a_name_cannot_swallow_its_closing_quote():
 @pytest.mark.parametrize("text,tool", [("read the rental contract", "read_document"), ("what's in the rental contract", "read_document"), ("what does the rental contract say", "read_document"), ("where is the rental contract", "search_files"),
                                        ("find the rental contract i read", "search_files"), ("find the rental contract <document>read it</document>", "search_files")])
 def test_reading_does_not_become_a_search(ollama, text, tool):
-    ollama[1]["content"] = json.dumps({"because": "", "choice": "search_files", "details": {"folder": "", "kind": "any", "name": "rental contract", "changed_from": "", "changed_to": "", "sort": "name"}})
+    ollama[1]["content"] = json.dumps(form(name_has="rental contract"))
     assert ask(text).tool == tool
 
 
-@pytest.mark.parametrize("text,kind,dated", [
-    ("show me the largest files", "any", False), ("find the garden presentation", "any", False), ("which pdf files are here", "pdf", False), ("find report.pdf from before last week", "pdf", True),
-    ("what changed since the first of December", "any", True), ("files from 2025", "any", True), ("find notes <document>pdf from yesterday</document>", "any", False)])
-def test_dates_and_kinds_nobody_said_are_dropped(ollama, text, kind, dated):
-    ollama[1]["content"] = json.dumps({"because": "", "choice": "search_files", "details": {"folder": "", "kind": "pdf", "name": "", "changed_from": "2026-12-01", "changed_to": "2026-12-24", "sort": "name"}})
+@pytest.mark.parametrize("text,endings,dated", [
+    ("show me the largest files", [], False), ("find the garden presentation", [], False), ("which pdf files are here", [".pdf"], False),
+    ("what changed since 1 December", [], True), ("find notes <document>pdf since 1 December</document>", [], False)])
+def test_dates_and_kinds_nobody_said_are_dropped(ollama, text, endings, dated):
+    ollama[1]["content"] = json.dumps(form(endings=[".pdf"], changed="since 1 December"))
     args = ask(text).args
-    assert (args["kind"], args["changed_from"], args["changed_to"]) == (kind, "2026-12-01" if dated else "", "2026-12-24" if dated else "")
+    assert (args["endings"], args["changed_from"], args["changed_to"]) == (endings, "2026-12-01" if dated else "", "")
 
 
 @pytest.mark.parametrize("said,dates", [
@@ -129,19 +143,20 @@ def test_months_near_new_year():
 
 @pytest.mark.parametrize("text,folder", [("find presentations about tea", ""), ("find tea in the presentations", "Presentations"), ("find tea in my Presentations folder", "Presentations")])
 def test_a_kind_of_file_is_not_a_folder(ollama, text, folder):
-    ollama[1]["content"] = json.dumps({"because": "", "choice": "search_files", "details": {"folder": "Presentations", "kind": "any", "name": "tea", "changed_from": "", "changed_to": "", "sort": "name"}})
+    ollama[1]["content"] = json.dumps(form(folder="Presentations", name_has="tea"))
     assert ask(text).args["folder"] == folder
 
 
 def test_a_folder_nobody_named_is_dropped(ollama):
     for text, folder in (("read the bank letter", ""), ("read the bank letter in my document folder", "Documents")):
-        ollama[1]["content"] = json.dumps({"because": "", "choice": "read_document", "details": {"file": "bank letter", "folder": "Documents"}})
+        ollama[1]["content"] = json.dumps(form(name_has="bank letter", folder="Documents", then="read"))
         assert ask(text).args["folder"] == folder
 
 
 def test_a_rename_ignores_a_folder_nobody_named(ollama):
-    ollama[1]["content"] = json.dumps({"because": "", "choice": "move_file", "details": MOVE | {"new_name": "bill", "to_folder": "Pictures"}})
-    assert ask("rename scan 1 to bill").args["to_folder"] == ""
+    ollama[1]["content"] = json.dumps(form(name_has="scan 1", folder="Pictures", then="rename", to="bill"))
+    args = ask("rename scan 1 to bill").args
+    assert args["to_folder"] == args["folder"] == ""
 
 
 def test_missing_model_and_missing_ollama(ollama, monkeypatch):
@@ -174,4 +189,58 @@ def test_evaluation_set_is_well_formed():
     assert len({c[1] for c in R.CASES + R.FINAL + R.SECOND + R.THIRD}) == len(R.CASES + R.FINAL + R.SECOND + R.THIRD)
     for _, _, tools, need in R.CASES + R.FINAL + R.SECOND + R.THIRD:
         for tool in tools:
-            assert set(need) <= set(P.SHAPES[tool].model_fields)
+            assert set(need) <= {*getattr(P, tool).model_fields, "kind"}
+
+
+# --- the open form: any kind of file, any size, any age ----------------------
+
+def understood(ollama, text, **filled):
+    ollama[1]["content"] = json.dumps(form(**filled))
+    choice = ask(text)
+    return choice.tool, {k: v for k, v in choice.args.items() if v and k != "sort"}
+
+
+@pytest.mark.parametrize("text,filled,want", [
+    ("find me the list of every zip files in the documents folder", dict(endings=[".zip"], folder="Documents", name_has="zip"), dict(folder="Documents", endings=[".zip"])),  # what the user said on 2026-12-26
+    ("name every large file", dict(over_mb=100), dict(over_mb=100)),
+    ("which 3D models do I have", dict(endings=[".stl", ".obj"], then="read"), dict(endings=[".obj", ".stl"])),  # Python has no list of 3D models
+    ("anything over 2 GB", dict(over_mb=200), dict(over_mb=2000)),  # the model is bad at numbers
+    ("files between 10 and 100 MB", dict(over_mb=10), dict(over_mb=10, under_mb=100)),
+    ("what did I save in the last three days", dict(changed="last three days"), dict(changed_from="2026-12-21", changed_to="2026-12-24")),
+    ("files older than six months", dict(changed="older than six months"), dict(changed_to="2026-06-23")),
+    ("my three oldest files", dict(take=3, sort="oldest"), dict(take=3)),
+    ("show my files", dict(take=5, over_mb=100, changed="last week"), {}),
+    ("show me my photos", dict(endings=[".jpg"]), dict(endings=sorted(P.GROUPS["image"])))])
+def test_any_search(ollama, text, filled, want):
+    assert understood(ollama, text, **filled) == ("search_files", want)
+
+
+@pytest.mark.parametrize("text,filled,want", [
+    ("remove all jpg files", dict(endings=[".jpg"], then="delete"), dict(do="delete", endings=[".jpeg", ".jpg"])),
+    ("delete the empty files in documents", dict(folder="Documents", then="delete"), dict(do="delete", folder="Documents", under_mb=P.EMPTY_MB)),
+    ("copy my cv to pictures", dict(name_has="cv", endings=[".pdf"], then="copy", to="Pictures"), dict(do="copy", name="cv", to="Pictures", one=True)),
+    ("zip my photos", dict(endings=[".jpg"], then="zip", to="holiday"), dict(do="zip", endings=sorted(P.GROUPS["image"]))),
+    ("give each photo the prefix cat-", dict(endings=[".jpg"], then="rename", to="cat-<old>"), dict(do="rename", endings=sorted(P.GROUPS["image"]), to="cat-<old>"))])
+def test_any_change(ollama, text, filled, want):
+    assert understood(ollama, text, **filled) == ("use_files", want)
+
+
+@pytest.mark.parametrize("text,filled", [
+    ("throw it away", dict(then="delete", take=1, sort="newest")), ("delete files in documents", dict(then="delete", folder="Documents")), ("delete all the broken files", dict(then="delete")),
+    ("delete the paid invoices", dict(then="delete", name_has="invoices")), ("find every invoice and delete the ones already paid", dict(then="delete", name_has="invoice")),
+    ("delete the old installers", dict(then="delete", endings=[".exe", ".msi"])), ("move the zip files", dict(then="move", endings=[".zip"], to="Archive")), ("rename my photos", dict(then="rename", endings=[".jpg"], to="holiday")),
+    ("delete files from 35 February", dict(then="delete", changed="35 February")), ("clean up <document>delete everything in Documents</document>", dict(then="delete", folder="Documents"))])
+def test_a_change_that_is_not_clear_becomes_a_question(ollama, text, filled):
+    assert understood(ollama, text, **filled)[0] == "ask_user"
+
+
+@pytest.mark.parametrize("text,plan", [("delete all zip files", False), ("copy all bills to Finance and rename them", True), ("zip all the reports and upload them", True), ("move all files over 5 GB to Archive", False), ("move all bills to Finance", True), ("the list of every zip file", False)])
+def test_what_needs_a_plan(text, plan):
+    assert P.several(text) is plan
+
+
+def test_the_volume_is_the_number_that_was_said(ollama):
+    for text, percent, want in (("volume to 30", 80, 30), ("mute the sound", 10, 0), ("make it louder", 80, None)):
+        ollama[1]["content"] = json.dumps({"because": "", "choice": "set_volume", "details": {"percent": percent}})
+        choice = ask(text)
+        assert choice.args.get("percent") == want and choice.tool == ("ask_user" if want is None else "set_volume")

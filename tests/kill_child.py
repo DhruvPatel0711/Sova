@@ -15,7 +15,7 @@ from sova.safety import Folders
 from sova.store import Store
 
 TODAY = date(2026, 12, 25)
-PLAN = [{"do": "find_files", "words": "invoice", "changed": "", "folder": "", "kind": "any", "order": "name", "take": 0, "look": "all"},
+PLAN = [{"do": "find_files", "words": "invoice", "changed": "", "folder": "", "endings": [], "order": "name", "take": 0, "look": "all"},
         {"do": "keep_only", "fact": "date", "test": "date_in", "value": "December"},
         {"do": "read_facts", "facts": [{"name": "vendor", "type": "text"}, {"name": "amount", "type": "money"}]},
         {"do": "move_files", "to_folder": "", "folder_per": "vendor"},
