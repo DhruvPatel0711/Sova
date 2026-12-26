@@ -347,7 +347,7 @@ def _missing(shape, words, quoted=""):
 
 KINDS_OF_FILE = set("pdf doc docx xls xlsx csv ppt pptx txt text md jpg jpeg png gif heic webp bmp zip exe msi mp3 mp4 mov wav json xml html htm py js ts log rtf odt ods bak tmp ini".split())  # endings that are no web address
 QUOTED = re.compile(r"<document\b.*?(?:</document\s*>|$)", re.I | re.S)
-READS = re.compile(r"\b(read|says?|said|written|contents?|inside|tell me|show me what)\b|\bwhat\W?s in\b|\bwhat is in\b", re.I)
+READS = re.compile(r"\b(read|says?|said|written|contents?|inside|tell me|show me what|the text(?! files?))\b|\bwhat\W?s in\b|\bwhat is in\b", re.I)
 FILE_NAME = re.compile(r"([\w-]+)\.([a-z][a-z0-9]{1,4})\b", re.I)
 READ = re.compile(r"(?<!\bi )\bread\b|\bwhat(\W?s| is) (in|inside|written)\b|\bwhat\b.*\bsays?\b", re.I)
 
@@ -431,6 +431,10 @@ EMPTY_MB = 1e-6  # less than one byte
 def _checked(shape, said, words, folders, today):
     """The files the model chose, with everything taken out that the user did not say. Returns the exact choice, or the question to ask."""
     from .steps import period  # it needs this module itself
+    if rolling := ROLLING.search(said):  # "in the last week" is the last 7 days, "last week" is Monday to Sunday
+        days = f"last {dict(week=7, month=30, year=365)[rolling[1].casefold()]} days"
+        said, words = ROLLING.sub(days, said), words + _key(days)
+        shape.changed = days if shape.changed.strip() else ""
     do = shape.then if shape.then != "read" or READS.search(said) else "show"  # the model says "read" for "list" too
     folder = shape.folder if _key(_stem(shape.folder)).rstrip("s") in words and not _not_a_folder(shape.folder, folders, said) else ""
     to, new_name = shape.to.strip(), ""
@@ -445,8 +449,10 @@ def _checked(shape, said, words, folders, today):
         name = ""
     if name and all(w.casefold() in FILLER for w in name.split()):
         name = ""
-    if not name and not shape.name_has.strip() and (said_name := FILE_NAME.search(said)):
-        name = said_name[1]  # the model sometimes keeps only the ending of "memo.docx"
+    if not name and (said_name := FILE_NAME.search(said)):
+        name = said_name[1]  # the model sometimes keeps only the ending of "memo.docx", or takes a name from a quoted text
+    if _a_kind(name, shape.endings, said, folder, to):
+        name = ""
     ends = _endings(shape.endings, _without_places(said, folders), name, folder, to)
     if ends and name and _key(_singular_kind(name)) in map(_key, map(_singular_kind, _known_kinds(said).values())):
         name = ""  # "zip files", "photos": a kind and no name
@@ -477,7 +483,7 @@ def _checked(shape, said, words, folders, today):
         do = "read"
     chosen = ends or name or when or any(limits) or take
     single = bool(name) and not take and not EVERY.search(said)
-    one = single and not re.search(r"[^s]s$", name)
+    one = single and not re.search(r"[^s]s$", name) and not re.search(rf"\b{re.escape(name)}s\b", said, re.I)  # the model writes "song" for "the songs"
     if single and not (when or any(limits)):
         if do == "read":
             return read_document(file=name, folder=folder)
@@ -493,8 +499,8 @@ def _checked(shape, said, words, folders, today):
         lost = _left_over(OLD.sub(" ", said), name, folder, to)
         kinds = "".join(map(_key, _known_kinds(said).values()))
         lost = [w for w in lost if not ends or _key(w) not in kinds]
-        if ends and not _known_kinds(said):
-            lost = lost[:-1]  # the word for this kind of file
+        if ends and not _known_kinds(said) and not (name and re.search(rf"\b{re.escape(name.rstrip('s'))}s\b", said, re.I)):
+            lost = lost[:-1]  # the word for this kind of file, unless `name` holds it
         if do == "delete" and lost and not one:
             return f"SOVA did not understand “{' '.join(lost)[:60]}”. Which files should be deleted?"
     if do in ("move", "copy") and not (to and _said(to, words)):
@@ -504,6 +510,15 @@ def _checked(shape, said, words, folders, today):
     if do == "zip" and to and not _said(to, words):
         to = ""
     return use_files(do=do, to=to if do in ("move", "copy", "rename", "zip") else "", one=one, **which)
+
+
+ROLLING = re.compile(r"(?<=\bthe )(?:last|past) (week|month|year)\b(?! of\b)", re.I)
+
+
+def _a_kind(name, endings, said, *places):
+    """"Which videos do I have": the model gives the endings of a video and also looks for "video" in the names. Several of something that Python has no word for, and nothing else said about them, is a kind."""
+    known = set().union(*GROUPS.values())
+    return bool(name) and any(e not in known for e in endings) and not _left_over(said, name, *places) and bool(re.search(rf"\b{re.escape(name.rstrip('s'))}s\b|\b{re.escape(name)} files\b", said, re.I))
 
 
 TIME_NOT_ORDER = re.compile(r"\b(last|past|first) (\w+ )?(days?|weeks?|months?|years?|night|spring|summer|autumn|winter|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b", re.I)
@@ -578,7 +593,7 @@ def several(said):
 
 LIST_OF = re.compile(r"\b(the |a )?(full |whole |complete )?list of\b", re.I)
 OUTSIDE = re.compile(r"\b(e-?mail|send|upload|share|print|translate|summari[sz]e|summary|encrypt|merge|combine|convert)\b", re.I)
-DOES = {"copy": r"copy|duplicate(?!s)", "delete": r"delete|erase|get rid|throw (?:\w+ ){0,3}(?:away|out)|trash|recycle", "zip": r"zip(?= (?:up |all |every |each |the |my |these |those |them|it))|compress",
+DOES = {"copy": r"copy|duplicate(?!s)", "delete": r"delete|erase|get rid|throw (?:\w+ ){0,3}(?:away|out)|trash|recycle", "zip": r"zip of|zip(?= (?:up |all |every |each |the |my |these |those |them|it))|compress",
         "move": r"move|sort|organi[sz]e|group", "rename": r"rename|number", "sheet": r"spreadsheet|excel (?:file|sheet)|workbook"}
 
 
@@ -882,7 +897,19 @@ class Planner:
             return Choice(tool="ask_user", args={"question": "What should I do?"})
         if sum(len(m["content"]) for m in messages) > LIMIT:
             raise ToolError("That request is too long")
-        reply = self._reply(self._body(messages))
+        choice = self._choice(messages)
+        about = _left_over(QUOTED.sub(" ", " ".join(m["content"] for m in messages if m["role"] == "user")))
+        if choice.tool == "ask_user" and choice.reason != "something is missing" and about and re.search(r"\bfile|\bwhich\b", choice.args["question"], re.I):
+            # It asks which file although one was described. One more try, and only an answer that changes nothing is taken.
+            again = self._choice([*messages, {"role": "assistant", "content": choice.args["question"]}, {"role": "user", "content": f"The one described as \"{' '.join(about)[:80]}\". SOVA will find it. Answer the first request."}], messages)
+            if again.tool in ("read_document", "extract_fields", "search_files"):
+                return again
+        return choice
+
+    def _choice(self, asked, messages=None):
+        """One answer of the model, checked against what the user really said: `messages`, if `asked` holds more."""
+        messages = messages or asked
+        reply = self._reply(self._body(asked))
         try:
             said = json.loads(reply["message"]["content"])
             shape = SHAPES[said["choice"]](**said["details"])

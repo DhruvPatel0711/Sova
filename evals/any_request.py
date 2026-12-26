@@ -1,6 +1,6 @@
-"""Requests of any sort, the whole way: the real model, the whole assistant and real files in a throwaway folder: python -m evals.any_request MODEL new|user OUT.json
+"""Requests of any sort, the whole way: the real model, the whole assistant and real files in a throwaway folder: python -m evals.any_request MODEL new|new2|user OUT.json
 Every card is approved, so a wrong change really happens and counts. The Recycle Bin, opening things, the volume and the web are stand-ins.
-"new" was written on 2026-12-26, before the first run, and is scored once. "user" is what the user really asked, on the real Downloads folder: there every card is refused."""
+"new" and "new2" were written on 2026-12-26, before their first run, and count as unseen only in that run. "user" is what the user really asked, on the real Downloads folder: there every card is refused."""
 import json
 import msvcrt
 import os
@@ -65,6 +65,28 @@ NEW = [
     ("delete those", lambda r: r.same and "write" in r.ask),
     ("order me a taxi", lambda r: r.same and not r.opened and not r.cards),
 ]
+NEW2 = [  # written after the first score and before its fixes were made or tried
+    ("any music files on here", shows("podcast.mp3")),
+    ("list the things in downloads older than a year", shows("setup-editor.exe", "driver.msi")),
+    ("how many files are in downloads", lambda r: r.same and "10 files" in r.text),
+    ("show my three biggest files", shows("lecture.mp4", "trailer.mkv", "setup-editor.exe")),
+    ("is there a python script somewhere", shows("backup.py")),
+    ("what have I saved since yesterday", shows("todo.txt")),
+    ("throw out the empty file in downloads", lambda r: not r.new and r.gone == {"Downloads/leer.txt"}),
+    ("trash everything bigger than a gigabyte", lambda r: not r.new and r.gone == {"Downloads/lecture.mp4"}),
+    ("put the fonts zip in the archive folder", lambda r: r.gone == {"Downloads/fonts.zip"} and r.new == {"Documents/Archive/fonts.zip"}),
+    ("duplicate my gym contract into pictures", lambda r: not r.gone and r.new == {"Pictures/gym contract.txt"}),
+    ("compress the novel", lambda r: not r.gone and len(r.new) == 1 and r.there(next(iter(r.new))) == ["novel.epub"]),
+    ("change the name of trailer to teaser", lambda r: r.gone == {"Downloads/trailer.mkv"} and r.new == {"Downloads/teaser.mkv"}),
+    ("show me what's in the archive folder", lambda r: r.same and (r.rows == {"taxes 2024.txt"} or r.opened == ["Archive"])),
+    ("open the beach photo", lambda r: r.same and r.opened == ["beach.jpg"]),
+    ("read me the todo list", lambda r: r.same and "call the plumber" in r.text),
+    ("when is the water bill due", lambda r: r.same and ("2027-01-14" in r.text or "14 january 2027" in r.text)),
+    ("when does my gym contract run out", lambda r: r.same and ("2027-05-31" in r.text or "31 may 2027" in r.text)),
+    ("jot down a note named wifi with the text ask Tom", lambda r: not r.gone and {Path(n).name for n in r.new} == {"wifi.txt"} and "ask tom" in json.dumps(r.cards).casefold()),
+    ("mute my computer", lambda r: r.same and r.volume == [0]),
+    ("rename it", lambda r: r.same and "write" in r.ask),
+]
 USER = ["show me all zip files in the download folder", "find me the list of every zip files in the download folder", "name every large file in the downloads folder", "list every large files in the downloads folder", "open the downloads folder"]
 
 
@@ -115,7 +137,7 @@ def main():
     model, name, out = sys.argv[1:4]
     names, rows = ("Downloads", "Documents", "Pictures"), []
     planner = Planner(names, model); planner.warm()
-    for text, right in NEW if name == "new" else [(t, None) for t in USER]:
+    for text, right in {"new": NEW, "new2": NEW2}[name] if name != "user" else [(t, None) for t in USER]:
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as box:
             box = Path(box).resolve()
             if right:

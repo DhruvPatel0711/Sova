@@ -244,3 +244,28 @@ def test_the_volume_is_the_number_that_was_said(ollama):
         ollama[1]["content"] = json.dumps({"because": "", "choice": "set_volume", "details": {"percent": percent}})
         choice = ask(text)
         assert choice.args.get("percent") == want and choice.tool == ("ask_user" if want is None else "set_volume")
+
+
+@pytest.mark.parametrize("text,filled,want", [
+    ("which songs are here", dict(endings=[".mp3", ".flac"], name_has="song"), dict(endings=[".flac", ".mp3"])),
+    ("find the songs by Queen", dict(endings=[".mp3"], name_has="queen"), dict(endings=[".mp3"], name="queen")),
+    ("where is the song", dict(endings=[".mp3"], name_has="song"), dict(name="song")),
+    ("what changed in the past month", dict(changed="past month"), dict(changed_from="2026-11-24", changed_to="2026-12-24")),
+    ("what changed last week", dict(changed="last week"), dict(changed_from="2026-12-14", changed_to="2026-12-20"))])
+def test_a_kind_is_not_a_name_and_the_last_week_is_seven_days(ollama, text, filled, want):
+    assert understood(ollama, text, **filled) == ("search_files", want)
+
+
+def test_deleting_needs_the_kind_alone(ollama):
+    assert understood(ollama, "delete the songs", endings=[".mp3"], name_has="song", then="delete") == ("use_files", dict(do="delete", endings=[".mp3"]))
+    assert understood(ollama, "delete the boring songs", endings=[".mp3"], name_has="song", then="delete")[0] == "ask_user"
+    assert P.several("make a zip of all my songs") is False
+
+
+def test_a_needless_question_is_tried_once_more_but_never_becomes_a_change(monkeypatch):
+    question = {"because": "", "choice": "ask_user", "details": {"question": "Which file do you mean?"}}
+    for text, second, want, calls in (("what does my diary say", form(name_has="diary", then="read"), "read_document", 2), ("get my diary away", form(name_has="diary", then="delete"), "ask_user", 2), ("what does it say", None, "ask_user", 1)):
+        answers = [question, second]; asked = []
+        planner = P.Planner(["Documents"], today=date(2026, 12, 24))
+        monkeypatch.setattr(planner, "_reply", lambda body: (asked.append(body), {"message": {"content": json.dumps(answers[len(asked) - 1])}})[1])
+        assert planner.choose([{"role": "user", "content": text}]).tool == want and len(asked) == calls
