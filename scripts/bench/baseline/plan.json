@@ -1,0 +1,187 @@
+{
+ "what": "plan",
+ "code": "D:\\Sova",
+ "when": "2026-12-26 11:26",
+ "busy before, %": 18.7,
+ "busy after, %": 36.4,
+ "times": {
+  "plan several steps, after warm": [
+   2.7986190999981773,
+   2.8687770500000624,
+   2.885182400001213,
+   2.914225400003488,
+   2.8694313500018325
+  ],
+  "plan several steps, after another plan": [
+   2.8505467000031786,
+   2.8950062000003527,
+   2.911979699998483,
+   2.9031746500004374,
+   2.8656926500007103
+  ]
+ },
+ "notes": {
+  "parts": [
+   {
+    "total_duration": 1.676,
+    "load_duration": 0.012,
+    "prompt_eval_duration": 0.04,
+    "eval_duration": 1.541,
+    "tokens": 47,
+    "prompt": 860
+   },
+   {
+    "total_duration": 3.923,
+    "load_duration": 0.014,
+    "prompt_eval_duration": 0.177,
+    "eval_duration": 3.713,
+    "tokens": 110,
+    "prompt": 873
+   },
+   {
+    "total_duration": 3.917,
+    "load_duration": 0.014,
+    "prompt_eval_duration": 0.038,
+    "eval_duration": 3.781,
+    "tokens": 110,
+    "prompt": 873
+   },
+   {
+    "total_duration": 1.754,
+    "load_duration": 0.021,
+    "prompt_eval_duration": 0.113,
+    "eval_duration": 1.584,
+    "tokens": 47,
+    "prompt": 860
+   },
+   {
+    "total_duration": 1.752,
+    "load_duration": 0.012,
+    "prompt_eval_duration": 0.039,
+    "eval_duration": 1.617,
+    "tokens": 47,
+    "prompt": 860
+   },
+   {
+    "total_duration": 4.031,
+    "load_duration": 0.02,
+    "prompt_eval_duration": 0.182,
+    "eval_duration": 3.801,
+    "tokens": 110,
+    "prompt": 873
+   },
+   {
+    "total_duration": 3.962,
+    "load_duration": 0.014,
+    "prompt_eval_duration": 0.04,
+    "eval_duration": 3.82,
+    "tokens": 110,
+    "prompt": 873
+   },
+   {
+    "total_duration": 1.753,
+    "load_duration": 0.023,
+    "prompt_eval_duration": 0.113,
+    "eval_duration": 1.596,
+    "tokens": 47,
+    "prompt": 860
+   },
+   {
+    "total_duration": 1.75,
+    "load_duration": 0.009,
+    "prompt_eval_duration": 0.039,
+    "eval_duration": 1.614,
+    "tokens": 47,
+    "prompt": 860
+   },
+   {
+    "total_duration": 4.048,
+    "load_duration": 0.019,
+    "prompt_eval_duration": 0.185,
+    "eval_duration": 3.821,
+    "tokens": 110,
+    "prompt": 873
+   },
+   {
+    "total_duration": 4.017,
+    "load_duration": 0.02,
+    "prompt_eval_duration": 0.038,
+    "eval_duration": 3.862,
+    "tokens": 110,
+    "prompt": 873
+   },
+   {
+    "total_duration": 1.748,
+    "load_duration": 0.013,
+    "prompt_eval_duration": 0.116,
+    "eval_duration": 1.597,
+    "tokens": 47,
+    "prompt": 860
+   },
+   {
+    "total_duration": 1.782,
+    "load_duration": 0.014,
+    "prompt_eval_duration": 0.037,
+    "eval_duration": 1.632,
+    "tokens": 47,
+    "prompt": 860
+   },
+   {
+    "total_duration": 4.095,
+    "load_duration": 0.009,
+    "prompt_eval_duration": 0.182,
+    "eval_duration": 3.884,
+    "tokens": 110,
+    "prompt": 873
+   },
+   {
+    "total_duration": 4.043,
+    "load_duration": 0.016,
+    "prompt_eval_duration": 0.037,
+    "eval_duration": 3.904,
+    "tokens": 110,
+    "prompt": 873
+   },
+   {
+    "total_duration": 1.708,
+    "load_duration": 0.015,
+    "prompt_eval_duration": 0.113,
+    "eval_duration": 1.561,
+    "tokens": 47,
+    "prompt": 860
+   },
+   {
+    "total_duration": 1.753,
+    "load_duration": 0.011,
+    "prompt_eval_duration": 0.036,
+    "eval_duration": 1.623,
+    "tokens": 47,
+    "prompt": 860
+   },
+   {
+    "total_duration": 4.029,
+    "load_duration": 0.023,
+    "prompt_eval_duration": 0.183,
+    "eval_duration": 3.795,
+    "tokens": 110,
+    "prompt": 873
+   },
+   {
+    "total_duration": 3.982,
+    "load_duration": 0.009,
+    "prompt_eval_duration": 0.039,
+    "eval_duration": 3.845,
+    "tokens": 110,
+    "prompt": 873
+   },
+   {
+    "total_duration": 1.699,
+    "load_duration": 0.01,
+    "prompt_eval_duration": 0.112,
+    "eval_duration": 1.557,
+    "tokens": 47,
+    "prompt": 860
+   }
+  ]
+ }
+}
