@@ -35,7 +35,8 @@ class App:
         self.window = Window(home, self.shortcut, self._line)
         self.microphone = Microphone(config.get("microphone", ""))
         self.assistant = Assistant(lambda: open_session(home), Planner([], config.get("model", MODEL)), self.show, self.point)
-        self.recognizer = None
+        self.recognizer = self._deaf = None  # the speech model, or why it could not be loaded
+        self._ears = threading.Thread(target=self._load_speech, daemon=True)
 
     # --- what is on screen ---------------------------------------------------
 
@@ -115,6 +116,10 @@ class App:
         begin = time.perf_counter()
         if not self.assistant.deciding:
             self._draw({"line": "One moment", "mark": "thinking", "stop": True})
+        if self._ears.ident:
+            self._ears.join()
+        if self._deaf:  # the main loop is about to end SOVA for it
+            return
         text = self.recognizer.text(audio)
         heard = time.perf_counter() - begin
         if self.assistant.deciding and not is_stop(text, spoken=True):
@@ -127,6 +132,14 @@ class App:
     def type(self, text):
         self.show({"line": "", "mark": "idle", "typing": text})
         self.window.do("focus")
+
+    def _load_speech(self):
+        """Takes seconds, so typing does not wait for it."""
+        try:
+            self.recognizer = Recognizer()
+        except BaseException as e:
+            self._deaf = e
+            self.lines.put("no speech")
 
     # --- the main loop -------------------------------------------------------
 
@@ -156,7 +169,7 @@ class App:
 
     def run(self):
         try:
-            self.recognizer = Recognizer()
+            self._ears.start()
             try:
                 self.microphone.prepare()
             except Exception:  # typing still works, and a press says what is wrong
@@ -172,6 +185,8 @@ class App:
                 elif line == "shortcut taken":
                     self.show({"line": "Shortcut in use", "mark": "error", "ask": {"id": "", "title": f"Another program already uses {self.shortcut}", "text": "Stop SOVA, choose another shortcut in its settings, then run it again."}})
                     self.told(line)
+                elif line == "no speech":
+                    raise self._deaf
                 elif line == "ready":
                     look(self.window, settings(self.home))
                     self.told(line)
@@ -188,6 +203,7 @@ class App:
             self.microphone.close()
             self.window.close()
             self.assistant.wait()
+            self._ears.ident and self._ears.join()  # so that the next SOVA in this program does not load beside it
 
 
 def run(home, started=lambda app: None):

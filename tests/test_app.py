@@ -1,5 +1,6 @@
 import json
 import queue
+import threading
 
 import numpy as np
 import pytest
@@ -126,6 +127,48 @@ def test_a_card_that_came_before_the_window_is_drawn_again(app, monkeypatch):
     monkeypatch.setattr(app.assistant, "start", lambda: setattr(app, "view", card))
     app.lines.put("ready"); app.lines.put("closed")
     assert app.run() == 1 and app.window.sent[-1]["view"]["ask"]["yes"] == "Do the other 5"
+
+
+def slow_ears(app, monkeypatch, make):
+    """SOVA with a speech model that is not there before `go` is set."""
+    go = threading.Event()
+
+    def load():
+        assert go.wait(10)
+        return make()
+    monkeypatch.setattr(M, "Recognizer", load)
+    monkeypatch.setattr(app.assistant, "start", lambda: None); monkeypatch.setattr(app.assistant, "quit", lambda: None); monkeypatch.setattr(app.assistant, "wait", lambda: None)
+    app.microphone.prepare, app.recognizer = (lambda: None), None
+    return go
+
+
+def test_typing_does_not_wait_for_the_speech_model_and_speaking_does(app, monkeypatch):
+    heard = app.recognizer; app.words = "find my notes"
+    go, said = slow_ears(app, monkeypatch, lambda: heard), queue.Queue()
+    monkeypatch.setattr(app.assistant, "say", lambda *a: said.put(a))
+    for line in ("ready", 'page {"text": "hello"}', "key down", "key up 1000"):
+        app.lines.put(line)
+    life = threading.Thread(target=app.run); life.start()
+    assert said.get(timeout=5) == ("hello",)
+    with pytest.raises(queue.Empty):
+        said.get(timeout=0.3)
+    go.set()
+    assert said.get(timeout=5)[:2] == ("find my notes", "spoken")
+    app.lines.put("closed"); life.join(5)
+    assert not life.is_alive()
+
+
+@pytest.mark.parametrize("speaking", [False, True])
+def test_a_missing_speech_model_still_ends_sova_and_says_why(app, monkeypatch, speaking):
+    def missing():
+        raise ToolError("The speech model is not on this computer")
+    go = slow_ears(app, monkeypatch, missing)
+    for line in ["ready", *["key down", "key up 1000"] * speaking]:
+        app.lines.put(line)
+    threading.Timer(0.3, go.set).start()
+    with pytest.raises(ToolError, match="not on this computer"):
+        app.run()
+    assert app.calls() == []
 
 
 def test_a_second_sova_does_not_start(app, tmp_path, monkeypatch):

@@ -6,7 +6,7 @@
 |---|---|---|
 | 1 | **Not kept.** Tool choice took a median of 1.41 instead of 2.42 s (198 requests). 248 of 264 tool choices were right both before and after (4 got worse, 4 better), but only 36 instead of 38 of 42 plans. Each setting gave the same answers in every repeat, so this is a real change and not chance. It would only have been kept with equal scores | The user decides. The finished change is on the branch `perf/whole-model-on-card` |
 | 2 | **Kept.** Same files, sizes and dates as the old code on three real folder trees | Done. With 3000 files a spoken request now lists the names again each time (2 scans instead of 1), because that takes less than half a second. So a new file is recognised at once |
-| 3 | Not started | Add a benchmark from the start to the first accepted request and record it first |
+| 3 | **Kept.** Speaking right after the start still waits for the speech model, with "One moment" on screen. A missing speech model still ends SOVA with the same message | Done. The start benchmark uses a stand-in for the window, so it does not include the time the real window needs |
 | 4 | Not started | Load the document libraries on first use |
 
 Computer: i7-12650H, RTX 3050 Laptop with 4 GB, Windows 11, balanced power plan. "Before" version: commit `8caf198`.
@@ -34,6 +34,8 @@ Command: `.venv\Scripts\python scripts\bench\bench.py NAME`. One warm-up, then 5
 | Load the assistant's code | `startup` | 2.194 s | 1.981 to 2.372 | | |
 | Load the speech model | `startup` | 3.975 s | 3.847 to 4.053 | | |
 | Sort 30 invoices, whole task | `sort` | 4.351 s | 1.773 to 5.739 | | |
+| Start to the first typed request answered (added before change 3) | `start.py` | 5.317 s | 5.085 to 5.374 | 1.888 s | -64% |
+| Start to the first spoken request answered | `start.py` | 5.366 s | 5.264 to 5.521 | 4.986 s | -7% |
 
 - The file times leave out the model. The folder really allowed on this computer holds 560 files. The README allows "a few thousand".
 - `sort` was run twice, because the first set was just as uneven (median 2.474 s, 1.596 to 5.402). The second set is kept. The unevenness is real: see bottleneck 5. Its median says little, so compare the fastest runs too.
