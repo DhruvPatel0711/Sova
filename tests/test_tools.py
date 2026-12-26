@@ -9,7 +9,7 @@ import openpyxl
 import pytest
 
 from sova import documents, safety, store, tools
-from sova.safety import Refused, ToolError
+from sova.safety import Folders, Refused, ToolError
 
 yes, no = (lambda actions: True), (lambda actions: False)
 
@@ -135,3 +135,61 @@ def test_rejected_calls_are_logged_without_their_values(box):
             box.call(name, **args)
     lines = box.store.lines()
     assert [x["tool"] for x in lines] == ["delete_file", "move_file"] and all("refused" in x["result"] for x in lines) and "TOPSECRET" not in repr(lines)
+
+
+def put(*paths):
+    for p in paths:
+        p.parent.mkdir(parents=True, exist_ok=True); p.write_text("x")
+
+
+def found(box, folder=None):
+    return [os.path.relpath(f["path"], box.folder) for f in box.call("search_files", folder=str(folder or box.folder))]
+
+
+def test_search_leaves_out_protected_places_and_nothing_around_them(box):
+    """A folder that holds SOVA's own folder is still searched, also when the search starts right there or the protected thing is one file."""
+    user = box.folder / "user"
+    put(user / "home" / "log.db", user / "home" / "deep" / "x.txt", user / "a.txt", user / "docs" / "b.txt", box.folder / "c.txt", user / "keys.txt", user / "home2" / "d.txt")
+    box.folders = Folders([box.folder], [user / "home", user / "keys.txt"])
+    assert found(box) == ["c.txt", r"user\a.txt", r"user\docs\b.txt", r"user\home2\d.txt"]
+    with pytest.raises(Refused):
+        found(box, user)
+    with pytest.raises(Refused):
+        found(box, user / "home")
+    box.folders = Folders([user], [user / "home", user / "keys.txt"])
+    assert found(box, user) == [r"user\a.txt", r"user\docs\b.txt", r"user\home2\d.txt"]
+
+
+def test_search_follows_a_link_to_a_file_only_to_an_allowed_place(box, tmp_path):
+    put(tmp_path / "secret" / "s.txt", box.folder / "a.txt", box.folder / "sub" / "b.txt", box.folder / "own" / "o.txt")
+    box.folders = Folders([box.folder], [box.folder / "own"])
+    try:
+        for name, target in (("out.txt", tmp_path / "secret" / "s.txt"), ("in.txt", box.folder / "a.txt"), ("own.txt", box.folder / "own" / "o.txt"), ("gone.txt", box.folder / "nothing"), ("dir", tmp_path / "secret")):
+            os.symlink(target, box.folder / "sub" / name, target_is_directory=name == "dir")
+    except OSError:
+        pytest.skip("Windows allows links only in developer mode")
+    assert found(box) == ["a.txt", "a.txt", r"sub\b.txt"]  # a link counts as the file it leads to
+
+
+def test_search_leaves_out_names_windows_reads_differently(box):
+    put(box.folder / "a.txt", box.folder / "fine" / "b.txt", box.folder / ".hidden" / "c.txt")
+    raw = "\\\\?\\" + str(box.folder) + "\\"
+    odd = ["dot.", "space ", "NUL.txt", "com1", "folder.\\x.txt", "con\\y.txt"]
+    for name in odd:
+        os.makedirs(os.path.dirname(raw + name), exist_ok=True)
+        with open(raw + name, "w") as f:
+            f.write("x")
+    try:
+        assert found(box) == [r".hidden\c.txt", "a.txt", r"fine\b.txt"]
+    finally:
+        for name in odd:
+            os.remove(raw + name)
+        for name in ("folder.", "con"):
+            os.rmdir(raw + name)
+
+
+def test_search_gives_the_size_and_time_of_each_file(box):
+    put(box.folder / "B" / "a.txt"); (box.folder / "B" / "a.txt").write_bytes(b"12345"); os.utime(box.folder / "B" / "a.txt", (1_700_000_000.5,) * 2)
+    os.link(box.folder / "B" / "a.txt", box.folder / "same.txt"); (box.folder / "same.txt").write_bytes(b"1234567"); os.utime(box.folder / "same.txt", (1_700_000_001,) * 2)
+    rows = box.call("search_files", folder=str(box.folder).upper())
+    assert [(f["path"], f["size"], f["modified"].timestamp()) for f in rows] == [(str(box.folder / "B" / "a.txt"), 7, 1_700_000_001), (str(box.folder / "same.txt"), 7, 1_700_000_001)]

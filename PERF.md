@@ -1,6 +1,13 @@
 # Performance
 
-**Status, 2026-12-26: steps 1 to 4 done. Waiting for approval. No code under `sova/` has been changed.**
+**Status, 2026-12-26: changes 1 to 4 approved by the user, 5 left alone. In progress on branch `perf/optimize`.**
+
+| # | State | Next step |
+|---|---|---|
+| 1 | Written with tests, in `sova/planner.py` and `tests/test_planner.py`, **not committed until proven** | Compare the accuracy sets of `evals/` before and after, then run `model` and `plan` |
+| 2 | The missing safety tests are written and pass on today's code. The change itself is not started | Check each folder once in `search_files` |
+| 3 | Not started | Add a benchmark from the start to the first accepted request and record it first |
+| 4 | Not started | Load the document libraries on first use |
 
 Computer: i7-12650H, RTX 3050 Laptop with 4 GB, Windows 11, balanced power plan. "Before" version: commit `8caf198`.
 
