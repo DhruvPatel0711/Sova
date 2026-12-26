@@ -52,6 +52,9 @@ def _one(text, today):
                 return today - n * (1 if m[2] == "day" else 7) * DAY, today
             first, end = _month(today.year, today.month - n * (12 if m[2] == "year" else 1))
             return min(first + (today.day - 1) * DAY, end), today
+    if (m := re.fullmatch(r"(\w+) (day|week|month|year)s?(?: ago| old)?", t)) and (n := {"a": "1", "an": "1"}.get(m[1], NUMBERS.get(m[1], m[1]))).isdigit() and 0 < int(n) < 1000:
+        day = _one(f"last {n} {m[2]}s", today)[0]  # one day, that long ago
+        return day, day
     if re.fullmatch(r"(19|20)\d\d", t):
         return date(int(t), 1, 1), date(int(t), 12, 31)
     if (m := re.fullmatch(r"(\d{4})-(\d\d?)", t)) and 1 <= int(m[2]) <= 12:
@@ -88,6 +91,10 @@ def period(text, today):
         if a[0] > b[1]:
             raise unclear
         return a[0], b[1]
+    if m := re.fullmatch(r"(?:(?:in|within|during|for|over) )?(?:the )?((?:last|past) .+)", t):
+        t = m[1]
+    if m := re.fullmatch(r"(?:not )?(?:touched |used |opened |changed )?(?:for |in |since )?(?:more than|over) (.+)", t):
+        t = "older than " + m[1]
     m = re.fullmatch(r"(?:(since|after|from|later than|before|until|till|by|up to|earlier than|older than|newer than) )?(.+)", t)
     if not m or not (span := _one(m[2], today)):
         raise unclear
@@ -177,7 +184,7 @@ class Part:
             if _key(name) in ITSELF:  # anything else that is not in `asked` is a word to write as it is
                 names.setdefault(_key(name), (name, "text"))
         # A paper has its date printed in it. A photo, or a file of any sort, only has its own.
-        paper = any(k not in ITSELF for k in names) or self.it and self.find["kind"] != "image"
+        paper = any(k not in ITSELF for k in names) or self.it and not set(self.find["endings"]) & IMAGES
         self.own = {k: v[0] for k, v in names.items() if k in ITSELF and not (paper and k in ("date", "month", "year") or k == "name" and k in asked)}
         self.printed = {k: v for k, v in names.items() if k not in self.own}
         self.from_date = {}  # a month or year that is worked out from the date in the document
@@ -239,7 +246,7 @@ def describe(steps, today):
     for s in steps:
         do = s["do"]
         if do == "find_files":
-            what = " ".join(filter(None, (s["order"] if s["order"] != "name" else "", str(s["take"] or ""), s["words"], s["kind"] if s["kind"] != "any" else "", "files")))
+            what = " ".join(filter(None, (s["order"] if s["order"] != "name" else "", str(s["take"] or ""), s["words"], ", ".join(s["endings"]), "files")))
             out.append(f"Find {what}" + (f" in {s['folder']}" if s["folder"] else "") + (f", changed {s['changed']}" if s["changed"] else ""))
         elif do == "keep_only":
             out.append(f"Keep those with {_test(s, today)}")
@@ -256,7 +263,7 @@ def describe(steps, today):
 
 def spreadsheet_name(part, today):
     """A name for a spreadsheet the user did not name: what it lists, and the month if there is one."""
-    first = clean_name(part.find["words"]) or (part.find["kind"] if part.find["kind"] != "any" else "files")
+    first = clean_name(part.find["words"]) or (KIND_NAMES.get(part.find["endings"][0], part.find["endings"][0][1:].upper()) if part.find["endings"] else "files")
     for k in part.keeps:
         if k["test"] == "date_in":
             start, end = period(k["value"], today)
@@ -324,7 +331,7 @@ def _find(part, today, desk, out):
     for place in desk.places(find["folder"]):
         for f in desk.search(place, after, before):
             path = Path(f["path"])
-            if aside not in [p.casefold() for p in path.relative_to(place).parts[:-1]] and (find["kind"] == "any" or path.suffix.lower() in desk.kinds[find["kind"]]):
+            if aside not in [p.casefold() for p in path.relative_to(place).parts[:-1]] and (not find["endings"] or path.suffix.lower() in find["endings"]):
                 files.setdefault(path, File(path, f["size"], f["modified"], place))
     files, looked = list(files.values()), len(files)
     if part.it:
