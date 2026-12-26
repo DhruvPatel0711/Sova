@@ -81,7 +81,7 @@ New findings. **Not approved and not started.**
 | # | Bottleneck | Evidence | Share | Proposed fix | Risk |
 |---|---|---|---|---|---|
 | 6 | Naming a folder reads all files once only to learn the folder names, then searches | `_folders` (`sova/assistant.py:452`) calls `search_files` on the whole root. With 3000 files a request takes 0.680 s with a folder named and 0.235 s without | 0.45 s, about 15% of such a request together with the model (about 2.3 s). About 0.1 s with 600 files | Walk the folders without looking at each file | **Low to medium.** Today a folder without allowed files is not found this way. That must stay the same |
-| 7 | `sounddevice` is loaded before anything else can start | `-X importtime`: 0.51 of 1.21 s for `sova.app`. It looks for the sound devices while loading | About half of the 1.07 s to the first typed request | Load it on the thread that loads the speech model | **Medium.** This is the library that clashes with `pywinauto` over Windows' COM mode, and the microphone must then wait for it |
+| 7 | `sounddevice` is loaded before anything else can start | Timed alone in 5 new processes: 0.228 s (0.205 to 0.483). It looks for the sound devices while loading | About 20% of the 1.07 s to the first typed request | Load it on the thread that loads the speech model | **Medium.** This is the library that clashes with `pywinauto` over Windows' COM mode, and the microphone must then wait for it |
 
 Within one search, the largest part left is one look at each file for its size and date (0.04 of 0.24 s for 3000 files), which is needed. For a typed request without a folder, the model is most of the wait (about 2.3 s against 0.1 to 0.2 s).
 
