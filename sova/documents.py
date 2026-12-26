@@ -15,6 +15,8 @@ from .safety import ToolError
 
 IMAGES = {".png", ".jpg", ".jpeg"}
 SUPPORTED = IMAGES | {".pdf", ".docx", ".xlsx", ".pptx"}
+TEXTS = {".txt", ".md", ".csv"}  # looked through when a word is searched in many files. `read` takes any file that holds text
+MAX_TEXT = 5_000_000
 MAX_BYTES, MAX_UNPACKED, MAX_PAGES, MAX_SIDE = 50_000_000, 300_000_000, 100, 4000
 Image.MAX_IMAGE_PIXELS = 60_000_000
 
@@ -135,11 +137,27 @@ def _taken(image):
         return None
 
 
+def _plain(path):
+    """Any other file, if what is in it is text: notes, lists, settings, code."""
+    with open(path, "rb") as f:
+        data = f.read(MAX_TEXT + 1)
+    if len(data) > MAX_TEXT:
+        raise Unreadable("File is too large")
+    if data[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return data.decode("utf-16", "replace")
+    if b"\0" in data:
+        raise Unreadable(f"Cannot read {path.suffix.lower() or 'this kind of'} files")
+    try:
+        return data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return data.decode("cp1252", "replace")  # older Windows programs
+
+
 def read(path, text=True):
     """Read a document. With text=False only the details stored with it are read, which skips OCR."""
     kind = path.suffix.lower()
     if kind not in SUPPORTED:
-        raise Unreadable(f"Cannot read {kind or 'this kind of'} files")
+        return Document(_plain(path) if text else "")
     if path.stat().st_size > MAX_BYTES:
         raise Unreadable("File is too large")
     try:

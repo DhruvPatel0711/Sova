@@ -57,7 +57,7 @@ def test_typed_values():
     assert parse("money", "$5") == ("5.00", "$") and parse("money", "1,284") is None and parse("text", " ") is None
 
 
-@pytest.mark.parametrize("name", ["a.pdf", "a.docx", "a.xlsx", "a.pptx", "a.png", "a.jpg", "a.exe"])
+@pytest.mark.parametrize("name", ["a.pdf", "a.docx", "a.xlsx", "a.pptx", "a.png", "a.jpg"])
 def test_broken_files_are_reported(tmp_path, name):
     p = tmp_path / name; p.write_bytes(b"not really")
     with pytest.raises(Unreadable):
@@ -104,3 +104,12 @@ def test_tables_never_give_a_wrong_value_unmarked(name, right, text):
 def test_line_items_do_not_hide_the_real_total():
     f = fields("Item\tQty\tTotal\nWidget\t2\t96.00\nGadget\t1\t4.00\nTotal: $100.00")
     assert (f["total"].value, f["total"].review) == ("100.00", None)
+
+
+def test_any_file_that_holds_text_can_be_read(tmp_path):
+    for name, data, want in (("a.txt", "caf\u00e9".encode(), "caf\u00e9"), ("b.log", "caf\u00e9".encode("cp1252"), "caf\u00e9"), ("c.txt", "caf\u00e9".encode("utf-16"), "caf\u00e9"), ("d", b"x", "x")):
+        (tmp_path / name).write_bytes(data)
+        assert read(tmp_path / name).text == want
+    (tmp_path / "e.exe").write_bytes(b"MZ\0\0")
+    with pytest.raises(Unreadable):
+        read(tmp_path / "e.exe")
