@@ -553,12 +553,12 @@ SEVERAL = [re.compile(p, re.I) for p in (
 def several(said):
     """Does the request need a plan? Told from its words, without the model."""
     said = LIST_OF.sub("", said)  # "the list of every zip file" is one list, not something about every file
-    if not any(p.search(said) for p in SEVERAL):
-        return False
     does = {k for k, p in DOES.items() if re.search(rf"\b({p})\b", said, re.I)}
     if does & {"copy", "delete", "zip"}:
-        return len(does) > 1 or bool(OUTSIDE.search(said))
-    return not (_sizes(said) or LARGE.search(said) or EMPTY.search(said))  # a plan knows no sizes
+        return len(does) > 1 or bool(OUTSIDE.search(said))  # two different things, which `plan` refuses as a whole
+    if any(p.search(re.sub(r"\b(called|named) .*", "", said, flags=re.I)) for p in (SIZE, LARGE, EMPTY)):
+        return False  # a plan knows no sizes
+    return any(p.search(said) for p in SEVERAL)
 
 
 LIST_OF = re.compile(r"\b(the |a )?(full |whole |complete )?list of\b", re.I)
