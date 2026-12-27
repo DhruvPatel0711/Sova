@@ -408,3 +408,15 @@ Other programs should connect to finished tools and safety rules. Each later mil
 **Revisit** if the user needs SOVA inside another program earlier.
 
 **For a job:** publish an interface once what stands behind it is stable. The other way round is right when other teams wait for the interface: then the contract is agreed first and the inside follows (API first).
+
+## 39. An Auto mode for the user's own requests
+
+Decided by the user on 2026-12-27. Not built. Until it is, every change still waits for a click.
+
+The user: in Auto mode no card shows, except for deleting or overwriting. This changes decisions 3 and 9 for Auto mode only, and the line in the [MCP design](superpowers/specs/2026-12-26-mcp-design.md), section 3, that kept a card for each of the user's own changes.
+
+- **No card in Auto:** finding, opening, reading, moving, renaming, copying, zipping and making new files. Undo works as before.
+- **Always a card:** deleting and overwriting.
+- **Also a card (a choice made for the user, open):** sending a form or message, because it cannot be undone.
+- **Never, in any mode:** anything outside the allowed folders, deleting for good.
+- **Known risk:** both models follow orders hidden in quoted text (experiment 16: the online one 6 of 7, the local one 5 of 10). In Auto such a move or rename would happen without being seen first.

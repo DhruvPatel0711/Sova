@@ -58,7 +58,7 @@ The user suggested auto, manual and semi-manual. The names and rules below are a
 - **Undo works the same.** The card names the program. Changes by programs never push the user's own last 20 tasks out of the undo list.
 - After two "No" answers, or three cards that nobody answered, within an hour, a program is paused until the user switches it on again. It cannot wear the user down with cards.
 
-**The user's own requests keep today's rule:** one card for each list of changes (Call). SOVA's planner got 17 of 20 test plans right and speech is sometimes misheard, so Auto would act on mistakes there.
+**Changed by the user on 2026-12-27:** their own requests get an Auto mode too ([decision 39](../../DECISIONS.md)). Before that: **the user's own requests keep today's rule,** one card for each list of changes (Call). SOVA's planner got 17 of 20 test plans right and speech is sometimes misheard, so Auto would act on mistakes there.
 
 This changes decision 9, "approval on screen", which may only change with the user's agreement. Approving this design is that agreement, for connected programs only. A voice still can never approve.
 
