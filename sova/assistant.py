@@ -522,6 +522,9 @@ class Assistant:
                 rows = [{"name": self._short(f["path"])} for f in files[:SHOWN]]
                 if self._wait({"title": f"No name fits “{plain(which['name'])}”. Do you mean {'this file' if len(files) == 1 else f'all {len(files)} files'}?", "rows": rows, "yes": "Yes, these", "no": "No"}) != "yes":
                     return self._declined("Nothing was changed")
+            page = next((a for a in ADDRESS.findall(acting.outside(self._said)) if which["name"] and _key(a).startswith(_key(which["name"]))), "")
+            if not files and page and do in ("read", "open"):  # no such file is here, and the user said an address
+                return self._web_page(do, page)
             if not files:
                 return self._result({"title": "No files found", "text": "Nothing was changed." if do in CHANGES else None})
             if similar:

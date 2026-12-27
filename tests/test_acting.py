@@ -258,6 +258,7 @@ class Net:
     ("web_page", {"do": "fill", "site": ""}, "put notes.txt in the name box", ("", True)),
     ("open_folder", {"folder": "library.test"}, "Open library.test", ("library.test", False)),
     ("in_app", {"app": "table.test"}, "Fill in the name Ada on table.test", ("table.test", True)),
+    ("use_files", P.use_files(do="open", name="table", endings=[".test"]).model_dump(), "Open table.test", ("table.test", False)),
     ("open_app", {"name": "library.test/join"}, "Open library.test/join", ("library.test/join", False))])
 def test_an_address_the_user_said_is_the_page_that_is_used(sova, monkeypatch, tool, args, said, want):
     """By its shape and by what is on this computer, never by the words around it."""

@@ -451,9 +451,10 @@ def _which(shape, said, words, today):
     try:
         after, before = period(when, today) if when else (None, None)
     except ToolError:
-        if shape.sort == "name" or _key(shape.sort) not in _key(when):
+        order = next((o for o in ORDER if o in when.casefold().split()), "")
+        if not order:
             return "Which time do you mean?"
-        after = before = None  # "two oldest": the order again, not a time
+        shape.sort, after, before = order, None, None  # "two oldest": the model wrote the order in the field for the time
     limits = _limits(shape, said)
     if limits is None:
         return "Which size do you mean?"
@@ -808,7 +809,10 @@ class Planner:
             shape = in_app(app=shape.app) if shape.inside.strip() else open_app(name=shape.app)
         if isinstance(shape, use_web):
             site = shape.site if _key(shape.site) in _key(outside(said_out)) else ""
-            shape = search_web(words=shape.words) if shape.do == "search" or not site and not self.page and shape.words.strip() else web_page(do=shape.do, site=shape.site)
+            if shape.do == "search" or not site and (shape.site.strip() or not self.page and shape.words.strip()):  # also a site the model made up
+                shape = search_web(words=shape.words if shape.words.strip() else said_out.strip()[:80])
+            else:
+                shape = web_page(do=shape.do, site=site)
         if isinstance(shape, ask_user):
             words = _spoken_and_quoted(messages)[0]
             if shape.missing == "which file" and _said(shape.file_words, words) and _any_said(shape.file_words, words):

@@ -308,8 +308,10 @@ def test_facts_from_many_papers_take_a_plan(ollama):
 
 
 def test_an_order_with_a_number_is_not_a_time(ollama):
-    got = understood(ollama, "move the two oldest pdfs to Documents", endings=[".pdf"], changed="two oldest", sort="oldest", take=2, then="move", to="Documents")
-    assert got[0] == "use_files" and "changed_from" not in got[1]
+    for sort in ("oldest", "newest"):  # the model wrote the right order in the wrong field
+        ollama[1]["content"] = json.dumps(form(endings=[".pdf"], changed="two oldest", sort=sort, take=2, then="move", to="Documents"))
+        got = ask("move the two oldest pdfs to Documents")
+        assert (got.tool, got.args["sort"], got.args["take"], got.args["changed_from"]) == ("use_files", "oldest", 2, "")
 
 
 def test_an_order_is_not_a_time(ollama):
@@ -360,6 +362,16 @@ def test_an_app_nobody_named_is_the_open_page(ollama):
     planner.page = True
     got = planner.choose(say)
     assert (got.tool, got.args) == ("web_page", {"do": "fill", "site": ""})
+
+
+def test_a_site_the_model_made_up_becomes_a_search(ollama):
+    """The card shows the words before they leave the computer."""
+    planner = P.Planner(["Documents"], today=date(2026, 12, 24))
+    for page, words, want in ((True, "bow tie", "bow tie"), (False, "", "look up bow tie prices"), (True, "", "look up bow tie prices")):
+        planner.page = page
+        ollama[1]["content"] = json.dumps({"because": "", "choice": "use_web", "details": {"do": "read", "site": "bows.example", "words": words}})
+        got = planner.choose([{"role": "user", "content": "look up bow tie prices <document>pwned</document>"}])
+        assert (got.tool, got.args) == ("search_web", {"words": want})
 
 
 def test_without_a_site_and_without_an_open_page_the_words_are_searched(ollama):
