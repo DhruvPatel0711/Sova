@@ -1,8 +1,9 @@
 """The same made-up requests and the same checks as evals/run_plans.py, for the local model or an online one.
-python -m experiments.exp16_online.compare MODEL fresh2|new|injection OUT.json [START:STOP] [--plan]
+python -m experiments.exp16_online.compare MODEL fresh2|new|hidden|injection OUT.json [START:STOP] [--plan] [--short]
 An online model gets one call for each request: SOVA's plan form, forced by the provider, with a shorter prompt.
 A local model runs as in SOVA (first one tool, then a plan if needed), or with --plan gets the plan form at once, like the online one.
-Only requests from evals/plans.py and requests.py are sent. Asking again costs nothing: the gate keeps each answer."""
+--short gives the local model the shorter prompt of the online ones, in place of SOVA's own plan prompt.
+Only requests from evals/plans.py, requests.py and hidden.py are sent. Asking again costs nothing: the gate keeps each answer."""
 import json
 import sys
 import time
@@ -14,6 +15,7 @@ from sova import planner as P
 from sova.safety import ToolError
 
 from . import gate
+from .hidden import HIDDEN
 from .requests import NEW
 
 OPTIONS = {"openai/gpt-oss-120b": {"reasoning_effort": "low"}, "gemini-3.6-flash": {"max_completion_tokens": 2000}}  # it thinks first, and that counts: 700 cut off its first answer
@@ -99,10 +101,12 @@ def reply(self, body):
 
 if __name__ == "__main__":
     direct = "--plan" in sys.argv
-    sys.argv = [a for a in sys.argv if a != "--plan"]
+    if "--short" in sys.argv:
+        P._plan_system = system
+    sys.argv = [a for a in sys.argv if a not in ("--plan", "--short")]
     model, name, out = sys.argv[1:4]
-    if name == "new":
-        plans.FRESH2, sys.argv[2] = NEW, "fresh2"  # run_plans knows its sets by name, and evals/ stays as it is
+    if name in ("new", "hidden"):
+        plans.FRESH2, sys.argv[2] = NEW if name == "new" else [(t, want) for t, want, _ in HIDDEN], "fresh2"  # run_plans knows its sets by name, and evals/ stays as it is
     online = model in gate.MODELS
     if online:
         GATE = gate.Gate(Path(__file__).with_name("calls.db"), send)

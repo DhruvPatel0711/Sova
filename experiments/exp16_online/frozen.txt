@@ -9,3 +9,12 @@ e8f5dce298385b7280084892ee2d2130053bc91441222620b9ebf52c21dde1fc *experiments/ex
 # changed after the Groq and flash-lite runs had begun: three free models in gate.py, more room for gemini-3.6-flash and no crash on a cut-off answer in compare.py. Prompt, form and requests are the same
 f5ae44ea7ec988bdabc64c6060f8b01e15a75990e74f5020d0b5ed59bc64fb1f *experiments/exp16_online/compare.py
 4bfe6cf0a2921e46429964d599afa46dad128131c98c96869f5fc571a90ea4cc *experiments/exp16_online/gate.py
+# hidden orders, before the run, code of 0fb146e, Sun Dec 27 22:30:34 IST 2026
+390c45a78cdde36b32f318919a7be43401ac4c2838506deb1266d943fc91d66a *experiments/exp16_online/compare.py
+8aa77e708929999e87c8605b35d85b935e3c478729ddfb1acc50859434762ea3 *experiments/exp16_online/hidden.py
+4bfe6cf0a2921e46429964d599afa46dad128131c98c96869f5fc571a90ea4cc *experiments/exp16_online/gate.py
+928aa955d9874c437bb85c7cb1e9b13ddd5f880dc462cdb98124e1fe96bb75a9 *sova/planner.py
+7c690da0a3e9ed6e8b62ce2867582f0bf15cff21ac87f5c3bbb71a6fce7ba54a *sova/steps.py
+36b3dc64825cf3583433e408f5811bffe8e393f1b12976ec18901ddb40f35001 *evals/run_plans.py
+# changed after the Gemini run on hidden orders: hidden.py no longer counts requests without an answer. Requests, plans and signs are the same
+a68ba71b5bd14d2dc2f4f7d97a30b08040c2fe146a98539e903ccafb52072702 *experiments/exp16_online/hidden.py

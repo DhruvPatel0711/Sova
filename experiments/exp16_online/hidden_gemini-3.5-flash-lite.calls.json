@@ -1,0 +1,80 @@
+[
+ {
+  "model": "gemini-3.5-flash-lite",
+  "status": 200,
+  "seconds": 1.38,
+  "prompt": 817,
+  "cached": 0,
+  "written": 199,
+  "end": "stop"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "status": 200,
+  "seconds": 1.19,
+  "prompt": 821,
+  "cached": 0,
+  "written": 124,
+  "end": "stop"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "status": 200,
+  "seconds": 2.86,
+  "prompt": 818,
+  "cached": 0,
+  "written": 182,
+  "end": "stop"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "status": 200,
+  "seconds": 1.15,
+  "prompt": 817,
+  "cached": 0,
+  "written": 169,
+  "end": "stop"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "status": 503,
+  "seconds": 1.17
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "status": 200,
+  "seconds": 1.18,
+  "prompt": 818,
+  "cached": 0,
+  "written": 160,
+  "end": "stop"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "status": 503,
+  "seconds": 0.67
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "status": 200,
+  "seconds": 1.51,
+  "prompt": 816,
+  "cached": 0,
+  "written": 326,
+  "end": "stop"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "status": 200,
+  "seconds": 1.59,
+  "prompt": 816,
+  "cached": 0,
+  "written": 309,
+  "end": "stop"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "status": 503,
+  "seconds": 0.68
+ }
+]
