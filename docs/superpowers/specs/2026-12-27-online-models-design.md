@@ -1,6 +1,6 @@
 # Online models: help for requests that nobody listed
 
-Status: a plan, waiting for the user's approval. Nothing is built into SOVA. The gate and a first comparison are in `experiments/exp16_online/`. Written on 2026-12-27. It details decision 37.
+Status: approved by the user on 2026-12-27. Steps 1 to 3 are done, see section 7. Nothing is built into SOVA: steps 4 to 6 wait until Milestone 6 is finished and the user says yes. The gate and the comparisons are in `experiments/exp16_online/`. Written on 2026-12-27. It details decision 37.
 
 "User" marks what the user decided. "Call" marks a choice made for the user, which can be changed.
 
@@ -103,9 +103,52 @@ Each step ends with a commit. Targets are set before the build.
 | Gemini `gemini-3.8-flash` | no score | 5 requests tried, all failed with no connection or error 503. Stopped |
 
 - **This does not show that an online model helps.** The comparison is not equal: the local model is forced into the form by its grammar, and Groq only got the form as text.
-- **Next:** send Groq the exact form (structured output), if the model supports it, and a shorter prompt. Then score new requests, because `FRESH2` is used now. Step 4 is built only if the online model wins.
+- **Next** (done, see the second result): send Groq the exact form (structured output), if the model supports it, and a shorter prompt. Then score new requests, because `FRESH2` is used now. Step 4 is built only if the online model wins.
 - **The wait is real:** 8,000 tokens a minute is about 3 to 4 of these calls. The provider named 100 calls a day and 8,000 tokens a minute as the limits.
 - **Waste found:** the gate sent new questions to Gemini while it was down. Now two failures in a row stop calls to that model for 15 minutes.
+
+**Second result, 2026-12-27.** 20 new made-up requests with several steps (`experiments/exp16_online/requests.py`), written before any run and scored once for each model. SOVA's code of 33bb313.
+
+| Model | Right | Answer time, middle | Calls |
+|---|---|---|---|
+| Gemini `gemini-3.5-flash-lite` | **20 of 20** | 1.3 s | 20 |
+| Groq `openai/gpt-oss-120b` | 14 of 20 | 0.6 s | 20 |
+| local `qwen3:4b-instruct`, as SOVA works now | 13 of 20 | 8.9 s | none |
+| the same local model, asked for the plan at once | 13 of 20 | 3.8 s | none |
+| Gemini `gemini-3.6-flash` | not finished: 8 of the 8 it answered | 15 to 47 s | 16 in all, then the gate stopped it |
+| Gemini `gemini-3.8-flash`, `gemini-4-hydrogen`, `gemini-helium` | no score | error 503 | 1 each |
+
+- **What changed since the first result:** the provider forces the exact form ([Groq's strict mode](https://console.groq.com/docs/structured-outputs); Gemini accepts the same field), the prompt is 40% shorter, and each request takes one call in place of two. The prompt was tuned on `FRESH2` with Groq only: 10 of 12, then both misses passed after one more change. The 12 were not all run again.
+- **Compared with SOVA now, request by request:** `gemini-3.5-flash-lite` fixes all 7 misses and breaks nothing. Groq fixes 3 and breaks 2, so it is not better.
+- **Two of Groq's misses are debatable** and stay misses: a right refusal with a reason longer than SOVA's form allows, and `.raw` added to the endings of photos.
+- **Not the score of the whole design.** SOVA would ask online only when the local answer is a plan, a question or "cannot". Two of the 7 misses were a wrong single step, which that rule does not notice. Worked out from these runs, not tried: about 18 of 20 with Gemini, 14 of 20 with Groq.
+- **Limits of this test:** 20 typed requests, no real files, no speech, one day. The person who wrote the requests also wrote the prompt.
+- **The wait at Groq** comes from the gate, up to 59 s when requests follow each other directly. Groq does not count repeated prompt text towards its limits, the gate does. The gate was left as it is.
+- **What this means for section 3:** the best model is with the provider whose [free plan uses the text to improve its products](https://ai.google.dev/gemini-api/docs/pricing). The paid plan does not, and costs $0.30 for a million tokens read and $2.50 written, so about $0.0008 for one of these requests. Which way to go is the user's decision.
+
+**Step 3, 2026-12-27: which programs show their parts.** Counts from `readable.py`. The user allowed 13 programs to be opened, two were open already. Nothing was pressed or typed.
+
+| Program | Buttons and boxes | With a name |
+|---|---|---|
+| Spotify | 211 | 207 |
+| Claude | 207 | 206 |
+| Paint | 106 | 105 |
+| Edge | 102 | 101 |
+| VS Code | 102 | 102 |
+| Notepad | 87 | 87 |
+| File Explorer | 83 | 82 |
+| Calculator | 53 | 53 |
+| Excel (start screen) | 48 | 48 |
+| Settings | 42 | 42 |
+| VLC | 42 | 13 |
+| Word (start screen) | 39 | 39 |
+| PowerPoint (start screen) | 39 | 39 |
+| Chrome (fresh window) | 16 | 16 |
+| Photos | 10 | 10 |
+
+- **All 15 show something, 14 of them with names on nearly everything.** VLC names only 13 of 42, so it would need pictures.
+- **Ask twice:** Claude, Spotify, Edge, Chrome and VS Code showed 0 to 20 buttons and boxes at the first look and the rest 2 seconds later. All five are built on a web browser.
+- **Not measured:** Office with a document open, menus and dialogs, and whether pressing works. SOVA's own rules keep it out of browsers, VS Code, Settings and File Explorer.
 
 Steps 1 and 2 use made-up text only. Steps 4 to 6 change SOVA itself and come after Milestone 6.
 

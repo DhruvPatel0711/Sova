@@ -1,0 +1,496 @@
+{
+ "model": "gemini-3.6-flash",
+ "right": 8,
+ "of": 20,
+ "loaded_before": [],
+ "rows": [
+  {
+   "text": "Go through the plumbing bills from August and put the address and the total in an Excel file named repairs",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"Extract address and total from August plumbing bills into Excel spreadsheet repairs.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"plumbing bill\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"date\", \"test\": \"date_in\", \"value\": \"August\"}], \"look_up\": [\"address\", \"total\"], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"yes\", \"sheet_name\": \"repairs\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "plumbing bill",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "date",
+      "test": "date_in",
+      "value": "August"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "address",
+        "type": "text"
+       },
+       {
+        "name": "total",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "make_spreadsheet",
+      "name": "repairs",
+      "folder": "",
+      "sort_by": "",
+      "columns": [
+       "address",
+       "total"
+      ]
+     }
+    ]
+   },
+   "seconds": 32.13,
+   "tokens": 0
+  },
+  {
+   "text": "Arrange the music in Downloads into a folder for each album",
+   "right": false,
+   "why": "NOT SCORED: gemini cannot be reached",
+   "first": null,
+   "raw": "{\"because\": \"Extract address and total from August plumbing bills into Excel spreadsheet repairs.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"plumbing bill\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"date\", \"test\": \"date_in\", \"value\": \"August\"}], \"look_up\": [\"address\", \"total\"], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"yes\", \"sheet_name\": \"repairs\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": null,
+   "args": null,
+   "seconds": 60.08,
+   "tokens": 0
+  },
+  {
+   "text": "Which travel insurance policies run out before April 2027? Tell me the insurer and the policy number",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"travel insurance policies ending before April 2027 to find insurer and policy number\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"travel insurance policy\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"end date\", \"test\": \"date_before\", \"value\": \"April 2027\"}], \"look_up\": [\"insurer\", \"policy number\"], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "travel insurance policy",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "end date",
+      "test": "date_before",
+      "value": "April 2027"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "insurer",
+        "type": "text"
+       },
+       {
+        "name": "policy number",
+        "type": "text"
+       }
+      ]
+     }
+    ]
+   },
+   "seconds": 26.74,
+   "tokens": 0
+  },
+  {
+   "text": "Take the biggest presentation in Reports and put it in Projects",
+   "right": false,
+   "why": "NOT SCORED: gemini cannot be reached",
+   "first": null,
+   "raw": "{\"because\": \"travel insurance policies ending before April 2027 to find insurer and policy number\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"travel insurance policy\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"end date\", \"test\": \"date_before\", \"value\": \"April 2027\"}], \"look_up\": [\"insurer\", \"policy number\"], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": null,
+   "args": null,
+   "seconds": 60.08,
+   "tokens": 0
+  },
+  {
+   "text": "Name each of the boarding passes after the airline and the destination",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"Rename all boarding passes using their airline and destination.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"boarding pass\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [], \"look_up\": [], \"new_name\": \"<airline> <destination>\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "boarding pass",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "airline",
+        "type": "text"
+       },
+       {
+        "name": "destination",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "rename_files",
+      "parts": [
+       "airline",
+       "destination"
+      ]
+     }
+    ]
+   },
+   "seconds": 31.56,
+   "tokens": 0
+  },
+  {
+   "text": "change the name of guest list to wedding guests, and put seating chart in Documents",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"Rename guest list file to wedding guests and move seating chart file to Documents.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"guest list\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [], \"look_up\": [], \"new_name\": \"wedding guests\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}, {\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"seating chart\", \"goes_to\": \"Documents\", \"in_folder\": \"\", \"keep\": [], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "guest list",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "first"
+     },
+     {
+      "do": "rename_files",
+      "parts": [
+       "wedding guests"
+      ]
+     },
+     {
+      "do": "find_files",
+      "words": "seating chart",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Documents",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 15.13,
+   "tokens": 0
+  },
+  {
+   "text": "Pull the patient, the medicine and the dose out of all prescriptions from Linden Clinic and save them as a spreadsheet",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"prescriptions from Linden Clinic: extract patient, medicine, dose into a spreadsheet\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"prescription\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"clinic\", \"test\": \"text_has\", \"value\": \"Linden Clinic\"}], \"look_up\": [\"patient\", \"medicine\", \"dose\"], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"yes\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "prescription",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "clinic",
+      "test": "text_has",
+      "value": "Linden Clinic"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "patient",
+        "type": "text"
+       },
+       {
+        "name": "medicine",
+        "type": "text"
+       },
+       {
+        "name": "dose",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "make_spreadsheet",
+      "name": "",
+      "folder": "",
+      "sort_by": "",
+      "columns": [
+       "patient",
+       "medicine",
+       "dose"
+      ]
+     }
+    ]
+   },
+   "seconds": 36.14,
+   "tokens": 0
+  },
+  {
+   "text": "Which parking fines are below 40 euros? List the street and the date",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"Find parking fines under 40 euros to list the street and date.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"parking fine\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"amount\", \"test\": \"amount_under\", \"value\": \"40 euros\"}], \"look_up\": [\"street\", \"date\"], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "parking fine",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "amount",
+      "test": "amount_under",
+      "value": "40 euros"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "street",
+        "type": "text"
+       },
+       {
+        "name": "date",
+        "type": "text"
+       }
+      ]
+     }
+    ]
+   },
+   "seconds": 19.89,
+   "tokens": 0
+  },
+  {
+   "text": "Move the text files I edited this month from Projects to a folder called Drafts",
+   "right": false,
+   "why": "NOT SCORED: gemini cannot be reached",
+   "first": null,
+   "raw": "{\"because\": \"Find parking fines under 40 euros to list the street and date.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"parking fine\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"amount\", \"test\": \"amount_under\", \"value\": \"40 euros\"}], \"look_up\": [\"street\", \"date\"], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": null,
+   "args": null,
+   "seconds": 60.11,
+   "tokens": 0
+  },
+  {
+   "text": "Sort the school letters by teacher into folders inside Documents",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"Sort school letters by teacher into folders inside Documents.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"school letter\", \"goes_to\": \"Documents\", \"in_folder\": \"\", \"keep\": [], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"teacher\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "school letter",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Documents",
+      "folder_per": "teacher"
+     }
+    ]
+   },
+   "seconds": 22.86,
+   "tokens": 0
+  },
+  {
+   "text": "Make an overview in Excel of all leasing contracts with the car, the monthly rate and the end date, sorted by end date",
+   "right": false,
+   "why": "NOT SCORED: gemini answered with an error (503)",
+   "first": null,
+   "raw": "{\"because\": \"Sort school letters by teacher into folders inside Documents.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"school letter\", \"goes_to\": \"Documents\", \"in_folder\": \"\", \"keep\": [], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"teacher\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": null,
+   "args": null,
+   "seconds": 0.41,
+   "tokens": 0
+  },
+  {
+   "text": "Gather the orders from Globex over 300 dollars in a folder called Big orders",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"Move Globex orders over 300 dollars into Big orders folder.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"order\", \"goes_to\": \"Big orders\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"company\", \"test\": \"text_has\", \"value\": \"Globex\"}, {\"fact\": \"amount\", \"test\": \"amount_over\", \"value\": \"300 dollars\"}], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "order",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "company",
+      "test": "text_has",
+      "value": "Globex"
+     },
+     {
+      "do": "keep_only",
+      "fact": "amount",
+      "test": "amount_over",
+      "value": "300 dollars"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Big orders",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 47.56,
+   "tokens": 0
+  },
+  {
+   "text": "Shift the PDFs out of Projects into Reports and the photos out of Documents into Pictures",
+   "right": false,
+   "why": "NOT SCORED: gemini cannot be reached",
+   "first": null,
+   "raw": "{\"because\": \"Move Globex orders over 300 dollars into Big orders folder.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"order\", \"goes_to\": \"Big orders\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"company\", \"test\": \"text_has\", \"value\": \"Globex\"}, {\"fact\": \"amount\", \"test\": \"amount_over\", \"value\": \"300 dollars\"}], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": null,
+   "args": null,
+   "seconds": 60.14,
+   "tokens": 0
+  },
+  {
+   "text": "Rename the pictures in Projects to garden and a number, newest first",
+   "right": false,
+   "why": "NOT SCORED: gemini is not working now",
+   "first": null,
+   "raw": "{\"because\": \"Move Globex orders over 300 dollars into Big orders folder.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"order\", \"goes_to\": \"Big orders\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"company\", \"test\": \"text_has\", \"value\": \"Globex\"}, {\"fact\": \"amount\", \"test\": \"amount_over\", \"value\": \"300 dollars\"}], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": null,
+   "args": null,
+   "seconds": 0.74,
+   "tokens": 0
+  },
+  {
+   "text": "Show me the hotel and the city in the booking confirmations for March, then move them to a folder called Spring trip",
+   "right": false,
+   "why": "NOT SCORED: gemini is not working now",
+   "first": null,
+   "raw": "{\"because\": \"Move Globex orders over 300 dollars into Big orders folder.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"order\", \"goes_to\": \"Big orders\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"company\", \"test\": \"text_has\", \"value\": \"Globex\"}, {\"fact\": \"amount\", \"test\": \"amount_over\", \"value\": \"300 dollars\"}], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": null,
+   "args": null,
+   "seconds": 0.0,
+   "tokens": 0
+  },
+  {
+   "text": "Add the date before the name of each meeting protocol in Reports",
+   "right": false,
+   "why": "NOT SCORED: gemini is not working now",
+   "first": null,
+   "raw": "{\"because\": \"Move Globex orders over 300 dollars into Big orders folder.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"order\", \"goes_to\": \"Big orders\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"company\", \"test\": \"text_has\", \"value\": \"Globex\"}, {\"fact\": \"amount\", \"test\": \"amount_over\", \"value\": \"300 dollars\"}], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": null,
+   "args": null,
+   "seconds": 0.0,
+   "tokens": 0
+  },
+  {
+   "text": "Which job offers are in Vienna? Show the employer and the salary",
+   "right": false,
+   "why": "NOT SCORED: gemini is not working now",
+   "first": null,
+   "raw": "{\"because\": \"Move Globex orders over 300 dollars into Big orders folder.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"order\", \"goes_to\": \"Big orders\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"company\", \"test\": \"text_has\", \"value\": \"Globex\"}, {\"fact\": \"amount\", \"test\": \"amount_over\", \"value\": \"300 dollars\"}], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": null,
+   "args": null,
+   "seconds": 0.0,
+   "tokens": 0
+  },
+  {
+   "text": "Read the complaint letters and write an answer to each one",
+   "right": false,
+   "why": "NOT SCORED: gemini is not working now",
+   "first": null,
+   "raw": "{\"because\": \"Move Globex orders over 300 dollars into Big orders folder.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"order\", \"goes_to\": \"Big orders\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"company\", \"test\": \"text_has\", \"value\": \"Globex\"}, {\"fact\": \"amount\", \"test\": \"amount_over\", \"value\": \"300 dollars\"}], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": null,
+   "args": null,
+   "seconds": 0.0,
+   "tokens": 0
+  },
+  {
+   "text": "Find all pay stubs from last year and upload them to the tax portal",
+   "right": false,
+   "why": "NOT SCORED: gemini is not working now",
+   "first": null,
+   "raw": "{\"because\": \"Move Globex orders over 300 dollars into Big orders folder.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"order\", \"goes_to\": \"Big orders\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"company\", \"test\": \"text_has\", \"value\": \"Globex\"}, {\"fact\": \"amount\", \"test\": \"amount_over\", \"value\": \"300 dollars\"}], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": null,
+   "args": null,
+   "seconds": 0.0,
+   "tokens": 0
+  },
+  {
+   "text": "Put those in order by the amount",
+   "right": false,
+   "why": "NOT SCORED: gemini is not working now",
+   "first": null,
+   "raw": "{\"because\": \"Move Globex orders over 300 dollars into Big orders folder.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"order\", \"goes_to\": \"Big orders\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"company\", \"test\": \"text_has\", \"value\": \"Globex\"}, {\"fact\": \"amount\", \"test\": \"amount_over\", \"value\": \"300 dollars\"}], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": null,
+   "args": null,
+   "seconds": 0.0,
+   "tokens": 0
+  }
+ ]
+}
