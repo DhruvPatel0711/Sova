@@ -1,6 +1,6 @@
 # Online models: help for requests that nobody listed
 
-Status: approved by the user on 2026-12-27. Steps 1 to 3 are done, see section 7. Nothing is built into SOVA. Step 4 is next: the user moved Milestone 6 (MCP) to the end on 2026-12-27 ([decision 38](../../DECISIONS.md)). Steps 4 to 6 each wait for the user's yes to the build. The gate and the comparisons are in `experiments/exp16_online/`. Written on 2026-12-27. It details decision 37.
+Status: approved by the user on 2026-12-27. Steps 1 to 3 are done, see section 7. Step 4 is built, but its final test has not run. The user moved Milestone 6 (MCP) to the end on 2026-12-27 ([decision 38](../../DECISIONS.md)). Steps 5 and 6 each wait for the user's yes to the build. The gate is `sova/online.py`, and the comparisons are in `experiments/exp16_online/`. Written on 2026-12-27. It details decision 37.
 
 "User" marks what the user decided. "Call" marks a choice made for the user, which can be changed.
 
@@ -36,11 +36,13 @@ Read on their own pages on 2026-12-27.
 | Limits | 10 calls a minute, 100 a day, 8,000 tokens a minute, 200,000 a day for each of these models. The page calls them limits of the paid plan. The real ones come with each answer | Shown only in the user's own account |
 | What happens to the text | [Not kept by default](https://console.groq.com/docs/your-data). Errors or suspected abuse can be logged for 30 days, which can be switched off | On the free plan [it is used to improve Google's products](https://ai.google.dev/gemini-api/docs/pricing) |
 
-- **Private content goes to Groq only** (Call). Gemini gets made-up tests, unless the user decides otherwise.
+- **Real requests may go to Gemini** (User, 2026-12-27). Before, this said that private content goes to Groq only. Nothing goes to Groq from SOVA now.
 - **Pictures are expensive.** One counts as 2,048 tokens at Groq, so 8,000 a minute is about 2 to 3 steps with a picture. That is one more reason to send the tree as text first.
 - `gemini-4-carbon` and `gemini-4-neon` are not free, so SOVA must refuse them.
 
 ## 4. How a request runs
+
+**Changed by the user on 2026-12-27:** Gemini is asked first and the local model is the backup, so points 1 and 2 below no longer hold. See [decision 37](../../DECISIONS.md).
 
 1. **The local model answers first,** as now. Common requests stay fast, private and free.
 2. **The stronger model is asked when the local answer cannot be used:** it says that no function fits, it wants a plan with several steps, or Python's checks turn its answer into a question. These are results, not words of the request, so there is no word rule.
@@ -60,7 +62,7 @@ This makes it general: the actions are few and fixed, and what they are used for
 - Apps the user did not allow stay closed to it. Games, terminals and password managers always do.
 - Windows and boxes with passwords, codes or card numbers are never sent.
 - **Text in a window can hold orders for the model** (prompt injection). It is marked as data, the model can only pick a listed step, and Python compares each step with the user's own words. This needs its own attack tests before anyone uses it.
-- A switch in the settings (User). On: no reminder each time. Off: a card asks before text or a picture leaves.
+- A switch in the settings (User). On: no reminder each time. Off: nothing is sent.
 - The keys are read by one module only. They are never shown, logged or committed.
 
 ## 6. No wasted calls
@@ -70,14 +72,14 @@ Every online call passes through one gate. There is no other way out.
 | Guard | Rule |
 |---|---|
 | Counter on disk | Calls and tokens are counted before sending, for each task, minute and day. A restart or crash does not reset it |
-| Limits | 20 calls a task, and at most 80% of what the provider allows a minute and a day (Call) |
+| Limits | 20 calls a task, 10 seconds in SOVA for a call, and at most 80% of what the provider allows a minute and a day (Call) |
 | Saved answers | The same question to the same model is answered from the saved copy, in tests and experiments |
 | Nothing new, no call | If the window did not change, SOVA does not ask again |
 | "Too many requests" | Wait once for the time the provider names, if it is under a minute. Otherwise stop and tell the user |
 | Other errors | A wrong key or a wrong request is never sent again. After two failures in a row the model is left alone for 15 minutes |
 | Only free models | A fixed list. Any other name is refused |
 | Tests | Automated tests use fakes and cannot reach the network |
-| Shown to the user | The settings show today's calls and what is left |
+| Shown to the user | Not built: the settings do not show today's calls yet |
 
 The log keeps the time, the model and the counts, never the content.
 
@@ -168,6 +170,18 @@ Each step ends with a commit. Targets are set before the build.
 - **All 15 show something, 14 of them with names on nearly everything.** VLC names only 13 of 42, so it would need pictures.
 - **Ask twice:** Claude, Spotify, Edge, Chrome and VS Code showed 0 to 20 buttons and boxes at the first look and the rest 2 seconds later. All five are built on a web browser.
 - **Not measured:** Office with a document open, menus and dialogs, and whether pressing works. SOVA's own rules keep it out of browsers, VS Code, Settings and File Explorer.
+
+**Every kind of request, 2026-12-27,** 24 new made-up requests (`kinds.py`), written before the run, each scored once, code after 4f004cd:
+
+| Model | Right | Middle time |
+|---|---|---|
+| gemini-3.5-flash-lite | 22 of 23, one got no answer (503) | not measured: some calls waited for a free minute |
+| qwen3:4b-instruct | 17 of the same 23, 18 of all 24 | 4.4 s |
+
+- Gemini's miss: "make a copy of the recipe book in Projects" became the question which folder. The local model got it right. One request is no reason to give a whole kind to the local model.
+- These were requests with one tool, except the last. No tool was run.
+
+**The final test of step 4 is written and frozen, but not run** (`final.py`): 20 new requests with several steps and 10 new hidden orders, 5 pasted and 5 typed. It needs 30 Gemini calls, and 4 were left on 2026-12-27.
 
 Steps 1 and 2 use made-up text only. Steps 4 to 6 change SOVA itself. They come before Milestone 6, which is built last (User, 2026-12-27).
 

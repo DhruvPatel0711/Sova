@@ -118,7 +118,7 @@ function Together() {
 }
 
 const FOLDERS = ["D:\\Documents\\Invoices", "D:\\Photos"].map((path) => ({ path, missing: false }))
-const START: DeskState = { status: "off", folders: FOLDERS, shortcut: "ctrl+shift+space", microphone: "", microphones: ["Microphone Array", "USB headset"], theme: "auto", colour: "grey", pill: "glass", cursor: "on", apps: ["Notepad", "Calculator", "Clock"].map((name) => ({ id: name, name })), more: ["Paint", "Snipping Tool"].map((name) => ({ id: name, name })) }
+const START: DeskState = { status: "off", folders: FOLDERS, shortcut: "ctrl+shift+space", microphone: "", microphones: ["Microphone Array", "USB headset"], theme: "auto", colour: "grey", pill: "glass", cursor: "on", mode: "ask", online: "on", apps: ["Notepad", "Calculator", "Clock"].map((name) => ({ id: name, name })), more: ["Paint", "Snipping Tool"].map((name) => ({ id: name, name })) }
 const SITUATIONS: Record<string, Partial<DeskState>> = {
   "Ready to run": {}, "First start, no folders": { folders: [] },
   "Shortcut in use": { status: "on", problem: "Another program already uses this shortcut. Stop SOVA, choose another one, then run it again." },

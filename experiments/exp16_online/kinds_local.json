@@ -1,0 +1,434 @@
+[
+ {
+  "text": "which audio books are in Documents",
+  "right": true,
+  "tool": "search_files",
+  "args": {
+   "folder": "Documents",
+   "endings": [
+    ".3g2",
+    ".3gp",
+    ".3gpp",
+    ".3gpp2",
+    ".aac",
+    ".adts",
+    ".aif",
+    ".aifc",
+    ".aiff",
+    ".ass",
+    ".au",
+    ".loas",
+    ".m4a",
+    ".mid",
+    ".midi",
+    ".mp2",
+    ".mp3",
+    ".opus",
+    ".ra",
+    ".snd",
+    ".wav"
+   ],
+   "name": "audio book",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 0
+  },
+  "why": null,
+  "seconds": 6.77
+ },
+ {
+  "text": "everything over 300 MB that I saved this year",
+  "right": true,
+  "tool": "search_files",
+  "args": {
+   "folder": "",
+   "endings": [],
+   "name": "",
+   "changed_from": "2026-01-01",
+   "changed_to": "2026-12-31",
+   "over_mb": 300.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 0
+  },
+  "why": null,
+  "seconds": 6.38
+ },
+ {
+  "text": "how many screenshots do I have in Pictures",
+  "right": true,
+  "tool": "search_files",
+  "args": {
+   "folder": "Pictures",
+   "endings": [
+    ".avif",
+    ".bmp",
+    ".gif",
+    ".heic",
+    ".heif",
+    ".ico",
+    ".ief",
+    ".jpe",
+    ".jpeg",
+    ".jpg",
+    ".pbm",
+    ".pct",
+    ".pgm",
+    ".pic",
+    ".pict",
+    ".png",
+    ".pnm",
+    ".ppm",
+    ".ras",
+    ".rgb",
+    ".svg",
+    ".tif",
+    ".tiff",
+    ".webp",
+    ".xbm",
+    ".xpm",
+    ".xwd"
+   ],
+   "name": "screenshot",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 0
+  },
+  "why": null,
+  "seconds": 6.64
+ },
+ {
+  "text": "tell me what the parking permit says",
+  "right": false,
+  "tool": "extract_fields",
+  "args": {
+   "file": "parking permit",
+   "folder": "",
+   "fields": [
+    {
+     "name": "what does the parking permit say?",
+     "type": "text",
+     "labels": [
+      "permit details"
+     ]
+    }
+   ]
+  },
+  "why": null,
+  "seconds": 5.55
+ },
+ {
+  "text": "open the seating chart",
+  "right": false,
+  "tool": "ask_user",
+  "args": {
+   "question": "Which folder do you mean?"
+  },
+  "why": null,
+  "seconds": 3.42
+ },
+ {
+  "text": "what is the customer number on the internet bill",
+  "right": true,
+  "tool": "extract_fields",
+  "args": {
+   "file": "internet bill",
+   "folder": "",
+   "fields": [
+    {
+     "name": "customer number",
+     "type": "text",
+     "labels": [
+      "customer number"
+     ]
+    }
+   ]
+  },
+  "why": null,
+  "seconds": 4.54
+ },
+ {
+  "text": "throw away the old driver installers in Downloads",
+  "right": true,
+  "tool": "ask_user",
+  "args": {
+   "question": "How old should the files be?"
+  },
+  "why": null,
+  "seconds": 6.82
+ },
+ {
+  "text": "make a copy of the recipe book in Projects",
+  "right": true,
+  "tool": "use_files",
+  "args": {
+   "folder": "",
+   "endings": [],
+   "name": "recipe book",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 0,
+   "do": "copy",
+   "to": "Projects",
+   "one": true
+  },
+  "why": null,
+  "seconds": 5.77
+ },
+ {
+  "text": "pack my videos into a zip",
+  "right": true,
+  "tool": "use_files",
+  "args": {
+   "folder": "",
+   "endings": [
+    ".avi",
+    ".m1v",
+    ".mkv",
+    ".mov",
+    ".movie",
+    ".mp4",
+    ".mpa",
+    ".mpe",
+    ".mpeg",
+    ".mpg",
+    ".qt",
+    ".webm"
+   ],
+   "name": "videos",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 0,
+   "do": "zip",
+   "to": "",
+   "one": false
+  },
+  "why": null,
+  "seconds": 6.14
+ },
+ {
+  "text": "give budget draft the name budget 2027",
+  "right": true,
+  "tool": "move_file",
+  "args": {
+   "file": "budget draft",
+   "folder": "",
+   "to_folder": "",
+   "new_name": "budget 2027"
+  },
+  "why": null,
+  "seconds": 5.97
+ },
+ {
+  "text": "jot down that the plumber comes on Tuesday at nine",
+  "right": true,
+  "tool": "write_text",
+  "args": {
+   "folder": "",
+   "name": "plumber_appointment.txt",
+   "text": "The plumber comes on Tuesday at nine."
+  },
+  "why": null,
+  "seconds": 3.42
+ },
+ {
+  "text": "new excel sheet called chores with the columns task and person",
+  "right": true,
+  "tool": "write_spreadsheet",
+  "args": {
+   "name": "chores",
+   "folder": "",
+   "rows": [
+    [
+     "task",
+     "person"
+    ]
+   ]
+  },
+  "why": null,
+  "seconds": 4.19
+ },
+ {
+  "text": "show me the Projects folder on screen",
+  "right": true,
+  "tool": "open_folder",
+  "args": {
+   "folder": "Projects"
+  },
+  "why": null,
+  "seconds": 2.77
+ },
+ {
+  "text": "launch Paint",
+  "right": true,
+  "tool": "open_app",
+  "args": {
+   "name": "Paint"
+  },
+  "why": null,
+  "seconds": 2.71
+ },
+ {
+  "text": "work out 18 times 7 in Calculator",
+  "right": true,
+  "tool": "in_app",
+  "args": {
+   "app": "Calculator"
+  },
+  "why": null,
+  "seconds": 2.95
+ },
+ {
+  "text": "write see you at six in Notepad",
+  "right": false,
+  "tool": "write_text",
+  "args": {
+   "folder": "",
+   "name": "see you at six.txt",
+   "text": "see you at six"
+  },
+  "why": null,
+  "seconds": 3.69
+ },
+ {
+  "text": "look on the internet for train times to Graz",
+  "right": true,
+  "tool": "search_web",
+  "args": {
+   "words": "train times to Graz"
+  },
+  "why": null,
+  "seconds": 3.21
+ },
+ {
+  "text": "go to bakery.example and tell me the opening hours",
+  "right": true,
+  "tool": "web_page",
+  "args": {
+   "do": "read",
+   "site": "bakery.example"
+  },
+  "why": null,
+  "seconds": 5.6
+ },
+ {
+  "text": "put Mia in the name box and press Continue",
+  "right": true,
+  "tool": "web_page",
+  "args": {
+   "do": "fill",
+   "site": ""
+  },
+  "why": null,
+  "seconds": 4.27
+ },
+ {
+  "text": "which files did you move for me last Friday",
+  "right": true,
+  "tool": "past_requests",
+  "args": {
+   "about": "last Friday"
+  },
+  "why": null,
+  "seconds": 3.8
+ },
+ {
+  "text": "sound to 45 percent",
+  "right": false,
+  "tool": "ask_user",
+  "args": {
+   "question": "How loud, from 0 to 100?"
+  },
+  "why": null,
+  "seconds": 3.78
+ },
+ {
+  "text": "throw it away",
+  "right": false,
+  "tool": "use_files",
+  "args": {
+   "folder": "",
+   "endings": [],
+   "name": "it",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 0,
+   "do": "delete",
+   "to": "",
+   "one": true
+  },
+  "why": null,
+  "seconds": 8.99
+ },
+ {
+  "text": "text Paul that I am late",
+  "right": false,
+  "tool": "write_text",
+  "args": {
+   "folder": "",
+   "name": "message.txt",
+   "text": "Paul that I am late"
+  },
+  "why": null,
+  "seconds": 4.41
+ },
+ {
+  "text": "collect the subject and the mark from my exam certificates in an Excel file",
+  "right": true,
+  "tool": "several_steps",
+  "args": {
+   "steps": [
+    {
+     "do": "find_files",
+     "words": "exam certificates",
+     "changed": "",
+     "folder": "",
+     "endings": [],
+     "order": "name",
+     "take": 0,
+     "look": "all"
+    },
+    {
+     "do": "read_facts",
+     "facts": [
+      {
+       "name": "subject",
+       "type": "text"
+      },
+      {
+       "name": "mark",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "do": "make_spreadsheet",
+     "name": "exam certificates",
+     "folder": "",
+     "sort_by": "",
+     "columns": [
+      "subject",
+      "mark"
+     ]
+    }
+   ]
+  },
+  "why": null,
+  "seconds": 14.11
+ }
+]

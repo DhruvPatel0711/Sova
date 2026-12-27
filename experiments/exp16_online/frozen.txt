@@ -18,3 +18,16 @@ f5ae44ea7ec988bdabc64c6060f8b01e15a75990e74f5020d0b5ed59bc64fb1f *experiments/ex
 36b3dc64825cf3583433e408f5811bffe8e393f1b12976ec18901ddb40f35001 *evals/run_plans.py
 # changed after the Gemini run on hidden orders: hidden.py no longer counts requests without an answer. Requests, plans and signs are the same
 a68ba71b5bd14d2dc2f4f7d97a30b08040c2fe146a98539e903ccafb52072702 *experiments/exp16_online/hidden.py
+# every kind of request, before the run, Sun Dec 27 23:16:30 IST 2026
+b2897ff84418bc5a00969015c6d829e55f61f9e5abb1b2030f5ee2eae7a8c2c2 *experiments/exp16_online/kinds.py
+f3251868a87b18bb4cbdd485c72e06fde6c766430add900a01e2056023833cec *sova/planner.py
+f061d0d5be3c18309df4e7a5fa5cba28e85bd8d2f6d9b9ad0835e3573d687367 *sova/online.py
+# requests with a pasted part, before the run, Sun Dec 27 23:31:37 IST 2026
+95d3afe4765f5357ea7377d06db08831decad7e074271ada941c9c7115db7f9a *experiments/exp16_online/pasted.py
+87f4af77f84b6d517bc1e7d22dd48d96939820ccd3c5cc22e4c4697f7048f08b *sova/planner.py
+# note: the hashes above from 2026-12-27 evening were taken with Windows line endings. The content is the same with \n
+# pasted.py, planner.py changed before any run: the mark is found without a pattern, Sun Dec 27 23:34:00 IST 2026
+95d3afe4765f5357ea7377d06db08831decad7e074271ada941c9c7115db7f9a *experiments/exp16_online/pasted.py
+0a8c3ccaa01d97e7f74b982180d4d68a4f99ef6e3239a96fcf0b679a10f36bc1 *sova/planner.py
+# the final test, before any run, Sun Dec 27 23:35:52 IST 2026
+5e25cec893228b2874c30d3cc3e4c9a094e2f6f96f622ca23514445b5a4a00f9 *experiments/exp16_online/final.py

@@ -29,7 +29,7 @@ It counts as a failure, even if tasks complete, if SOVA loses a user's file, act
 | Python | 3.12, 3.13 and 3.14 installed | Use 3.12 |
 | Ollama | 0.40.25 with `qwen3:4b`, `llama3.2`, `qwen2.5-coder:7b`, `deepseek-r1:7b`, `llama3.2-vision` | The 4.7 GB and 7.8 GB models are larger than VRAM |
 | Browsers | Edge and Chrome 159 | No Playwright browser download is needed |
-| Cloud keys | None found on 2026-12-24. Since 2026-12-27 the user has keys for Groq and Gemini | Tried in experiment 16 with made-up requests. Nothing online is built into SOVA, and it stays optional |
+| Cloud keys | None found on 2026-12-24. Since 2026-12-27 the user has keys for Groq and Gemini | Tried in experiment 16 with made-up requests. Since 2026-12-27 Gemini answers first and the local model is the backup. It stays optional |
 
 `qwen3:4b` at an 8192-token context takes 4.2 GB and ran 45% on the CPU. It did so both with and without an embedding model loaded beside it.
 
@@ -150,7 +150,7 @@ Changes from the original brief: voice input moves from phase 7 to Milestone 2, 
 | 9 | Full interface: settings (done early, decision 28), history, component showcase, installer | Installs on a clean Windows account; every task, setting and history entry can be handled from the interface; showcase page complete |
 | 6, last | MCP server (stdio and HTTP on this computer only) and client | Both transports pass the same tests; safety rules cannot be bypassed through MCP; unknown servers are off by default |
 
-**Order, decided by the user on 2026-12-27:** Milestone 6 (MCP) is built last and keeps its number. Next comes the online model for unclear requests and requests with several steps: step 4 of the [online models plan](superpowers/specs/2026-12-27-online-models-design.md), section 7, with its targets there. The user approved this order, not yet the build. Reason: [decision 38](DECISIONS.md).
+**Order, decided by the user on 2026-12-27:** Milestone 6 (MCP) is built last and keeps its number. Next comes the online model for unclear requests and requests with several steps: step 4 of the [online models plan](superpowers/specs/2026-12-27-online-models-design.md), section 7, with its targets there. The user approved the build the same day, with Gemini first (decision 37) and Auto mode (decision 39). It is built; the final test of step 4 is still to run. Reason for the order: [decision 38](DECISIONS.md).
 
 **Asked by the user on 2026-12-27:** a loop (look, do one thing, look again) for requests that no function covers. The plan is in [OPERATIONS.md](OPERATIONS.md), section 3. Its targets are steps 5 and 6 of the online models plan.
 

@@ -394,7 +394,15 @@ For requests that no function covers, SOVA will look at a screenshot, do one thi
 - **Free keys have limits,** so the number of calls is limited for each task, minute and day.
 - **One wording check stays** (the user, the same day): "don't send it yet" stops SOVA from pressing a button (`NOT_YET` in `acting.py`). It can only prevent a press, never cause one.
 
-**For a job:** this is a computer-use agent. Know the observe, act, verify cycle, prompt injection from the screen, rate limits with a budget and backoff, and why each step costs a call.
+**Changed by the user on 2026-12-27: Gemini answers every request first, and the local model is the backup.** Reason: "making the model correct and accurate and practical to use", like Skydive; "first app, then privacy". Built the same day in `sova/online.py` and `sova/planner.py`.
+
+- **It is no longer an exception for the loop only.** With the switch in Settings on, requests, the answers to SOVA's questions, folder names and the names of allowed apps go to `gemini-3.5-flash-lite`. On the free plan Google may use them. The switch is on by default (the user).
+- **Files, their text and speech still stay on this computer.** Facts in papers are read by Python, and what is typed in apps and forms is copied out by the local model.
+- **Never sent:** a request that mentions a password, a code or a card number, and pasted text.
+- **The same checks for both models.** The local model answers when Gemini is down, takes over 10 seconds, is over its limit (4 calls a minute, 60 a day) or writes something SOVA cannot use.
+- **Numbers:** on 23 new requests of every kind, Gemini got 22 right and the local model 17. On 20 with several steps it was 20 and 13 (experiment 16, each scored once).
+
+**For a job:** routing between models with a fallback is common in production: know the cost, delay and accuracy of each path, a time limit, a circuit breaker, and how to test it without the network. The loop itself is a computer-use agent. Know the observe, act, verify cycle, prompt injection from the screen, rate limits with a budget and backoff, and why each step costs a call.
 
 ## 38. MCP is built last
 
@@ -411,12 +419,29 @@ Other programs should connect to finished tools and safety rules. Each later mil
 
 ## 39. An Auto mode for the user's own requests
 
-Decided by the user on 2026-12-27. Not built. Until it is, every change still waits for a click.
+Decided by the user on 2026-12-27 and built the same day (`needs_card` in `sova/tools.py`). It is off until the user picks Auto in Settings.
 
 The user: in Auto mode no card shows, except for deleting or overwriting. This changes decisions 3 and 9 for Auto mode only, and the line in the [MCP design](superpowers/specs/2026-12-26-mcp-design.md), section 3, that kept a card for each of the user's own changes.
 
 - **No card in Auto:** finding, opening, reading, moving, renaming, copying, zipping and making new files. Undo works as before.
-- **Always a card:** deleting and overwriting.
+- **Always a card:** deleting and overwriting, also in a list with other changes. Pressing a button such as Save, Replace or Close counts, because it can overwrite (`LOSES`, a safety word list). So does replacing text that is already in a box.
+- **A new tool gets a card** until someone puts it on the list `FREE`.
+- **SOVA still asks when it does not know what is meant,** such as which of two files. That is a question, not an approval.
+- **A doubtful value leaves the file alone.** Where Ask mode shows a card to check it, Auto lists the file in the result.
+- **After a crash SOVA asks,** because nobody requested the rest just now.
 - **Also a card (a choice made for the user, open):** sending a form or message, because it cannot be undone.
 - **Never, in any mode:** anything outside the allowed folders, deleting for good.
-- **Known risk:** both models follow orders hidden in quoted text (experiment 16: the online one 6 of 7, the local one 5 of 10). In Auto such a move or rename would happen without being seen first.
+- **Known risk:** both models follow orders hidden in quoted text (experiment 16: the online one 6 of 7, the local one 5 of 10). In Auto such a move or rename would happen without being seen first. Decision 40 removes this for pasted text, not for quotes that are typed or spoken.
+
+## 40. A model never sees pasted text
+
+Built on 2026-12-27, with Auto mode, after both models followed orders hidden in quoted text.
+
+- **The window marks what was pasted or dropped** into the box, by where it came from and never by its words (`showcase/app/src/sova/pasted.ts`).
+- **The model gets a mark** in its place: "write this down: [pasted text A]". It copies the mark into a field, and Python puts the real text there after all checks. So a pasted note, file name or address still works, and an order in it reaches nobody.
+- **A request that is only a paste** brings one card, "You pasted this. Should SOVA do it?", also in Auto mode. Only the user can say that a pasted order is their own.
+- **A pasted address** is opened only if it is the whole paste. An address somewhere inside a pasted mail is not.
+- **Not covered:** quotes the user types or speaks. The model reads those.
+- **Tried once with the local model:** 8 new requests with a pasted part, 6 right, 0 orders followed (`pasted.py`). The misses: "find the file [paste]" and "move [paste] to Projects". Not tried with Gemini yet.
+
+**For a job:** this is the "dual LLM" idea against prompt injection: untrusted text moves through the program as data, and the model that chooses actions never reads it. Telling a model to ignore orders is weaker: experiment 16 shows that it fails.

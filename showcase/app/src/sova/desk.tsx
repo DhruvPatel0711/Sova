@@ -9,6 +9,8 @@ export const COLOURS = { grey: ["#161616", "Grey"], titan: ["#F7CC43", "Titan"],
 const THEMES = { auto: "System", light: "Light", dark: "Dark" }
 const PILLS = { glass: "Glass", solid: "Solid" }
 const CURSORS = { on: "On", off: "Off" }
+const SWITCH = CURSORS
+const MODES = { ask: "Ask", auto: "Auto" }
 
 type App = { id: string; name: string }
 export type DeskState = {
@@ -23,9 +25,10 @@ export type DeskState = {
   microphone: string
   microphones: string[]
   theme: keyof typeof THEMES; colour: keyof typeof COLOURS; pill: keyof typeof PILLS; cursor: keyof typeof CURSORS
+  mode: keyof typeof MODES; online: keyof typeof SWITCH
 }
 /** `add` opens Windows' folder window. The page cannot name a folder itself. */
-export type DeskMessage = { run: true } | { stop: true } | { add: true } | { remove: string } | { allow: string } | { disallow: string } | { browser: true } | { shortcut: string } | { microphone: string } | { theme: string } | { colour: string } | { pill: string } | { cursor: string }
+export type DeskMessage = { run: true } | { stop: true } | { add: true } | { remove: string } | { allow: string } | { disallow: string } | { browser: true } | { shortcut: string } | { microphone: string } | { theme: string } | { colour: string } | { pill: string } | { cursor: string } | { mode: string } | { online: string }
 type Send = (m: DeskMessage | HistoryMessage) => void
 const PAGES = { settings: "Settings", history: "History" }
 
@@ -67,11 +70,11 @@ function Shortcut({ value, disabled, onChange }: { value: string; disabled: bool
   )
 }
 
-function Segments<T extends string>({ name, options, value, onChange }: { name: string; options: Record<T, string>; value: T; onChange: (v: T) => void }) {
+function Segments<T extends string>({ name, options, value, disabled, onChange }: { name: string; options: Record<T, string>; value: T; disabled?: boolean; onChange: (v: T) => void }) {
   const all = Object.entries(options) as [T, string][]
   return (
     <div className="desk-segments" role="radiogroup" aria-label={name} style={{ "--n": all.length, "--at": all.findIndex(([v]) => v === value) } as CSSProperties}>
-      {all.map(([v, text]) => <label key={v}><input type="radio" name={name} checked={v === value} onChange={() => onChange(v)} />{text}</label>)}
+      {all.map(([v, text]) => <label key={v}><input type="radio" name={name} checked={v === value} disabled={disabled} onChange={() => onChange(v)} />{text}</label>)}
     </div>
   )
 }
@@ -118,6 +121,10 @@ export function Desk({ state: s, history, send }: { state: DeskState; history: H
                 {s.more.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
               </select>
             </div>
+            <div className="desk-row"><div className="desk-name"><h3>Before a change</h3><small>{s.mode === "auto" ? "SOVA does it at once. It still asks before it deletes, overwrites or sends something." : "SOVA shows what it will do and waits for your click."}</small></div>
+              <Segments name="Before a change" options={MODES} value={s.mode} disabled={!off} onChange={(mode) => send({ mode })} /></div>
+            <div className="desk-row"><div className="desk-name"><h3>Gemini</h3><small>{s.online === "on" ? "Your requests and folder names go to Google, which may use them. Without an answer, SOVA uses the model on this computer." : "Only the model on this computer answers. It is slower and makes more mistakes."}</small></div>
+              <Segments name="Gemini" options={SWITCH} value={s.online} disabled={!off} onChange={(online) => send({ online })} /></div>
             <div className="desk-row"><div className="desk-name"><h3>Browser</h3><small>SOVA has its own browser window. Open it here to sign in to a site yourself. Close it before you press Run.</small></div>
               <button type="button" disabled={!off} onClick={() => send({ browser: true })}>Open browser</button></div>
             <div className="desk-row"><Shortcut value={s.shortcut} disabled={!off} onChange={(shortcut) => send({ shortcut })} /></div>

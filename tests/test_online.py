@@ -1,9 +1,12 @@
-"""python -m pytest -q experiments/exp16_online/check_gate.py    No network: every call here is a fake."""
+"""The way out to an online model. No network: every call here is a fake, and conftest.py refuses any other address than this computer."""
 import json
+import socket
+import threading
+import time
 
 import pytest
 
-from experiments.exp16_online import gate as G
+from sova import online as G
 
 MODEL, SAY = "openai/gpt-oss-120b", [{"role": "user", "content": "hello"}]
 
@@ -12,23 +15,29 @@ class Net:
     def __init__(self, tmp_path, *replies):
         self.now, self.sent, self.replies, self.path = 1000.0, [], list(replies), tmp_path / "calls.db"
 
-    def open(self):
+    def open(self, **more):
         def send(provider, body):
             self.sent.append(body)
             r = self.replies.pop(0) if self.replies else 200
             if isinstance(r, Exception): raise r
             status, headers = r if isinstance(r, tuple) else (r, {})
             return status, headers, json.dumps({"choices": [{"message": {"content": "hi"}}], "usage": {"total_tokens": 100}})
-        return G.Gate(self.path, send, lambda: self.now, lambda s: setattr(self, "now", self.now + s))
+        return G.Gate(self.path, send, lambda: self.now, lambda s: setattr(self, "now", self.now + s), **more)
 
 
 def ask(gate, n, model=MODEL):
     return gate.ask(model, [{"role": "user", "content": f"hello {n}"}])
 
 
-def test_the_same_question_is_sent_once_also_after_a_restart(tmp_path):
+def test_experiments_send_the_same_question_once_also_after_a_restart(tmp_path):
     net = Net(tmp_path)
-    assert [net.open().ask(MODEL, SAY) for _ in range(3)] == ["hi"] * 3 and len(net.sent) == 1
+    assert [net.open(answers=tmp_path / "answers.db").ask(MODEL, SAY) for _ in range(3)] == ["hi"] * 3 and len(net.sent) == 1
+
+
+def test_sova_keeps_no_answer_and_no_request(tmp_path):
+    net = Net(tmp_path)
+    assert [net.open().ask(MODEL, [{"role": "user", "content": "my own words"}]) for _ in range(2)] == ["hi"] * 2 and len(net.sent) == 2
+    assert b"my own words" not in net.path.read_bytes() and b"hi" not in net.path.read_bytes()
 
 
 def test_only_free_models(tmp_path):
@@ -97,3 +106,60 @@ def test_a_provider_that_is_down_gets_no_new_questions(tmp_path, error):
     assert len(net.sent) == G.FAILS
     net.now += G.DOWN + 1; net.replies = []
     assert ask(net.open(), "later") == "hi"
+
+
+def test_sova_does_not_wait_for_a_free_minute(tmp_path):
+    net = Net(tmp_path); gate = net.open(wait=0); begin = net.now
+    for n in range(G.MODELS[MODEL][1]): ask(gate, n)
+    with pytest.raises(G.Stop): ask(gate, "more")
+    assert net.now == begin
+    net = Net(tmp_path, (429, {"retry-after": "5"})); net.path = tmp_path / "b.db"
+    with pytest.raises(G.Stop): ask(net.open(wait=0), 1)
+    assert len(net.sent) == 1 and net.now == begin
+
+
+@pytest.mark.parametrize("answer", ["no json", "[]", "{}", '{"choices": []}'])
+def test_an_answer_that_cannot_be_read_is_no_crash(tmp_path, answer):
+    gate = G.Gate(tmp_path / "calls.db", lambda provider, body: (200, {}, answer))
+    with pytest.raises(G.Stop): ask(gate, 1)
+
+
+@pytest.fixture
+def silent(monkeypatch):
+    """A provider that takes the call and never answers."""
+    server = socket.create_server(("127.0.0.1", 0))
+    monkeypatch.setitem(G.HOSTS, "groq", (f"127.0.0.1:{server.getsockname()[1]}", "/"))
+    monkeypatch.setattr(G.http.client, "HTTPSConnection", G.http.client.HTTPConnection)
+    monkeypatch.setattr(G, "key", lambda provider: "made-up")
+    yield
+    server.close()
+
+
+def test_a_call_ends_in_time(silent):
+    begin = time.monotonic()
+    with pytest.raises(OSError): G.send("groq", {}, seconds=0.5)
+    assert time.monotonic() - begin < 3
+
+
+def test_stop_ends_the_call_and_is_no_failure_of_the_provider(silent, tmp_path):
+    gate = G.for_sova(tmp_path / "calls.db")
+    for n in range(3):
+        gate.new_task(); begin = time.monotonic()
+        threading.Timer(0.4, gate.cancel).start()
+        with pytest.raises(G.Stop, match="Stopped"): ask(gate, n)
+        assert time.monotonic() - begin < 3
+    assert gate.used(MODEL, 60)[0] == 3
+
+
+def test_a_stop_while_it_connects_is_not_lost(tmp_path):
+    gate = G.for_sova(tmp_path / "calls.db"); gate.cancel()
+    with pytest.raises(OSError): gate._opened(None)
+
+
+def test_no_key_is_no_crash(tmp_path, monkeypatch):
+    monkeypatch.setattr(G, "ROOT", tmp_path)
+    with pytest.raises(G.Stop): G.key("gemini")
+
+
+def test_tests_cannot_reach_the_network():
+    with pytest.raises(AssertionError, match="network"): socket.create_connection(("192.0.2.1", 443), 1)

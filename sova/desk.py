@@ -24,6 +24,7 @@ from .window.program import COLOURS, Program, look, parse_shortcut
 
 SHORTCUT = "ctrl+shift+space"
 STYLE = {"theme": ("auto", "light", "dark"), "colour": COLOURS, "pill": ("glass", "solid"), "cursor": ("on", "off")}
+WORK = {"mode": ("ask", "auto"), "online": ("on", "off")}  # read when SOVA starts
 NO_OLLAMA = "Ollama is not running, so SOVA cannot understand a request. Start Ollama from the Start menu."
 
 
@@ -92,7 +93,7 @@ class Desk:
             "more": [{"id": a, "name": n} for a, n in sorted(self.start_menu.items(), key=lambda x: x[1].casefold()) if a not in self.apps(config)],
             "shortcut": str(config.get("shortcut", SHORTCUT)),
             "microphone": mine and next((m for m in self.microphones if mine.casefold() in m.casefold()), mine), "microphones": self.microphones,
-            **{key: config[key] if config.get(key) in allowed else allowed[0] for key, allowed in STYLE.items()}})
+            **{key: config[key] if config.get(key) in allowed else allowed[0] for key, allowed in (STYLE | WORK).items()}})
 
     @staticmethod
     def apps(config):
@@ -187,6 +188,9 @@ class Desk:
                     look(window, settings(self.home))
         if self.status != "off":  # SOVA reads the rest only when it starts
             return
+        for key, allowed in WORK.items():
+            if m.get(key) in allowed:
+                save(self.home, **{key: m[key]})
         config = settings(self.home)
         if isinstance(m.get("remove"), str):
             save(self.home, folders=[f for f in config.get("folders", []) if f != m["remove"]])

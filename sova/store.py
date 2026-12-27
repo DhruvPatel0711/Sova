@@ -237,7 +237,7 @@ class Store:
 
     def log(self, tool, args, approval, result, verified):
         if self.private:  # a new file name or an error message can repeat the secret
-            args, result = {}, result if result in ("started", "done", "approved", "refused") else "not done"
+            args, result = {}, result if result in ("started", "done", "approved", "approved by Auto mode", "refused") else "not done"
         now = datetime.now().astimezone().isoformat(timespec="milliseconds")
         self.db.execute(f"insert into log ({COLUMNS}, entry) values (?,?,?,?,?,?,?)", (now, tool, json.dumps(args, default=str), approval, result, verified, self.entry))
 

@@ -1,6 +1,6 @@
 # SOVA
 
-A local-first Windows assistant. Hold a shortcut and say what you need, or type it. SOVA picks a tool with a small language model on your own computer, shows the exact change, and does it only after you click. No cloud, no account. See [the roadmap](docs/ROADMAP.md).
+A local-first Windows assistant. Hold a shortcut and say what you need, or type it. A language model picks a tool, Python checks it, and SOVA shows the exact change and does it only after you click. It works without the internet and without an account. With a Gemini key it is more accurate and faster. See [the roadmap](docs/ROADMAP.md).
 
 It can find files of any type, size or age, open them, read them (PDF, Word, Excel, PowerPoint, PNG, JPG and any file that holds text), and get facts out of one. It can move, rename, copy, zip or delete files, write a note, make a spreadsheet, set the volume, and undo its own moves and deletions. Deleted files go to the Recycle Bin, never further. It can also do several of these in one request, for example "Find all receipts from November, sort them by shop and list the totals in Excel". Copying, zipping and deleting are not part of such a list yet: ask for them on their own. It cannot print.
 
@@ -41,8 +41,11 @@ The window also holds the apps SOVA may use, its browser, the shortcut, the micr
 - Press the line that shows what was heard to correct it.
 - Speech is sometimes misheard: 25 of 30 spoken test commands became the right request (measured on 2026-12-25, not again since the way SOVA understands requests changed).
 - **Files:** "Show all zip files in Downloads", "Name every file over 1 GB", "Delete the installers in Downloads", "Zip my photos". Every change shows a card with each file. SOVA asks when it is not clear which files you mean. It never opens a file that could run a program.
+- **Gemini:** put `GEMINI_API_KEY` in a file called `.env` in this folder, and `gemini-3.5-flash-lite` answers first. Your requests, folder names and app names then go to Google, which may use them on the free plan. Files, their text, speech, pasted text, and requests that mention passwords, codes or card numbers are not sent. Without a key or an answer, or after 60 requests a day, the model on this computer answers. Switch it off in Settings.
+- **Auto mode:** pick Auto under "Before a change" in Settings, and SOVA works without a card. It still asks before it deletes, overwrites or sends something, and when it does not know what you mean. Quotes that you type or speak can hold orders that a model follows, so use it with care there.
+- **Pasted text** is only carried along: SOVA does not follow orders in it. If you paste a whole request, SOVA asks if you mean it.
 - **What SOVA cannot do** is kept as a list of test cases for improving it. See it with `uv run sova missed`.
-- Changes wait for a click on the card. Tap the shortcut to use the card with Tab and Enter. Voice can only say "stop".
+- Changes wait for a click on the card, except in Auto mode. Tap the shortcut to use the card with Tab and Enter. Voice can only say "stop".
 - With several steps, SOVA reads first, asks you to check doubtful values one file at a time, then shows every change on one card. Of 12 new test requests, 5 were planned correctly in every detail, so read the card before you click.
 - **Apps:** "In Clock, go to Timer and press Start", "Use Calculator to add 15 and 27", "Type hello in Notepad". One card shows every step, and one click starts them. SOVA works in Notepad, Calculator, Clock and the apps you add. It never controls games, terminals or password managers. In Notepad it always takes a new tab.
 - **Web:** "Search the web for red shoes", "When is example.com open on Saturday?", "On example.com fill in the name Ada and 4 guests". Opening and reading start at once. A search shows the words on a card first, because they leave this computer. Filling in needs a click. SOVA uses its own Edge window, not Chrome, and asks for the site if you name none. If no box has the name you used, SOVA asks which one you mean. Every button on a page has its own card with a picture of the form, and you hold it to send.

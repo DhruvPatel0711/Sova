@@ -1,9 +1,10 @@
 // SOVA's whole interface: one pill that opens into one card.
 // Adapted from Dynamic Island (beui.dev) and Tool Approval (ui.tinkererslabs.com), all MIT.
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from "react"
+import { type FormEvent, type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from "react"
 import type { VoiceOrbProps } from "@/raw/voice-orb"
 import { Eyes } from "./eyes"
+import { addPlace, changed, movedPlaces, partsOf, type Place, placesOf } from "./pasted"
 import { Thinking } from "./thinking"
 import "./palettes.css"
 import "./sova.css"
@@ -95,7 +96,7 @@ export function HoldButton({ label, onDone, ms = 1200 }: { label: string; onDone
 }
 
 /** One decision, correction or answer. `onAnswer(undefined)` means the user said no. */
-export function Card({ ask, onAnswer }: { ask: Ask; onAnswer: (a?: Answer) => void }) {
+export function Card({ ask, onAnswer }: { ask: Ask; onAnswer: (a?: Answer, parts?: string[]) => void }) {
   const [more, setAll] = useState(false)
   const id = useId()
   const body = useRef<HTMLDivElement>(null)
@@ -135,17 +136,31 @@ export function Card({ ask, onAnswer }: { ask: Ask; onAnswer: (a?: Answer) => vo
   )
 }
 
-/** Typed words. Enter sends them, the same as speaking them. */
-export function WriteBox({ label, start = "", onDone, focus }: { label: string; start?: string; onDone: (text: string) => void; focus?: boolean }) {
+/** Typed words. Enter sends them, the same as speaking them. `onDone` also gets them in parts: typed, pasted, typed and so on,
+    because SOVA does not follow orders in text that came from somewhere else. */
+export function WriteBox({ label, start = "", parts, onDone, focus }: { label: string; start?: string; parts?: string[]; onDone: (text: string, parts: string[]) => void; focus?: boolean }) {
   const box = useRef<HTMLInputElement>(null)
+  const pasted = useRef<{ old: string; at: Place[]; cut: Place }>(undefined)
+  pasted.current ??= { old: start, at: placesOf(parts ?? [start]), cut: [0, 0] }
+  const input = (e: FormEvent<HTMLInputElement>) => {
+    const el = e.currentTarget, how = (e.nativeEvent as InputEvent).inputType, p = pasted.current!
+    p.at = movedPlaces(p.at, how === "insertText" || how === "insertFromPaste" ? p.cut : changed(p.old, el.value), el.value.length - p.old.length)
+    // A paste ends at the cursor. Dropped text is selected.
+    if (how === "insertFromPaste") p.at = addPlace(p.at, [p.cut[0], el.selectionEnd ?? el.value.length])
+    if (how === "insertFromDrop") p.at = addPlace(p.at, [el.selectionStart ?? 0, el.selectionEnd ?? el.value.length])
+    p.old = el.value
+  }
   useEffect(() => {
     const go = () => box.current?.focus()
     if (focus) { go(); box.current?.select() }
+    const el = box.current!, before = () => { pasted.current!.cut = [el.selectionStart ?? 0, el.selectionEnd ?? 0] } // React has no such event for every edit
+    el.addEventListener("beforeinput", before)
     addEventListener("focus", go) // the window was given the keyboard
-    return () => removeEventListener("focus", go)
+    return () => { removeEventListener("focus", go); el.removeEventListener("beforeinput", before) }
   }, [focus])
   return <input ref={box} aria-label={label} placeholder="Type here, then Enter" defaultValue={start} maxLength={1500} spellCheck={false} autoComplete="off"
-    onKeyDown={(e) => { if (e.key === "Enter" && !e.nativeEvent.isComposing && e.currentTarget.value.trim()) onDone(e.currentTarget.value.trim()) }} />
+    onInput={input}
+    onKeyDown={(e) => { const v = e.currentTarget.value; if (e.key === "Enter" && !e.nativeEvent.isComposing && v.trim()) onDone(v.trim(), partsOf(v, pasted.current!.at)) }} />
 }
 
 export function Mark(props: Pick<VoiceOrbProps, "state" | "level" | "simulate">) {

@@ -62,6 +62,8 @@
 .desk-segments::before { content: ''; position: absolute; inset: 2px auto 2px 2px; width: calc((100% - 4px) / var(--n)); border-radius: 8px; background: var(--c-card); box-shadow: 0 1px 3px rgb(0 0 0 / 0.16); transform: translateX(calc(var(--at) * 100%)); transition: transform 280ms var(--move); }
 .dark .desk-segments::before { background: color-mix(in srgb, var(--c-ink) 22%, var(--c-card)); }
 .desk-segments label { position: relative; display: grid; place-items: center; min-height: 32px; border-radius: 8px; color: var(--c-quiet); font-weight: 500; cursor: pointer; user-select: none; touch-action: manipulation; transition: color 120ms ease-out; }
+.desk-segments:has(:disabled) label { opacity: 0.55; }
+.desk-segments :disabled { cursor: default; }
 .desk-segments label:has(:checked) { color: var(--c-ink); font-weight: 600; }
 .desk :is(.desk-segments, .desk-colours) label:has(:focus-visible) { outline: 2px solid var(--c-accent); outline-offset: 1px; }
 .desk :is(.desk-segments, .desk-colours) input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }

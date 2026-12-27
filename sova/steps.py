@@ -387,8 +387,8 @@ def _read(part, files, today, desk, out):
     doubtful = [f for f in kept if any(f.facts[k].review for k in (part.specs if part.changes else part.needed & {_key(x["fact"]) for x in part.keeps}))]
     for n, f in enumerate(doubtful, 1):
         checked = desk.check(f, {k: f.facts[k] for k in part.specs}, {k: s[0].type for k, s in part.specs.items()}, part.needed, n, len(doubtful))
-        if checked is None:
-            out.left.append((f.path, "left out when checking"))
+        if not isinstance(checked, dict):
+            out.left.append((f.path, checked or "left out when checking"))
             kept.remove(f)
         else:
             f.facts |= checked

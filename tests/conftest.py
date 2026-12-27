@@ -1,3 +1,4 @@
+import socket
 import sys
 
 import pytest
@@ -7,6 +8,19 @@ sys.coinit_flags = 2  # tests use pywinauto on the main thread, where sounddevic
 from sova.safety import Folders
 from sova.store import Store
 from sova.tools import Session
+
+
+@pytest.fixture(autouse=True)
+def only_this_computer(monkeypatch, tmp_path_factory):
+    """No test may reach the network, nor use the user's own counter of online calls."""
+    connect, online = socket.socket.connect, sys.modules.get("sova.online")
+
+    def checked(self, address):
+        assert self.family not in (socket.AF_INET, socket.AF_INET6) or address[0] in ("127.0.0.1", "::1", "localhost"), f"A test tried to reach the network: {address}"
+        return connect(self, address)
+    monkeypatch.setattr(socket.socket, "connect", checked)
+    if online:
+        monkeypatch.setattr(online, "COUNTS", tmp_path_factory.mktemp("online") / "online.db")
 
 
 @pytest.fixture

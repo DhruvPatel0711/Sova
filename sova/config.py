@@ -18,7 +18,7 @@ shortcut = 'ctrl+shift+space'
 
 # Part of a microphone's name, for example 'Microphone Array'. Leave it empty for the one Windows uses.
 microphone = ''
-"""  # The SOVA window adds the rest when it is changed there: apps, theme, colour, pill and cursor
+"""  # The SOVA window adds the rest when it is changed there: apps, mode, online, theme, colour, pill and cursor
 
 ALLOWED = ("Microsoft.WindowsNotepad_8wekyb3d8bbwe!App", "Microsoft.WindowsCalculator_8wekyb3d8bbwe!App", "Microsoft.WindowsAlarms_8wekyb3d8bbwe!App")  # Notepad, Calculator and Clock: the apps SOVA may press and type in at first
 

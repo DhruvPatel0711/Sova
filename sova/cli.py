@@ -19,7 +19,7 @@ def open_session(home):
     folders = config.get("folders", [])
     if not folders:
         raise ToolError(f"No folders are allowed yet. Add one to {home / 'config.toml'}")
-    return Session(Folders(folders, protected=[home]), Store(home / "log.db"), Desktop(config.get("apps", ALLOWED)), Browser(home))
+    return Session(Folders(folders, protected=[home]), Store(home / "log.db"), Desktop(config.get("apps", ALLOWED)), Browser(home), auto=config.get("mode") == "auto")
 
 
 def answer(prompt):

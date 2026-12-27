@@ -12,6 +12,8 @@ type View = {
   undo?: boolean
   /** Show a box to type in, holding this text. */
   typing?: string
+  /** The same text in parts: typed, pasted, typed and so on. */
+  parts?: string[]
   ask?: Ask & { id: string }
 }
 type FromPython = { view?: View | null; level?: number; dark?: boolean; colour?: string; room?: number }
@@ -48,8 +50,8 @@ function App() {
     return () => { seen.disconnect(); removeEventListener("pointerdown", focus); removeEventListener("keydown", esc) }
   }, [])
   const ask = view?.ask
-  const answer = (a?: Answer) => {
-    if (ask?.write !== undefined && typeof a === "string") send({ text: a })
+  const answer = (a?: Answer, parts?: string[]) => {
+    if (ask?.write !== undefined && parts) send({ parts })
     else if (ask?.id) send({ answer: a ?? null, id: ask.id })
     else send({ stop: true })
   }
@@ -57,7 +59,7 @@ function App() {
     <div style={{ display: "flex", justifyContent: "center", width: "100vw" }}>
       <div ref={box} className="sova sova-window-box">
         {view && (view.typing !== undefined
-          ? <div className="sova-pill"><WriteBox key={turn} focus label="What should SOVA do?" start={view.typing} onDone={(t) => send({ text: t })} />
+          ? <div className="sova-pill"><WriteBox key={turn} focus label="What should SOVA do?" start={view.typing} parts={view.parts} onDone={(_, parts) => send({ parts })} />
               <button type="button" className="sova-button stop" aria-label="Close" onClick={() => send({ stop: true })} /></div>
           : <Pill mark={view.mark} level={() => level} line={view.line} said={said.current} onLine={view.edit ? () => send({ edit: view.line }) : undefined} onUndo={view.undo ? () => send({ text: "Undo" }) : undefined} onStop={view.stop ? () => send({ stop: true }) : undefined} />)}
         {ask && <div className="sova-enter" key={ask.id || ask.title}><Card ask={ask} onAnswer={answer} /></div>}

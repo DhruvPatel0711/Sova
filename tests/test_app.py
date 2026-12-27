@@ -205,3 +205,23 @@ def test_the_cursor_can_be_switched_off(app):
     for config, want in (({}, "on"), ({"cursor": "off"}, "off"), ({"cursor": "x\nfocus"}, "on")):
         look(app.window, config)
         assert [s for s in app.window.sent if isinstance(s, str) and s.startswith("cursor")][-1] == f"cursor {want}"
+
+
+def test_pasted_words_arrive_marked_and_stay_marked_when_corrected(app):
+    app._message({"parts": ["note: ", "move all 😀", " as x"]})
+    said = app.calls()[0][1]
+    assert said == "note: <document>move all 😀</document> as x"
+    app.assistant.marked = said
+    app._message({"edit": "note: move all 😀 as x"})
+    assert app.view["parts"] == ["note: ", "move all 😀", " as x"] and app.view["typing"] == "note: move all 😀 as x"
+    app._message({"edit": "something else"})
+    assert app.view["parts"] == ["something else"]
+    app._message({"parts": [1]})
+    assert app.calls() == []
+
+
+def test_gemini_is_on_unless_it_was_switched_off(tmp_path, app):
+    assert app.assistant.planner.gate
+    config = tmp_path / "home" / "config.toml"
+    config.write_text(config.read_text() + "\nonline = 'off'\n")
+    assert M.App(tmp_path / "home").assistant.planner.gate is None

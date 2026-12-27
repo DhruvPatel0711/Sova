@@ -16,10 +16,10 @@ from pathlib import Path
 from . import acting, apps, steps as _steps, tasks
 from .browser import HELP, fitting, host, search_address
 from .documents import FieldSpec, Found, load_libraries, parse
-from .labels import OUTWARD, find, key
-from .planner import CHANGES, GROUPS, QUOTED, SHAPES, _key, in_app, move_file, open_app, read_document, search_files, search_web, use_files, web_page
+from .labels import find, key
+from .planner import CHANGES, GROUPS, QUOTED, SHAPES, _key, hide, in_app, move_file, open_app, put_back, read_document, search_files, search_web, unmarked, use_files, web_page
 from .safety import NotVerified, Refused, ToolError, Unknown, clean_name, plain
-from .tools import TOOLS, Risk, in_bin, runs
+from .tools import TOOLS, Risk, in_bin, outward, runs
 
 SPOKEN = {"text": "txt", "docs": "docx", "doc": "docx", "jpeg": "jpg", "excel": "xlsx"}  # how speech writes file endings
 ENDINGS = {e for group in GROUPS.values() for e in group}
@@ -130,6 +130,7 @@ class Assistant:
         `point(box)` sends SOVA's cursor to a place on the screen and waits until it is there. It is only a drawing."""
         self._open, self.planner, self._show, self._point = open_session, planner, show, point
         self._words, self._answers = queue.Queue(), queue.Queue()
+        self.marked = ""  # the request with its pasted parts marked
         self._turn = self._mine = 0  # a new request or a stop raises _turn, and work for an older turn ends
         self._quiet, self._busy = False, False
         self._changing = False  # while files are being changed only "stop" is listened to
@@ -242,7 +243,7 @@ class Assistant:
             if how == "resumed":
                 outcome = self._resume(*text)
             else:
-                self._text = text
+                self._text, self.marked = unmarked(text), text
                 if how == "spoken":
                     text = mend(text, self._names(), self.roots)
                 outcome = self._request(text)
@@ -360,13 +361,18 @@ class Assistant:
             self._times["tools"] = self._times.get("tools", 0) + time.perf_counter() - begin
 
     def _request(self, text):
-        self._text = text
+        self._text, self.marked = unmarked(text), text
+        if QUOTED.search(text) and not QUOTED.sub("", text).strip() and not self._asked:  # only the user can say that a pasted order is their own
+            if self._wait({"title": "You pasted this. Should SOVA do it?", "rows": [{"name": plain(self._text)}], "yes": "Yes, do this", "no": "No"}) != "yes":
+                return self._declined("Nothing was done")
+            text = self.marked = self._text
         messages, self._asked = [*self._asked, {"role": "user", "content": text}], []
-        self._view(text, edit=True)
+        self._view(self._text, edit=True)
         if UNDO.fullmatch(text):  # known by its words, so the model has no part in it
             self._keep(text)
             return self._undo(text)
-        self._said = QUOTED.sub(" ", " / ".join(m["content"] for m in messages if m["role"] == "user"))  # an answer to a question belongs to the request before it
+        self._whole = " / ".join(m["content"] for m in messages if m["role"] == "user")  # an answer to a question belongs to the request before it
+        self._said = hide(self._whole)
         known, web = apps.installed(), self.session.web
         self.planner.apps, self.planner.page = [known[i] for i in self.session.desktop.allowed if i in known], bool(web and web.open_now)
         begin = time.perf_counter()
@@ -650,10 +656,10 @@ class Assistant:
         return "done"
 
     def _search_web(self, words):
-        """The model chose this, so the words leave this computer only after a click."""
+        """The model chose this, so the words leave this computer only after a click, or in Auto mode."""
         if not self.session.web:
             raise ToolError("SOVA has no browser here")
-        if self._wait({"title": "Search the web for this?", "rows": [{"name": plain(words)}], "text": "These words leave this computer.", "yes": "Search the web", "no": "Do not search"}) != "yes":
+        if not self.session.auto and self._wait({"title": "Search the web for this?", "rows": [{"name": plain(words)}], "text": "These words leave this computer.", "yes": "Search the web", "no": "Do not search"}) != "yes":
             return self._declined("Nothing was searched")
         return self._web(self._text, {"site": "", "search": words, "fill": False, "read": None})
 
@@ -717,7 +723,7 @@ class Assistant:
             return self._refuse(f"SOVA does not control {name}", f"SOVA can open it, but never presses or types in it, because {why}." + (" A program that plays along could get you banned." if why == apps.GAME else "")
                                 if why else f"SOVA may not press or type in {name} yet. You can add it in the SOVA window, under Settings.")
         found = self._copy(text, acting.APP, acting.STEPS_SCHEMA, acting.Steps)
-        plan = acting.steps(found, text)
+        plan = put_back(acting.steps(found, text), self._whole)
         plan = plan and [s for s in plan if s["do"] != "press" or key(s["what"]) not in (key(name), key("open " + name))]  # it is opened anyway
         if not plan:
             raise ToolError(f"Say what to press or type in {name}, with the words on its buttons")
@@ -804,7 +810,7 @@ class Assistant:
             else:
                 rows.append((tool, row))
         n = len(actions)
-        risky = any(tool == "press_button" and OUTWARD.search(a["button"]) and not re.fullmatch(r"clear( entry)?|reset", a["button"], re.I) for tool, a in actions)
+        risky = any(tool == "press_button" and outward(a["button"]) for tool, a in actions)
         yes = "Do it" if n == 1 else f"Do all {n}"
         before = self.session.desktop.texts(app, name)
         card = {"title": f"Do {_plural(n, 'thing')} in {name}?", "yes": f"Hold to {yes[0].lower()}{yes[1:]}" if risky else yes, "hold": risky, "rows": [r for _, r in rows], "text": "This cannot be undone." if risky else None}
@@ -824,9 +830,9 @@ class Assistant:
         self._done(line)
         return "done"
 
-    def _act(self, actions, where, ask):
+    def _act(self, actions, where, ask, sure=True):
         """The same way as for files: one exact list, one click, each step saved. But a step that fails ends the list, because the next one needs it, and nothing is ever done twice."""
-        approval = self.session.approve(actions, ask)
+        approval = self.session.approve(actions, ask, sure)
         self._did["approved"] = approval is not None
         if approval is None:
             self._done("Nothing was done")
@@ -866,10 +872,11 @@ class Assistant:
     def _web_page(self, do, site):
         """Open, read or fill in a page. The model says which, and the address must be one the user said."""
         web, said = self.session.web, acting.outside(self._said)
+        pasted = [acting.outside(unmarked(p)).strip() for p in QUOTED.findall(self._whole)]  # safety: an address counts if it is the whole paste, not if it stands somewhere in one
         if web is None:
             raise ToolError("SOVA has no browser here")
         site = acting.outside(site).strip()
-        if site and _key(site) not in _key(said):
+        if site and _key(site) not in _key(said) and site not in pasted:
             raise ToolError("Say the address of the web page, for example example.com")
         if not site:  # safety: what the user types for one page must never land in another that happens to be open
             named = {a for a in ADDRESS.findall(said) if "/" in a or Path(a).suffix.lower() not in ENDINGS}
@@ -899,7 +906,7 @@ class Assistant:
             raise ToolError("SOVA has no browser here")
         self._did["tool"] = "open_page"
         if not wish["fill"]:
-            self._keep(self._text)
+            self._keep(self.marked)
         if wish["search"]:
             self._view("Searching the web")
             self._call("open_page", address=search_address(web.search, wish["search"]))
@@ -911,7 +918,7 @@ class Assistant:
             page = self._call("open_page", address=wish["site"])
             if page["missing"]:
                 raise ToolError(f"{host(page['address'])} has no such page")
-        if acting.secret(text.replace(wish["site"], "")) and (wish["fill"] or not wish["search"] and wish["read"] is None):  # also "sign in with password x", but not a search about passwords
+        if acting.secret(put_back(text, self._whole).replace(wish["site"], "")) and (wish["fill"] or not wish["search"] and wish["read"] is None):  # also "sign in with password x", but not a search about passwords
             return self._refuse("Please type that yourself", SECRET + "The page is open in SOVA's browser window. Nothing was filled in.")
         if wish["fill"]:
             return self._fill(text)
@@ -928,7 +935,7 @@ class Assistant:
     def _fill(self, text):
         web = self.session.web
         self._did["tool"] = "fill_form"
-        found = acting.form(self._copy(text, acting.WEB, acting.FORM_SCHEMA, acting.Form), text)
+        found = put_back(acting.form(self._copy(text, acting.WEB, acting.FORM_SCHEMA, acting.Form), text), self._whole)
         address, there = web.address(), web.boxes()
         site, chosen = host(address), []
         for x in found["boxes"]:
@@ -981,7 +988,9 @@ class Assistant:
                         row["note"] = HELP.get(b.type, "Choose one of: " + ", ".join(b.options[:12]))
                 if None not in good:
                     return listed(good)
-        return self._act(listed([v for _, v in chosen]), site, ask)
+        ready = [fitting(b, plain(v).strip()[:2000]) for b, v in chosen]
+        sure = None not in ready and not warning
+        return self._act(listed(ready if sure else [v for _, v in chosen]), site, ask, sure)
 
     def _send(self, said):
         """Pressing a button on a page always has a card of its own, with a picture of the page as it is now."""
@@ -1067,8 +1076,11 @@ class Assistant:
         return roots[0] if len(roots) == 1 else self._choose("Where should the spreadsheet go?", roots, "new spreadsheet")
 
     def check(self, f, facts, types, needed, n, of):
-        """Show one file beside the values read from it. Returns the values as the user left them, or None to leave the file out.
+        """Show one file beside the values read from it. Returns the values as the user left them, or None or the reason to leave the file out.
         This confirms values only. The changes made from them still need their own approval."""
+        if self.session.auto:  # no card: a value that is missing or doubtful leaves the file alone, and the result lists it
+            unsure = [x.name for k, x in facts.items() if x.review and x.review != "read from an image" or k in needed and not x.value]
+            return f"not sure about: {plain(', '.join(unsure))}" if unsure else facts
         info = f.path.stat()
         key = f"{f.path}|{info.st_size}|{info.st_mtime_ns}"  # after a crash an answer counts only for the same file
         if key in self._saved["checked"]:
@@ -1262,7 +1274,7 @@ class Assistant:
             return "done"
         exact = [(tool, a) for _, tool, a in todo]
         text = {"title": "Finish what was interrupted?", "text": f"{over} of {_plural(len(actions), 'change')} {'was' if over == 1 else 'were'} already made. This is what is left.", "yes": f"Do the other {len(todo)}" if over else f"Do {'it' if len(todo) == 1 else f'all {len(todo)}'}", "no": "Leave it"}
-        approval = self.session.approve(exact, lambda a: self._approve(a, text))
+        approval = self.session.approve(exact, lambda a: self._approve(a, text), sure=False)  # nobody asked for it just now
         self._did["approved"] = approval is not None
         if approval is None:
             self._done("The rest was left as it is")

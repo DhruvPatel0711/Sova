@@ -8,14 +8,29 @@ import time
 from .assistant import Assistant, is_stop
 from .cli import open_session
 from .config import settings
-from .planner import MODEL, Planner
-from .safety import ToolError
+from .online import for_sova
+from .planner import MODEL, QUOTED, Planner, mark, unmarked
+from .safety import ToolError, plain
 from .voice import Microphone, Recognizer, dead
 from .window.program import Program, look, parse_shortcut
 
 TAP = 0.25  # seconds; a shorter press opens the box to type in
 STAY = 3.5  # seconds a finished line stays on screen
 STAY_UNDO = 7  # and one with an Undo button
+
+
+def marked(parts):
+    """The words from the box: typed, pasted, typed, pasted and so on. The pasted ones are put between tags."""
+    return "".join(mark(p) if n % 2 and p.strip() else p for n, p in enumerate(parts)).strip()
+
+
+def in_parts(text):
+    """The other way round, to show the box again."""
+    parts, at = [], 0
+    for hit in QUOTED.finditer(text):
+        parts += [text[at:hit.start()], unmarked(hit[0])]
+        at = hit.end()
+    return [*parts, text[at:]]
 
 
 class Window(Program):
@@ -34,7 +49,10 @@ class App:
         self._there, self._working = threading.Event(), None
         self.window = Window(home, self.shortcut, self._line)
         self.microphone = Microphone(config.get("microphone", ""))
-        self.assistant = Assistant(lambda: open_session(home), Planner([], config.get("model", MODEL)), self.show, self.point)
+        planner = Planner([], config.get("model", MODEL))
+        if config.get("online", "on") == "on":
+            planner.gate = for_sova(home / "online.db")
+        self.assistant = Assistant(lambda: open_session(home), planner, self.show, self.point)
         self.recognizer = self._deaf = None  # the speech model, or why it could not be loaded
         self._ears = threading.Thread(target=self._load_speech, daemon=True)
 
@@ -130,7 +148,7 @@ class App:
         self.assistant.say(text, "spoken", heard)
 
     def type(self, text):
-        self.show({"line": "", "mark": "idle", "typing": text})
+        self.show({"line": "", "mark": "idle", "typing": unmarked(text), "parts": in_parts(text)})
         self.window.do("focus")
 
     def _load_speech(self):
@@ -156,9 +174,13 @@ class App:
         elif isinstance(m.get("text"), str):
             self.window.do("unfocus")
             self.assistant.say(m["text"])
+        elif isinstance(m.get("parts"), list) and all(isinstance(p, str) for p in m["parts"]):
+            self.window.do("unfocus")
+            self.assistant.say(marked(m["parts"]))
         elif isinstance(m.get("edit"), str):
             self.assistant.interrupt()
-            self.type(m["edit"])
+            same = plain(unmarked(self.assistant.marked)) == m["edit"]  # so that what was pasted stays marked
+            self.type(self.assistant.marked if same else m["edit"])
 
     def _next(self):
         while True:

@@ -1,6 +1,7 @@
 """The AI steps: turn a request into one tool choice, or into a plan of several steps. They propose; nothing here can run or allow anything."""
 import ctypes
 import http.client
+import itertools
 import json
 import mimetypes
 import os
@@ -12,6 +13,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError
 
+from . import online
 from .documents import IMAGES
 from .labels import NUMBERS
 from .safety import ToolError
@@ -247,6 +249,10 @@ def _schema():
 
 
 SCHEMA, PLAN_SCHEMA = _schema(), _written_out(Plan)
+# The online model gets one form with every tool and the plan in it, so that a request costs one call
+_PLAN_AS_TOOL = {k: v for k, v in PLAN_SCHEMA["properties"].items() if k != "because"}
+ONLINE = {"type": "json_schema", "json_schema": {"name": "answer", "strict": True, "schema": online.strict({"anyOf": [*SCHEMA["anyOf"], {
+    "type": "object", "properties": {"because": {"type": "string"}, "choice": {"const": "steps"}, "details": {"type": "object", "properties": _PLAN_AS_TOOL}}}]})}}
 
 
 CHOOSING = """Examples of choosing, with the fields that decide:
@@ -280,6 +286,33 @@ Tools:
 {CHOOSING}
 Reply only with JSON: {{"because": one short sentence comparing the request with the tools, "choice": tool name, "details": {{its fields}}}}
 SOVA can press and type in: {', '.join(apps) or 'no app'}. {'A web page is open now. Boxes, buttons and forms the user speaks of are on that page, unless they name an app: use use_web with site "".' if page else 'No web page is open.'}"""
+
+
+def _online_system(folders, today, apps=(), page=False):
+    """The same tools as for the local model, and the plan as one more. Its fields are explained in fewer words: with the same words the online model was right more often (experiment 16)."""
+    empty = _group()
+    examples = "\n".join(f"{text}\n{json.dumps([{k: v for k, v in part.items() if v != empty[k]} for part in parts], separators=(',', ':'))}" for text, parts in EXAMPLES)
+    return _system(folders, today, apps, page) + f"""
+
+One more tool, steps: several things at once with files, or anything that needs facts written in the papers. Choose it in place of files whenever look_up or then_also would be filled in, when files are sorted into folders, and in place of write_spreadsheet when the cells stand in papers. The kind of file, its name, its size and when it was saved are no such facts: files is enough for them, also to move, rename, copy, zip or delete many files at once.
+Its details. Do everything that was asked and nothing else. A field the user said nothing about stays empty ("", [], 0, "no"). Copy names and times the way the user said them.
+cannot: what was asked that no field covers, such as deleting, copying, sending, printing or translating. Otherwise "".
+parts: one for each group of files. All that is done to the same files is one part.
+Which files:
+a_kind: a word for a file type, such as photos, PDFs or Word files. Papers such as bills or letters can be any type: "".
+a_kind_endings: every ending of that type, such as ".pdf", at most 8. [] when a_kind is "".
+about: what the papers are ("gas bill"), or the name of the file. No file type, person, company or time. "" when only a type was said.
+in_folder: where they are now, only if said. goes_to: the folder they are moved to, only if said.
+saved: when the files were changed or saved, only if the user said so. Never the date of a paper.
+pick, take: only for the largest, smallest, newest or oldest files, and how many.
+keep: tests on what is written in the papers. A time, person, company, place or amount that narrows down which papers are meant ("bills from May", "letters by Acme", "over 50") is always a test here, or too many papers are taken. fact: what it is, such as date, end date, sender, total, or name for a word in the file name. value: the user's words.
+look_up: facts the user wants to see or have in a spreadsheet, in the user's words.
+What to do:
+one_folder_per: the fact they are sorted or grouped by into folders; also type, month or year.
+new_name: <old> is the old name, <number> counts, other facts stand in < > too.
+sheet: "yes" only for a new file with facts in it (Excel, sheet, table, report). Showing or listing is "no". sheet_name, sheet_sort: only if said.
+Examples of parts, without their empty fields:
+{examples}"""
 
 
 def _group(**filled):
@@ -375,7 +408,59 @@ def _missing(shape, words, quoted=""):
     return None
 
 
-QUOTED = re.compile(r"<document\b.*?(?:</document\s*>|$)", re.I | re.S)
+QUOTED = re.compile(r"<document\b.*?(?:</document\s*>|$)", re.I | re.S)  # text from somewhere else, such as a paste. The window marks it, by where it came from
+PASTED = """
+[pasted text A] stands for text the user pasted from somewhere else. You cannot see it. Copy the mark itself, as it is, into the field where that text belongs: "write this down: [pasted text A]" has the text "[pasted text A]"."""
+
+
+def mark(text):
+    """Text for the window: `pasted` parts between tags. Tags inside the paste itself are taken out, so it cannot end early."""
+    return f"<document>{re.sub(r'</?document[^>]*>?', ' ', text, flags=re.I)}</document>"
+
+
+def _inside(found):
+    return re.sub(r"^<document[^>]*>|</document\s*>$", "", found, flags=re.I)
+
+
+def hide(text, count=None):
+    """What a model and the checks see: each pasted part is only a mark, so an order in it reaches nobody."""
+    count = count or itertools.count()
+    return QUOTED.sub(lambda _: f"[pasted text {_letter(next(count))}]", text)
+
+
+def _letter(n):
+    """No number: "1" would count as something the user said."""
+    return chr(65 + n) if n < 26 else "Z" * (n - 24)
+
+
+def unmarked(text):
+    """As the user saw it when they pasted it."""
+    return QUOTED.sub(lambda m: _inside(m[0]), text)
+
+
+def put_back(value, text):
+    """The real text in place of the marks, wherever they were copied to in `value`. `text` is what the user said, with its pasted parts."""
+    if isinstance(value, str):
+        for n, part in enumerate(QUOTED.findall(text)):
+            name = f"pasted text {_letter(n)}"
+            for form in (f"[{name}]", f"{name}]", f"[{name}"):  # a bracket at the edge gets lost where signs are cut off
+                value = value.replace(form, _inside(part))
+            value = _inside(part) if value == name else value
+        return value
+    if isinstance(value, dict):
+        return {k: put_back(v, text) for k, v in value.items()}
+    return [put_back(v, text) for v in value] if isinstance(value, list) else value
+
+
+def _users(messages):
+    return " ".join(m["content"] for m in messages if m["role"] == "user")
+
+
+def _real(choice, messages):
+    """The choice with the pasted text in it. A question keeps the marks, because it goes back to the model with the answer."""
+    if choice.tool not in ("ask_user", "cannot_do"):
+        choice.args = put_back(choice.args, _users(messages))
+    return choice
 FILE_NAME = re.compile(r"([\w-]+)\.([a-z][a-z0-9]{1,4})\b", re.I)
 
 MONTHS = "january february march april may june july august september october november december".split()
@@ -669,8 +754,24 @@ def _numbers(text):
 
 
 def _spoken_and_quoted(messages):
-    said = " ".join(m["content"] for m in messages if m["role"] == "user")
-    return _key(QUOTED.sub(" ", said)), _key(" ".join(QUOTED.findall(said)))
+    said = _users(messages)
+    return _key(hide(said)), _key(" ".join(QUOTED.findall(said)))
+
+
+def _own(messages):
+    """The user's own words. Text from somewhere else goes to no model: both followed orders in it, also when they were told not to (experiment 16)."""
+    count = itertools.count()  # through all messages, so that no two marks are the same
+    return [m | {"content": hide(m["content"], count).strip()} if m["role"] == "user" else m for m in messages]
+
+
+def _pasted(messages):
+    return PASTED if any(QUOTED.search(m["content"]) for m in messages) else ""
+
+
+def _secret(messages):
+    """A password, a code or a card number is never sent."""
+    from .acting import keepable  # it needs this module itself
+    return not keepable(" ".join(m["content"] for m in messages))
 
 
 class Planner:
@@ -679,7 +780,10 @@ class Planner:
         self.apps, self.page = (), False  # what the model is told about this computer: the apps SOVA may control, and whether a web page is open
         self.last = {}  # timings of the last call
         self.raw = None  # the last plan as the model wrote it, for scoring
-        self._line = None
+        self.by = ""  # which model gave the last answer
+        self.why_local = ""  # and why it was not the online one
+        self.gate = None  # the way to the online model. None: it is never asked
+        self._line, self._stopped = None, False
 
     def _ask(self, method, path, body=None, timeout=120, keep=False):
         """`cancel` closes the connection, which also makes Ollama stop writing."""
@@ -701,6 +805,9 @@ class Planner:
         return data
 
     def cancel(self):
+        self._stopped = True
+        if self.gate:
+            self.gate.cancel()
         line = self._line
         if line:
             with suppress(OSError):
@@ -735,22 +842,50 @@ class Planner:
         return reply
 
     def decide(self, messages):
-        """One tool, or a plan when the model says that facts must be looked up in the files, or that a second thing is asked for."""
-        self.raw = None
-        choice = self.choose(messages)
-        return self.plan(messages) if choice.tool == "several_steps" else choice
+        """One tool, or a plan with several steps. The online model is asked first, if there is one. When it is down, slow, over its limit or writes something SOVA cannot use, the local model answers."""
+        self.raw, self.by, self.why_local, self._stopped = None, "", "", False
+        if self.gate and not _secret(_own(messages)):
+            self.gate.new_task()
+            try:
+                choice = _real(self._decide(messages, self._online), messages)
+                self.by = online.MODEL
+                return choice
+            except (online.Stop, ToolError) as e:
+                self.why_local = str(e)
+            if self._stopped:
+                raise ToolError("Stopped")
+        self.raw, self.by = None, self.model
+        return _real(self._decide(messages, self._local), messages)
+
+    def _decide(self, messages, ask):
+        choice = self.choose(messages, ask)
+        return self.plan(messages) if choice.tool == "several_steps" and "steps" not in choice.args else choice
+
+    def _local(self, messages, plan=False):
+        """What the local model wrote."""
+        body = self._body(_own(messages), plan)
+        body["messages"][0]["content"] += _pasted(messages)
+        return self._reply(body).get("message", {}).get("content")
+
+    def _online(self, messages):
+        self.last = {}
+        system = {"role": "system", "content": _online_system(self.folders, self.today or date.today(), self.apps, self.page) + _pasted(messages)}
+        return self.gate.ask(online.MODEL, [system, *_own(messages)], response_format=ONLINE, max_completion_tokens=700)
 
     def plan(self, messages):
         """The steps for a request that needs several, checked against what the user said."""
-        if sum(len(m["content"]) for m in messages) > LIMIT:
+        if sum(len(m["content"]) for m in _own(messages)) > LIMIT:
             raise ToolError("That request is too long")
-        said = QUOTED.sub(" ", " ".join(m["content"] for m in messages if m["role"] == "user"))
-        reply = self._reply(self._body(messages, plan=True))
-        self.raw = reply.get("message", {}).get("content")
+        self.raw = self._local(messages, plan=True)
         try:
-            plan = Plan(**json.loads(reply["message"]["content"]))
+            return self._planned(json.loads(self.raw), messages)
         except (KeyError, TypeError, ValueError, ValidationError):
             raise ToolError("The model gave a plan SOVA cannot use. Please say it another way") from None
+
+    def _planned(self, written, messages):
+        """The form the model filled in, as steps that Python has checked."""
+        said = QUOTED.sub(" ", _users(messages))
+        plan = Plan(**written)
         if plan.cannot.strip():
             return Choice(tool="cannot_do", args={"reason": plan.cannot})
         whole = _whole(plan.parts, said, _spoken_and_quoted(messages)[0])
@@ -762,7 +897,7 @@ class Planner:
         """One small answer for a request about an app or a web page (see acting.py). The context stays the same size, or Ollama would load the model again."""
         if len(text) > LIMIT:
             raise ToolError("That request is too long")
-        body = self._body([], num_predict=500) | {"messages": [{"role": "system", "content": system}, {"role": "user", "content": text}], "format": schema}
+        body = self._body([], num_predict=500) | {"messages": [{"role": "system", "content": system + (PASTED if "[pasted text " in text else "")}, {"role": "user", "content": text}], "format": schema}
         reply = self._reply(body)
         self.raw = reply.get("message", {}).get("content")
         try:
@@ -770,19 +905,24 @@ class Planner:
         except (TypeError, ValueError, ValidationError):
             raise ToolError("The model gave an answer SOVA cannot use. Please say it another way") from None
 
-    def choose(self, messages):
+    def choose(self, messages, ask=None):
         """`messages` is the request, plus any question SOVA asked and the user's answer."""
-        if not messages[-1]["content"].strip():
+        if not _own(messages)[-1]["content"]:
             return Choice(tool="ask_user", args={"question": "What should I do?"})
-        if sum(len(m["content"]) for m in messages) > LIMIT:
+        if sum(len(m["content"]) for m in _own(messages)) > LIMIT:
             raise ToolError("That request is too long")
-        reply = self._reply(self._body(messages))
+        written = (ask or self._local)(messages)
         try:
-            said = json.loads(reply["message"]["content"])
+            said = json.loads(written)
+            if said["choice"] == "steps":
+                self.raw = json.dumps(said["details"])
+                for part in said["details"]["parts"]:
+                    part["a_kind_endings"] = part["a_kind_endings"][:8]  # the local model is held to this while it writes
+                return self._planned({"because": "", **said["details"]}, messages)
             shape = SHAPES[said["choice"]](**said["details"])
         except (KeyError, TypeError, ValueError, ValidationError):
             raise ToolError("The model gave an answer SOVA cannot use. Please say it another way") from None
-        said_out = QUOTED.sub(" ", " ".join(m["content"] for m in messages if m["role"] == "user"))
+        said_out = QUOTED.sub(" ", _users(messages))  # for counting dates, sizes and numbers
         if isinstance(shape, files):
             more = [w for w in re.findall(r"\w+", shape.then_also) if _key(w) not in map(_key, re.findall(r"\w+", f"{shape.to} {shape.then}"))]
             facts = set(re.findall(r"<([^<>]*)>", shape.new_name)) - {"old", "type", "month"}
@@ -808,7 +948,7 @@ class Planner:
         if isinstance(shape, use_app):
             shape = in_app(app=shape.app) if shape.inside.strip() else open_app(name=shape.app)
         if isinstance(shape, use_web):
-            site = shape.site if _key(shape.site) in _key(outside(said_out)) else ""
+            site = shape.site if _key(shape.site) in _key(outside(hide(_users(messages)))) else ""
             if shape.do == "search" or not site and (shape.site.strip() or not self.page and shape.words.strip()):  # also a site the model made up
                 shape = search_web(words=shape.words if shape.words.strip() else said_out.strip()[:80])
             else:

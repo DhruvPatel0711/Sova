@@ -49,7 +49,7 @@ One skill per job. A small fix needs only its test.
 ## Limits
 
 - One milestone per session. Stop at its end and report against its targets.
-- Every change to files, apps or pages waits for the user's click on a card. The model, a voice or a document can never approve.
-- Documents, requests and recordings stay on this computer.
+- Every change to files, apps or pages waits for the user's click on a card. In Auto mode (decision 39) only deleting, overwriting and sending do. The model, a voice or a document can never approve.
+- Documents and recordings stay on this computer. Requests go to Gemini when the switch in Settings is on (decision 37). Tests and experiments send made-up text only, through the gate in `sova/online.py`.
 - Ask the user before any download, new package or push.
 - Tests and experiments use temporary folders, never the user's own files.

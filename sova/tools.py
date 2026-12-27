@@ -2,6 +2,7 @@
 import ctypes
 import hashlib
 import os
+import re
 import shutil
 import zipfile
 from datetime import date, datetime, timedelta, timezone
@@ -15,6 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from . import apps, documents, recycle
 from .browser import host
+from .labels import OUTWARD
 from .safety import Approval, NotVerified, Refused, ToolError, Unknown, plain
 
 EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
@@ -459,13 +461,35 @@ def _without_values(actions):
     return [(tool, {**a, "boxes": [{**b, "value": None} for b in a["boxes"]]} if tool == "fill_form" else a) for tool, a in actions]
 
 
-class Session:
-    def __init__(self, folders, store, desktop=None, web=None):
-        self.folders, self.store, self.desktop, self.web = folders, store, desktop or apps.Desktop(), web
+# What Auto mode may do without a card. Every other tool, and every new one, still gets a card.
+FREE = {"move_file", "copy_file", "zip_files", "write_text", "write_spreadsheet", "restore_file", "set_volume", "press_button", "type_text", "fill_form"}
+LOSES = re.compile(r"\b(save|replace|overwrite|discard|empty|cut|close|don.?t save)\b", re.I)  # words: safety
 
-    def approve(self, actions, ask):
+
+def needs_card(tool, a):
+    """Deleting, overwriting, and what reaches other people or cannot be taken back. In doubt: yes."""
+    if tool not in FREE or a.get("replace") or a.get("replaces"):
+        return True
+    return tool == "press_button" and (outward(a["button"]) or bool(LOSES.search(a["button"])))
+
+
+def outward(button):
+    """This button may send, buy or delete. "Clear" and "Reset" alone are the keys of a calculator."""
+    return bool(OUTWARD.search(button)) and not re.fullmatch(r"clear( entry)?|reset", button, re.I)
+
+
+class Session:
+    def __init__(self, folders, store, desktop=None, web=None, auto=False):
+        self.folders, self.store, self.desktop, self.web, self.auto = folders, store, desktop or apps.Desktop(), web, auto
+
+    def approve(self, actions, ask, sure=True):
         """Show the user an exact list of (tool, arguments). Returns an Approval, or None if they say no.
-        On a card with boxes to correct, `ask` returns the list with the values as the user left them. The approval is for that list, and only for it."""
+        On a card with boxes to correct, `ask` returns the list with the values as the user left them. The approval is for that list, and only for it.
+        In Auto mode nobody is asked, unless one of the actions needs a card or SOVA is not `sure` of the values."""
+        if self.auto and sure and actions and not any(needs_card(tool, a) for tool, a in actions):
+            approval = Approval(actions)
+            self.store.log("approval", {"actions": len(actions)}, approval.id, "approved by Auto mode", "")
+            return approval
         said = ask(actions)
         if isinstance(said, list):
             if _without_values(said) != _without_values(actions):
