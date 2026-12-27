@@ -22,6 +22,7 @@ Pass thresholds were written before the first run (2026-12-24). Results are in `
 | 13 | Can the model choose between files, several steps, apps, web and history, in place of the word rules? | No threshold: this compares the model with the rules |
 | 14 | Which list of functions does the model choose from best? | No threshold: this compares designs |
 | 15 | Can the model fill in a whole plan without word rules behind it? | No threshold: this compares forms |
+| 16 | Do free online models plan better than the local one, without wasting calls? | No threshold: this decides whether they are worth it |
 
 ## Running
 
@@ -50,3 +51,4 @@ Notes on how some experiments were run:
 - 13 runs only on commit a463c38 or older, because the word rules it measures are gone since. The model got 53 of 84, the rules 80 of 84. The rules had been written for most of these requests. The model got 0 of 22 for "several steps", because that choice overlapped with "files".
 - 14 is the design that followed: functions that do not overlap. A run stopped after 5 minutes, so each round is compared on the requests all its versions reached. Round 1, 83 requests: `fields` 59, `separate` 57, `examples` 63. Round 2, 84 requests: `clear` 68, `asks` 67, `short` 63. `clear` was built into SOVA. Web pages were its weak spot, 8 of 16. `mixed` was not run.
 - 15 replaced the loose list of steps by one form for each group of files. On the 22 tuning requests the versions b, d, e and f got 9, 6, 11 and 16. The script uses the form that is in SOVA now, so the older versions exist only as saved answers.
+- 16 asks online models the same made-up requests, through a gate that counts every call before it is sent. Groq got 5 of 12, the local model 7 of 12, Gemini did not answer. The comparison is not equal yet, see the [plan](../docs/superpowers/specs/2026-12-27-online-models-design.md), section 7. Tests: `pytest experiments/exp16_online/check_gate.py`.

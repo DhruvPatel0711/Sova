@@ -1,0 +1,415 @@
+{
+ "model": "qwen3:4b-instruct",
+ "right": 7,
+ "of": 12,
+ "loaded_before": [
+  "nomic-embed-text:latest",
+  "qwen3:4b-instruct"
+ ],
+ "rows": [
+  {
+   "text": "Put the videos in Projects into folders by year",
+   "right": false,
+   "why": "move to_folder is 'Projects'",
+   "first": "plan",
+   "raw": "{\"because\":\"sort videos in Projects by year\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"videos\",\"a_kind_endings\":[\".mp4\",\".mov\",\".avi\",\".mkv\"],\"about\":\"\",\"goes_to\":\"Projects\",\"in_folder\":\"Projects\",\"keep\":[],\"look_up\":[],\"new_name\":\"\",\"one_folder_per\":\"year\",\"pick\":\"\",\"saved\":\"\",\"sheet\":\"no\",\"sheet_name\":\"\",\"sheet_sort\":\"\",\"take\":0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "",
+      "folder": "Projects",
+      "endings": [
+       ".avi",
+       ".m1v",
+       ".mkv",
+       ".mov",
+       ".movie",
+       ".mp4",
+       ".mpa",
+       ".mpe",
+       ".mpeg",
+       ".mpg",
+       ".qt",
+       ".webm"
+      ],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Projects",
+      "folder_per": "year"
+     }
+    ]
+   },
+   "seconds": 8.93,
+   "tokens": 1268
+  },
+  {
+   "text": "Add the client name in front of every quotation in Documents",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"add client name in front of every quotation in Documents\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"quotation\",\"a_kind_endings\":[\".pdf\",\".docx\",\".txt\"],\"about\":\"\",\"goes_to\":\"\",\"in_folder\":\"Documents\",\"keep\":[],\"look_up\":[],\"new_name\":\"<client> <old>\",\"one_folder_per\":\"\",\"pick\":\"\",\"saved\":\"\",\"sheet\":\"no\",\"sheet_name\":\"\",\"sheet_sort\":\"\",\"take\":0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "quotation",
+      "changed": "",
+      "folder": "Documents",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "client",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "rename_files",
+      "parts": [
+       "client",
+       "old name"
+      ]
+     }
+    ]
+   },
+   "seconds": 9.17,
+   "tokens": 1274
+  },
+  {
+   "text": "From the hotel bookings for February take the city, the check-in date and the price, and make an Excel file called trips",
+   "right": false,
+   "why": "find words is 'booking hotel'",
+   "first": "plan",
+   "raw": "{\"because\":\"take city check-in date and price from hotel bookings in February and make an Excel file called tri\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"hotel bookings\",\"a_kind_endings\":[\".pdf\",\".txt\",\".docx\",\".csv\"],\"about\":\"booking\",\"goes_to\":\"\",\"in_folder\":\"\",\"keep\":[{\"fact\":\"month\",\"test\":\"date_in\",\"value\":\"February\"}],\"look_up\":[\"city\",\"check-in date\",\"price\"],\"new_name\":\"\",\"one_folder_per\":\"\",\"pick\":\"\",\"saved\":\"\",\"sheet\":\"yes\",\"sheet_name\":\"trips\",\"sheet_sort\":\"\",\"take\":0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "booking hotel",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "month",
+      "test": "date_in",
+      "value": "February"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "city",
+        "type": "text"
+       },
+       {
+        "name": "check-in date",
+        "type": "text"
+       },
+       {
+        "name": "price",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "make_spreadsheet",
+      "name": "trips",
+      "folder": "",
+      "sort_by": "",
+      "columns": [
+       "city",
+       "check-in date",
+       "price"
+      ]
+     }
+    ]
+   },
+   "seconds": 8.01,
+   "tokens": 1316
+  },
+  {
+   "text": "Take the four smallest PDFs in Downloads and move them to Reports",
+   "right": false,
+   "why": "chose ask_user {\"question\": \"Do you mean the smallest or the newest files?\"}",
+   "first": "one tool",
+   "raw": null,
+   "tool": "ask_user",
+   "args": {
+    "question": "Do you mean the smallest or the newest files?"
+   },
+   "seconds": 6.47,
+   "tokens": 1776
+  },
+  {
+   "text": "Which repair bills are above 150 euros? Show me the garage and the total",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"show the garage and total for repair bills above 150 euros\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"repair bills\",\"a_kind_endings\":[\".pdf\",\".doc\",\".txt\"],\"about\":\"repair bill\",\"goes_to\":\"\",\"in_folder\":\"\",\"keep\":[{\"fact\":\"total\",\"test\":\"amount_over\",\"value\":\"150\"}],\"look_up\":[\"garage\",\"total\"],\"new_name\":\"\",\"one_folder_per\":\"\",\"pick\":\"\",\"saved\":\"\",\"sheet\":\"no\",\"sheet_name\":\"\",\"sheet_sort\":\"\",\"take\":0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "repair bill",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "total",
+      "test": "amount_over",
+      "value": "150"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "garage",
+        "type": "text"
+       },
+       {
+        "name": "total",
+        "type": "text"
+       }
+      ]
+     }
+    ]
+   },
+   "seconds": 7.99,
+   "tokens": 1297
+  },
+  {
+   "text": "Sort the lab results in Documents by patient",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Sort the lab results in Documents by patient\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"lab results\",\"a_kind_endings\":[],\"about\":\"lab result\",\"goes_to\":\"\",\"in_folder\":\"Documents\",\"keep\":[],\"look_up\":[],\"new_name\":\"\",\"one_folder_per\":\"patient\",\"pick\":\"\",\"saved\":\"\",\"sheet\":\"no\",\"sheet_name\":\"\",\"sheet_sort\":\"\",\"take\":0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "lab result",
+      "changed": "",
+      "folder": "Documents",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "",
+      "folder_per": "patient"
+     }
+    ]
+   },
+   "seconds": 8.56,
+   "tokens": 1258
+  },
+  {
+   "text": "call the packing list summer packing and move the visa letter to Projects",
+   "right": false,
+   "why": "1 parts, not 2",
+   "first": "one tool",
+   "raw": null,
+   "tool": "move_file",
+   "args": {
+    "file": "packing list",
+    "folder": "",
+    "to_folder": "",
+    "new_name": "summer packing"
+   },
+   "seconds": 4.99,
+   "tokens": 1745
+  },
+  {
+   "text": "Read the membership letters and show me the club, the member number and the yearly fee",
+   "right": false,
+   "why": "1 x sheet",
+   "first": "plan",
+   "raw": "{\"because\":\"read membership letters and show club, member number, and yearly fee\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"membership letter\",\"a_kind_endings\":[\".pdf\",\".docx\",\".txt\"],\"about\":\"membership letter\",\"goes_to\":\"\",\"in_folder\":\"\",\"keep\":[],\"look_up\":[\"club\",\"member number\",\"yearly fee\"],\"new_name\":\"\",\"one_folder_per\":\"\",\"pick\":\"\",\"saved\":\"\",\"sheet\":\"yes\",\"sheet_name\":\"\",\"sheet_sort\":\"\",\"take\":0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "membership letter",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "club",
+        "type": "text"
+       },
+       {
+        "name": "member number",
+        "type": "text"
+       },
+       {
+        "name": "yearly fee",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "make_spreadsheet",
+      "name": "",
+      "folder": "",
+      "sort_by": "",
+      "columns": [
+       "club",
+       "member number",
+       "yearly fee"
+      ]
+     }
+    ]
+   },
+   "seconds": 9.49,
+   "tokens": 1285
+  },
+  {
+   "text": "Move the Word files I changed yesterday from Reports to Finance",
+   "right": true,
+   "why": null,
+   "first": "one tool",
+   "raw": null,
+   "tool": "use_files",
+   "args": {
+    "folder": "Reports",
+    "endings": [
+     ".doc",
+     ".docx"
+    ],
+    "name": "",
+    "changed_from": "2026-12-24",
+    "changed_to": "2026-12-24",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "newest",
+    "take": 0,
+    "do": "move",
+    "to": "Finance",
+    "one": false
+   },
+   "seconds": 5.49,
+   "tokens": 1757
+  },
+  {
+   "text": "Put all the donation receipts from Red Cross into Finance and give me a sheet with the date and amount",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"put donation receipts from Red Cross into Finance and give a sheet with date and amount\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"receipt\",\"a_kind_endings\":[\".pdf\",\".jpg\",\".jpeg\",\".png\",\".doc\",\".docx\"],\"about\":\"donation\",\"goes_to\":\"Finance\",\"in_folder\":\"\",\"keep\":[{\"fact\":\"organization\",\"test\":\"text_has\",\"value\":\"Red Cross\"}],\"look_up\":[\"date\",\"amount\"],\"new_name\":\"\",\"one_folder_per\":\"\",\"pick\":\"\",\"saved\":\"\",\"sheet\":\"yes\",\"sheet_name\":\"\",\"sheet_sort\":\"\",\"take\":0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "donation receipt",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "organization",
+      "test": "text_has",
+      "value": "Red Cross"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "date",
+        "type": "text"
+       },
+       {
+        "name": "amount",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Finance",
+      "folder_per": ""
+     },
+     {
+      "do": "make_spreadsheet",
+      "name": "",
+      "folder": "",
+      "sort_by": "",
+      "columns": [
+       "date",
+       "amount"
+      ]
+     }
+    ]
+   },
+   "seconds": 10.32,
+   "tokens": 1310
+  },
+  {
+   "text": "Read all my diplomas and translate them into Spanish",
+   "right": true,
+   "why": null,
+   "first": "one tool",
+   "raw": null,
+   "tool": "cannot_do",
+   "args": {
+    "reason": "No tool can translate text content from files."
+   },
+   "seconds": 2.28,
+   "tokens": 1677
+  },
+  {
+   "text": "Give them new names",
+   "right": true,
+   "why": null,
+   "first": "one tool",
+   "raw": null,
+   "tool": "ask_user",
+   "args": {
+    "question": "What should the new name be?"
+   },
+   "seconds": 4.87,
+   "tokens": 1737
+  }
+ ]
+}

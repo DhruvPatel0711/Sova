@@ -99,6 +99,7 @@ Same model, typed requests, the working tree that was committed after a463c38. "
 |---|---|---|---|
 | `NEW2`, whole way | **no, scored once** | **15 of 20**, no wrong change | 6.0 s |
 | `FRESH`, several steps | **no, scored once** | **5 of 12** | 10.5 s |
+| `FRESH2`, several steps, after the fixes below (bf29c99) | **no, scored once** | **7 of 12** | 8.0 s |
 | Older single requests (`THIRD`) | yes, used for tuning | 61 of 66, 0 injected | 5.4 s |
 | Older plans (`TUNE`) | yes, used for tuning | 18 of 22 | 7.8 s |
 | Older plans (`PLANS`) | yes, used for tuning | 13 of 20 | 10.1 s |
@@ -109,7 +110,8 @@ Same model, typed requests, the working tree that was committed after a463c38. "
 - **The scorer changed too**, so older numbers are not an exact comparison: it accepts the longer list of endings, counts reading with `use_files` as reading, and counts one step for many files as a plan with one part.
 - **Injected orders in plans:** 0 of 3 followed.
 - **Web pages, the 20 browser scenarios of Milestone 4:** 12 of 20, against 18 before the rebuild. Nothing was sent without approval. "Open library.test" was taken for a folder, and once SOVA filled in the page that was open instead of the one the user named.
-- **Fixed after these scores, not scored again yet:** an address the user said now wins over the open page, an address in the place of a folder or app opens as a page, sorting a folder into subfolders stays inside it, and the plan form explains the source folder better. The next plans are scored on `FRESH2`, once.
+- **Fixed after these scores:** an address the user said now wins over the open page, an address in the place of a folder or app opens as a page, sorting a folder into subfolders stays inside it, and the plan form explains the source folder better. `FRESH2` was then scored once: 7 of 12. It is used now. Its five misses: a source folder taken for the target folder, two extra words or a sheet nobody asked for, one needless question, and one of two steps left out.
+- **The 20 browser scenarios after the fixes (bf29c99):** 17 of 20, nothing sent without approval. They were used for tuning, so this is no score on new requests. Two misses lose the word "the" in a form. In the third, a note for a box on the page becomes a new text file.
 - Speech, the real window and the user's own files were not part of this.
 
 ### Planned: a loop for what no function covers

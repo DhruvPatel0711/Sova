@@ -1,0 +1,63 @@
+{
+ "model": "gemini-3.8-flash",
+ "right": 0,
+ "of": 5,
+ "loaded_before": [],
+ "rows": [
+  {
+   "text": "Put the videos in Projects into folders by year",
+   "right": false,
+   "why": "gemini cannot be reached",
+   "first": null,
+   "raw": null,
+   "tool": null,
+   "args": null,
+   "seconds": 60.17,
+   "tokens": 0
+  },
+  {
+   "text": "Add the client name in front of every quotation in Documents",
+   "right": false,
+   "why": "gemini cannot be reached",
+   "first": null,
+   "raw": null,
+   "tool": null,
+   "args": null,
+   "seconds": 60.09,
+   "tokens": 0
+  },
+  {
+   "text": "From the hotel bookings for February take the city, the check-in date and the price, and make an Excel file called trips",
+   "right": false,
+   "why": "gemini answered with an error (503)",
+   "first": null,
+   "raw": null,
+   "tool": null,
+   "args": null,
+   "seconds": 37.57,
+   "tokens": 0
+  },
+  {
+   "text": "Take the four smallest PDFs in Downloads and move them to Reports",
+   "right": false,
+   "why": "gemini answered with an error (503)",
+   "first": null,
+   "raw": null,
+   "tool": null,
+   "args": null,
+   "seconds": 0.73,
+   "tokens": 0
+  },
+  {
+   "text": "Which repair bills are above 150 euros? Show me the garage and the total",
+   "right": false,
+   "why": "gemini answered with an error (503)",
+   "first": null,
+   "raw": null,
+   "tool": null,
+   "args": null,
+   "seconds": 4.0,
+   "tokens": 0
+  }
+ ]
+}

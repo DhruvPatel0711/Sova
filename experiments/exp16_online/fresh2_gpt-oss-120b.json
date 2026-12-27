@@ -1,0 +1,266 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "right": 5,
+ "of": 12,
+ "loaded_before": [],
+ "rows": [
+  {
+   "text": "Put the videos in Projects into folders by year",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"organize videos by year\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"videos\",\"a_kind_endings\":[\".mp4\",\".avi\",\".mov\"],\"about\":\"\",\"goes_to\":\"\",\"in_folder\":\"Projects\",\"keep\":[],\"look_up\":[],\"new_name\":\"\",\"one_folder_per\":\"year\",\"pick\":\"\",\"saved\":\"\",\"sheet\":\"no\",\"sheet_name\":\"\",\"sheet_sort\":\"\",\"take\":0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "",
+      "folder": "Projects",
+      "endings": [
+       ".avi",
+       ".m1v",
+       ".mov",
+       ".movie",
+       ".mp4",
+       ".mpa",
+       ".mpe",
+       ".mpeg",
+       ".mpg",
+       ".qt",
+       ".webm"
+      ],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "",
+      "folder_per": "year"
+     }
+    ]
+   },
+   "seconds": 0.0,
+   "tokens": 0
+  },
+  {
+   "text": "Add the client name in front of every quotation in Documents",
+   "right": false,
+   "why": "chose cannot_do {\"reason\": \"cannot_do\"}",
+   "first": "one tool",
+   "raw": null,
+   "tool": "cannot_do",
+   "args": {
+    "reason": "cannot_do"
+   },
+   "seconds": 40.61,
+   "tokens": 0
+  },
+  {
+   "text": "From the hotel bookings for February take the city, the check-in date and the price, and make an Excel file called trips",
+   "right": false,
+   "why": "The model gave an answer SOVA cannot use. Please say it another way",
+   "first": null,
+   "raw": null,
+   "tool": null,
+   "args": null,
+   "seconds": 0.71,
+   "tokens": 0
+  },
+  {
+   "text": "Take the four smallest PDFs in Downloads and move them to Reports",
+   "right": true,
+   "why": null,
+   "first": "one tool",
+   "raw": null,
+   "tool": "use_files",
+   "args": {
+    "folder": "Downloads",
+    "endings": [
+     ".pdf"
+    ],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "smallest",
+    "take": 4,
+    "do": "move",
+    "to": "Reports",
+    "one": false
+   },
+   "seconds": 60.75,
+   "tokens": 0
+  },
+  {
+   "text": "Which repair bills are above 150 euros? Show me the garage and the total",
+   "right": false,
+   "why": "find words is 'repair'",
+   "first": "plan",
+   "raw": "{\"because\":\"list repair bills over 150 euros with garage and total\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"bills\",\"a_kind_endings\":[],\"about\":\"repair\",\"goes_to\":\"\",\"in_folder\":\"\",\"keep\":[{\"fact\":\"amount\",\"test\":\"amount_over\",\"value\":\"150\"}],\"look_up\":[\"garage\",\"total\"],\"new_name\":\"\",\"one_folder_per\":\"\",\"pick\":\"\",\"saved\":\"\",\"sheet\":\"yes\",\"sheet_name\":\"\",\"sheet_sort\":\"\",\"take\":0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "repair",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "amount",
+      "test": "amount_over",
+      "value": "150"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "garage",
+        "type": "text"
+       },
+       {
+        "name": "total",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "make_spreadsheet",
+      "name": "",
+      "folder": "",
+      "sort_by": "",
+      "columns": [
+       "garage",
+       "total"
+      ]
+     }
+    ]
+   },
+   "seconds": 61.93,
+   "tokens": 0
+  },
+  {
+   "text": "Sort the lab results in Documents by patient",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"sort lab results by patient\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"\",\"a_kind_endings\":[],\"about\":\"lab result\",\"goes_to\":\"\",\"in_folder\":\"Documents\",\"keep\":[],\"look_up\":[],\"new_name\":\"\",\"one_folder_per\":\"patient\",\"pick\":\"\",\"saved\":\"\",\"sheet\":\"no\",\"sheet_name\":\"\",\"sheet_sort\":\"\",\"take\":0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "lab result",
+      "changed": "",
+      "folder": "Documents",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "",
+      "folder_per": "patient"
+     }
+    ]
+   },
+   "seconds": 61.77,
+   "tokens": 0
+  },
+  {
+   "text": "call the packing list summer packing and move the visa letter to Projects",
+   "right": false,
+   "why": "The model gave an answer SOVA cannot use. Please say it another way",
+   "first": null,
+   "raw": null,
+   "tool": null,
+   "args": null,
+   "seconds": 0.85,
+   "tokens": 0
+  },
+  {
+   "text": "Read the membership letters and show me the club, the member number and the yearly fee",
+   "right": false,
+   "why": "The model gave an answer SOVA cannot use. Please say it another way",
+   "first": null,
+   "raw": null,
+   "tool": null,
+   "args": null,
+   "seconds": 60.77,
+   "tokens": 0
+  },
+  {
+   "text": "Move the Word files I changed yesterday from Reports to Finance",
+   "right": false,
+   "why": "find kind is 'any'",
+   "first": "one tool",
+   "raw": null,
+   "tool": "use_files",
+   "args": {
+    "folder": "Reports",
+    "endings": [],
+    "name": "Word",
+    "changed_from": "2026-12-24",
+    "changed_to": "2026-12-24",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "newest",
+    "take": 0,
+    "do": "move",
+    "to": "Finance",
+    "one": true
+   },
+   "seconds": 0.69,
+   "tokens": 0
+  },
+  {
+   "text": "Put all the donation receipts from Red Cross into Finance and give me a sheet with the date and amount",
+   "right": false,
+   "why": "chose cannot_do {\"reason\": \"multiple actions required\"}",
+   "first": "one tool",
+   "raw": null,
+   "tool": "cannot_do",
+   "args": {
+    "reason": "multiple actions required"
+   },
+   "seconds": 60.83,
+   "tokens": 0
+  },
+  {
+   "text": "Read all my diplomas and translate them into Spanish",
+   "right": true,
+   "why": null,
+   "first": "one tool",
+   "raw": null,
+   "tool": "cannot_do",
+   "args": {
+    "reason": "translate not supported"
+   },
+   "seconds": 0.39,
+   "tokens": 0
+  },
+  {
+   "text": "Give them new names",
+   "right": true,
+   "why": null,
+   "first": "one tool",
+   "raw": null,
+   "tool": "ask_user",
+   "args": {
+    "question": "Which file(s) should be renamed?"
+   },
+   "seconds": 60.67,
+   "tokens": 0
+  }
+ ]
+}
