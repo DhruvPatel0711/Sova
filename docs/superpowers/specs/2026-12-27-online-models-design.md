@@ -1,6 +1,6 @@
 # Online models: help for requests that nobody listed
 
-Status: approved by the user on 2026-12-27. Steps 1 to 3 are done, see section 7. Nothing is built into SOVA: steps 4 to 6 wait until Milestone 6 is finished and the user says yes. The gate and the comparisons are in `experiments/exp16_online/`. Written on 2026-12-27. It details decision 37.
+Status: approved by the user on 2026-12-27. Steps 1 to 3 are done, see section 7. Nothing is built into SOVA. Step 4 is next: the user moved Milestone 6 (MCP) to the end on 2026-12-27 ([decision 38](../../DECISIONS.md)). Steps 4 to 6 each wait for the user's yes to the build. The gate and the comparisons are in `experiments/exp16_online/`. Written on 2026-12-27. It details decision 37.
 
 "User" marks what the user decided. "Call" marks a choice made for the user, which can be changed.
 
@@ -151,7 +151,7 @@ Each step ends with a commit. Targets are set before the build.
 - **Ask twice:** Claude, Spotify, Edge, Chrome and VS Code showed 0 to 20 buttons and boxes at the first look and the rest 2 seconds later. All five are built on a web browser.
 - **Not measured:** Office with a document open, menus and dialogs, and whether pressing works. SOVA's own rules keep it out of browsers, VS Code, Settings and File Explorer.
 
-Steps 1 and 2 use made-up text only. Steps 4 to 6 change SOVA itself and come after Milestone 6.
+Steps 1 and 2 use made-up text only. Steps 4 to 6 change SOVA itself. They come before Milestone 6, which is built last (User, 2026-12-27).
 
 **Not promised:** that every request works. The limits are what Windows shows, what the safety rules allow, and the model.
 

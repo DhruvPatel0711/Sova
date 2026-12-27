@@ -1,6 +1,6 @@
 # Milestone 6: connecting SOVA to other AI programs
 
-Status: waiting for the user's approval. Nothing is built. Written on 2026-12-26.
+Status: waiting for the user's approval. Nothing is built. Written on 2026-12-26. On 2026-12-27 the user moved this milestone to the end of the project ([decision 38](../../DECISIONS.md)). Check this design against SOVA's tools and safety rules again before it is built.
 
 "User" marks what the user decided. "Call" marks a choice made for the user, which can be changed.
 
@@ -120,7 +120,7 @@ Antigravity  ─ HTTP ───────────────────�
 - A file is written beside its place, opened and checked, then moved in, as spreadsheets are today. At most 1 MB of text.
 - A .csv cell that starts with `=`, `+`, `-` or `@` is written so that Excel does not run it as a formula, except for plain numbers.
 - Tried on 2026-12-26: Word, PowerPoint and PDF were made and read back in a test folder, the PDF in 1.7 s. Hindi text in the PDF could not be read back exactly, so for such text the check of a PDF is weaker.
-- **For the user's own requests** ("write a letter as a PDF") the same tools can be used, and so can deleting, but the small model must first learn to choose it and to write the text, and the scored prompts must be run again. That is the next piece of work after this milestone (Call).
+- **For the user's own requests** ("write a letter as a PDF") the same tools can be used, and so can deleting, but the small model must first learn to choose it and to write the text, and the scored prompts must be run again. That is a piece of work of its own (Call).
 
 **Deleting and replacing.** The user asked on 2026-12-26 what similar apps do:
 

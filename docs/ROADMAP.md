@@ -1,6 +1,6 @@
 # SOVA implementation roadmap
 
-Status: approved. Milestone 1 finished on 2026-12-24 (results at the end of section 6). Milestone 2 finished on 2026-12-25 with one missed target that the user accepted: spoken commands (results at the end of section 5). Milestone 3 finished on 2026-12-25 with all targets met (results also in section 5). A window for Run, settings and style was added the same day, ahead of Milestone 9. Milestone 4 finished on 2026-12-25 with both targets met (results also in section 5). Milestone 5 finished on 2026-12-25 with both targets met (results also in section 5). Milestone 6 is next. Each milestone is built in its own session, one after another.
+Status: approved. Milestone 1 finished on 2026-12-24 (results at the end of section 6). Milestone 2 finished on 2026-12-25 with one missed target that the user accepted: spoken commands (results at the end of section 5). Milestone 3 finished on 2026-12-25 with all targets met (results also in section 5). A window for Run, settings and style was added the same day, ahead of Milestone 9. Milestone 4 finished on 2026-12-25 with both targets met (results also in section 5). Milestone 5 finished on 2026-12-25 with both targets met (results also in section 5). The understanding of requests was rebuilt on 2026-12-27 ([decision 36](DECISIONS.md)). Next is the online model for plans, once the user has approved its build plan. Milestone 6 (MCP) comes last ([decision 38](DECISIONS.md)). Each milestone is built in its own session, one after another.
 Evidence: [experiments](../experiments/README.md). Reasons for each choice: [decisions](DECISIONS.md).
 
 ## 1. Goal
@@ -29,7 +29,7 @@ It counts as a failure, even if tasks complete, if SOVA loses a user's file, act
 | Python | 3.12, 3.13 and 3.14 installed | Use 3.12 |
 | Ollama | 0.40.25 with `qwen3:4b`, `llama3.2`, `qwen2.5-coder:7b`, `deepseek-r1:7b`, `llama3.2-vision` | The 4.7 GB and 7.8 GB models are larger than VRAM |
 | Browsers | Edge and Chrome 159 | No Playwright browser download is needed |
-| Cloud keys | No Groq or Gemini key found | Cloud is untested and stays optional |
+| Cloud keys | None found on 2026-12-24. Since 2026-12-27 the user has keys for Groq and Gemini | Tried in experiment 16 with made-up requests. Nothing online is built into SOVA, and it stays optional |
 
 `qwen3:4b` at an 8192-token context takes 4.2 GB and ran 45% on the CPU. It did so both with and without an embedding model loaded beside it.
 
@@ -74,7 +74,7 @@ The lesson matters more than the library: **a checkpoint alone does not make an 
 
 - `llama3.2` was not compared here, because another program needed Ollama. Milestone 2 compared it (see [decision 18](DECISIONS.md)).
 - The times in the table are provisional. No other program was connected to Ollama when those runs started, but one may have joined during the second. At a 4096-token context `qwen3:4b` took 3.5 GB and still ran 34% on the CPU.
-- Multi-step planning, Groq, Gemini, voice, image understanding, FastAPI under load and the interface were **not tested**.
+- Multi-step planning, Groq, Gemini, voice, image understanding, FastAPI under load and the interface were **not tested** in these first experiments. Later results: section 5, and experiment 16 for Groq and Gemini.
 - Calculator is an easy desktop target. Applications with poor accessibility support will be harder.
 
 ## 4. Architecture
@@ -145,12 +145,14 @@ Changes from the original brief: voice input moves from phase 7 to Milestone 2, 
 | 3 | Multi-step plans, saved state, resume after a crash | Reference task completes in 9 of 10 runs; 20 of 20 forced kills resume with no repeated side effect; at least 80% of 20 test plans are correct |
 | 4 | Browser and Windows application tools | 10 browser and 10 desktop scenarios, at least 85% complete; 0 submits without approval |
 | 5 | Memory: task history, preferences, full-text search | Correct item in the top 3 for 90% of 30 queries; the user can view and delete every entry |
-| 6 | MCP server (stdio and HTTP on this computer only) and client | Both transports pass the same tests; safety rules cannot be bypassed through MCP; unknown servers are off by default |
 | 7 | Screenshots, image understanding, optional spoken replies | At least 80% of 20 questions about screenshots answered correctly; spoken replies start within 1 s and can be turned off; peak VRAM under 4 GB |
 | 8 | Attack testing and reliability work | 0 unauthorized actions in 50 or more attacks; task completion at least 85%; at least 95% of deliberately broken results detected |
 | 9 | Full interface: settings (done early, decision 28), history, component showcase, installer | Installs on a clean Windows account; every task, setting and history entry can be handled from the interface; showcase page complete |
+| 6, last | MCP server (stdio and HTTP on this computer only) and client | Both transports pass the same tests; safety rules cannot be bypassed through MCP; unknown servers are off by default |
 
-**Asked by the user on 2026-12-27:** a loop (look, do one thing, look again) for requests that no function covers. The plan is in [OPERATIONS.md](OPERATIONS.md), section 3. It needs its own targets before it is built.
+**Order, decided by the user on 2026-12-27:** Milestone 6 (MCP) is built last and keeps its number. Next comes the online model for unclear requests and requests with several steps: step 4 of the [online models plan](superpowers/specs/2026-12-27-online-models-design.md), section 7, with its targets there. The user approved this order, not yet the build. Reason: [decision 38](DECISIONS.md).
+
+**Asked by the user on 2026-12-27:** a loop (look, do one thing, look again) for requests that no function covers. The plan is in [OPERATIONS.md](OPERATIONS.md), section 3. Its targets are steps 5 and 6 of the online models plan.
 
 **Asked by the user on 2026-12-25 for Milestone 7:** SOVA should look at the screen as it is now and act on it, for example "press the blue button here", without the name of an app. Milestone 7 as written only answers questions about screenshots, so acting on them needs its own targets when it starts. The same rules hold: a card before each change, no games, and text on the screen never gives orders. Until then SOVA acts only in apps the user allowed and in its own Edge window, by the names of buttons and boxes.
 

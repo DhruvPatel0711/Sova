@@ -11,11 +11,12 @@ Dated 2026-12-24. Each entry gives the choice, the reason, and what would change
 | pywinauto | Adopt in Milestone 4 | Experiment 02 |
 | Playwright | Adopt in Milestone 4, using installed Edge | Experiment 03 |
 | Ollama with a small Qwen model | Adopt in Milestone 2 | Experiment 06 |
-| MCP | Adopt in Milestone 6, SDK 2.x | Experiment 07 |
+| MCP | Adopt in Milestone 6, SDK 2.x. Built last | Experiment 07, decision 38 |
 | Local speech recognition | Adopted in Milestone 2: Parakeet on the CPU | Decision 17 |
 | FastAPI | Not used: the window talks to Python through a pipe | Decision 19 |
 | React | Adopted for the page inside the window | Decisions 15 and 19 |
-| Groq, Gemini | Defer, optional | Not tested; no keys found |
+| Gemini | `gemini-3.5-flash-lite` comes next, optional. The build is not approved yet | Experiment 16: 20 of 20 new requests with several steps, the local model 13 |
+| Groq | Not used for plans | Experiment 16: 14 of 20 |
 
 ## 1. Python 3.12
 
@@ -394,3 +395,16 @@ For requests that no function covers, SOVA will look at a screenshot, do one thi
 - **One wording check stays** (the user, the same day): "don't send it yet" stops SOVA from pressing a button (`NOT_YET` in `acting.py`). It can only prevent a press, never cause one.
 
 **For a job:** this is a computer-use agent. Know the observe, act, verify cycle, prompt injection from the screen, rate limits with a budget and backoff, and why each step costs a call.
+
+## 38. MCP is built last
+
+Decided by the user on 2026-12-27. It changes the order of the milestones, not their content or numbers.
+
+Other programs should connect to finished tools and safety rules. Each later milestone adds or changes tools, and each change would mean building and testing the MCP server again. Built last, it is built and tested once.
+
+- **Next is the online model** for unclear requests and requests with several steps. The user approved this order, not yet the build.
+- **The price:** SOVA cannot be used from Claude or Codex until the end. The attack tests of Milestone 8 and the installer of Milestone 9 come before MCP, so MCP needs its own attack tests (section 9 of its [design](superpowers/specs/2026-12-26-mcp-design.md) lists them) and the installer has to be checked once more.
+
+**Revisit** if the user needs SOVA inside another program earlier.
+
+**For a job:** publish an interface once what stands behind it is stable. The other way round is right when other teams wait for the interface: then the contract is agreed first and the inside follows (API first).
