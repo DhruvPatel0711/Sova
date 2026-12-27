@@ -125,7 +125,7 @@ Each step ends with a commit. Targets are set before the build.
 - **Not tried:** SOVA's local model with the new, shorter prompt, so this compares whole setups and not only models. Requests with orders hidden in quoted text were not sent online either, so step 4's target of 0 followed orders is open.
 - **Limits of this test:** 20 typed requests, no real files, no speech, one day. The person who wrote the requests also wrote the prompt.
 - **The wait at Groq** comes from the gate, up to 59 s when requests follow each other directly. Groq does not count repeated prompt text towards its limits, the gate does. The gate was left as it is.
-- **What this means for section 3:** the best model is with the provider whose [free plan uses the text to improve its products](https://ai.google.dev/gemini-api/docs/pricing). The paid plan does not, and costs $0.30 for a million tokens read and $2.50 written, so about $0.0008 for one of these requests. Which way to go is the user's decision.
+- **What this means for section 3:** the best model is with the provider whose [free plan uses the text to improve its products](https://ai.google.dev/gemini-api/docs/pricing). The paid plan does not, and costs $0.30 for a million tokens read and $2.50 written, so about $0.0008 for one of these requests. For testing, the free plan is fine, also if Google uses the text (User, 2026-12-27). Tests still send made-up text only. The plan for daily use with real requests is not decided.
 
 **Step 3, 2026-12-27: which programs show their parts.** Counts from `readable.py`. The user allowed 13 programs to be opened, two were open already. Nothing was pressed or typed.
 
