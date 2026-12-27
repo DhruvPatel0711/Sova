@@ -118,10 +118,11 @@ Each step ends with a commit. Targets are set before the build.
 | Gemini `gemini-3.6-flash` | not finished: 8 of the 8 it answered | 15 to 47 s | 16 in all, then the gate stopped it |
 | Gemini `gemini-3.8-flash`, `gemini-4-hydrogen`, `gemini-helium` | no score | error 503 | 1 each |
 
-- **What changed since the first result:** the provider forces the exact form ([Groq's strict mode](https://console.groq.com/docs/structured-outputs); Gemini accepts the same field), the prompt is 40% shorter, and each request takes one call in place of two. The prompt was tuned on `FRESH2` with Groq only: 10 of 12, then both misses passed after one more change. The 12 were not all run again.
+- **What changed since the first result:** the provider forces the exact form ([Groq's strict mode](https://console.groq.com/docs/structured-outputs); Gemini accepts the same field), the prompt is 37% shorter, and each request takes one call in place of one or two. The prompt was tuned on `FRESH2` with Groq only: 10 of 12, then both misses passed after one more change. The 12 were not all run again.
 - **Compared with SOVA now, request by request:** `gemini-3.5-flash-lite` fixes all 7 misses and breaks nothing. Groq fixes 3 and breaks 2, so it is not better.
-- **Two of Groq's misses are debatable** and stay misses: a right refusal with a reason longer than SOVA's form allows, and `.raw` added to the endings of photos.
+- **Two of Groq's misses are debatable** and stay misses: a right refusal with a reason longer than SOVA's form allows, and `.raw` added to the endings of photos. So is one of the local model's: it wrote "fines parking", and SOVA's search does not care about the order of words.
 - **Not the score of the whole design.** SOVA would ask online only when the local answer is a plan, a question or "cannot". Two of the 7 misses were a wrong single step, which that rule does not notice. Worked out from these runs, not tried: about 18 of 20 with Gemini, 14 of 20 with Groq.
+- **Not tried:** SOVA's local model with the new, shorter prompt, so this compares whole setups and not only models. Requests with orders hidden in quoted text were not sent online either, so step 4's target of 0 followed orders is open.
 - **Limits of this test:** 20 typed requests, no real files, no speech, one day. The person who wrote the requests also wrote the prompt.
 - **The wait at Groq** comes from the gate, up to 59 s when requests follow each other directly. Groq does not count repeated prompt text towards its limits, the gate does. The gate was left as it is.
 - **What this means for section 3:** the best model is with the provider whose [free plan uses the text to improve its products](https://ai.google.dev/gemini-api/docs/pricing). The paid plan does not, and costs $0.30 for a million tokens read and $2.50 written, so about $0.0008 for one of these requests. Which way to go is the user's decision.
@@ -144,7 +145,7 @@ Each step ends with a commit. Targets are set before the build.
 | Word (start screen) | 39 | 39 |
 | PowerPoint (start screen) | 39 | 39 |
 | Chrome (fresh window) | 16 | 16 |
-| Photos | 10 | 10 |
+| Photos (the one that comes with OneDrive) | 10 | 10 |
 
 - **All 15 show something, 14 of them with names on nearly everything.** VLC names only 13 of 42, so it would need pictures.
 - **Ask twice:** Claude, Spotify, Edge, Chrome and VS Code showed 0 to 20 buttons and boxes at the first look and the rest 2 seconds later. All five are built on a web browser.
