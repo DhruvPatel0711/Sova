@@ -12,7 +12,8 @@ HOSTS = {"groq": ("api.groq.com", "/openai/v1/chat/completions"), "gemini": ("ge
 KEYS = {"groq": ("GROQ_API_KEY",), "gemini": ("GEMINI_API_KEY", "GOOGLE_API_KEY")}
 # (provider, calls a minute, calls a day, tokens a minute, tokens a day): 80% of what Groq's page lists. Gemini shows its limits only in the account, so these are low guesses
 MODELS = {"openai/gpt-oss-120b": ("groq", 8, 80, 6400, 160_000), "qwen/qwen3.8-27b": ("groq", 8, 80, 6400, 160_000),
-          "gemini-3.8-flash": ("gemini", 4, 60, 40_000, 200_000), "gemini-3.5-flash-lite": ("gemini", 4, 60, 40_000, 200_000)}  # free ones only
+          "gemini-3.8-flash": ("gemini", 4, 60, 40_000, 200_000), "gemini-3.5-flash-lite": ("gemini", 4, 60, 40_000, 200_000),
+          "gemini-4-hydrogen": ("gemini", 4, 60, 40_000, 200_000), "gemini-helium": ("gemini", 4, 60, 40_000, 200_000), "gemini-3.6-flash": ("gemini", 4, 60, 40_000, 200_000)}  # free ones only, by Google's price page of 2026-12-27
 TASK = 20  # calls for one task
 FAILS, DOWN = 2, 900  # after two failures in a row the model is left alone for 15 minutes
 WAIT = 60  # seconds: the longest wait for a free minute

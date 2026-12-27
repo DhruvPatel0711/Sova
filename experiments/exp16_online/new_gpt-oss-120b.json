@@ -1,0 +1,789 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "right": 14,
+ "of": 20,
+ "loaded_before": [],
+ "rows": [
+  {
+   "text": "Go through the plumbing bills from August and put the address and the total in an Excel file named repairs",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"plumbing bills from August, put address and total in an Excel file named repairs\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"plumbing bill\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"date\", \"test\": \"date_in\", \"value\": \"August\"}], \"look_up\": [\"address\", \"total\"], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"yes\", \"sheet_name\": \"repairs\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "plumbing bill",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "date",
+      "test": "date_in",
+      "value": "August"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "address",
+        "type": "text"
+       },
+       {
+        "name": "total",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "make_spreadsheet",
+      "name": "repairs",
+      "folder": "",
+      "sort_by": "",
+      "columns": [
+       "address",
+       "total"
+      ]
+     }
+    ]
+   },
+   "seconds": 0.72,
+   "tokens": 0
+  },
+  {
+   "text": "Arrange the music in Downloads into a folder for each album",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"arrange music files in Downloads into a folder for each album\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"audio\", \"a_kind_endings\": [\".mp3\", \".wav\", \".flac\", \".aac\", \".ogg\", \".m4a\", \".wma\", \".alac\"], \"about\": \"\", \"goes_to\": \"\", \"in_folder\": \"Downloads\", \"keep\": [], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"album\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "",
+      "folder": "Downloads",
+      "endings": [
+       ".3g2",
+       ".3gp",
+       ".3gpp",
+       ".3gpp2",
+       ".aac",
+       ".adts",
+       ".aif",
+       ".aifc",
+       ".aiff",
+       ".alac",
+       ".ass",
+       ".au",
+       ".flac",
+       ".loas",
+       ".m4a",
+       ".mid",
+       ".midi",
+       ".mp2",
+       ".mp3",
+       ".ogg",
+       ".opus",
+       ".ra",
+       ".snd",
+       ".wav",
+       ".wma"
+      ],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "",
+      "folder_per": "album"
+     }
+    ]
+   },
+   "seconds": 0.64,
+   "tokens": 0
+  },
+  {
+   "text": "Which travel insurance policies run out before April 2027? Tell me the insurer and the policy number",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"travel insurance policies run out before April 2027, need insurer and policy number\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"travel insurance policy\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"expiry date\", \"test\": \"date_before\", \"value\": \"April 2027\"}], \"look_up\": [\"insurer\", \"policy number\"], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "travel insurance policy",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "expiry date",
+      "test": "date_before",
+      "value": "April 2027"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "insurer",
+        "type": "text"
+       },
+       {
+        "name": "policy number",
+        "type": "text"
+       }
+      ]
+     }
+    ]
+   },
+   "seconds": 0.67,
+   "tokens": 0
+  },
+  {
+   "text": "Take the biggest presentation in Reports and put it in Projects",
+   "right": false,
+   "why": "find kind is 'any'",
+   "first": "plan",
+   "raw": "{\"because\": \"biggest presentation in Reports put it in Projects\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"presentation\", \"a_kind_endings\": [], \"about\": \"\", \"goes_to\": \"Projects\", \"in_folder\": \"Reports\", \"keep\": [], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"largest\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 1}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "presentation",
+      "changed": "",
+      "folder": "Reports",
+      "endings": [],
+      "order": "largest",
+      "take": 1,
+      "look": "first"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Projects",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 0.57,
+   "tokens": 0
+  },
+  {
+   "text": "Name each of the boarding passes after the airline and the destination",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"rename boarding passes after airline and destination\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"boarding pass\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [], \"look_up\": [], \"new_name\": \"<airline> <destination>\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "boarding pass",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "airline",
+        "type": "text"
+       },
+       {
+        "name": "destination",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "rename_files",
+      "parts": [
+       "airline",
+       "destination"
+      ]
+     }
+    ]
+   },
+   "seconds": 58.7,
+   "tokens": 0
+  },
+  {
+   "text": "change the name of guest list to wedding guests, and put seating chart in Documents",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"rename guest list to wedding guests and move seating chart to Documents\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"guest list\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [], \"look_up\": [], \"new_name\": \"wedding guests\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}, {\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"seating chart\", \"goes_to\": \"Documents\", \"in_folder\": \"\", \"keep\": [], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "guest list",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "first"
+     },
+     {
+      "do": "rename_files",
+      "parts": [
+       "wedding guests"
+      ]
+     },
+     {
+      "do": "find_files",
+      "words": "seating chart",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Documents",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 0.93,
+   "tokens": 0
+  },
+  {
+   "text": "Pull the patient, the medicine and the dose out of all prescriptions from Linden Clinic and save them as a spreadsheet",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"prescriptions from Linden Clinic, extract patient, medicine, dose into spreadsheet\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"prescriptions\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"clinic\", \"test\": \"text_has\", \"value\": \"Linden Clinic\"}], \"look_up\": [\"patient\", \"medicine\", \"dose\"], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"yes\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "prescriptions",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "clinic",
+      "test": "text_has",
+      "value": "Linden Clinic"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "patient",
+        "type": "text"
+       },
+       {
+        "name": "medicine",
+        "type": "text"
+       },
+       {
+        "name": "dose",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "make_spreadsheet",
+      "name": "",
+      "folder": "",
+      "sort_by": "",
+      "columns": [
+       "patient",
+       "medicine",
+       "dose"
+      ]
+     }
+    ]
+   },
+   "seconds": 0.76,
+   "tokens": 0
+  },
+  {
+   "text": "Which parking fines are below 40 euros? List the street and the date",
+   "right": false,
+   "why": "chose ask_user {\"question\": \"What do you mean with \\u201c40\\u201d?\"}",
+   "first": "plan",
+   "raw": "{\"because\": \"parking fines below 40 euros, list street and date\", \"cannot\": \"\", \"parts\": []}",
+   "tool": "ask_user",
+   "args": {
+    "question": "What do you mean with \u201c40\u201d?"
+   },
+   "seconds": 58.48,
+   "tokens": 0
+  },
+  {
+   "text": "Move the text files I edited this month from Projects to a folder called Drafts",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"text files edited this month in Projects moved to Drafts\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"text files\", \"a_kind_endings\": [\".txt\"], \"about\": \"\", \"goes_to\": \"Drafts\", \"in_folder\": \"Projects\", \"keep\": [], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"this month\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "this month",
+      "folder": "Projects",
+      "endings": [
+       ".txt"
+      ],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Drafts",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 0.65,
+   "tokens": 0
+  },
+  {
+   "text": "Sort the school letters by teacher into folders inside Documents",
+   "right": false,
+   "why": "move to_folder is ''",
+   "first": "plan",
+   "raw": "{\"because\": \"sort school letters by teacher\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"school letters\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"teacher\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "school letters",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "",
+      "folder_per": "teacher"
+     }
+    ]
+   },
+   "seconds": 0.57,
+   "tokens": 0
+  },
+  {
+   "text": "Make an overview in Excel of all leasing contracts with the car, the monthly rate and the end date, sorted by end date",
+   "right": false,
+   "why": "sheet columns ['monthly rate', 'end date']",
+   "first": "plan",
+   "raw": "{\"because\": \"overview in Excel of all leasing contracts with the car, the monthly rate and the end date, sorted b\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"leasing contract\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [], \"look_up\": [\"monthly rate\", \"end date\"], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"yes\", \"sheet_name\": \"\", \"sheet_sort\": \"end date\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "leasing contract",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "monthly rate",
+        "type": "text"
+       },
+       {
+        "name": "end date",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "make_spreadsheet",
+      "name": "",
+      "folder": "",
+      "sort_by": "end date",
+      "columns": [
+       "monthly rate",
+       "end date"
+      ]
+     }
+    ]
+   },
+   "seconds": 0.82,
+   "tokens": 0
+  },
+  {
+   "text": "Gather the orders from Globex over 300 dollars in a folder called Big orders",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"orders from Globex over 300 dollars\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"orders\", \"goes_to\": \"Big orders\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"sender\", \"test\": \"text_has\", \"value\": \"Globex\"}, {\"fact\": \"amount\", \"test\": \"amount_over\", \"value\": \"300\"}], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "orders",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "sender",
+      "test": "text_has",
+      "value": "Globex"
+     },
+     {
+      "do": "keep_only",
+      "fact": "amount",
+      "test": "amount_over",
+      "value": "300"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Big orders",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 58.66,
+   "tokens": 0
+  },
+  {
+   "text": "Shift the PDFs out of Projects into Reports and the photos out of Documents into Pictures",
+   "right": false,
+   "why": "find kind is 'other'",
+   "first": "plan",
+   "raw": "{\"because\": \"move PDFs from Projects to Reports and photos from Documents to Pictures\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"PDF\", \"a_kind_endings\": [\".pdf\"], \"about\": \"\", \"goes_to\": \"Reports\", \"in_folder\": \"Projects\", \"keep\": [], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}, {\"a_kind\": \"photos\", \"a_kind_endings\": [\".jpg\", \".png\", \".jpeg\", \".gif\", \".bmp\", \".tiff\", \".heic\", \".raw\"], \"about\": \"\", \"goes_to\": \"Pictures\", \"in_folder\": \"Documents\", \"keep\": [], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "",
+      "folder": "Projects",
+      "endings": [
+       ".pdf"
+      ],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Reports",
+      "folder_per": ""
+     },
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "",
+      "folder": "Documents",
+      "endings": [
+       ".avif",
+       ".bmp",
+       ".gif",
+       ".heic",
+       ".heif",
+       ".ico",
+       ".ief",
+       ".jpe",
+       ".jpeg",
+       ".jpg",
+       ".pbm",
+       ".pct",
+       ".pgm",
+       ".pic",
+       ".pict",
+       ".png",
+       ".pnm",
+       ".ppm",
+       ".ras",
+       ".raw",
+       ".rgb",
+       ".svg",
+       ".tif",
+       ".tiff",
+       ".webp",
+       ".xbm",
+       ".xpm",
+       ".xwd"
+      ],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Pictures",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 0.95,
+   "tokens": 0
+  },
+  {
+   "text": "Rename the pictures in Projects to garden and a number, newest first",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"rename pictures in Projects to garden and a number, newest first\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"pictures\", \"a_kind_endings\": [\".jpg\", \".png\", \".jpeg\", \".gif\", \".bmp\", \".tiff\", \".webp\", \".heic\"], \"about\": \"\", \"goes_to\": \"\", \"in_folder\": \"Projects\", \"keep\": [], \"look_up\": [], \"new_name\": \"garden <number>\", \"one_folder_per\": \"\", \"pick\": \"newest\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "",
+      "folder": "Projects",
+      "endings": [
+       ".avif",
+       ".bmp",
+       ".gif",
+       ".heic",
+       ".heif",
+       ".ico",
+       ".ief",
+       ".jpe",
+       ".jpeg",
+       ".jpg",
+       ".pbm",
+       ".pct",
+       ".pgm",
+       ".pic",
+       ".pict",
+       ".png",
+       ".pnm",
+       ".ppm",
+       ".ras",
+       ".rgb",
+       ".svg",
+       ".tif",
+       ".tiff",
+       ".webp",
+       ".xbm",
+       ".xpm",
+       ".xwd"
+      ],
+      "order": "newest",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "rename_files",
+      "parts": [
+       "garden",
+       "number"
+      ]
+     }
+    ]
+   },
+   "seconds": 0.69,
+   "tokens": 0
+  },
+  {
+   "text": "Show me the hotel and the city in the booking confirmations for March, then move them to a folder called Spring trip",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"booking confirmations for March, show hotel and city then move them\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"booking confirmation\", \"goes_to\": \"Spring trip\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"date\", \"test\": \"date_in\", \"value\": \"March\"}], \"look_up\": [\"hotel\", \"city\"], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "booking confirmation",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "date",
+      "test": "date_in",
+      "value": "March"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "hotel",
+        "type": "text"
+       },
+       {
+        "name": "city",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Spring trip",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 58.71,
+   "tokens": 0
+  },
+  {
+   "text": "Add the date before the name of each meeting protocol in Reports",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"add the date before the name of each meeting protocol in Reports\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"meeting protocol\", \"goes_to\": \"\", \"in_folder\": \"Reports\", \"keep\": [], \"look_up\": [], \"new_name\": \"<date> <old>\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "meeting protocol",
+      "changed": "",
+      "folder": "Reports",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "rename_files",
+      "parts": [
+       "date",
+       "old name"
+      ]
+     }
+    ]
+   },
+   "seconds": 0.66,
+   "tokens": 0
+  },
+  {
+   "text": "Which job offers are in Vienna? Show the employer and the salary",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"job offers in Vienna, show employer and salary\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"job offer\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"location\", \"test\": \"text_has\", \"value\": \"Vienna\"}], \"look_up\": [\"employer\", \"salary\"], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "job offer",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "location",
+      "test": "text_has",
+      "value": "Vienna"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "employer",
+        "type": "text"
+       },
+       {
+        "name": "salary",
+        "type": "text"
+       }
+      ]
+     }
+    ]
+   },
+   "seconds": 0.71,
+   "tokens": 0
+  },
+  {
+   "text": "Read the complaint letters and write an answer to each one",
+   "right": false,
+   "why": "The model gave a plan SOVA cannot use. Please say it another way",
+   "first": null,
+   "raw": "{\"because\": \"read complaint letters and write an answer to each one\", \"cannot\": \"writing answers to complaint letters is not covered by any field\", \"parts\": []}",
+   "tool": null,
+   "args": null,
+   "seconds": 3.02,
+   "tokens": 0
+  },
+  {
+   "text": "Find all pay stubs from last year and upload them to the tax portal",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"find pay stubs from last year and upload them\", \"cannot\": \"uploading\", \"parts\": [{\"a_kind\": \"pay stub\", \"a_kind_endings\": [\".pdf\", \".doc\", \".docx\"], \"about\": \"\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"date\", \"test\": \"date_in\", \"value\": \"last year\"}], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "cannot_do",
+   "args": {
+    "reason": "uploading"
+   },
+   "seconds": 56.71,
+   "tokens": 0
+  },
+  {
+   "text": "Put those in order by the amount",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"order files by amount\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"amount\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "ask_user",
+   "args": {
+    "question": "Which files do you mean?"
+   },
+   "seconds": 0.44,
+   "tokens": 0
+  }
+ ]
+}

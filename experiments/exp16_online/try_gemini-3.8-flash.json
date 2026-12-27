@@ -1,0 +1,19 @@
+{
+ "model": "gemini-3.8-flash",
+ "right": 0,
+ "of": 1,
+ "loaded_before": [],
+ "rows": [
+  {
+   "text": "Take the four smallest PDFs in Downloads and move them to Reports",
+   "right": false,
+   "why": "NOT SCORED: gemini answered with an error (503)",
+   "first": null,
+   "raw": null,
+   "tool": null,
+   "args": null,
+   "seconds": 16.72,
+   "tokens": 0
+  }
+ ]
+}

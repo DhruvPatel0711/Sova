@@ -1,0 +1,39 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "right": 1,
+ "of": 1,
+ "loaded_before": [],
+ "rows": [
+  {
+   "text": "Take the four smallest PDFs in Downloads and move them to Reports",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"The four smallest PDFs in Downloads are moved to Reports.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"PDF\", \"a_kind_endings\": [\".pdf\"], \"about\": \"\", \"goes_to\": \"Reports\", \"in_folder\": \"Downloads\", \"keep\": [], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"smallest\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 4}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "",
+      "folder": "Downloads",
+      "endings": [
+       ".pdf"
+      ],
+      "order": "smallest",
+      "take": 4,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Reports",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 4.71,
+   "tokens": 0
+  }
+ ]
+}

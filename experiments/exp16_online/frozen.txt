@@ -1,0 +1,11 @@
+Sun Dec 27 22:01:55 IST 2026
+33bb313f392cad49ff473306901b595d5621a513
+4635e0d77b19b1371e18d61d552d4fcba3dc35802820c2239608d5fbd8c7d0f0 *experiments/exp16_online/compare.py
+e8f5dce298385b7280084892ee2d2130053bc91441222620b9ebf52c21dde1fc *experiments/exp16_online/requests.py
+30d662c3fd0d04cb0fcb50ee0ac403d2f52f6fb2387609bc4c0e419de4bb0949 *experiments/exp16_online/gate.py
+928aa955d9874c437bb85c7cb1e9b13ddd5f880dc462cdb98124e1fe96bb75a9 *sova/planner.py
+7c690da0a3e9ed6e8b62ce2867582f0bf15cff21ac87f5c3bbb71a6fce7ba54a *sova/steps.py
+36b3dc64825cf3583433e408f5811bffe8e393f1b12976ec18901ddb40f35001 *evals/run_plans.py
+# changed after the Groq and flash-lite runs had begun: three free models in gate.py, more room for gemini-3.6-flash and no crash on a cut-off answer in compare.py. Prompt, form and requests are the same
+f5ae44ea7ec988bdabc64c6060f8b01e15a75990e74f5020d0b5ed59bc64fb1f *experiments/exp16_online/compare.py
+4bfe6cf0a2921e46429964d599afa46dad128131c98c96869f5fc571a90ea4cc *experiments/exp16_online/gate.py

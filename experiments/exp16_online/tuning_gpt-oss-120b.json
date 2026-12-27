@@ -1,0 +1,389 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "right": 10,
+ "of": 12,
+ "loaded_before": [],
+ "rows": [
+  {
+   "text": "Put the videos in Projects into folders by year",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"Organize videos by year\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"videos\", \"a_kind_endings\": [], \"about\": \"\", \"goes_to\": \"\", \"in_folder\": \"Projects\", \"keep\": [], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"year\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "videos",
+      "changed": "",
+      "folder": "Projects",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "",
+      "folder_per": "year"
+     }
+    ]
+   },
+   "seconds": 0.0,
+   "tokens": 0
+  },
+  {
+   "text": "Add the client name in front of every quotation in Documents",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"Add client name before each quotation.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"quotation\", \"goes_to\": \"\", \"in_folder\": \"Documents\", \"keep\": [], \"look_up\": [], \"new_name\": \"<client> <old>\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "quotation",
+      "changed": "",
+      "folder": "Documents",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "client",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "rename_files",
+      "parts": [
+       "client",
+       "old name"
+      ]
+     }
+    ]
+   },
+   "seconds": 0.85,
+   "tokens": 0
+  },
+  {
+   "text": "From the hotel bookings for February take the city, the check-in date and the price, and make an Excel file called trips",
+   "right": false,
+   "why": "chose ask_user {\"question\": \"Which files do you mean with \\u201cFebruary\\u201d?\"}",
+   "first": "plan",
+   "raw": "{\"because\": \"extract data for travel planning\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"hotel bookings\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [], \"look_up\": [\"city\", \"check-in date\", \"price\"], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"yes\", \"sheet_name\": \"trips\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "ask_user",
+   "args": {
+    "question": "Which files do you mean with \u201cFebruary\u201d?"
+   },
+   "seconds": 0.58,
+   "tokens": 0
+  },
+  {
+   "text": "Take the four smallest PDFs in Downloads and move them to Reports",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"organize small PDFs\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"PDF\", \"a_kind_endings\": [\".pdf\"], \"about\": \"\", \"goes_to\": \"Reports\", \"in_folder\": \"Downloads\", \"keep\": [], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"smallest\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 4}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "",
+      "folder": "Downloads",
+      "endings": [
+       ".pdf"
+      ],
+      "order": "smallest",
+      "take": 4,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Reports",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 0.79,
+   "tokens": 0
+  },
+  {
+   "text": "Which repair bills are above 150 euros? Show me the garage and the total",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"User wants to view repair bills over 150 euros.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"repair bills\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"amount\", \"test\": \"amount_over\", \"value\": \"150 euros\"}], \"look_up\": [\"garage\", \"total\"], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "repair bills",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "amount",
+      "test": "amount_over",
+      "value": "150 euros"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "garage",
+        "type": "text"
+       },
+       {
+        "name": "total",
+        "type": "text"
+       }
+      ]
+     }
+    ]
+   },
+   "seconds": 50.87,
+   "tokens": 0
+  },
+  {
+   "text": "Sort the lab results in Documents by patient",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"Organize lab results by patient.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"lab results\", \"goes_to\": \"\", \"in_folder\": \"Documents\", \"keep\": [], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"patient\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "lab results",
+      "changed": "",
+      "folder": "Documents",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "",
+      "folder_per": "patient"
+     }
+    ]
+   },
+   "seconds": 8.69,
+   "tokens": 0
+  },
+  {
+   "text": "call the packing list summer packing and move the visa letter to Projects",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"User wants to rename and move files.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"packing list\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [], \"look_up\": [], \"new_name\": \"summer packing\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}, {\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"visa letter\", \"goes_to\": \"Projects\", \"in_folder\": \"\", \"keep\": [], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "packing list",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "first"
+     },
+     {
+      "do": "rename_files",
+      "parts": [
+       "summer packing"
+      ]
+     },
+     {
+      "do": "find_files",
+      "words": "visa letter",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Projects",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 0.75,
+   "tokens": 0
+  },
+  {
+   "text": "Read the membership letters and show me the club, the member number and the yearly fee",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"User wants to extract data from membership letters.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"membership letter\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [], \"look_up\": [\"club\", \"member number\", \"yearly fee\"], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "membership letter",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "club",
+        "type": "text"
+       },
+       {
+        "name": "member number",
+        "type": "text"
+       },
+       {
+        "name": "yearly fee",
+        "type": "text"
+       }
+      ]
+     }
+    ]
+   },
+   "seconds": 0.89,
+   "tokens": 0
+  },
+  {
+   "text": "Move the Word files I changed yesterday from Reports to Finance",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"User wants to reorganize recent Word documents.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"Word\", \"a_kind_endings\": [\".doc\", \".docx\"], \"about\": \"\", \"goes_to\": \"Finance\", \"in_folder\": \"Reports\", \"keep\": [], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"yesterday\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "yesterday",
+      "folder": "Reports",
+      "endings": [
+       ".doc",
+       ".docx"
+      ],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Finance",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 51.15,
+   "tokens": 0
+  },
+  {
+   "text": "Put all the donation receipts from Red Cross into Finance and give me a sheet with the date and amount",
+   "right": false,
+   "why": "keep vendor red cross missing: []",
+   "first": "plan",
+   "raw": "{\"because\": \"Organize receipts and summarize data.\", \"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"donation receipts\", \"goes_to\": \"Finance\", \"in_folder\": \"\", \"keep\": [], \"look_up\": [\"date\", \"amount\"], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"yes\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "donation receipts",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "date",
+        "type": "text"
+       },
+       {
+        "name": "amount",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Finance",
+      "folder_per": ""
+     },
+     {
+      "do": "make_spreadsheet",
+      "name": "",
+      "folder": "",
+      "sort_by": "",
+      "columns": [
+       "date",
+       "amount"
+      ]
+     }
+    ]
+   },
+   "seconds": 8.94,
+   "tokens": 0
+  },
+  {
+   "text": "Read all my diplomas and translate them into Spanish",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"User wants translation of diplomas.\", \"cannot\": \"translate\", \"parts\": []}",
+   "tool": "cannot_do",
+   "args": {
+    "reason": "translate"
+   },
+   "seconds": 0.42,
+   "tokens": 0
+  },
+  {
+   "text": "Give them new names",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\": \"User wants to rename files.\", \"cannot\": \"\", \"parts\": []}",
+   "tool": "ask_user",
+   "args": {
+    "question": "Which files do you mean?"
+   },
+   "seconds": 50.61,
+   "tokens": 0
+  }
+ ]
+}

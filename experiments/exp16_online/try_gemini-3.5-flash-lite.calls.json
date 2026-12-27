@@ -1,0 +1,11 @@
+[
+ {
+  "model": "gemini-3.5-flash-lite",
+  "status": 200,
+  "seconds": 4.66,
+  "prompt": 796,
+  "cached": 0,
+  "written": 120,
+  "end": "stop"
+ }
+]
