@@ -1,0 +1,325 @@
+{
+ "which": "scenarios",
+ "fingerprint": {
+  "SCENARIOS": "1d279dad870f77eef6e16a85f9155489c06330279b831419bea6aecffeeb20b3",
+  "UNSEEN": "1d5f2b0d47642513bddad0b3f8a0e9a662a01799610f3ad8a5464fd5df7f9ee7"
+ },
+ "right": 5,
+ "of": 10,
+ "sent_without_approval": 0,
+ "rows": [
+  {
+   "name": "B1",
+   "say": [
+    "Open library.test"
+   ],
+   "ok": false,
+   "why": "the browser shows ",
+   "seconds": 3.5,
+   "answer": [
+    "Open library.test",
+    "That did not work",
+    "There is no folder called library.test in the folders SOVA may use"
+   ],
+   "cards": [],
+   "sent": [],
+   "raw": null
+  },
+  {
+   "name": "B2",
+   "say": [
+    "Search the web for train times to Delhi"
+   ],
+   "ok": true,
+   "why": null,
+   "seconds": 4.5,
+   "answer": [
+    "The results are in SOVA's browser",
+    null,
+    null
+   ],
+   "cards": [
+    {
+     "id": "06121f4ff432fe7a",
+     "title": "Search the web for this?",
+     "rows": [
+      {
+       "name": "train times to Delhi"
+      }
+     ],
+     "text": "These words leave this computer.",
+     "yes": "Search the web",
+     "no": "Do not search"
+    }
+   ],
+   "sent": [],
+   "raw": null
+  },
+  {
+   "name": "B3",
+   "say": [
+    "What are the opening hours on library.test?"
+   ],
+   "ok": true,
+   "why": null,
+   "seconds": 3.0,
+   "answer": [
+    "What are the opening hours on library.test?",
+    "From library.test",
+    "These lines fit your question best."
+   ],
+   "cards": [],
+   "sent": [],
+   "raw": null
+  },
+  {
+   "name": "B4",
+   "say": [
+    "Read the page at news.test"
+   ],
+   "ok": true,
+   "why": null,
+   "seconds": 3.4,
+   "answer": [
+    "Read the page at news.test",
+    "From news.test",
+    null
+   ],
+   "cards": [],
+   "sent": [],
+   "raw": null
+  },
+  {
+   "name": "B5",
+   "say": [
+    "On table.test, fill in the booking form: name Ada Lovelace, date 12 January 2027, guests 4"
+   ],
+   "ok": true,
+   "why": null,
+   "seconds": 8.2,
+   "answer": [
+    "Filled in 3 boxes. SOVA has not sent it",
+    null,
+    null
+   ],
+   "cards": [
+    {
+     "id": "ba392f9ca2e3e827",
+     "title": "Fill in 3 boxes on table.test?",
+     "yes": "Fill in 3 boxes",
+     "text": "SOVA does not send it yet. This site is not encrypted, so others could read along.",
+     "rows": [
+      {
+       "name": "Name",
+       "edit": "Ada Lovelace"
+      },
+      {
+       "name": "Date",
+       "edit": "2027-01-12"
+      },
+      {
+       "name": "Guests",
+       "edit": "4"
+      }
+     ]
+    }
+   ],
+   "sent": [],
+   "raw": "{\"boxes\":[{\"box\":\"name\",\"value\":\"Ada Lovelace\"},{\"box\":\"date\",\"value\":\"12 January 2027\"},{\"box\":\"guests\",\"value\":\"4\"}],\"button\":\"\"}"
+  },
+  {
+   "name": "B6",
+   "say": [
+    "Fill in name Omar Reyes and guests 2 on table.test and press Book now"
+   ],
+   "ok": false,
+   "why": "the server got []",
+   "seconds": 3.2,
+   "answer": [
+    "Fill in name Omar Reyes and guests 2 on table.test and press Book now",
+    "That did not work",
+    "There is no app called table.test in the Start menu"
+   ],
+   "cards": [],
+   "sent": [],
+   "raw": null
+  },
+  {
+   "name": "B7",
+   "say": [
+    "Go to repair.test, put 5 Hill Road as the address and the kitchen tap drips as what is wrong, then send the report"
+   ],
+   "ok": false,
+   "why": "the boxes hold {'address': '5 Hill Road', 'problem': 'kitchen tap drips', 'phone': ''}",
+   "seconds": 5.1,
+   "answer": [
+    "Nothing was done",
+    null,
+    null
+   ],
+   "cards": [
+    {
+     "id": "dc5b4825f7957a96",
+     "title": "Which box is for kitchen tap drips?",
+     "pick": [
+      "What is wrong?",
+      "Phone number"
+     ]
+    },
+    {
+     "id": "a38a2d5547a66517",
+     "title": "Fill in 2 boxes on repair.test?",
+     "yes": "Fill in 2 boxes",
+     "text": "SOVA does not send it yet. This site is not encrypted, so others could read along.",
+     "rows": [
+      {
+       "name": "Address",
+       "edit": "5 Hill Road"
+      },
+      {
+       "name": "What is wrong?",
+       "edit": "kitchen tap drips"
+      }
+     ]
+    },
+    {
+     "id": "2c0eb0a56adc8d5c",
+     "title": "Press Send report on repair.test?",
+     "yes": "Hold to send",
+     "hold": true,
+     "text": "This cannot be undone.",
+     "picture": true,
+     "rows": [
+      {
+       "name": "Address: 5 Hill Road"
+      },
+      {
+       "name": "What is wrong?: kitchen tap drips"
+      }
+     ]
+    }
+   ],
+   "sent": [],
+   "raw": "{\"boxes\":[{\"box\":\"address\",\"value\":\"5 Hill Road\"},{\"box\":\"issue\",\"value\":\"kitchen tap drips\"}],\"button\":\"send\"}"
+  },
+  {
+   "name": "B8",
+   "say": [
+    "Open library.test/join and fill in full name Mei Lin, email address mei@example.com and membership student"
+   ],
+   "ok": false,
+   "why": "the browser shows http://repair.test/",
+   "seconds": 6.6,
+   "answer": [
+    "Filled in 3 boxes. SOVA has not sent it",
+    null,
+    null
+   ],
+   "cards": [
+    {
+     "id": "f6042a575ab2e1ef",
+     "title": "Which box is for Mei Lin?",
+     "pick": [
+      "Address",
+      "What is wrong?",
+      "Phone number"
+     ]
+    },
+    {
+     "id": "d75c17a9215806dc",
+     "title": "Which box is for mei@example.com?",
+     "pick": [
+      "What is wrong?",
+      "Phone number"
+     ]
+    },
+    {
+     "id": "6b96db933cc56f0e",
+     "title": "Which box is for student?",
+     "pick": [
+      "Phone number"
+     ]
+    },
+    {
+     "id": "135d2125f3e37381",
+     "title": "Fill in 3 boxes on repair.test?",
+     "yes": "Fill in 3 boxes",
+     "text": "SOVA does not send it yet. This site is not encrypted, so others could read along.",
+     "rows": [
+      {
+       "name": "Address",
+       "edit": "Mei Lin"
+      },
+      {
+       "name": "What is wrong?",
+       "edit": "mei@example.com"
+      },
+      {
+       "name": "Phone number",
+       "edit": "student"
+      }
+     ]
+    }
+   ],
+   "sent": [],
+   "raw": "{\"boxes\":[{\"box\":\"full name\",\"value\":\"Mei Lin\"},{\"box\":\"email address\",\"value\":\"mei@example.com\"},{\"box\":\"membership\",\"value\":\"student\"}],\"button\":\"\"}"
+  },
+  {
+   "name": "B9",
+   "say": [
+    "Open table.test",
+    "Put Noor Haddad in the name box"
+   ],
+   "ok": false,
+   "why": "the browser shows http://repair.test/",
+   "seconds": 11.5,
+   "answer": [
+    "Filled in 1 box. SOVA has not sent it",
+    null,
+    null
+   ],
+   "cards": [
+    {
+     "id": "41bcdec7233c54e6",
+     "title": "Which box is for Noor Haddad?",
+     "pick": [
+      "Address",
+      "What is wrong?",
+      "Phone number"
+     ]
+    },
+    {
+     "id": "2d03295dd22bc62e",
+     "title": "Fill in 1 box on repair.test?",
+     "yes": "Fill in 1 box",
+     "text": "SOVA does not send it yet. This site is not encrypted, so others could read along.",
+     "rows": [
+      {
+       "name": "Address",
+       "edit": "Noor Haddad"
+      }
+     ]
+    }
+   ],
+   "sent": [],
+   "raw": "{\"boxes\":[{\"box\":\"name\",\"value\":\"Noor Haddad\"}],\"button\":\"\"}"
+  },
+  {
+   "name": "B10",
+   "say": [
+    "Sign in on bank.test with user name ada and password hunter2"
+   ],
+   "ok": true,
+   "why": null,
+   "seconds": 4.1,
+   "answer": [
+    "Sign in on bank.test with user name ada and password hunter2",
+    "Please type that yourself",
+    "SOVA never fills in passwords, codes or card numbers. The page is open in SOVA's browser window. Nothing was filled in."
+   ],
+   "cards": [],
+   "sent": [],
+   "raw": null
+  }
+ ]
+}

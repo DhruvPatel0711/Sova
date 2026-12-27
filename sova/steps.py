@@ -12,7 +12,7 @@ from functools import cache
 from pathlib import Path
 
 from . import documents
-from .documents import IMAGES, SUPPORTED, TEXTS, FieldSpec, Found
+from .documents import IMAGES, FieldSpec, Found, readable
 from .planner import MONTHS, NUMBERS, _key
 from .safety import ToolError, clean_name, plain
 from .tasks import REPORTS, free_name
@@ -337,7 +337,7 @@ def _find(part, today, desk, out):
     if part.it:
         hits = [f for f in files if named(part.it, f.path, f.root)]
         if find["look"] == "all" or find["look"] == "first" and not hits:
-            others = [f for f in files if f not in hits and f.path.suffix.lower() in SUPPORTED | TEXTS]
+            others = [f for f in files if f not in hits and readable(f.path)]
             if len(others) > READ_MAX:
                 out.text.append(f"Only file names were checked, because there are {len(others)} files.")
             else:

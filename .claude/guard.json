@@ -1,0 +1,5 @@
+{
+  "localOnly": ["evals/voice/", "evals/voice_2/", "evals/voice_3/"],
+  "bindGuardPaths": "sova/",
+  "bindHost": "127.0.0.1"
+}

@@ -1,5 +1,4 @@
-"""Requests for apps and web pages. Python tells them apart from their wording, so everything else reaches the model exactly as before.
-Opening, searching and reading need no model. For the rest the model only copies out of the user's words: what to press, and what goes where.
+"""Requests for apps and web pages, once the model has chosen one (see planner.py). A second small answer copies out of the user's words what to press, and what goes where.
 It never sees what is on a page or in a window. The labels it names are looked up there by Python."""
 import re
 from typing import Literal
@@ -7,87 +6,12 @@ from typing import Literal
 from pydantic import Field
 
 from .labels import SECRET, looks_secret, words
-from .planner import KINDS_OF_FILE, Shape, _numbers, _written_out
+from .planner import Shape, _numbers, _written_out, outside  # noqa: F401 (outside is used through this module)
 from .safety import plain
 
-FILES = re.compile(rf"\b(files?|folders?|documents?|pdfs?|spreadsheets?|invoices?|receipts?)\b", re.I)
-SITE = re.compile(r"(?<![\w@./\\-])((?:https?://)?(?:(?:[a-z0-9](?:[\w-]*\w)?\.)+[a-z]{2,24}|localhost)(?::\d{1,5})?(?:/[^\s<>\"',;]*)?)(?![\w@])", re.I)
-BEFORE = re.compile(r"(\b(on|at|to|in|into|open|visit|read|is|are|does|browse|see|show|show me|load|website|site|page|form|address|says?|check|using|with)|^)\s*(the )?(website |site |page |form )?$", re.I)
-POLITE = r"\s*(?:(?:please|hey|ok|okay|now|sova|then|can you|could you|would you|i want to|i want you to|let's)[, ]+)*"
-SEARCH = [re.compile(POLITE + p + r"\W*", re.I) for p in (
-    r"(?:do a )?(?:search|look|google search|web search)(?: on| in)? (?:the )?(?:web|internet|online|google|bing)(?: for| about)? (.+?)(?: please)?",
-    r"(?:google|bing) (?!drive|docs|chrome|maps?\b)(.+?)(?: please)?",
-    r"(?:search for|search|look up|look for|find out about|find out|find|look) (.+?) (?:online|on the (?:web|internet)|on google|on bing|with google|with bing)(?: please)?",
-    r"(?:open|go to|visit|take me to) (?:the )?(?:website|web ?site|site|web page|homepage) (?:of |for |called )?([\w .&-]+?)", r"(?:open|go to|visit|take me to) (?:the )?([\w .&-]+?) (?:website|web ?site|homepage)")]
-FILL = re.compile(r"\b(fill|enter|typ(e|ing)|put|write|set|choose|select|pick|tick|untick|check the|sign ?up|register|book|join|report|order|apply|under the name|my \w+ is|with (the )?(name|email|address|phone))\b", re.I)
-PUSH = re.compile(r"\b(press|click|hit|tap|push|submit|send|post)\b", re.I)
+# words: user yes 2026-12-27. A brake: it can only stop a press, never cause one
 NOT_YET = re.compile(r"\b(don'?t|do not|without|never|not)\b[^.;]{0,24}\b(press|click|submit|send|post)\w*\b|\b(before|not) (sending|submitting)\b", re.I)
-ASKS = re.compile(r"\?|^\s*(what|when|where|who|how|which|why|is|are|does|do|can i)\b|\b(read|tell me|say|says|find out|according to)\b", re.I)
-PAGEY = re.compile(r"\b(box|field|form|web ?page|website|site|(?<!first )(?<!last )page(?! (of|\d)))\b", re.I)
 SMALL = set("what when where who how which why is are was does do did can i the a an of for to on in at and or it its me my this that page site website read tell say says according please much many find out go open show from by be about with up you".split())
-
-
-def outside(text):
-    """Speech says "library dot test slash join"."""
-    text = re.sub(r"(?<=\w) dot (?=\w)", ".", text)
-    return re.sub(r"(?<=\.\w\w\w) slash (?=\w)|(?<=\.\w\w\w\w) slash (?=\w)|(?<=\.\w\w) slash (?=\w)", "/", text)
-
-
-def site(text):
-    """(the web address the user said, the request without it), or (None, text). Names of files are no addresses."""
-    said = outside(text)
-    for m in SITE.finditer(said):
-        found = m[1].rstrip(".,;:!?)")
-        name = re.sub(r"^https?://", "", found, flags=re.I).split("/")[0].split(":")[0]
-        if "/" not in found and name.rsplit(".", 1)[-1].casefold() in KINDS_OF_FILE or not BEFORE.search(said[:m.start()]) and "://" not in found:
-            continue
-        if FILES.search(said) and not re.match(POLITE + r"(open|go to|visit|read|on|at|fill|browse)\b", said, re.I):
-            continue
-        return found, said[:m.start()] + "the page" + said[m.start(1) + len(found):]
-    return None, text
-
-
-def search(text):
-    """What to look for on the web, in the user's own words."""
-    for p in SEARCH:
-        if m := p.fullmatch(text):
-            return m[1].strip(" .?!\"'")
-
-
-def web(text, labels=None):
-    """What the user wants on a web page, or None if this is no such request. `labels` are the boxes of the page that is open now, or None without one."""
-    where, rest = site(text)
-    if where is None:
-        if (words_ := search(text)) and not FILES.search(text):
-            return {"site": "", "search": words_, "fill": False, "read": None}
-        if labels is None or FILES.search(text):
-            return None
-        fills = FILL.search(text) and (PAGEY.search(text) or any(words(x) and re.search(rf"\b(in|into|as|for|to|is)( the| my)? {re.escape(x)}\b", text, re.I) or re.match(rf"\s*(fill in|enter|set|put)( the| my)? {re.escape(x)}\b", text, re.I) for x in labels))
-        pushes = re.match(POLITE + r"(press|click|hit|tap|push|submit|send( (it|that|this|the (form|report|request|booking|order)))?( off| now| please)*\W*$)", text, re.I)
-        reads = PAGEY.search(text) and ASKS.search(text)
-        if not (fills or pushes or reads):
-            return None
-        return {"site": "", "search": "", "fill": bool(fills or pushes), "read": None if fills or pushes else text}
-    fill = bool(FILL.search(rest) or PUSH.search(rest) and not NOT_YET.search(rest))
-    return {"site": where, "search": "", "fill": fill, "read": rest if not fill and ASKS.search(rest) else None}
-
-
-BROWSER = re.compile(r"\b(in|on|into|using|with|use|open)( the| my)? (google chrome|chrome|microsoft edge|edge|firefox|brave|opera|(web )?browser)\b", re.I)
-FORM = re.compile(r"\bfill\w*\b.{0,40}\bforms?\b", re.I)
-
-
-def no_site(text):
-    """"browser" or "form" if the user wants a web form filled in but names no site, else None."""
-    if FILES.search(text) or re.search(rf"\.({'|'.join(KINDS_OF_FILE)})\b", text, re.I):
-        return None
-    if BROWSER.search(text) and (FORM.search(text) or HANDS.search(text) or re.search(r"\bfill\b", text, re.I)):
-        return "browser"
-    return "form" if FORM.search(text) else None
-
-
-def about_a_page(text):
-    """A quick look, so that the page is not read for every request about files."""
-    return not FILES.search(text) and bool(FILL.search(text) or PUSH.search(text) or PAGEY.search(text))
 
 
 def secret(text):
@@ -108,21 +32,6 @@ def types(text):
     return bool(TYPED.search(text))
 
 
-MINE = r"(?:do|done|ask|asked|say|tell you|move|moved|rename|renamed|open|opened|sort|sorted|undo|undone)"  # "where did I save it" and "what did I change" ask about files, not about SOVA
-YOURS = MINE[:-1] + r"|put|read|find|found|search(?:ed)?|look|make|made|create|created|save|saved|change|changed|fill|filled|press|pressed|type|typed)"
-RECALL = [re.compile(POLITE + p + r"\W*", re.I) for p in (
-    r"(?:show|open|see|search|look (?:in|through)|check|what(?:'s| is) in)(?: me)? (?:my|your|the|sova's) (?:history|memory)(?: (?:for|about|of|on|from) (.+?))?",
-    rf"((?:what|which (?:files?|folders?|apps?|sites?|pages?)|when|where|how) (?:did|have) (?:i (?:(?:last|just|already|ever) )?{MINE}|(?:you|we|sova) (?:(?:last|just|already|ever) )?{YOURS})\b.*?)",
-    r"((?:did|have) (?:i|you|we|sova) (?:already |ever )?(?:moved?|renamed?|sort(?:ed)?|open(?:ed)?)\b.*?)")]
-
-
-def recall(text):
-    """What to look for in the history, "" for all of it, or None if this is no question about what was done before."""
-    for p in RECALL:
-        if m := p.fullmatch(text):
-            return m[1] or ""
-
-
 def lines_about(question, text):
     """The lines of a page that fit a question best, at most three. Empty if none does, or if the user wants the whole page."""
     root = lambda w: re.sub(r"(ing|s)$", "", w) if len(w) > 4 else w
@@ -131,21 +40,6 @@ def lines_about(question, text):
     score = [len(want & {root(w) for w in words(line)}) for line in lines]
     best = max(score, default=0)
     return [line for line, s in zip(lines, score) if s == best][:3] if best else []
-
-
-DO = re.compile(r"\b(press|click|hit|tap|push|typ(e|ing)|write|enter|put|note|jot|add|calculate|compute|work out|multipl(y|ied)|divided?|subtract|minus|plus|times|sum|take|start|stop|pause|go to|switch|show|set|save|choose|select|open|what('?s| is)|how much)\b", re.I)
-HANDS = re.compile(r"\b(press|click|hit|tap|push|typ(e|ing)|control)\b", re.I)
-
-
-def app(text, allowed, others=()):
-    """(name of the app, may SOVA use it) if the user wants something done inside an app. Both are lists of names from the Start menu."""
-    if re.search(r"\b(folders?|files?|pdfs?)\b", text, re.I) or not DO.search(text):
-        return None
-    for names, free, verbs in ((allowed, True, DO), (others, False, HANDS)):
-        for name in sorted(names, key=len, reverse=True):
-            n = re.escape(name)
-            if verbs.search(re.sub(rf"\b{n}\b", " ", text, flags=re.I)) and re.search(rf"\b(in|into|on|inside|with|using|use|to|open|start)( the| my)? {n}\b(?! (picture|image|photo|report|notes?)\b)(?!\.\w)", text, re.I):
-                return name, free
 
 
 Copied = Field("", pattern=r'^[^{}"\\\n]*$', max_length=600)
@@ -194,7 +88,7 @@ Register a boat called Lark with length 12 in Harbour and save it
 
 WEB = """You copy out of a request what the user wants filled in on a web form.
 boxes: one entry for each value the user gave. "box" is the name of the box in the user's words, "value" is the value exactly as the user said it, without words around it.
-button: the name of the button, only if the user asked to press, click, send or submit. Otherwise "".
+button: the button the user wants pressed now, in their words: its name, or the word they used for it, such as send. "" if they did not ask for it, or said not to yet.
 Never add a box or value the user did not say. Reply only with JSON on one line. Examples:
 Fill in the order form on the page: colour dark green, size 42
 {"boxes":[{"box":"colour","value":"dark green"},{"box":"size","value":"42"}],"button":""}
@@ -245,5 +139,4 @@ def steps(found, text):
 
 def form(found, text):
     boxes = [{"box": b.box, "value": v} for b in found.boxes if b.box.strip() and (v := as_said(b.value, text))]
-    push = PUSH.search(text) and not NOT_YET.search(text)
-    return {"boxes": boxes, "button": (as_said(found.button, text) or PUSH.search(text)[0]) if push else ""}
+    return {"boxes": boxes, "button": "" if NOT_YET.search(text) else as_said(found.button, text) or ""}

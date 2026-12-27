@@ -149,6 +149,7 @@ def main():
                 row = dict(text=text, right=ok, seconds=round(took, 1), title=r.ask.get("title") or r.view.get("line"), found=len(r.rows), cards=[c["title"] for c in r.cards], gone=sorted(r.gone), new=sorted(r.new), opened=r.opened)
                 if right and not ok:
                     row["rows"] = sorted(r.rows)[:20]
+                    row["said"] = (r.ask.get("text") or "")[:200]
             except Exception as e:
                 row = dict(text=text, right=False, seconds=0, title=f"{type(e).__name__}: {e}")
         rows.append(row)

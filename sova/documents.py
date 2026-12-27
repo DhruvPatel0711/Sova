@@ -15,7 +15,6 @@ from .safety import ToolError
 
 IMAGES = {".png", ".jpg", ".jpeg"}
 SUPPORTED = IMAGES | {".pdf", ".docx", ".xlsx", ".pptx"}
-TEXTS = {".txt", ".md", ".csv"}  # looked through when a word is searched in many files. `read` takes any file that holds text
 MAX_TEXT = 5_000_000
 MAX_BYTES, MAX_UNPACKED, MAX_PAGES, MAX_SIDE = 50_000_000, 300_000_000, 100, 4000
 Image.MAX_IMAGE_PIXELS = 60_000_000
@@ -135,6 +134,21 @@ def _taken(image):
         return datetime.strptime(str(raw).strip("\x00 "), "%Y:%m:%d %H:%M:%S").isoformat()
     except ValueError:
         return None
+
+
+def readable(path):
+    """Can `read` get words out of this file? Told by its first bytes, so the ending does not matter. A file that is only online is not fetched for this."""
+    if path.suffix.lower() in SUPPORTED:
+        return True
+    try:
+        info = path.stat()
+        if info.st_size > MAX_TEXT or info.st_file_attributes & 0x400000:  # FILE_ATTRIBUTE_RECALL_ON_DATA_ACCESS
+            return False
+        with open(path, "rb") as f:
+            start = f.read(4096)
+    except OSError:
+        return False
+    return start[:2] in (b"\xff\xfe", b"\xfe\xff") or b"\0" not in start
 
 
 def _plain(path):

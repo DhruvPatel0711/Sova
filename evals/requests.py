@@ -262,8 +262,13 @@ VOICE = [
 
 def kind(endings):
     """The kind of file that a list of endings stands for, as the cases name it."""
-    from sova.planner import GROUPS
-    return next((k for k, g in GROUPS.items() if set(endings) <= g), "other") if endings else "any"
+    from sova.planner import GROUPS, _whole_kind
+    return next((k for k, g in GROUPS.items() if set(endings) <= g | set(_whole_kind(g))), "other") if endings else "any"
+
+
+def same(tool, args):
+    """Since a463c38 reading is `use_files` with do "read". It counts as `read_document`, which the cases name. Changed on 2026-12-27; scores before that did not have it."""
+    return ("read_document", args | {"file": args["name"]}) if tool == "use_files" and args.get("do") == "read" else (tool, args)
 
 
 def fits(args, need):

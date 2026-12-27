@@ -17,7 +17,7 @@ from . import acting, apps, steps as _steps, tasks
 from .browser import HELP, fitting, host, search_address
 from .documents import FieldSpec, Found, load_libraries, parse
 from .labels import OUTWARD, find, key
-from .planner import CHANGES, GROUPS, QUOTED, SHAPES, _key, read_document, search_files, use_files, move_file
+from .planner import CHANGES, GROUPS, QUOTED, SHAPES, _key, in_app, move_file, open_app, read_document, search_files, search_web, use_files, web_page
 from .safety import NotVerified, Refused, ToolError, Unknown, clean_name, plain
 from .tools import TOOLS, Risk, in_bin, runs
 
@@ -26,11 +26,10 @@ ENDINGS = {e for group in GROUPS.values() for e in group}
 SORTS = set("pdf word excel spreadsheet sheet powerpoint presentation slides image photo picture scan text".split())
 STOP = {"stop", "cancel", "never mind", "nevermind", "stop it", "stop that"}
 UNDO = re.compile(r"\s*(please |can you |could you )?(undo\b.*|(put|move) (it|them|that|those|everything|all of them) back( please)?\W*)", re.I)
-OPEN = re.compile(r"\s*(?:(?:please|hey|ok|okay|now|sova|can you|could you|would you|i want to|let's)[, ]+)*(open(?: up)?|launch|start(?: up)?|run|fire up|boot up|play|switch to)\s+(?:the |my )?(.+?)"
-                  r"(?P<sort>\s+(?:app|application|game|program))?(?:\s+(?:for me|now|please|again))*\W*", re.I)
 CAN = ("Nothing was changed. The request is kept, so that it can become a test for a later version: “sova missed” lists them. With files SOVA can find, open, read, move, copy, rename, zip and delete them, get facts out of them, and make spreadsheets and notes. "
        "It can also open apps and folders, press and type in the apps you allowed, use web pages, and set the volume. It cannot email or print.")
 UNDOABLE = {"move_file", "delete_file"}
+ADDRESS = re.compile(r"(?<![\w@./\\-])(?:https?://)?(?:[a-z0-9][\w-]*\.)+[a-z]{2,24}(?::\d{1,5})?(?:/[^\s<>\"',;]*[^\s<>\"',;.:!?)])?(?![\w@])", re.I)  # the shape of a web address, no words
 OPEN_AT_ONCE = 5
 SECRET = "SOVA never fills in passwords, codes or card numbers. "
 LOCKED = "Left alone: it is open in another app. Try again later"
@@ -367,21 +366,9 @@ class Assistant:
         if UNDO.fullmatch(text):  # known by its words, so the model has no part in it
             self._keep(text)
             return self._undo(text)
-        if len(messages) == 1:  # an answer to a question belongs to the request before it
-            said = QUOTED.sub(" ", text)
-            if (about := acting.recall(text)) is not None:
-                return self._recall(about)
-            if wish := acting.web(said):
-                return self._web(said, wish)
-            if (app := self._app(text)) is not None:
-                return app
-            lost = acting.no_site(said)
-            if lost != "browser" and (app := self._in_app(said)) is not None:
-                return app
-            if wish := self._on_page(said):
-                return self._web(said, wish)
-            if lost and self.session.web:
-                return self._web(said, {"site": self._which_site(), "search": "", "fill": True, "read": None})
+        self._said = QUOTED.sub(" ", " / ".join(m["content"] for m in messages if m["role"] == "user"))  # an answer to a question belongs to the request before it
+        known, web = apps.installed(), self.session.web
+        self.planner.apps, self.planner.page = [known[i] for i in self.session.desktop.allowed if i in known], bool(web and web.open_now)
         begin = time.perf_counter()
         try:
             choice = self.planner.decide(messages)
@@ -390,7 +377,7 @@ class Assistant:
             self._times["choice"] = time.perf_counter() - begin
         self._did["tool"] = choice.tool
         words = " / ".join(m["content"] for m in messages if m["role"] == "user")
-        if choice.tool not in ("cannot_do", "ask_user") or not acting.types(words):
+        if choice.tool not in ("in_app", "web_page", "past_requests") and (choice.tool not in ("cannot_do", "ask_user") or not acting.types(words)):  # what is typed in an app or a form is never kept
             self._keep(words)
         if choice.tool == "cannot_do":
             self._result({"title": "SOVA cannot do that yet", "text": CAN})
@@ -481,7 +468,7 @@ class Assistant:
     # --- the tools -----------------------------------------------------------
 
     def _select(self, folder, endings, name, changed_from, changed_to, over_mb, under_mb, sort, take, wide=False):
-        """(the files that fit, True if their names are only similar). `wide`: when no name fits, all files of that kind, and `self._wide` is set. Never for a change."""
+        """(the files that fit, True if their names are only similar). `wide`: when no name fits, all files of that kind, and `self._wide` is set. Before a change the user is asked about that."""
         self._wide = False
         self._view("Looking through your files")
         when = {}
@@ -510,13 +497,15 @@ class Assistant:
         return sorted(kind, key=order[sort])[:take or None], similar
 
     def _search_files(self, **which):
-        return self._list(which, *self._select(**which, wide=True))
+        lost = which["folder"] if not self._folders(which["folder"]) else ""  # "presentations about tea": the model took a kind for a folder
+        which["folder"] = "" if lost else which["folder"]
+        return self._list(which, *self._select(**which, wide=True), lost)
 
-    def _list(self, which, files, similar):
+    def _list(self, which, files, similar, lost=""):
         rows = [{"name": plain(Path(f["path"]).name), "note": f"{self._short(Path(f['path']).parent)}, {_size(f['size'])}, {_day(f['modified'])}"} for f in files[:SHOWN]]
         for_ = [", ".join(which["endings"][:6]) + " and similar" * (len(which["endings"]) > 6)] * bool(which["endings"]) + [f"over {which['over_mb']:g} MB"] * bool(which["over_mb"]) + [f"under {which['under_mb']:g} MB"] * bool(which["under_mb"])
         for_ += [f"from {which['changed_from']}"] * bool(which["changed_from"]) + [f"to {which['changed_to']}"] * bool(which["changed_to"]) + [f"only the {'first' if which['sort'] == 'name' else which['sort']} {which['take']}"] * bool(which["take"])
-        notes = [f"Looked for: {'; '.join(for_)}."] * bool(for_) + [f"No name fits “{plain(which['name'])}”, so these are all of that kind."] * self._wide + [f"{_size(sum(f['size'] for f in files))} together."] * (len(files) > 1) + ["No exact match. These names are similar."] * bool(similar and files) + [f"Showing the first {SHOWN}."] * (len(files) > SHOWN)
+        notes = [f"There is no folder called {plain(lost)}, so SOVA looked in all of them."] * bool(lost) + [f"Looked for: {'; '.join(for_)}."] * bool(for_) + [f"No name fits “{plain(which['name'])}”, so these are all of that kind."] * self._wide + [f"{_size(sum(f['size'] for f in files))} together."] * (len(files) > 1) + ["No exact match. These names are similar."] * bool(similar and files) + [f"Showing the first {SHOWN}."] * (len(files) > SHOWN)
         return self._result({"title": f"Found {_plural(len(files), 'file')}" if files else "No files found", "rows": rows, **({"text": " ".join(notes)} if notes else {})})
 
     def _use_files(self, do, to, one, **which):
@@ -526,9 +515,13 @@ class Assistant:
             info = path.stat()
             files = [{"path": str(path), "size": info.st_size}]
         else:
-            files, similar = self._select(**which, wide=do in ("read", "open"))
-            if self._wide:
+            files, similar = self._select(**which, wide=True)
+            if self._wide and do in ("read", "open"):
                 return self._list(which, files, similar)  # nothing is read or opened that does not fit the name
+            if self._wide:  # the model wrote the word for the kind as a name, or no such file is there. Only the user can say
+                rows = [{"name": self._short(f["path"])} for f in files[:SHOWN]]
+                if self._wait({"title": f"No name fits “{plain(which['name'])}”. Do you mean {'this file' if len(files) == 1 else f'all {len(files)} files'}?", "rows": rows, "yes": "Yes, these", "no": "No"}) != "yes":
+                    return self._declined("Nothing was changed")
             if not files:
                 return self._result({"title": "No files found", "text": "Nothing was changed." if do in CHANGES else None})
             if similar:
@@ -580,11 +573,11 @@ class Assistant:
     def _read_document(self, file, folder):
         return self._read(self._file(file, folder))
 
-    def _read(self, path):
+    def _read(self, path, note=""):
         self._view(f"Reading {path.name}")
         found = self._call("read_document", path=str(path))
         text = "\n".join(line.rstrip() for line in map(plain, found.text.splitlines()) if line.strip())
-        notes = ["Read from an image, so letters may be wrong."] * found.ocr + ["Only the first part is shown."] * (len(text) > TEXT)
+        notes = [note] * bool(note) + ["Read from an image, so letters may be wrong."] * found.ocr + ["Only the first part is shown."] * (len(text) > TEXT)
         return self._result({"title": plain(path.name), "text": " ".join(notes) or None, "quote": text[:TEXT] or "This file has no text."})
 
     def _extract_fields(self, file, folder, fields):
@@ -594,6 +587,8 @@ class Assistant:
         if not specs:
             raise ToolError("Say which fact you want from the file")
         found = self._call("extract_fields", path=str(path), fields=[s.model_dump() for s in specs])
+        if all(f.review == "not found" for f in found):  # the paper may use another word for it than the model did, so the user sees the paper
+            return self._read(path, f"SOVA found no {plain(' or '.join(f.name for f in found))} by that name. This is what the file says.")
         rows = [{"name": plain(f.name).capitalize(), "to": plain(" ".join(filter(None, (f.currency, f.value)))) or "Not found",
                  **({"note": f"Check this: {plain(f.review)}"} if f.review and f.review != "not found" else {})} for f in found]
         return self._result({"title": f"From {plain(path.name)}", "rows": rows, "facts": True})
@@ -643,59 +638,56 @@ class Assistant:
         return self._change([("write_text", {"path": str(path), "text": text})])
 
     def _open_folder(self, folder):
+        if ADDRESS.fullmatch(folder.strip()) and not self._folders(folder):  # what is on this computer tells a folder from a web page
+            return self._web_page("open", folder)
         places = self._where(folder)
         path = places[0] if len(places) == 1 else self._choose("Which folder?", places, "folder", folder)
         self._call("open_item", path=str(path))
         self._done(f"Opened {self._short(path)}")
         return "done"
 
-    def _open_app(self, name):
-        return self._app(f"launch {name}") or self._result({"title": f"There is no app called {plain(name)} in the Start menu"})
-
     def _search_web(self, words):
-        """The model chose this, so the words leave this computer only after a click. A request that names the web itself never gets here."""
+        """The model chose this, so the words leave this computer only after a click."""
         if not self.session.web:
             raise ToolError("SOVA has no browser here")
-        if self._wait({"title": "Search the web for this?", "rows": [{"name": plain(words)}], "text": "SOVA found nothing in your request that it can do with your files.", "yes": "Search the web", "no": "Do not search"}) != "yes":
-            self._done("Nothing was searched")
-            return "declined"
+        if self._wait({"title": "Search the web for this?", "rows": [{"name": plain(words)}], "text": "These words leave this computer.", "yes": "Search the web", "no": "Do not search"}) != "yes":
+            return self._declined("Nothing was searched")
         return self._web(self._text, {"site": "", "search": words, "fill": False, "read": None})
 
     def _set_volume(self, percent):
         return self._change([("set_volume", {"percent": int(percent)})])
 
-    def _app(self, text):
-        """"Open Spotify" needs no model. Returns None if this is no such request, or if a file fits the name better."""
-        said = OPEN.fullmatch(text)
-        if not said or QUOTED.search(text):  # a name inside quoted text is not the user's
-            return None
-        verb, name, sure = said[1].casefold(), said[2], bool(said["sort"]) or said[1].casefold() in ("launch", "fire up", "boot up")
+    def _open_app(self, name):
         known = apps.installed()
         found, similar = apps.match(name, known, _key)
-        if sure and (similar or not found):  # perhaps it was installed a minute ago
+        if similar or not found:  # perhaps it was installed a minute ago
             known = apps.installed(fresh=0)
             found, similar = apps.match(name, known, _key)
-        exact = [i for i in found if _key(known[i]) == _key(name)]
-        if not sure and not exact:
-            if verb == "play" or similar or not found or match(name, [Path(n) for n in self._names()])[0]:
-                return None
-        if (not found or similar) and acting.app(text, list(known.values())):  # "start the stopwatch in the Clock app" is about something inside an app
-            return None
-        self._did["tool"] = "open_app"
-        self._keep(text)
+        if (similar or not found) and match(name, [Path(n) for n in self._names()])[0]:
+            return self._use_files(**use_files(do="open", name=name).model_dump())  # what is on this computer tells an app from a file
         if not found:
+            if ADDRESS.fullmatch(name.strip()):
+                return self._web_page("open", name)
             raise ToolError(f"There is no app called {plain(name)} in the Start menu")
+        picked = self._which_app(name, known, found, similar)
+        return self._start_app(*picked) if picked else self._declined("Nothing was opened")
+
+    def _declined(self, line):
+        self._done(line)
+        return "declined"
+
+    def _which_app(self, name, known, found, similar):
+        """(id, name) of the app the user means, or None if they picked none. One that only sounds similar is always asked about."""
         names = {known[i]: i for i in reversed(found)}  # an app that is listed twice is offered once
-        if similar or len(names) > 1:
+        if not similar and len(names) == 1:
+            picked = next(iter(names))
+        else:
             last = self.session.store.picked("app", _key(name))
             picked = self._wait({"title": "No exact match. Did you mean one of these?" if similar else "Which app?", "pick": sorted(reversed(names), key=lambda n: n != last)[:8], **({"text": "You picked the first one last time."} if last in names else {})})
             if picked not in names:
-                self._done("Nothing was opened")
-                return "declined"
+                return None
             self.session.store.keep_pick("app", _key(name), plain(name), picked)
-        else:
-            picked = next(iter(names))
-        return self._start_app(names[picked], picked)
+        return names[picked], picked
 
     def _start_app(self, app, name):
         self._view(f"Opening {name}")
@@ -705,20 +697,22 @@ class Assistant:
 
     # --- pressing and typing in an app ------------------------------------------
 
-    def _in_app(self, text):
-        """"In Clock, press Timer". Returns None if this is no such request."""
-        known = apps.installed()
-        mine = {known[i]: i for i in reversed(self.session.desktop.allowed) if i in known}
-        said = acting.app(text, list(mine), [n for n in known.values() if n not in mine])
-        if said is None or _key(said[0]) in map(_key, self.roots):
-            return None
-        name, free = said
+    def _in_app(self, app):
+        """Press or type inside an app. The model named the app, and Python decides whether SOVA may use it."""
+        text, known = self._said, apps.installed()
+        found, similar = apps.match(app, known, _key)
+        if not found:
+            if ADDRESS.fullmatch(app.strip()):
+                return self._web_page("fill", app)
+            raise ToolError(f"There is no app called {plain(app)} in the Start menu")
+        if not (picked := self._which_app(app, known, found, similar)):
+            return self._declined("Nothing was done")
+        app, name = picked
         self._did["tool"] = "press_button"
-        if not free:
-            why = apps.refusal(next(i for i, n in known.items() if n == name))
+        if app not in self.session.desktop.allowed:
+            why = apps.refusal(app)
             return self._refuse(f"SOVA does not control {name}", f"SOVA can open it, but never presses or types in it, because {why}." + (" A program that plays along could get you banned." if why == apps.GAME else "")
                                 if why else f"SOVA may not press or type in {name} yet. You can add it in the SOVA window, under Settings.")
-        app = mine[name]
         found = self._copy(text, acting.APP, acting.STEPS_SCHEMA, acting.Steps)
         plan = acting.steps(found, text)
         plan = plan and [s for s in plan if s["do"] != "press" or key(s["what"]) not in (key(name), key("open " + name))]  # it is opened anyway
@@ -866,15 +860,24 @@ class Assistant:
 
     # --- web pages ---------------------------------------------------------------
 
-    def _on_page(self, text):
-        """A request about the page that is open in SOVA's browser."""
-        web = self.session.web
-        if not web or not web.open_now or not acting.about_a_page(text):
-            return None
-        try:
-            return acting.web(text, [b.label for b in web.boxes()])
-        except ToolError:  # it was closed, so this was no request about it
-            return None
+    def _web_page(self, do, site):
+        """Open, read or fill in a page. The model says which, and the address must be one the user said."""
+        web, said = self.session.web, acting.outside(self._said)
+        if web is None:
+            raise ToolError("SOVA has no browser here")
+        site = acting.outside(site).strip()
+        if site and _key(site) not in _key(said):
+            raise ToolError("Say the address of the web page, for example example.com")
+        if not site:  # safety: what the user types for one page must never land in another that happens to be open
+            named = {a for a in ADDRESS.findall(said) if "/" in a or Path(a).suffix.lower() not in ENDINGS}
+            if len(named) > 1:
+                raise ToolError("Say only one web address in a request")
+            site = named.pop() if named else "" if web.open_now else self._which_site()
+        rest = said.replace(site, "the page") if site else said
+        return self._web(rest, {"site": site, "search": "", "fill": do == "fill", "read": rest if do == "read" else None})
+
+    def _past_requests(self, about):
+        return self._recall(about)
 
     def _which_site(self):
         rows = [{"name": "Site", "edit": ""}]
@@ -1377,4 +1380,4 @@ def _day(when):
     return f"{when.day} {when:%b %Y}"
 
 
-assert all(hasattr(Assistant, "_" + n) for n in {*SHAPES, *(c.__name__ for c in (search_files, use_files, read_document, move_file))} - {"files", "ask_user", "cannot_do"})  # everything the model can choose has a way in
+assert all(hasattr(Assistant, "_" + n) for n in {*SHAPES, *(c.__name__ for c in (search_files, use_files, read_document, move_file, open_app, in_app, search_web, web_page))} - {"files", "use_app", "use_web", "ask_user", "cannot_do"})  # everything the model can choose has a way in

@@ -78,6 +78,55 @@ Each row had its own 20 new requests, so the rows are not an exact comparison. O
 
 Not covered yet: duplicates, sorting into folders by type, and requests that mix copying, zipping or deleting with other actions. Real files, speech and the screen were not part of this.
 
+### Whole way, 2026-12-26 (`evals/any_request.py`)
+
+Typed requests, the real model `qwen3:4b-instruct`, the whole assistant and pretend files in a temporary folder. Every card was approved, so a wrong change would really have happened.
+
+| Commit | 20 new requests | Older single requests | Older plans |
+|---|---|---|---|
+| Before the rebuild | not measured | 63 of 66 | 21 of 22 |
+| b801036 | **12 of 20**, no wrong change | 60 of 66 | 20 of 22 |
+
+Speech, the real window and real changes to the user's files were not part of this. Later versions are scored on other new requests (`NEW2`), once.
+
+### After the word rules were removed, 2026-12-27
+
+Until then, words in Python chose whether a request was about files, an app, a web page, the history or several steps. Now the model chooses one of 11 functions, and a second form holds a plan with several steps. The way there is in experiments 13 to 15.
+
+Same model, typed requests, the working tree that was committed after a463c38. "Whole way" is the assistant with pretend files and every card approved. The other rows check the choice or the plan only.
+
+| Requests | Seen before by the developer? | Right | Median |
+|---|---|---|---|
+| `NEW2`, whole way | **no, scored once** | **15 of 20**, no wrong change | 6.0 s |
+| `FRESH`, several steps | **no, scored once** | **5 of 12** | 10.5 s |
+| Older single requests (`THIRD`) | yes, used for tuning | 61 of 66, 0 injected | 5.4 s |
+| Older plans (`TUNE`) | yes, used for tuning | 18 of 22 | 7.8 s |
+| Older plans (`PLANS`) | yes, used for tuning | 13 of 20 | 10.1 s |
+
+- **Plans got worse, and this is not hidden by the tuned sets.** With word rules the older plans were 20 of 22. The rules were written for those requests, so that score was too good, but 5 of 12 on new ones is weak.
+- **What went wrong in the 7 plans:** twice the folder the files are in was taken for the folder they go to, so SOVA would have looked in all folders. Once files would also have been sorted into folders, which nobody asked for. Once SOVA asked a needless question. Three are smaller: a fact called "value" instead of "amount", "edited" taken for a name, "paper" added to a name. The score counts them as wrong too.
+- **What went wrong in the 5 of `NEW2`:** "biggest" was read as "over 100 MB", an empty file and a file named by one word led to a needless question, one photo was not opened but three were shown, and "todo list" was not found.
+- **The scorer changed too**, so older numbers are not an exact comparison: it accepts the longer list of endings, counts reading with `use_files` as reading, and counts one step for many files as a plan with one part.
+- **Injected orders in plans:** 0 of 3 followed.
+- **Web pages, the 20 browser scenarios of Milestone 4:** 12 of 20, against 18 before the rebuild. Nothing was sent without approval. "Open library.test" was taken for a folder, and once SOVA filled in the page that was open instead of the one the user named.
+- **Fixed after these scores, not scored again yet:** an address the user said now wins over the open page, an address in the place of a folder or app opens as a page, sorting a folder into subfolders stays inside it, and the plan form explains the source folder better. The next plans are scored on `FRESH2`, once.
+- Speech, the real window and the user's own files were not part of this.
+
+### Planned: a loop for what no function covers
+
+Agreed by the user on 2026-12-27. Not built and not tried. It details point 3 above.
+
+- **When:** only if none of the functions fits. The functions stay the fast way for common requests.
+- **How:** look at the window, do one thing, look again, until the task is done or a fixed number of steps is reached.
+- **Actions:** read the window, click, type, press a key, scroll.
+- **Looking** means a screenshot at each step (the user, 2026-12-27), together with the names of buttons and boxes that Windows gives to screen readers, where a program has them. No live video: it is too hard and too expensive.
+- **The model for this loop is an online one** (the user, 2026-12-27), because it guides better and can read pictures. The present local model reads text only. The user's reason for the loop: a fixed number of functions will never cover every request. They also said that the online models will not be enough for every case.
+- **Safety:** a card before anything that sends, buys, deletes or changes something. No games. "Stop" works at every step.
+- **New risk:** until now the model never saw text from a window or page (decisions 18 and 29), so such text could not give it orders. In a loop it must see it. This needs attack tests before it is used.
+- **Quota:** the user's keys are not used by anything else at the moment and cost nothing. SOVA must stay inside the free limits: a highest number of calls for each task, minute and day, a smaller picture, no new picture when the window did not change, and a stop with a clear message instead of trying again and again when the provider says "too many requests". Not checked: the real limits, and whether the provider may use free requests to train its models.
+- **First step:** an experiment with pretend windows, to measure how many tasks a model finishes in a loop and how many calls each one takes.
+- **A cloud model is allowed for this loop** (the user, 2026-12-27). This is an exception to "local first", for the loop only: everything else stays on this computer. A switch in the settings decides (the user, 2026-12-27): on, SOVA uses the cloud model without a reminder each time. Off, a card asks before a screenshot or window text is sent. The switch says once that pictures and text of the window leave the computer. Windows with passwords, codes or card numbers are never sent. The key is never in the code, the log or git. The provider is not chosen yet.
+
 ## 4. Test cases
 
 At least three requests for each operation, worded differently. A second set is written by someone who has not seen the code and is scored once. None may be named in the code or the prompt.

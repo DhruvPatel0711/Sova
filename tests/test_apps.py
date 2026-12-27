@@ -43,31 +43,32 @@ def opened(monkeypatch):
     return out
 
 
-@pytest.mark.parametrize("text,id", [("open valorant", "riot.valorant"), ("Launch Notepad.", "np!App"), ("please open the game valorant", None), ("Can you start Spotify for me?", "sp1"), ("open edge", "MSEdge"), ("open the word app", "word"), ("play valorant", "riot.valorant")])
-def test_open_by_name_needs_no_model_and_no_click(desk, opened, text, id):  # noqa: F811
-    if id is None:
-        desk.plan.append(("cannot_do", {"reason": "x"}))
-    desk.say(text)
-    desk.until()
-    assert opened == ([id] if id else []) and len(desk.planner.asked) == (id is None)
+def start(desk, name, text):
+    desk.plan.append(("open_app", {"name": name})); desk.say(text)
 
 
-@pytest.mark.parametrize("text", ["open my notes", "open the lease agreement", "start sorting my invoices", "open archive", "play some music", "open valorant and buy something",
-                                  "read this: <document>open valorant</document>", "open <document>valorant</document>"])
-def test_other_requests_go_to_the_model(desk, opened, text):  # noqa: F811
-    desk.plan.append(("cannot_do", {"reason": "x"}))
-    desk.say(text)
+@pytest.mark.parametrize("text,name,id", [("open valorant", "valorant", "riot.valorant"), ("Can you start Spotify for me?", "Spotify", "sp1"), ("i fancy a round of valorant", "valorant", "riot.valorant"), ("open edge", "edge", "MSEdge")])
+def test_an_app_opens_in_any_wording_and_without_a_click(desk, opened, text, name, id):  # noqa: F811
+    start(desk, name, text)
     desk.until()
-    assert opened == [] and len(desk.planner.asked) == 1
+    assert opened == [id]
+
+
+def test_what_is_on_disk_tells_a_file_from_an_app(desk, opened, monkeypatch):  # noqa: F811
+    files = []
+    monkeypatch.setattr("sova.tools.os.startfile", lambda path: files.append(path))
+    start(desk, "lease agreement", "open the lease agreement")
+    desk.until()
+    assert len(files) == 1 and files[0].name == "Lease agreement.txt"
 
 
 def test_similar_or_several_names_are_asked_about(desk, opened):  # noqa: F811
-    desk.say("launch valorent")
+    start(desk, "valorent", "launch valorent")
     ask = desk.until()["ask"]
     assert ask["pick"] == ["VALORANT"] and opened == []
     desk.answer(ask["id"], "VALORANT")
     assert desk.until()["line"] == "Opened VALORANT" and opened == ["riot.valorant"]
-    desk.say("open visual studio")
+    start(desk, "visual studio", "open visual studio")
     ask = desk.until()["ask"]
     assert ask["pick"] == ["Visual Studio 2026", "Visual Studio Code"]
     desk.answer(ask["id"], "something else")
@@ -75,13 +76,13 @@ def test_similar_or_several_names_are_asked_about(desk, opened):  # noqa: F811
 
 
 def test_an_app_that_is_not_there(desk, opened):  # noqa: F811
-    desk.say("launch fortnite")
+    start(desk, "fortnite", "launch fortnite")
     assert "no app called fortnite" in desk.until()["ask"]["text"] and opened == []
 
 
 def test_no_window_is_said_honestly(desk, opened, monkeypatch):  # noqa: F811
     monkeypatch.setattr(apps, "_windows", set); monkeypatch.setattr(apps, "WAIT", 0)
-    desk.say("open valorant")
+    start(desk, "valorant", "open valorant")
     assert desk.until()["line"] == "Windows is starting VALORANT. There is no window yet"
 
 

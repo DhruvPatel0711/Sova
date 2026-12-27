@@ -174,6 +174,7 @@ Results on prompts it had not been tuned on are in section 5 of the [roadmap](RO
 **Known risk:** when two programs take turns with one Ollama model, Ollama keeps a copy of each prompt in memory, up to 8 GB. Seen on 2026-12-24 while this milestone was scored beside another project: the model server reached 12.8 GB and Windows ran short of memory.
 **Update, Milestone 3:** requests with several steps go to a second prompt instead (decision 24). File names are still not in either prompt.
 **Update, 2026-12-26:** the fixed kinds of file and the separate choices for searching, reading and moving were replaced by one open form (decision 36).
+**Update, 2026-12-27:** the model also chooses between files, apps, web pages, the history and a plan. The user's rule: requests are endless, so words in Python do not decide what was meant. "Reading is decided by Python" and "dates and kinds of file need a word for them" above no longer hold.
 
 ## 19. The window
 
@@ -237,6 +238,7 @@ Two other shapes were considered:
 | An agent loop, where the model sees each result and picks the next step | Slow on this laptop, and it puts document text in front of the model | Open-ended work with a large model, such as coding assistants. Know tool calling, stopping rules and prompt injection |
 
 **Revisit** if later milestones need steps that depend on what an earlier step found.
+**Update, 2026-12-27:** the wording rule `several` is gone. The model leads to a plan by filling in a field of the first form: facts to look up, a second task, a folder for each fact, or "several papers". The plan itself is now a form with a fixed place for each thing (which kind, where it goes, what to keep, the sheet) instead of a free list of steps. Python turns it into the same steps and still removes names and values the user did not say, but no longer adds what the model left out. If a time or number was lost, SOVA asks.
 
 ## 25. Read first, ask once, then change
 
@@ -294,6 +296,7 @@ Milestone 4 adds six tools: press a button, type text, open a page, read a page,
 
 **Limits:** Windows and button names in English, no pages inside frames, no apps that hide their buttons from screen readers.
 **Revisit** when requests must combine a page or an app with files.
+**Update, 2026-12-27:** requests are no longer told apart by their wording. The model chooses `use_app` or `use_web` like any other function. So "open Spotify" now takes one call to the model, and a web search is shown on a card before the words leave this computer. Python still decides which apps may be used, and a web address must be one the user said.
 
 ## 30. What SOVA may use, and what always needs a click
 
@@ -341,6 +344,7 @@ The user chose all three on 2026-12-25.
 - **Preferences are only the choices made on cards** ("Which file?", "Which folder?", "Which app?", where a new spreadsheet goes). Next time the same choice comes first. It is still asked, and it approves nothing.
 - **What is remembered is never given to the model.** The history is searched and shown by Python, so an old entry cannot steer a new request.
 - **Questions about the history** ("When did I move the lease?") are recognised by their words and leave no entry. "Which files did I change last week?" still searches the files, as before.
+- **Update, 2026-12-27:** the model now recognises them (`past_requests`), not a list of words. They still leave no entry.
 
 ## 35. Deleting is real
 
@@ -358,7 +362,10 @@ The user, 2026-12-26: requests are endless, so nothing may be hard coded. SOVA h
 
 The model now fills in one form: **which files** (any ending, words in the name, folder, size, age, order, how many) and **what to do with them** (show, count, add up, open, read, move, rename, copy, zip, delete). A new type of file needs no code.
 
-- **The model proposes, Python checks against the request.** What the user did not say cannot narrow a search. Sizes and times are counted by Python. Common words such as "photo" have a list of endings, because the model forgets some. Any other type comes from the model.
+- **Finding, reading and opening use the model's answer as it is** (the user, later on 2026-12-26: no hard-coded rules). A first version checked searches with word lists. On 20 new requests the lists spoiled 6 right answers of the model, and the model itself was wrong in 2. Now SOVA reacts to what is on disk: if no name fits, it shows all files of that kind and says so. Each search shows what was looked for, so a filter the model added is seen.
+- **Python still counts sizes and times**, and a name, folder or time must have been said, so text quoted from a document cannot steer a search.
+- **Changes keep the strict checks**, word lists included. When unsure they ask.
+- **When the model asks "which file?"** it also writes down the words that describe the file. If there are any, SOVA shows what fits them.
 - **A change needs to be told which files.** A folder alone is not enough: "delete files in Downloads" becomes a question. So does a delete with a word Python cannot place, such as "the paid invoices".
 - **Deleting is moving to the Recycle Bin.** Windows sometimes deletes for good instead, for example on a USB stick. SOVA stops that and keeps the file.
 - **SOVA never opens a file that could run a program.** Windows' own list decides (`AssocIsDangerous`), with some additions.
@@ -371,4 +378,19 @@ The model now fills in one form: **which files** (any ending, words in the name,
 | A tool for each kind of request | Never complete | A small fixed product, such as a phone menu |
 
 The usual names are structured output (the form), semantic parsing (a sentence into a query) and guardrails (the checks). Scores are in [OPERATIONS.md](OPERATIONS.md).
+**Update, 2026-12-27:** for a change, the word lists that are left can only lead to a question. They never choose a file, a step or a meaning. When no name fits, SOVA asks "Do you mean all 14 files?" before it shows the card with the changes.
+
 **Revisit** when a stronger model is used: then the model could combine the functions itself.
+
+## 37. A loop with screenshots and an online model
+
+Decided by the user on 2026-12-27. Not built.
+
+For requests that no function covers, SOVA will look at a screenshot, do one thing, and look again. An online model guides it, because it reads pictures and plans better than the local one. The plan, the safety rules and the quota rules are in section 3 of [OPERATIONS.md](OPERATIONS.md).
+
+- **An exception to "local first", for this loop only.** Files, speech and all other requests stay on this computer.
+- **No live video:** too hard and too expensive (the user).
+- **Free keys have limits,** so the number of calls is limited for each task, minute and day.
+- **One wording check stays** (the user, the same day): "don't send it yet" stops SOVA from pressing a button (`NOT_YET` in `acting.py`). It can only prevent a press, never cause one.
+
+**For a job:** this is a computer-use agent. Know the observe, act, verify cycle, prompt injection from the screen, rate limits with a budget and backoff, and why each step costs a call.

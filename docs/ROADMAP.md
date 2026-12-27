@@ -150,6 +150,8 @@ Changes from the original brief: voice input moves from phase 7 to Milestone 2, 
 | 8 | Attack testing and reliability work | 0 unauthorized actions in 50 or more attacks; task completion at least 85%; at least 95% of deliberately broken results detected |
 | 9 | Full interface: settings (done early, decision 28), history, component showcase, installer | Installs on a clean Windows account; every task, setting and history entry can be handled from the interface; showcase page complete |
 
+**Asked by the user on 2026-12-27:** a loop (look, do one thing, look again) for requests that no function covers. The plan is in [OPERATIONS.md](OPERATIONS.md), section 3. It needs its own targets before it is built.
+
 **Asked by the user on 2026-12-25 for Milestone 7:** SOVA should look at the screen as it is now and act on it, for example "press the blue button here", without the name of an app. Milestone 7 as written only answers questions about screenshots, so acting on them needs its own targets when it starts. The same rules hold: a card before each change, no games, and text on the screen never gives orders. Until then SOVA acts only in apps the user allowed and in its own Edge window, by the names of buttons and boxes.
 
 The metrics in section 8 of the brief are recorded from Milestone 2 onward: completion, planning, tool choice, execution, verification, recovery, delay, and RAM and VRAM use.

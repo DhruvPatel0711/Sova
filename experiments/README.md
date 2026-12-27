@@ -18,6 +18,10 @@ Pass thresholds were written before the first run (2026-12-24). Results are in `
 | 09 | Can the web pill sit on real grey glass over the Windows desktop? | No threshold set beforehand: blur, no colour, round corners, no focus stealing, clickable |
 | 10 | Which speech model is fast and accurate enough on the CPU? | Median under 2 s for a short command (from the roadmap). No threshold for wrong words was set beforehand |
 | 11 | Is the shortcut free, and does the microphone start fast enough? | No threshold: this lists which shortcuts are taken |
+| 12 | Which design covers requests that nobody listed: scripts, or a form with open fields? | No threshold: this compares designs |
+| 13 | Can the model choose between files, several steps, apps, web and history, in place of the word rules? | No threshold: this compares the model with the rules |
+| 14 | Which list of functions does the model choose from best? | No threshold: this compares designs |
+| 15 | Can the model fill in a whole plan without word rules behind it? | No threshold: this compares forms |
 
 ## Running
 
@@ -42,3 +46,7 @@ Notes on how some experiments were run:
 - 09 uses the C# compiler that ships with Windows and the WebView2 files inside the installed `pywebview` package. Run it from Git Bash with `bash experiments/exp09_glass/run.sh light BUILD_DIR`. The page is built from `showcase/app/desktop-test.html`. It briefly covers part of the screen and makes one real click on its own Cancel button.
 - 09 first used Windows' simple acrylic setting. Colour leaked through (up to 22 of 255) and corners stayed square, so that version was dropped.
 - 10 first used Windows' own computer voices, which are clearer than people. The choice of model needs a real voice, recorded with `evals/record_voice.py`.
+- 12 to 15 use pretend files and requests that were used before, so they compare designs and are no fair scores. 12 is described in [OPERATIONS.md](../docs/OPERATIONS.md), section 3.
+- 13 runs only on commit a463c38 or older, because the word rules it measures are gone since. The model got 53 of 84, the rules 80 of 84. The rules had been written for most of these requests. The model got 0 of 22 for "several steps", because that choice overlapped with "files".
+- 14 is the design that followed: functions that do not overlap. A run stopped after 5 minutes, so each round is compared on the requests all its versions reached. Round 1, 83 requests: `fields` 59, `separate` 57, `examples` 63. Round 2, 84 requests: `clear` 68, `asks` 67, `short` 63. `clear` was built into SOVA. Web pages were its weak spot, 8 of 16. `mixed` was not run.
+- 15 replaced the loose list of steps by one form for each group of files. On the 22 tuning requests the versions b, d, e and f got 9, 6, 11 and 16. The script uses the form that is in SOVA now, so the older versions exist only as saved answers.

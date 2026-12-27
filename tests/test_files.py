@@ -128,7 +128,8 @@ def yes(desk, view):
 
 def test_delete_shows_every_file_and_undo_brings_them_back(desk):
     before = desk.files()
-    desk.plan.append(use("delete", name="scan1 notes", endings=[".txt"], folder="Archive")); assert say(desk)["ask"]["title"] == "No files found"
+    desk.plan.append(use("delete", name="scan1 notes", endings=[".txt"], folder="Archive")); ask = say(desk)["ask"]
+    assert "Do you mean this file?" in ask["title"]; desk.answer(ask["id"], "no"); desk.until(); assert desk.files() == before
     desk.plan.append(use("delete", endings=[".txt"], folder="Archive"))
     view = say(desk)
     assert view["ask"]["title"] == "Delete 1 file?" and view["ask"]["hold"] and [r["name"] for r in view["ask"]["rows"]] == [r"Documents\Archive\old.txt"] and "Recycle Bin" in view["ask"]["text"] and desk.files() == before
@@ -207,7 +208,7 @@ def test_open_a_folder_and_files(desk, bin):
 def test_the_volume_needs_a_click(desk, monkeypatch):
     now = [70]
     monkeypatch.setattr("sova.sound.level", lambda: now[0]); monkeypatch.setattr("sova.sound.set_level", lambda p: now.__setitem__(0, p))
-    desk.plan.append(("set_volume", dict(percent=30)))
+    desk.plan.append(("set_volume", dict(how="to a number", percent=30)))
     view = say(desk)
     assert view["ask"]["title"] == "Set the volume to 30%?" and now == [70]
     assert yes(desk, view)["line"] == "The volume is 30%" and now == [30]
@@ -225,11 +226,16 @@ def test_what_sova_cannot_do_is_kept_as_a_test_case(desk, capsys):
     assert main(["--home", str(desk.folder.parent / "home"), "missed"]) == 0 and "teach the cat to dance" in capsys.readouterr().out
 
 
-def test_a_search_looks_wider_and_says_so_but_a_change_never_does(desk, bin):
+def test_a_search_looks_wider_and_says_so_but_a_change_asks_twice(desk, bin):
     (desk.folder / "a.mp3").write_bytes(b"x")
     songs = dict(name="song", endings=[".mp3"])
     desk.plan += [("search_files", songs), use("read", **songs), use("open", **songs), use("delete", **songs)]
     for _ in range(3):  # nothing is read or opened that does not fit the name
         ask = say(desk)["ask"]
         assert [r["name"] for r in ask["rows"]] == ["a.mp3"] and ".mp3" in ask["text"] and "No name fits" in ask["text"]
-    assert bin[1] == [] and say(desk)["ask"]["title"] == "No files found" and "a.mp3" in desk.files()
+    ask = say(desk)["ask"]
+    assert [r["name"] for r in ask["rows"]] == ["Documents\\a.mp3"] and ask["title"].startswith("No name fits") and ask["yes"] == "Yes, these"
+    desk.answer(ask["id"], "yes"); card = desk.until()["ask"]
+    assert card["title"] == "Delete 1 file?" and bin[1] == [] and "a.mp3" in desk.files()  # the first yes only says which files
+    desk.answer(card["id"], "no"); desk.until()
+    assert bin[1] == [] and "a.mp3" in desk.files()

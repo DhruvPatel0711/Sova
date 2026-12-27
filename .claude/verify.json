@@ -1,0 +1,7 @@
+{
+  "fast": [
+    "python .claude/hooks/word_rules.py --check",
+    "uv run --offline --no-sync pytest -q"
+  ],
+  "full": []
+}

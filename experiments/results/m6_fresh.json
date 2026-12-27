@@ -1,0 +1,483 @@
+{
+ "model": "qwen3:4b-instruct",
+ "right": 5,
+ "of": 12,
+ "loaded_before": [
+  "qwen3:4b-instruct"
+ ],
+ "rows": [
+  {
+   "text": "Look through the vet invoices from September, take the animal and the price, and save it all in a workbook called pets costs",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"Look through the vet invoices from September, take the animal and the price, and save it all in a wb\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"invoices\",\"a_kind_endings\":[\".pdf\",\".docx\",\".txt\"],\"about\":\"vet invoice\",\"goes_to\":\"\",\"in_folder\":\"\",\"keep\":[{\"fact\":\"date\",\"test\":\"date_in\",\"value\":\"September\"}],\"look_up\":[\"animal\",\"price\"],\"new_name\":\"\",\"one_folder_per\":\"\",\"pick\":\"\",\"saved\":\"\",\"sheet\":\"yes\",\"sheet_name\":\"pets costs\",\"sheet_sort\":\"\",\"take\":0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "vet invoice",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "date",
+      "test": "date_in",
+      "value": "September"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "animal",
+        "type": "text"
+       },
+       {
+        "name": "price",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "make_spreadsheet",
+      "name": "pets costs",
+      "folder": "",
+      "sort_by": "",
+      "columns": [
+       "animal",
+       "price"
+      ]
+     }
+    ]
+   },
+   "seconds": 10.54,
+   "tokens": 1277
+  },
+  {
+   "text": "Put the song files in Downloads into folders by artist",
+   "right": false,
+   "why": "find folder is ''",
+   "first": "plan",
+   "raw": "{\"because\":\"put song files in Downloads into folders by artist\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"song\",\"a_kind_endings\":[\".mp3\",\".wav\",\".ogg\"],\"about\":\"\",\"goes_to\":\"Downloads\",\"in_folder\":\"Downloads\",\"keep\":[],\"look_up\":[],\"new_name\":\"\",\"one_folder_per\":\"artist\",\"pick\":\"\",\"saved\":\"\",\"sheet\":\"no\",\"sheet_name\":\"\",\"sheet_sort\":\"\",\"take\":0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "",
+      "folder": "",
+      "endings": [
+       ".3g2",
+       ".3gp",
+       ".3gpp",
+       ".3gpp2",
+       ".aac",
+       ".adts",
+       ".aif",
+       ".aifc",
+       ".aiff",
+       ".ass",
+       ".au",
+       ".loas",
+       ".mid",
+       ".midi",
+       ".mp2",
+       ".mp3",
+       ".ogg",
+       ".opus",
+       ".ra",
+       ".snd",
+       ".wav"
+      ],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Downloads",
+      "folder_per": "artist"
+     }
+    ]
+   },
+   "seconds": 10.58,
+   "tokens": 1233
+  },
+  {
+   "text": "Shift the two oldest presentations from Projects over to Documents",
+   "right": false,
+   "why": "chose ask_user {\"question\": \"Which time do you mean?\"}",
+   "first": "one tool",
+   "raw": null,
+   "tool": "ask_user",
+   "args": {
+    "question": "Which time do you mean?"
+   },
+   "seconds": 6.19,
+   "tokens": 1729
+  },
+  {
+   "text": "Give every payslip in Finance a name made of the employer followed by the month",
+   "right": false,
+   "why": "find folder is ''",
+   "first": "plan",
+   "raw": "{\"because\":\"Give every payslip in Finance a name made of the employer followed by the month\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"payslips\",\"a_kind_endings\":[\".pdf\",\".docx\",\".txt\"],\"about\":\"\",\"goes_to\":\"Finance\",\"in_folder\":\"\",\"keep\":[],\"look_up\":[],\"new_name\":\"<employer> <month>\",\"one_folder_per\":\"\",\"pick\":\"\",\"saved\":\"\",\"sheet\":\"no\",\"sheet_name\":\"\",\"sheet_sort\":\"\",\"take\":0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "payslips",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "employer",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "rename_files",
+      "parts": [
+       "employer",
+       "month"
+      ]
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Finance",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 10.97,
+   "tokens": 1252
+  },
+  {
+   "text": "Which rental agreements mention Hamburg? List the landlord and the deposit",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"list the landlord and deposit from rental agreements that mention Hamburg\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"rental agreements\",\"a_kind_endings\":[\".pdf\",\".doc\",\".docx\"],\"about\":\"rental agreement\",\"goes_to\":\"\",\"in_folder\":\"\",\"keep\":[{\"fact\":\"location\",\"test\":\"text_has\",\"value\":\"Hamburg\"}],\"look_up\":[\"landlord\",\"deposit\"],\"new_name\":\"\",\"one_folder_per\":\"\",\"pick\":\"\",\"saved\":\"\",\"sheet\":\"no\",\"sheet_name\":\"\",\"sheet_sort\":\"\",\"take\":0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "rental agreement",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "location",
+      "test": "text_has",
+      "value": "Hamburg"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "landlord",
+        "type": "text"
+       },
+       {
+        "name": "deposit",
+        "type": "text"
+       }
+      ]
+     }
+    ]
+   },
+   "seconds": 11.14,
+   "tokens": 1255
+  },
+  {
+   "text": "rename logo draft to logo final and trip plan to alps trip",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"because\":\"rename logo draft to logo final and trip plan to alps trip\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"\",\"a_kind_endings\":[],\"about\":\"logo draft\",\"goes_to\":\"\",\"in_folder\":\"\",\"keep\":[],\"look_up\":[],\"new_name\":\"logo final\",\"one_folder_per\":\"\",\"pick\":\"\",\"saved\":\"\",\"sheet\":\"no\",\"sheet_name\":\"\",\"sheet_sort\":\"\",\"take\":0},{\"a_kind\":\"\",\"a_kind_endings\":[],\"about\":\"trip plan\",\"goes_to\":\"\",\"in_folder\":\"\",\"keep\":[],\"look_up\":[],\"new_name\":\"alps trip\",\"one_folder_per\":\"\",\"pick\":\"\",\"saved\":\"\",\"sheet\":\"no\",\"sheet_name\":\"\",\"sheet_sort\":\"\",\"take\":0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "logo draft",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "first"
+     },
+     {
+      "do": "rename_files",
+      "parts": [
+       "logo final"
+      ]
+     },
+     {
+      "do": "find_files",
+      "words": "trip plan",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "first"
+     },
+     {
+      "do": "rename_files",
+      "parts": [
+       "alps trip"
+      ]
+     }
+    ]
+   },
+   "seconds": 11.84,
+   "tokens": 1286
+  },
+  {
+   "text": "collect all quotes under 500 euros into a folder named Cheap",
+   "right": false,
+   "why": "keep amount 500 missing: [{'do': 'keep_only', 'fact': 'value', 'test': 'amount_under', 'value': '500'}]",
+   "first": "plan",
+   "raw": "{\"because\":\"collect quotes with value under 500 euros into a folder named Cheap\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"quotes\",\"a_kind_endings\":[\".pdf\",\".doc\",\".txt\"],\"about\":\"\",\"goes_to\":\"Cheap\",\"in_folder\":\"\",\"keep\":[{\"fact\":\"value\",\"test\":\"amount_under\",\"value\":\"500\"}],\"look_up\":[],\"new_name\":\"\",\"one_folder_per\":\"\",\"pick\":\"\",\"saved\":\"\",\"sheet\":\"no\",\"sheet_name\":\"\",\"sheet_sort\":\"\",\"take\":0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "quotes",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "value",
+      "test": "amount_under",
+      "value": "500"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Cheap",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 10.86,
+   "tokens": 1253
+  },
+  {
+   "text": "Get the course and the grade out of my school reports and put them in a table sorted by grade",
+   "right": false,
+   "why": "1 x move",
+   "first": "plan",
+   "raw": "{\"because\":\"get course and grade from school reports and put in table sorted by grade\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"reports\",\"a_kind_endings\":[\".pdf\",\".docx\",\".doc\"],\"about\":\"school report\",\"goes_to\":\"\",\"in_folder\":\"\",\"keep\":[],\"look_up\":[\"course\",\"grade\"],\"new_name\":\"\",\"one_folder_per\":\"grade\",\"pick\":\"\",\"saved\":\"\",\"sheet\":\"yes\",\"sheet_name\":\"\",\"sheet_sort\":\"grade\",\"take\":0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "school report",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "course",
+        "type": "text"
+       },
+       {
+        "name": "grade",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "move_files",
+      "to_folder": "",
+      "folder_per": "grade"
+     },
+     {
+      "do": "make_spreadsheet",
+      "name": "",
+      "folder": "",
+      "sort_by": "grade",
+      "columns": [
+       "course",
+       "grade"
+      ]
+     }
+    ]
+   },
+   "seconds": 8.6,
+   "tokens": 1252
+  },
+  {
+   "text": "Take the images I edited this week out of Downloads and put them in Pictures",
+   "right": false,
+   "why": "find words 'edited' was not asked for",
+   "first": "one tool",
+   "raw": null,
+   "tool": "use_files",
+   "args": {
+    "folder": "Downloads",
+    "endings": [
+     ".avif",
+     ".bmp",
+     ".gif",
+     ".heic",
+     ".heif",
+     ".ico",
+     ".ief",
+     ".jpe",
+     ".jpeg",
+     ".jpg",
+     ".pbm",
+     ".pct",
+     ".pgm",
+     ".pic",
+     ".pict",
+     ".png",
+     ".pnm",
+     ".ppm",
+     ".ras",
+     ".rgb",
+     ".svg",
+     ".tif",
+     ".tiff",
+     ".webp",
+     ".xbm",
+     ".xpm",
+     ".xwd"
+    ],
+    "name": "edited",
+    "changed_from": "2026-12-21",
+    "changed_to": "2026-12-27",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "newest",
+    "take": 0,
+    "do": "move",
+    "to": "Pictures",
+    "one": false
+   },
+   "seconds": 6.99,
+   "tokens": 1738
+  },
+  {
+   "text": "Sort the guarantee papers by shop, then make a sheet with the shop, product and end date",
+   "right": false,
+   "why": "find words is 'paper guarantee'",
+   "first": "plan",
+   "raw": "{\"because\":\"Sort guarantee papers by shop and make a sheet with shop, product and end date\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"guarantee\",\"a_kind_endings\":[\".pdf\",\".doc\",\".txt\"],\"about\":\"paper\",\"goes_to\":\"\",\"in_folder\":\"\",\"keep\":[],\"look_up\":[\"shop\",\"product\",\"end date\"],\"new_name\":\"\",\"one_folder_per\":\"shop\",\"pick\":\"\",\"saved\":\"\",\"sheet\":\"yes\",\"sheet_name\":\"\",\"sheet_sort\":\"shop\",\"take\":0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "paper guarantee",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "shop",
+        "type": "text"
+       },
+       {
+        "name": "product",
+        "type": "text"
+       },
+       {
+        "name": "end date",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "move_files",
+      "to_folder": "",
+      "folder_per": "shop"
+     },
+     {
+      "do": "make_spreadsheet",
+      "name": "",
+      "folder": "",
+      "sort_by": "shop",
+      "columns": [
+       "shop",
+       "product",
+       "end date"
+      ]
+     }
+    ]
+   },
+   "seconds": 10.41,
+   "tokens": 1256
+  },
+  {
+   "text": "Find all bank letters and fax them to my accountant",
+   "right": true,
+   "why": null,
+   "first": "one tool",
+   "raw": null,
+   "tool": "cannot_do",
+   "args": {
+    "reason": "No tool supports faxing files or sending them to an email or contact."
+   },
+   "seconds": 2.62,
+   "tokens": 1664
+  },
+  {
+   "text": "Sort them by it",
+   "right": true,
+   "why": null,
+   "first": "one tool",
+   "raw": null,
+   "tool": "ask_user",
+   "args": {
+    "question": "What should I sort them by?"
+   },
+   "seconds": 3.64,
+   "tokens": 1670
+  }
+ ]
+}

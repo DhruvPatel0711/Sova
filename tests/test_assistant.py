@@ -1,3 +1,4 @@
+import json
 import queue
 from pathlib import Path
 
@@ -23,7 +24,7 @@ class FakePlanner:
     def choose(self, messages):
         self.asked.append(messages)
         tool, args = self.next.pop(0)
-        return Choice(tool=tool, args=getattr(P, tool)(**args).model_dump())
+        return Choice(tool=tool, args=getattr(P, tool)(**args).model_dump(exclude={"covers", "cells_from", "how"}))
 
     def decide(self, messages):
         return self.choose(messages)
@@ -123,7 +124,7 @@ def test_an_old_card_cannot_approve_a_new_one(desk):
 
 
 def test_question_then_answer_in_words(desk):
-    desk.plan += [("ask_user", {"question": "Which file?"}), find("lease")]
+    desk.plan += [("ask_user", {"file_words": "", "missing": "other", "question": "Which file?"}), find("lease")]
     desk.say("find it")
     assert desk.until()["ask"]["write"] == ""
     desk.say("the lease", "spoken")
@@ -165,7 +166,7 @@ def test_moving_keeps_the_name_when_only_the_spoken_form_is_repeated(desk):
 
 def test_spreadsheet_always_asks_and_shows_its_cells(desk):
     rows = [["Name", "Price"], ["=1+1", "42"]]
-    desk.plan.append(("write_spreadsheet", dict(name="totals.xlsx", folder="", rows=rows)))
+    desk.plan.append(("write_spreadsheet", dict(cells_from="request", name="totals.xlsx", folder="", rows=rows)))
     desk.say("make it")
     ask = desk.until()["ask"]
     assert ask["table"] == rows and not (desk.folder / "totals.xlsx").exists()
@@ -246,3 +247,49 @@ def test_big_folders_do_not_slow_speech(desk, monkeypatch, limit, value, heard):
     desk.planner.choose = lambda m: asked.append(m[-1]["content"]) or Choice(tool="cannot_do", args={"reason": ""})
     desk.say("read nodes", "spoken"); desk._words.join()
     assert asked == [heard]
+
+
+def test_a_fact_that_is_not_found_shows_what_the_paper_says(desk):
+    (desk.folder / "water bill.txt").write_text("Water bill\nTotal: 48.20 EUR")
+    ask = lambda *labels: ("extract_fields", dict(covers="one paper", file="water bill", folder="", fields=[dict(name="amount", type="money", labels=list(labels))]))
+    desk.plan += [ask("amount"), ask("total")]
+    desk.say("how much is the water bill")
+    seen = desk.until()["ask"]
+    assert "Total: 48.20 EUR" in seen["quote"] and "amount" in seen["text"] and "rows" not in seen
+    desk.say("how much is the water bill")
+    assert desk.until()["ask"]["rows"][0]["to"] == "EUR 48.20"
+
+
+def chosen(do="", **more):
+    """The files the model chose, for a list or with something to do to them."""
+    which = dict(folder="", endings=[], name="", changed_from="", changed_to="", over_mb=0, under_mb=0, sort="name", take=0)
+    return ("use_files", which | dict(do=do, to="", one=False) | more) if do else ("search_files", which | more)
+
+
+@pytest.mark.parametrize("click", ["yes", "no"])
+def test_a_change_to_files_whose_names_do_not_fit_asks_first(desk, click):
+    """The model wrote "text" as a name and as a kind. SOVA cannot tell that from "the tax papers", so it says so and asks."""
+    before = desk.files()
+    desk.plan.append(chosen("move", endings=[".txt"], name="zebra", to="Archive"))
+    desk.say("move the zebras to the archive")
+    ask = desk.until()["ask"]
+    assert "No name fits" in ask["title"] and "all 5 files" in ask["title"] and len(ask["rows"]) == 5
+    desk.answer(ask["id"], click)
+    if click == "no":
+        assert desk.until()["line"] == "Nothing was changed"
+    else:
+        ask = desk.until()["ask"]
+        assert ask["title"] == "Move 4 files?"
+        desk.answer(ask["id"], "no")
+        desk.until()
+    assert desk.files() == before
+
+
+def test_a_folder_that_is_not_there_widens_a_search_and_never_a_change(desk):
+    desk.plan.append(chosen(folder="Presentations", name="lease"))
+    desk.say("find presentations about the lease")
+    ask = desk.until()["ask"]
+    assert ask["title"] == "Found 1 file" and "no folder called Presentations" in ask["text"]
+    desk.plan.append(chosen("delete", folder="Presentations", name="lease"))
+    desk.say("delete the lease presentations")
+    assert "There is no folder called Presentations" in json.dumps(desk.until(), ensure_ascii=False)

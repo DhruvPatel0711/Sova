@@ -166,7 +166,7 @@ Tried on 2026-12-26 with test files: recycled, found and put back unchanged on C
 - Added only by a click in the SOVA window: a name, and a command or an address. **Off until switched on**, in this order: SOVA shows the exact command or address, the user clicks "Look at its tools", SOVA starts it once and lists them, and the user switches it on. Nothing is started before the first click.
 - **A server started by a command is a program with all the rights of the user's Windows account.** SOVA's folder limits do not apply to it. The window says so before the first click.
 - If the command, the address, or the name, description or input of any tool changes, the server switches off and the user is asked again.
-- The user names the server: "Ask GitHub for my open issues". Python recognises the name, so the prompt for SOVA's other requests does not change. A separate prompt sees only the user's sentence and the few tools that fit it best. The descriptions of those tools are untrusted text, so Python drops every value the user did not say, as it does for apps.
+- The user names the server: "Ask GitHub for my open issues". The model chooses it like any other function, from the list of servers that are switched on (changed on 2026-12-27: Python recognising the name would be a word rule). With no server switched on, the prompt for SOVA's other requests does not change. A separate prompt sees only the user's sentence and the few tools that fit it best. The descriptions of those tools are untrusted text, so Python drops every value the user did not say, as it does for apps.
 - **Every call gets a card with the exact values.** The modes do not apply here: SOVA cannot know what a foreign tool does, and its own claim to be "read-only" cannot be trusted. The MCP specification says the same.
 - The answer is shown as text from that server. It is never treated as an instruction and never given to the model.
 - SOVA stores no passwords or keys for servers. The user can name Windows environment variables that a server may see.
@@ -223,7 +223,7 @@ The user's wish for a queue settles this: A gives it without extra work.
 
 ## 10. Left to the builder
 
-- `mcp==2.4.1`, locked. It adds about 25 small packages, uvicorn among them. It is loaded only when a connection exists, so that SOVA starts as fast as before.
+- `mcp==2.4.1`, locked. It adds 13 packages to what SOVA has, uvicorn among them (counted with `uv pip install --dry-run` on 2026-12-27). It is loaded only when a connection exists, so that SOVA starts as fast as before.
 - New modules: one for the server, queue and modes, one for the client. The worker thread stays the only one that touches files and the database.
 - **The helper must start fast.** Codex waits 10 seconds by default, and loading all of SOVA once took 13. So `sova mcp` loads only what it needs and starts in under 3 seconds on this laptop. Its standard output carries the protocol and nothing else. The text to copy uses the full path to SOVA's own Python.
 - **Storage:** programs with their mode and key, and servers, go in `connections.json` in SOVA's own folder, written only by the SOVA window. `config.toml` stays the place for everything else. This is an exception to decision 28, because `config.toml` is written for hand editing and holds only simple values.
