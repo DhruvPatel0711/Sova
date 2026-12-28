@@ -16,10 +16,10 @@ from pathlib import Path
 from . import acting, apps, steps as _steps, tasks
 from .browser import HELP, fitting, host, search_address
 from .documents import FieldSpec, Found, load_libraries, parse
-from .labels import find, key
+from .labels import find, key, outward
 from .planner import CHANGES, GROUPS, QUOTED, SHAPES, _key, hide, in_app, move_file, open_app, put_back, read_document, search_files, search_web, unmarked, use_files, web_page
 from .safety import NotVerified, Refused, ToolError, Unknown, clean_name, plain
-from .tools import TOOLS, Risk, in_bin, outward, runs
+from .tools import TOOLS, Risk, in_bin, runs
 
 SPOKEN = {"text": "txt", "docs": "docx", "doc": "docx", "jpeg": "jpg", "excel": "xlsx"}  # how speech writes file endings
 ENDINGS = {e for group in GROUPS.values() for e in group}
@@ -968,7 +968,8 @@ class Assistant:
         return self._send(found["button"])
 
     def _fill_boxes(self, address, site, chosen):
-        rows = [{"name": b.label or "Box", "edit": fitting(b, v) or plain(v), **({"note": HELP.get(b.type, "Choose one of: " + ", ".join(b.options[:12]))} if fitting(b, v) is None else {})} for b, v in chosen]
+        filled = {b.n for b, v in chosen if b.type not in ("select", "checkbox", "radio", "range") and b.value.strip() and b.value.strip() != fitting(b, v)}  # text that would be lost
+        rows = [{"name": b.label or "Box", "edit": fitting(b, v) or plain(v), **({"note": f"Replaces: {plain(b.value)[:200]}"} if b.n in filled else {}), **({"note": HELP.get(b.type, "Choose one of: " + ", ".join(b.options[:12]))} if fitting(b, v) is None else {})} for b, v in chosen]
         n = _plural(len(rows), "box", "boxes")
         warning = "" if address.startswith("https:") or re.match(r"http://(localhost|127\.0\.0\.1)\b", address) else " This site is not encrypted, so others could read along."
         listed = lambda values: [("fill_form", {"address": address, "boxes": [{"n": b.n, "box": b.label, "value": v} for (b, _), v in zip(chosen, values)]})]
@@ -989,7 +990,7 @@ class Assistant:
                 if None not in good:
                     return listed(good)
         ready = [fitting(b, plain(v).strip()[:2000]) for b, v in chosen]
-        sure = None not in ready and not warning
+        sure = None not in ready and not warning and not filled
         return self._act(listed(ready if sure else [v for _, v in chosen]), site, ask, sure)
 
     def _send(self, said):

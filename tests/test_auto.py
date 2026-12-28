@@ -103,6 +103,27 @@ def test_in_an_app_only_a_button_that_sends_or_saves_brings_a_card(sova):
     assert a.until()["ask"]["hold"] and not send.pressed
 
 
+@pytest.mark.parametrize("real, pressed", [("Discard changes", 0), ("Show changes", 1)])
+def test_a_button_that_appears_later_is_checked_by_its_real_name(sova, real, pressed):
+    first, later = Thing("File"), Thing(real)
+    room = Room([first]); a = sova(room); auto(a)
+    look = room._controls
+    room._controls = lambda hwnd: (first.pressed and later not in room.things and room.things.append(later), look(hwnd))[1]
+    a.plan.append(steps(("press", "", "file"), ("press", "", "changes"))); a.app("Desk", "In Desk press file and then press changes")
+    a.until()
+    assert first.pressed == 1 and later.pressed == pressed
+
+
+@pytest.mark.parametrize("value, type_, card", [("12 Old Road", "text", True), ("", "text", False), ("14 Lake View", "text", False), ("Red", "select", False)])
+def test_a_web_box_that_holds_text_is_not_overwritten_without_a_card(sova, value, type_, card):
+    from sova.browser import Box
+    a = sova(Room([])); auto(a); seen = []
+    a.session.approve = lambda actions, ask, sure=True: seen.append(sure) or (None if sure else (ask(actions), None)[1])
+    a._did, a._wait = {}, lambda ask: seen.append(ask)
+    a._fill_boxes("https://a.test/", "a.test", [(Box(0, "Address", type_, value, ["Red", "14 Lake View"], 0, False), "14 Lake View")])
+    assert seen[0] is not card and (not card or "12 Old Road" in str(seen[1]["rows"]))
+
+
 def test_text_in_a_box_is_not_overwritten_without_a_card(sova):
     name = Thing("Name", "Edit"); name.text = "old"
     a = sova(Room([name])); auto(a)

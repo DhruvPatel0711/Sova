@@ -47,11 +47,26 @@ def key(provider):
 def send(provider, body, seconds=60, opened=lambda line: None):
     """(status, headers, answer) of one real call. After `seconds` the connection is closed, however far it is."""
     (host, path), secret = HOSTS[provider], key(provider)
-    line = http.client.HTTPSConnection(host, timeout=seconds)
-    end = threading.Timer(seconds, lambda: hang_up(line))
+    line, late, wrong = http.client.HTTPSConnection(host, timeout=seconds), time.monotonic() + seconds, []
+
+    def connect():  # tries one address after another, and nothing can break it off. So it is left behind when it takes too long
+        try:
+            line.connect()
+        except Exception as e:
+            wrong.append(e)
+
+    begin = threading.Thread(target=connect, daemon=True)
+    begin.start()
+    while begin.is_alive():
+        begin.join(0.1)
+        opened(None)
+        if time.monotonic() > late:
+            raise OSError("too slow")
+    end = threading.Timer(max(0, late - time.monotonic()), lambda: hang_up(line))
     end.start()
     try:
-        line.connect()
+        if wrong:
+            raise wrong[0]
         opened(line)
         line.request("POST", path, json.dumps(body), {"Content-Type": "application/json", "Authorization": "Bearer " + secret})
         r = line.getresponse()

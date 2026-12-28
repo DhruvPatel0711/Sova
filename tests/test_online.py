@@ -151,6 +151,33 @@ def test_stop_ends_the_call_and_is_no_failure_of_the_provider(silent, tmp_path):
     assert gate.used(MODEL, 60)[0] == 3
 
 
+@pytest.fixture
+def slow(monkeypatch):
+    """A network where connecting takes 2 seconds. Notes what is sent."""
+    class Slow(G.http.client.HTTPConnection):
+        sent = []
+        def connect(self): time.sleep(2)
+        def request(self, *a): self.sent.append(a)
+    monkeypatch.setattr(G.http.client, "HTTPSConnection", Slow)
+    monkeypatch.setattr(G, "key", lambda provider: "made-up")
+    return Slow.sent
+
+
+def test_slow_connecting_counts_in_the_time_too(slow):
+    begin = time.monotonic()
+    with pytest.raises(OSError): G.send("groq", {}, seconds=0.3)
+    assert time.monotonic() - begin < 1.5
+    time.sleep(2)
+    assert not slow  # nothing goes out after SOVA gave up
+
+
+def test_stop_does_not_wait_for_the_connection(slow, tmp_path):
+    gate = G.for_sova(tmp_path / "calls.db"); begin = time.monotonic()
+    threading.Timer(0.3, gate.cancel).start()
+    with pytest.raises(G.Stop, match="Stopped"): ask(gate, 1)
+    assert time.monotonic() - begin < 1.5 and not slow
+
+
 def test_a_stop_while_it_connects_is_not_lost(tmp_path):
     gate = G.for_sova(tmp_path / "calls.db"); gate.cancel()
     with pytest.raises(OSError): gate._opened(None)

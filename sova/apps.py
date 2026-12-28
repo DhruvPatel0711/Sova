@@ -17,7 +17,7 @@ import win32gui
 import win32process
 
 from .config import ALLOWED
-from .labels import SECRET, clean, find, key
+from .labels import SECRET, clean, find, key, risky
 from .safety import NotVerified, Refused, ToolError, plain
 
 WAIT = 8  # seconds for a window to show up; a big game takes longer, and SOVA then says so
@@ -290,6 +290,8 @@ class Desktop:
     @_in_own_words
     def press(self, a):
         c = self._wait_for(a.app, a.title, a.button, PRESS)
+        if risky(c.label) and not risky(a.button):  # it appeared after the list was made, so nobody has seen its real name
+            raise ToolError(f"The button is called {plain(c.label)}. Say that name if you want it pressed")
         self.point(c.box)
         ways = {"invoke": lambda: c.element.iface_invoke.Invoke(), "select": lambda: c.element.iface_selection_item.Select(), "toggle": lambda: c.element.iface_toggle.Toggle(), "open": lambda: c.element.iface_expand_collapse.Expand()}
         first = {"CheckBox": "toggle", "ListItem": "select", "TabItem": "select", "RadioButton": "select", "TreeItem": "select"}.get(c.kind, "invoke")

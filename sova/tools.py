@@ -2,7 +2,6 @@
 import ctypes
 import hashlib
 import os
-import re
 import shutil
 import zipfile
 from datetime import date, datetime, timedelta, timezone
@@ -16,7 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from . import apps, documents, recycle
 from .browser import host
-from .labels import OUTWARD
+from .labels import risky
 from .safety import Approval, NotVerified, Refused, ToolError, Unknown, plain
 
 EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
@@ -463,19 +462,13 @@ def _without_values(actions):
 
 # What Auto mode may do without a card. Every other tool, and every new one, still gets a card.
 FREE = {"move_file", "copy_file", "zip_files", "write_text", "write_spreadsheet", "restore_file", "set_volume", "press_button", "type_text", "fill_form"}
-LOSES = re.compile(r"\b(save|replace|overwrite|discard|empty|cut|close|don.?t save)\b", re.I)  # words: safety
 
 
 def needs_card(tool, a):
     """Deleting, overwriting, and what reaches other people or cannot be taken back. In doubt: yes."""
     if tool not in FREE or a.get("replace") or a.get("replaces"):
         return True
-    return tool == "press_button" and (outward(a["button"]) or bool(LOSES.search(a["button"])))
-
-
-def outward(button):
-    """This button may send, buy or delete. "Clear" and "Reset" alone are the keys of a calculator."""
-    return bool(OUTWARD.search(button)) and not re.fullmatch(r"clear( entry)?|reset", button, re.I)
+    return tool == "press_button" and risky(a["button"])
 
 
 class Session:

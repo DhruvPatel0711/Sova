@@ -424,7 +424,7 @@ Decided by the user on 2026-12-27 and built the same day (`needs_card` in `sova/
 The user: in Auto mode no card shows, except for deleting or overwriting. This changes decisions 3 and 9 for Auto mode only, and the line in the [MCP design](superpowers/specs/2026-12-26-mcp-design.md), section 3, that kept a card for each of the user's own changes.
 
 - **No card in Auto:** finding, opening, reading, moving, renaming, copying, zipping and making new files. Undo works as before.
-- **Always a card:** deleting and overwriting, also in a list with other changes. Pressing a button such as Save, Replace or Close counts, because it can overwrite (`LOSES`, a safety word list). So does replacing text that is already in a box.
+- **Always a card:** deleting and overwriting, also in a list with other changes. Pressing a button such as Save, Replace or Close counts, because it can overwrite (`LOSES`, a safety word list). So does replacing text that is already in a box, in an app or on a web page. A button that only appears after another press is checked again by its real name, and SOVA stops instead of pressing it.
 - **A new tool gets a card** until someone puts it on the list `FREE`.
 - **SOVA still asks when it does not know what is meant,** such as which of two files. That is a question, not an approval.
 - **A doubtful value leaves the file alone.** Where Ask mode shows a card to check it, Auto lists the file in the result.

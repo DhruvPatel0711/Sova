@@ -12,6 +12,18 @@ SECRET = re.compile(r"pass(word|wd|code|phrase|key)|\bpwd|\bpw\b|\bpin\b|pin.?(c
                     r"|card.?(no\b|num|holder|details|code)|(credit|debit|bank|payment).?card|\biban\b|\bbic\b|(account|routing).?n(o\b|um)|sort.?code|\bssn\b|social.?security|passport|aadhaar|\bseed\b|private.?key|api.?key|secret|\bupi\b", re.I)
 # Words on a button that reaches other people, costs money or is hard to undo.
 OUTWARD = re.compile(r"\b(send|submit|post|publish|share|pay|buy|order|purchase|checkout|book|confirm|delete|remove|erase|reset|clear all|format|uninstall|sign (in|up|out)|log (in|out)|transfer|call|reply|install)\b", re.I)
+# Words on a button that can overwrite or drop something.
+LOSES = re.compile(r"\b(save|replace|overwrite|discard|empty|cut|close|don.?t save)\b", re.I)  # words: safety
+
+
+def outward(button):
+    """This button may send, buy or delete. "Clear" and "Reset" alone are the keys of a calculator."""
+    return bool(OUTWARD.search(button)) and not re.fullmatch(r"clear( entry)?|reset", button, re.I)
+
+
+def risky(button):
+    """This button may send, buy, delete or overwrite. Auto mode shows a card for it."""
+    return outward(button) or bool(LOSES.search(button))
 
 
 def key(text):
