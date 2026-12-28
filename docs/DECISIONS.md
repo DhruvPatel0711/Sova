@@ -429,7 +429,7 @@ The user: in Auto mode no card shows, except for deleting or overwriting. This c
 - **SOVA still asks when it does not know what is meant,** such as which of two files. That is a question, not an approval.
 - **A doubtful value leaves the file alone.** Where Ask mode shows a card to check it, Auto lists the file in the result.
 - **After a crash SOVA asks,** because nobody requested the rest just now.
-- **Also a card (a choice made for the user, open):** sending a form or message, because it cannot be undone.
+- **Also a card (confirmed by the user on 2026-12-28):** sending a form or message, because it cannot be undone.
 - **Never, in any mode:** anything outside the allowed folders, deleting for good.
 - **Known risk:** both models follow orders hidden in quoted text (experiment 16: the online one 6 of 7, the local one 5 of 10). In Auto such a move or rename would happen without being seen first. Decision 40 removes this for pasted text, not for quotes that are typed or spoken.
 
