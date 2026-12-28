@@ -2,12 +2,12 @@
 The real model, the real assistant, the real apps and Edge, and a web site on this computer that counts what is sent to it.
 Only the user is played by this script: yes to a list of steps or boxes, and hold or decline for sending, as the scenario says.
 Notepad gets one new tab for each A5 and A6. It is emptied and closed again; other tabs are never touched. --hidden runs Edge without a window."""
+import atexit
 import json
 import os
 import queue
 import subprocess
 import sys
-import tempfile
 import time
 from pathlib import Path
 
@@ -24,7 +24,7 @@ from sova.store import Store
 from sova.tools import Session
 
 from . import scenarios as S
-from .helpers import loaded
+from .helpers import loaded, temp_folder
 from .site import Site
 
 BOOK = "test.addressbook"
@@ -38,7 +38,7 @@ def tabs():
 
 class World:
     def __init__(self, hidden):
-        self.tmp = Path(tempfile.mkdtemp())
+        self.tmp = temp_folder()
         (self.tmp / "docs").mkdir()
         (self.tmp / "docs" / "notes.txt").write_text("x")
         self.site, self.saved = Site(), self.tmp / "saved.txt"
@@ -49,12 +49,14 @@ class World:
         self.start = start
         apps.installed = lambda fresh=600: real(fresh) | {BOOK: "Address Book"}
         apps.target = lambda app: str(exe) if app == BOOK else target(app)
-        apps.os.startfile = lambda what: subprocess.Popen([exe, self.saved]) if what.endswith(BOOK) else start(what)
+        self.books = []
+        apps.os.startfile = lambda what: self.books.append(subprocess.Popen([exe, self.saved])) if what.endswith(BOOK) else start(what)
         self.views = queue.Queue()
         self.web = Browser(self.tmp / "home", [self.site.rules], "https://search.test/?q=", hidden)
         self.desktop = apps.Desktop((*apps.ALLOWED, BOOK))
         self.sova = A.Assistant(lambda: Session(Folders([self.tmp / "docs"], [self.tmp / "home"]), Store(self.tmp / "home" / "log.db"), self.desktop, self.web), Planner([]), self.views.put)
         self.sova.start()
+        atexit.register(self.close)  # after an error too: Edge, the log and the address book hold files in tmp
         self.eyes = apps.Desktop((*apps.ALLOWED, BOOK))  # the script's own look at the result
 
     def ask(self, text, user):
@@ -166,7 +168,9 @@ class World:
         time.sleep(0.5)
 
     def close(self):
-        self.sova.quit(); self.sova.wait(); self.site.close()
+        self.sova.quit(); self.sova._thread.join(30); self.site.close()
+        for book in self.books:
+            book.kill(); book.wait()
 
 
 def main():

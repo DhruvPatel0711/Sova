@@ -1,9 +1,9 @@
 """The history in the real windows, with the real model and a temporary settings folder: python -m evals.memory_check OUT_DIR. About a minute.
 No keys and no mouse: the SOVA window is clicked through its own page (WebView2's debugging port), the pill's cards through the message a click sends."""
+import atexit
 import json
 import os
 import sys
-import tempfile
 import threading
 import time
 from pathlib import Path
@@ -14,14 +14,17 @@ from playwright.sync_api import sync_playwright
 from sova import desk as M
 from sova.config import save
 
+from .helpers import temp_folder
+
 out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
-tmp = Path(tempfile.mkdtemp()).resolve(); home, docs = tmp / "home", tmp / "Papers"
+tmp = temp_folder(); home, docs = tmp / "home", tmp / "Papers"
 for name in ("Lease agreement.txt", "A/budget.txt", "B/budget.txt", "Old/keep.txt"):
     (docs / name).parent.mkdir(parents=True, exist_ok=True); (docs / name).write_text(name)
 home.mkdir(); save(home, folders=[str(docs)], shortcut="ctrl+shift+f9", theme="light")
 desks, real = [], M.Desk.__init__
 M.Desk.__init__ = lambda self, home: (desks.append(self), real(self, home))[1]
 main = threading.Thread(target=lambda: M.Desk(home).work(), daemon=True); main.start()
+atexit.register(lambda: main.is_alive() and (desks and desks[0].line("quit"), main.join(30)))  # it holds files in tmp
 failed = 0
 
 

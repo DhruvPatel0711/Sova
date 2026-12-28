@@ -1,16 +1,17 @@
 """The whole app, driven like a user: python -m evals.app_check CLIPS_DIR OUT_DIR [MODEL]. Uses the real window, shortcut, keys, mouse, speech and language model
 on a temporary folder. Only the microphone is replaced, by recordings. Presses keys for about a minute, so leave the computer alone meanwhile."""
-import ctypes, json, subprocess, sys, tempfile, threading, time, wave
+import atexit, ctypes, json, subprocess, sys, threading, time, wave
 from ctypes import wintypes
 from pathlib import Path
 import numpy as np
 from docx import Document
 from sova.app import App
+from .helpers import temp_folder
 ctypes.windll.shcore.SetProcessDpiAwareness(2)
 from PIL import ImageGrab
 u = ctypes.windll.user32
 clips, out = Path(sys.argv[1]), Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
-tmp = Path(tempfile.mkdtemp()); docs = tmp / "Documents"; (docs / "Archive").mkdir(parents=True); (tmp / "home").mkdir()
+tmp = temp_folder(); docs = tmp / "Documents"; (docs / "Archive").mkdir(parents=True); (tmp / "home").mkdir()
 for n in ("notes.txt", "scan1.txt", "budget.txt"): (docs / n).write_text("Page one of " + n)
 guide = Document(); guide.add_paragraph("Page one of user guide"); guide.save(docs / "user guide.docx")
 (tmp / "home" / "config.toml").write_text(f"folders = ['{docs}']\nshortcut = 'ctrl+shift+f9'\n" + ''.join(f"{k} = '{v}'\n" for k, v in zip(("model",), sys.argv[3:])))
@@ -27,7 +28,8 @@ class Clip:
 
 app = App(tmp / "home"); app.microphone = Clip(); views = []
 draw = app._draw; app._draw = lambda v: (views.append((time.perf_counter(), v)), draw(v))[1]
-threading.Thread(target=app.run, daemon=True).start()
+running = threading.Thread(target=app.run, daemon=True); running.start()
+atexit.register(lambda: running.is_alive() and (app.lines.put("closed"), running.join(30)))  # it holds files in tmp
 key = lambda c, up=0: u.keybd_event(c, 0, 2 * up, 0)
 mine = lambda: u.GetForegroundWindow() == u.FindWindowW(None, "SOVA pill")
 def hold(seconds, clip=None):

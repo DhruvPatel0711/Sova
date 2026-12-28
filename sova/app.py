@@ -52,6 +52,7 @@ class App:
         planner = Planner([], config.get("model", MODEL))
         if config.get("online", "on") == "on":
             planner.gate = for_sova(home / "online.db")
+        self._gate = planner.gate
         self.assistant = Assistant(lambda: open_session(home), planner, self.show, self.point)
         self.recognizer = self._deaf = None  # the speech model, or why it could not be loaded
         self._ears = threading.Thread(target=self._load_speech, daemon=True)
@@ -225,6 +226,7 @@ class App:
             self.microphone.close()
             self.window.close()
             self.assistant.wait()
+            self._gate and self._gate.db.close()
             self._ears.ident and self._ears.join()  # so that the next SOVA in this program does not load beside it
 
 

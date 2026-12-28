@@ -29,3 +29,4 @@ packages = ["sova", "sova.window"]
 package-data = { sova = ["presets/*.toml", "labels.toml"], "sova.window" = ["page.html", "desk.html", "sova.ico", "*.cs", "bin/*"] }
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+tmp_path_retention_policy = "failed"  # a full run leaves about 500 MB, so only what a failed test used is kept

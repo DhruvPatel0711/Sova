@@ -1,10 +1,10 @@
 """Look at the SOVA window with a temporary settings folder: python -m evals.desk_check OUT_DIR. About 40 seconds, and it does not use keys or the mouse.
 Runs and stops the real SOVA with the messages the buttons send, hides the window, and opens it again by starting SOVA a second time."""
+import atexit
 import ctypes
 import json
 import subprocess
 import sys
-import tempfile
 import threading
 import time
 from ctypes import wintypes
@@ -16,14 +16,17 @@ from PIL import ImageGrab
 from sova import desk as M
 from sova.config import save, settings
 
+from .helpers import temp_folder
+
 out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
-tmp = Path(tempfile.mkdtemp()).resolve(); home, u = tmp / "home", ctypes.windll.user32
+tmp = temp_folder(); home, u = tmp / "home", ctypes.windll.user32
 u.FindWindowW.restype = u.GetForegroundWindow.restype = wintypes.HWND
 (tmp / "Invoices").mkdir(); home.mkdir(); save(home, shortcut="ctrl+shift+f9")
 main = threading.Thread(target=lambda: M.Desk(home).work(), daemon=True)
 real, desks = M.Desk.__init__, []
 M.Desk.__init__ = lambda self, home: (desks.append(self), real(self, home))[1]
 main.start()
+atexit.register(lambda: main.is_alive() and (desks and desks[0].line("quit"), main.join(30)))  # it holds files in tmp
 
 
 def until(test, name, limit=40):

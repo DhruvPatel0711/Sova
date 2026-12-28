@@ -2,14 +2,14 @@
 The real model and the whole assistant. Only the window is replaced, by a user who corrects marked values and clicks.
 The sentence is always the same. The invoices, vendors, amounts, allowed folders and the other files differ in each run.
 A run counts only if every December invoice is in its vendor's folder, the report is right, and nothing else has changed."""
+import atexit
 import hashlib
 import json
 import queue
 import random
-import shutil
 import sys
-import tempfile
 import time
+from contextlib import closing
 from datetime import date
 from pathlib import Path
 
@@ -22,6 +22,8 @@ from sova.store import Store
 from sova.tasks import REPORTS
 from sova.tools import Session, read_rows
 from tests.samples import LAYOUTS, VENDORS, make, save
+
+from .helpers import remove, temp_folder
 
 SENTENCE = "Find all invoices from December, extract vendor names and amounts, organize them by vendor and generate an Excel report."
 TODAY = date(2026, 12, 25)
@@ -47,7 +49,7 @@ def others(folder, rnd):
 
 
 def run(seed, model=MODEL):
-    rnd, tmp = random.Random(seed), Path(tempfile.mkdtemp(prefix="sova_ref_"))
+    rnd, tmp = random.Random(seed), temp_folder("sova_ref_")
     roots = [tmp / n for n in rnd.sample(PLACES, rnd.randint(1, 4))]
     for r in roots:
         r.mkdir()
@@ -59,6 +61,7 @@ def run(seed, model=MODEL):
     views, log = queue.Queue(), {"seed": seed, "files": len(before), "cards": 0, "corrected": 0, "problem": None}
     a = Assistant(lambda: Session(Folders(roots, [tmp / "home"]), Store(tmp / "home" / "log.db")), Planner([], model, TODAY), views.put)
     a.start()
+    atexit.register(lambda: (a.quit(), a._thread.join(30)))  # it holds files in tmp
     begin = time.perf_counter()
     a.say(SENTENCE)
     try:
@@ -114,12 +117,11 @@ def run(seed, model=MODEL):
     except (AssertionError, queue.Empty) as e:
         log["problem"] = f"{type(e).__name__} {e}"
     log["seconds"] = round(time.perf_counter() - begin, 1)
-    s = Store(tmp / "home" / "log.db")
-    log["measure"], log["saved_left"] = s.measures(1), len(s.unfinished())
-    s.close()
+    with closing(Store(tmp / "home" / "log.db")) as s:
+        log["measure"], log["saved_left"] = s.measures(1), len(s.unfinished())
     a.quit()
     time.sleep(.3)
-    shutil.rmtree(tmp, ignore_errors=True)
+    remove(tmp)
     return log
 
 

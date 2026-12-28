@@ -1,10 +1,11 @@
 """Look at the real window: python -m evals.window_check OUT_DIR. Covers the top middle of the screen for about 20 seconds.
 Saves pictures over white, black and coloured backgrounds, and measures the opening movement and focus."""
-import ctypes, json, queue, subprocess, sys, tempfile, time
+import atexit, ctypes, json, queue, subprocess, sys, time
 from pathlib import Path
 ctypes.windll.shcore.SetProcessDpiAwareness(2)
 from PIL import Image, ImageGrab
 from sova.app import Window
+from .helpers import temp_folder
 
 BACK = "import ctypes,sys,tkinter as t;ctypes.windll.shcore.SetProcessDpiAwareness(2);r=t.Tk();r.overrideredirect(1);r.geometry('900x800+%d+0'%((r.winfo_screenwidth()-900)//2));r.attributes('-topmost',1);\nimport threading\ndef f():\n  for l in sys.stdin: r.after(0,lambda c=l.strip():(r.configure(bg=c),r.update_idletasks()))\n  r.after(0,r.destroy)\nthreading.Thread(target=f,daemon=True).start();r.mainloop()"
 out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
@@ -19,7 +20,7 @@ LONG = PILL | {"mark": "error", "line": "a_file_with_an_extremely_long_name_that
 
 back = subprocess.Popen([sys.executable, "-c", BACK], stdin=subprocess.PIPE, text=True)
 colour = lambda c: (back.stdin.write(c + "\n"), back.stdin.flush(), time.sleep(.25))
-t = time.perf_counter(); w = Window(Path(tempfile.mkdtemp()), "ctrl+alt+shift+f9", lines.put)
+t = time.perf_counter(); w = Window(temp_folder(), "ctrl+alt+shift+f9", lines.put); atexit.register(w.close)
 while (x := lines.get(timeout=20)) != "ready": print("window says", x)
 print("ready after", round(time.perf_counter() - t, 2), "s")
 wide = ctypes.windll.user32.GetSystemMetrics(0)

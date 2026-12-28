@@ -1,6 +1,38 @@
 """Small helpers for the scoring scripts."""
+import atexit
 import re
+import shutil
 import subprocess
+import tempfile
+import time
+from pathlib import Path
+
+_made = set()
+
+
+def temp_folder(prefix="sova_"):
+    """A new temporary folder. It is deleted when the script ends, also after an error. What holds its files must be closed first:
+    atexit.register() that after this call, because the last one registered runs first."""
+    folder = Path(tempfile.mkdtemp(prefix=prefix)).resolve()
+    _made.add(folder)
+    atexit.register(remove, folder)
+    return folder
+
+
+def remove(folder, limit=15):
+    """Delete a folder from temp_folder(), and no other. A window or browser that is closing may hold it for a moment. Says so if it stays."""
+    if folder not in _made:
+        raise ValueError(f"Not made by this script: {folder}")
+    end = time.monotonic() + limit
+    while folder.exists():
+        try:
+            shutil.rmtree(folder)
+        except OSError as e:
+            if time.monotonic() > end:
+                print(f"STILL THERE: {folder} ({e})", flush=True)
+                return False
+            time.sleep(0.2)
+    return True
 
 
 def words(t):

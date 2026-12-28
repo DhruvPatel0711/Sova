@@ -6,7 +6,6 @@ import json
 import os
 import subprocess
 import sys
-import tempfile
 import threading
 import time
 from ctypes import wintypes
@@ -78,7 +77,8 @@ if __name__ == "__main__":
         life(Path(sys.argv[2]), out, sys.argv[3] == "1")
     else:
         from tests.test_resume import fill
-        tmp = Path(tempfile.mkdtemp())
+        from .helpers import temp_folder
+        tmp = temp_folder()
         fill(tmp)
         (tmp / "home").mkdir()
         (tmp / "home" / "config.toml").write_text(f"folders = ['{tmp / 'docs'}']\nshortcut = 'ctrl+shift+f9'\n", encoding="utf-8")

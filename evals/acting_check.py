@@ -1,9 +1,9 @@
 """Apps, web pages and the cursor in the real window: python -m evals.acting_check OUT_DIR
 About a minute. The real pill, cursor, language model, Clock, Calculator and Edge, with temporary settings and a web site on this computer.
 It uses no keys and no mouse: a click is replaced by the message a click sends. Pictures of the screen around SOVA go to OUT_DIR."""
+import atexit
 import json
 import sys
-import tempfile
 import threading
 import time
 from pathlib import Path
@@ -16,7 +16,7 @@ from sova.app import App
 from sova.browser import Browser
 from sova.config import save
 
-from .helpers import loaded
+from .helpers import loaded, temp_folder
 from .site import Site
 
 from PIL import ImageGrab  # after sova.app, which makes places on the screen real pixels
@@ -45,7 +45,7 @@ def main():
         raise SystemExit("Another model is in use. Try later")
     if eyes._window(CLOCK) or eyes._window(CALCULATOR):
         raise SystemExit("Close Clock and Calculator first")
-    tmp, site = Path(tempfile.mkdtemp()), Site()
+    tmp, site = temp_folder(), Site()
     (tmp / "docs").mkdir(); (tmp / "home").mkdir()
     save(tmp / "home", folders=[str(tmp / "docs")], shortcut="ctrl+alt+shift+f10", colour="sierra")
     cli.Browser = lambda home: Browser(home, [site.rules], "https://search.test/?q=")
@@ -95,7 +95,8 @@ def main():
             time.sleep(0.8); shot(name)
         return v
 
-    threading.Thread(target=app.run, daemon=True).start()
+    running = threading.Thread(target=app.run, daemon=True); running.start()
+    atexit.register(lambda: running.is_alive() and (app.lines.put("closed"), running.join(30)))  # it holds files in tmp
     until(lambda v: "talk" in v["line"], 0)
     try:
         time.sleep(1)

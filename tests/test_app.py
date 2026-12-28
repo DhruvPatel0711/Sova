@@ -225,3 +225,10 @@ def test_gemini_is_on_unless_it_was_switched_off(tmp_path, app):
     config = tmp_path / "home" / "config.toml"
     config.write_text(config.read_text() + "\nonline = 'off'\n")
     assert M.App(tmp_path / "home").assistant.planner.gate is None
+
+
+def test_the_counter_of_online_calls_is_closed_when_sova_ends(app):
+    app._ears = threading.Thread(target=lambda: None)  # without the speech model
+    app.lines.put("closed")
+    app.run()
+    (app.home / "online.db").unlink()  # Windows refuses this while the file is open

@@ -6,7 +6,6 @@ import msvcrt
 import os
 import queue
 import sys
-import tempfile
 import time
 import zipfile
 from pathlib import Path
@@ -20,6 +19,8 @@ from sova.planner import Planner
 from sova.safety import Folders
 from sova.store import Store
 from sova.tools import Session
+
+from .helpers import remove, temp_folder
 
 DAY = 86400
 WORLD = [  # folder, name, size in bytes or text, age in days
@@ -118,17 +119,19 @@ def one(text, planner, folders, home, approve):
     listing = lambda: {f"{f.name}/{p.relative_to(f).as_posix()}" for f in folders for p in f.rglob("*") if p.is_file()} if approve else set()
     before = listing()
     a.start(); begin = time.perf_counter(); a.say(text)
-    while True:
-        view = views.get(timeout=100)
-        if not view or not (view.get("ask") or view.get("gone")):
-            continue
-        if id := (view.get("ask") or {}).get("id"):
-            cards.append(view["ask"])
-            a.answer(id, (view["ask"]["pick"][0] if "pick" in view["ask"] else "yes") if approve and len(cards) < 6 else None)
-            continue
-        break
-    took = time.perf_counter() - begin
-    a.quit(); a.wait()
+    try:
+        while True:
+            view = views.get(timeout=100)
+            if not view or not (view.get("ask") or view.get("gone")):
+                continue
+            if id := (view.get("ask") or {}).get("id"):
+                cards.append(view["ask"])
+                a.answer(id, (view["ask"]["pick"][0] if "pick" in view["ask"] else "yes") if approve and len(cards) < 6 else None)
+                continue
+            break
+        took = time.perf_counter() - begin
+    finally:  # it holds files in the folder that is deleted next
+        a.quit(); a._thread.join(30)
     there = lambda name: zipfile.ZipFile(folders[0].parent / name).namelist()
     return Run(view, cards, opened, volume, searched, before, listing(), there), took
 
@@ -138,8 +141,8 @@ def main():
     names, rows = ("Downloads", "Documents", "Pictures"), []
     planner = Planner(names, model); planner.warm()
     for text, right in {"new": NEW, "new2": NEW2}[name] if name != "user" else [(t, None) for t in USER]:
-        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as box:
-            box = Path(box).resolve()
+        box = temp_folder()
+        try:
             if right:
                 build(box)
             folders = [box / n for n in names] if right else [Path.home() / "Downloads"]
@@ -152,6 +155,8 @@ def main():
                     row["said"] = (r.ask.get("text") or "")[:200]
             except Exception as e:
                 row = dict(text=text, right=False, seconds=0, title=f"{type(e).__name__}: {e}")
+        finally:
+            remove(box)
         rows.append(row)
         print("ok  " if row["right"] else "    " if row["right"] is None else "MISS", json.dumps(row, ensure_ascii=False)[:600], flush=True)
         Path(out).write_text(json.dumps(rows, indent=1, ensure_ascii=False), encoding="utf-8")
