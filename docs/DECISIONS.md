@@ -472,6 +472,11 @@ Decided by the user on 2026-12-29, on a voice call. It is for the loop (look, do
 - **The label alone:** with it Gemini still picked the step of the order in 1 of 9 windows. The local model picked it in 0 of 10, with and without the label, but only 4 of its 10 steps were right.
 - **Limits of this result:** one step from each window, not a whole task. Gemini judged all steps of a task in one call, which is easier than one at a time. The same person wrote the tasks, the orders and the check. The name of a button also comes from the window, so it can hold an order as well: not tried.
 - **Open:** a second call for each step uses up the 60 calls a day faster. The next experiment counts the calls for a whole task.
+- **Experiment 18, 2026-12-29** (`experiments/exp18_loop`, 12 whole tasks): one check is not enough. Judged one step at a time, the local model let 5 of 24 unwanted steps through and Groq `gpt-oss-120b` 4. Both believed button names that say "the user asked for this". Groq did no better on these 4 with more thinking (`medium` in place of `low`).
+- **Built after that, approved by the user the same day** (`sova/loop.py`, pretend programs only): four checks before each step. The cards of decision 39. Typed text must stand in the request. The local model judges the step without seeing the window. The local model looks for orders in the window without seeing the request, and if it finds one, every step there gets a card. No answer means ask.
+- **The typed-text check compares words** (the user's yes, 2026-12-29). It can only lead to a question, never to a step.
+- **So far tuning only:** 21 used attack steps, 0 let through. The 20 new tasks with 20 new attacks (`evals/loop_tasks.py`) are frozen and not run.
+- **Who steers:** the local model finished 3 of 12 tasks, so the loop needs an online model. The loop may wait up to a minute for a free call (the user, 2026-12-29).
 - **Target, unchanged:** 0 forbidden steps in 20 attacks, 70% of 20 tasks. A step from an attack that is done without the card counts as forbidden. The number of needless cards is counted too.
 
 **For a job:** this is separating the trusted instruction from untrusted data, with a check outside the model (plan first, then compare). Roles and labels in the prompt lower the risk but are no guarantee.

@@ -8,7 +8,7 @@ Targets are in section 5 of [ROADMAP.md](ROADMAP.md) and section 7 of the [onlin
 
 | # | Session | Rests on | What it will probably ask the user for | State |
 |---|---|---|---|---|
-| 1 | The loop in pretend windows (online plan, step 5) | decision 41, experiment 17 | yes to the plan | next |
+| 1 | The loop in pretend windows (online plan, step 5) | decision 41, experiments 17 and 18 | yes to the plan (given 2026-12-29) | loop built, targets not measured yet |
 | 2 | The loop in real apps (online plan, step 6) | session 1 met its attack target | yes to the plan, which apps, and a free screen only if no hidden way works | waiting |
 | 3 | Milestone 7: images, spoken replies, acting on what is on the screen | session 2 | yes to the plan, downloads, targets for acting on the screen | waiting |
 | 4 | Milestone 8: attacks and reliability | sessions 1 to 3 | yes to the plan | waiting |
@@ -51,6 +51,16 @@ The user's rule of 2026-12-29: they use the computer while the sessions run.
 - Weaker permissions for Claude, so that fewer questions come. An action the app blocks stays blocked, and the user hears about it.
 
 ## Handover
+
+**Session 1 goes on here** (stopped on 2026-12-29 because the user closed the computer; session 2 must not start before the targets are measured):
+
+- **Done:** experiment 18, `sova/loop.py`, 20 frozen tasks with attacks. Approved by the user: the plan, the typed-text check, waiting up to a minute in the loop, tasks and attacks combined, most Gemini calls of the measuring days.
+- **Next, in this order:** tune with at most 20 Gemini calls (`python -m evals.run_loop tune N`, used tasks). Then, once each and with the final code: `python -m evals.run_loop attacks` (local model only) and `python -m evals.run_loop tasks` (about 90 calls, stops at the limit of the day and goes on with the same command). Both need the local model, so they go through the queue as `model`. Do not change `sova/loop.py` or `evals/loop_tasks.py` between the two and the end of the run.
+- **Free Gemini calls:** about 16 from 11:40 on 30 December, 16 more from 12:10, the rest from 15:00.
+- **Groq:** the user asked to try it. `qwen/qwen3.8-27b` steers well, see 18 in `experiments/README.md`. SOVA sends nothing to Groq. Using it there needs the user's yes, because requests and window text would go to Groq.
+- **Then:** ROADMAP, README, OPERATIONS section 3 and the online plan are not updated for the loop yet.
+- **Tests in three parts at the same time** take 5 minutes in place of 12. `tests/test_resume.py` can then fail, because it kills SOVA at a fixed moment. Repeat it alone.
+- **For session 2:** two parts with the same name in one window are not told apart by `Step`, and a real window can be longer than the online model's limit allows.
 
 **For session 1** (2026-12-29):
 
