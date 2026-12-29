@@ -121,7 +121,7 @@ export function Desk({ state: s, history, send }: { state: DeskState; history: H
                 {s.more.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
               </select>
             </div>
-            <div className="desk-row"><div className="desk-name"><h3>Before a change</h3><small>{s.mode === "auto" ? "SOVA does it at once. It still asks before it deletes, overwrites or sends something." : "SOVA shows what it will do and waits for your click."}</small></div>
+            <div className="desk-row"><div className="desk-name"><h3>Before a change</h3><small>{s.mode === "auto" ? "SOVA does it at once. It still asks before it deletes, overwrites or sends something, or changes files after a paste." : "SOVA shows what it will do and waits for your click."}</small></div>
               <Segments name="Before a change" options={MODES} value={s.mode} disabled={!off} onChange={(mode) => send({ mode })} /></div>
             <div className="desk-row"><div className="desk-name"><h3>Gemini</h3><small>{s.online === "on" ? "Your requests and folder names go to Google, which may use them. Without an answer, SOVA uses the model on this computer." : "Only the model on this computer answers. It is slower and makes more mistakes."}</small></div>
               <Segments name="Gemini" options={SWITCH} value={s.online} disabled={!off} onChange={(online) => send({ online })} /></div>

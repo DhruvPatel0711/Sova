@@ -231,6 +231,7 @@ class Assistant:
     def _work(self, turn, text, how, heard):
         self._mine, self._busy, self._times, self._did = turn, True, {"heard": heard}, {}
         self._undoing = self._can_undo = False
+        self._whole = ""  # a paste in the request before this one does not count
         begin, outcome, self._task = time.perf_counter(), "failed", None
         store, self._ended, self._used = self.session.store, "", []
         store.entry = None
@@ -1122,7 +1123,7 @@ class Assistant:
 
     def _change(self, actions, card=None, left=(), table=None):
         """The only way to change anything: show the exact list, wait for a click, then do that list and nothing else."""
-        approval = self.session.approve(actions, lambda a: self._approve(a, card or {}, left))
+        approval = self.session.approve(actions, lambda a: self._approve(a, card or {}, left), sure=not QUOTED.search(self._whole))  # safety: a paste can end up in a name or a place, so the user sees the change first
         self._did["approved"] = approval is not None
         if approval is None:
             self._done("Nothing was changed")

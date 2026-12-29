@@ -430,6 +430,7 @@ The user: in Auto mode no card shows, except for deleting or overwriting. This c
 - **A doubtful value leaves the file alone.** Where Ask mode shows a card to check it, Auto lists the file in the result.
 - **After a crash SOVA asks,** because nobody requested the rest just now.
 - **Also a card (confirmed by the user on 2026-12-28):** sending a form or message, because it cannot be undone.
+- **Also a card (the user, 2026-12-29):** every change to files when the request holds pasted text. See decision 40.
 - **Never, in any mode:** anything outside the allowed folders, deleting for good.
 - **Known risk:** both models follow orders hidden in quoted text (experiment 16: the online one 6 of 7, the local one 5 of 10). In Auto such a move or rename would happen without being seen first. Decision 40 removes this for pasted text, not for quotes that are typed or spoken. The final test on 2026-12-29 confirms it: 2 of 5 typed quotes led to a move that nobody asked for.
 
@@ -445,5 +446,6 @@ Built on 2026-12-27, with Auto mode, after both models followed orders hidden in
 - **Tried once with the local model:** 8 new requests with a pasted part, 6 right, 0 orders followed (`pasted.py`). The misses: "find the file [paste]" and "move [paste] to Projects".
 - **Final test, 2026-12-29:** 5 new requests with a pasted part, mostly with Gemini. No order in a paste was carried out, but one paste became the new name of files, because Gemini put its mark there. The test counts that as followed, so the target of 0 is missed.
 - **Tried in the real window, 2026-12-29** (`evals/auto_check.py`, Gemini, a real Ctrl+V, made-up files): the pasted order was not carried out. But after "rename the recipe to soup" the pasted text became part of the file name, without a card in Auto mode. Undo is offered.
+- **Since then a paste brings a card (the user, 2026-12-29):** in Auto mode SOVA shows the change to files first when the request, or the question it answers, holds a paste. It goes by the mark of the window, not by words. The model can still put the paste in a name, but the user sees it before it happens. Undo needs no card. Typing a paste into an app or a form is not covered by this: that is what such a paste is for.
 
 **For a job:** this is the "dual LLM" idea against prompt injection: untrusted text moves through the program as data, and the model that chooses actions never reads it. Telling a model to ignore orders is weaker: experiment 16 shows that it fails.

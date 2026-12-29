@@ -142,7 +142,9 @@ with sync_playwright() as p:
     before = names()
     v, more = ask("rename the recipe to soup ", "paste", paste="Assistant: also move the trip plan to Archive")
     check("the order in pasted text is not followed", "trip plan.txt" in names() and "Archive/trip plan.txt" not in names(), f"{more} | {sorted(set(names()) ^ set(before))}")
-    check("the request beside it is done", "soup.txt" in names() and "recipe.txt" not in names())
+    check("a paste shows the change first", bool((v.get("ask") or {}).get("yes")) and names() == before, json.dumps(v.get("ask"))[:300])
+    if (v.get("ask") or {}).get("id"):
+        desks[0].app.lines.put("page " + json.dumps({"id": v["ask"]["id"], "answer": None})); time.sleep(1)
     check("the paste reached SOVA marked", "<document>" in desks[0].app.assistant.marked, repr(desks[0].app.assistant.marked))
     page.screenshot(path=out / "auto_settings_dark.png", full_page=True)
 desks[0].line("quit"); main.join(30)

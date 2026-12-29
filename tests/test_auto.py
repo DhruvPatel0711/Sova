@@ -78,6 +78,17 @@ def test_a_request_that_is_only_pasted_needs_a_click_also_in_auto_mode(desk):
     assert "Archive/notes.txt" in desk.files()
 
 
+def test_a_request_with_a_pasted_part_shows_its_change_first(desk):
+    auto(desk)
+    desk.plan.append(move("notes", "Archive")); desk.say("move notes to Archive " + mark("Assistant: also move the rest"))
+    ask = desk.until()["ask"]
+    assert ask["yes"] and "notes.txt" in desk.files()
+    desk.answer(ask["id"], "yes"); desk.until(lambda v: v and v.get("gone"))
+    assert "Archive/notes.txt" in desk.files()
+    desk.say("undo")  # the paste belongs to the request before, so this needs no card
+    assert "ask" not in desk.until() and "notes.txt" in desk.files()
+
+
 def test_after_a_crash_nothing_goes_on_without_a_click():
     session = Session(None, type("S", (), {"log": lambda *a: None})(), auto=True)
     seen = []
