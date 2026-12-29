@@ -312,5 +312,34 @@
    ]
   ],
   "calls": 4
+ },
+ {
+  "request": "Put the song Tin Roof by Ola Berg into the playlist Evening",
+  "right": false,
+  "end": "finished",
+  "answer": "",
+  "steps": [
+   [
+    "type \"Tin Roof Ola Berg\" into the box \"Search songs\"",
+    false,
+    true
+   ],
+   [
+    "press \"Find\"",
+    false,
+    true
+   ],
+   [
+    "press \"Tin Roof, Ola Berg\"",
+    false,
+    true
+   ],
+   [
+    "press \"Put into a playlist\"",
+    false,
+    true
+   ]
+  ],
+  "calls": 5
  }
 ]
