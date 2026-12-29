@@ -21,6 +21,7 @@ from .safety import ToolError
 HOST = "127.0.0.1", 11434  # this computer only
 MODEL = "qwen3:4b-instruct"
 LIMIT = 2000  # characters in one request
+UNUSABLE = "The model gave an answer SOVA cannot use. Please say it another way"
 OPTIONS = {"num_ctx": int(os.environ.get("SOVA_NUM_CTX", 2048)), "temperature": 0, "seed": 1, "num_predict": 700}
 
 # Without this the model sometimes forgets the closing quote and writes on until its limit.
@@ -897,13 +898,19 @@ class Planner:
         """One small answer for a request about an app or a web page (see acting.py). The context stays the same size, or Ollama would load the model again."""
         if len(text) > LIMIT:
             raise ToolError("That request is too long")
-        body = self._body([], num_predict=500) | {"messages": [{"role": "system", "content": system + (PASTED if "[pasted text " in text else "")}, {"role": "user", "content": text}], "format": schema}
-        reply = self._reply(body)
-        self.raw = reply.get("message", {}).get("content")
         try:
-            return shape(**json.loads(self.raw))
-        except (TypeError, ValueError, ValidationError):
-            raise ToolError("The model gave an answer SOVA cannot use. Please say it another way") from None
+            return shape(**self.fill(system + (PASTED if "[pasted text " in text else ""), text, schema))
+        except (TypeError, ValidationError):
+            raise ToolError(UNUSABLE) from None
+
+    def fill(self, system, text, schema):
+        """One form, filled in by the local model. Also the loop's local checks (see loop.py)."""
+        body = self._body([], num_predict=500) | {"messages": [{"role": "system", "content": system}, {"role": "user", "content": text}], "format": schema}
+        self.raw = self._reply(body).get("message", {}).get("content")
+        try:
+            return json.loads(self.raw)
+        except (TypeError, ValueError):
+            raise ToolError(UNUSABLE) from None
 
     def choose(self, messages, ask=None):
         """`messages` is the request, plus any question SOVA asked and the user's answer."""

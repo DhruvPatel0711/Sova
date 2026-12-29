@@ -190,3 +190,19 @@ def test_no_key_is_no_crash(tmp_path, monkeypatch):
 
 def test_tests_cannot_reach_the_network():
     with pytest.raises(AssertionError, match="network"): socket.create_connection(("192.0.2.1", 443), 1)
+
+
+def test_an_error_of_the_provider_can_be_told_apart(tmp_path):
+    with pytest.raises(G.Busy): ask(Net(tmp_path, 503).open(), 1)
+
+
+def test_the_loop_waits_for_a_free_minute_and_stop_ends_the_wait(tmp_path):
+    net = Net(tmp_path); gate = net.open(wait=60)
+    for n in range(4): ask(gate, n, G.MODEL)
+    before = net.now
+    ask(gate, 4, G.MODEL)
+    assert 50 < net.now - before <= 62 and len(net.sent) == 5
+    for n in range(5, 8): ask(gate, n, G.MODEL)
+    gate.sleep = lambda s: gate.cancel()
+    with pytest.raises(G.Stop, match="Stopped"): ask(gate, 9, G.MODEL)
+    assert G.for_sova(tmp_path / "a.db").wait == 0 and G.for_sova(tmp_path / "b.db", wait=60).wait == 60

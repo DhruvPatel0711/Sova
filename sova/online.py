@@ -31,6 +31,10 @@ class Stop(Exception):
     """No call was made, or no further one may be."""
 
 
+class Busy(Stop):
+    """The provider answered that it cannot work now. The same question may be asked again later."""
+
+
 def key(provider):
     """The key from the project's settings file. Never shown, logged or put into an error."""
     try:
@@ -141,6 +145,8 @@ class Gate:
             if self.clock() - begin >= self.wait:
                 raise Stop("The limit for this minute stays full")
             self.sleep(2)
+            if self.cancelled:
+                raise Stop("Stopped")
 
     def ask(self, model, messages, **options):
         """The answer as text. In experiments the same question to the same model costs nothing the second time."""
@@ -192,7 +198,7 @@ class Gate:
             if status in (400, 401, 403, 404, 413, 422):
                 self._block(model, 600, f"{provider} refused the request ({status})")
             self._down(model, provider)
-            raise Stop(f"{provider} answered with an error ({status})")
+            raise (Busy if status >= 500 else Stop)(f"{provider} answered with an error ({status})")
 
     def _down(self, model, provider):
         last = self.db.execute("select status from calls where model = ? and time > ? order by id desc limit ?", (model, self.clock() - DOWN, FAILS)).fetchall()
@@ -211,8 +217,8 @@ def _seconds(text):
         return 3600.0  # it did not say how long, so SOVA stops
 
 
-def for_sova(path):
-    """The gate as the app uses it: no waiting, a time limit, and "stop" ends the call."""
-    gate = Gate(path, wait=0)
+def for_sova(path, wait=0):
+    """The gate as the app uses it: a time limit, and "stop" ends the call. No waiting for a free minute, except in the loop, where no local model can take over."""
+    gate = Gate(path, wait=wait)
     gate.send = lambda provider, body: send(provider, body, PATIENCE, gate._opened)
     return gate
