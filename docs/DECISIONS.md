@@ -450,3 +450,17 @@ Built on 2026-12-27, with Auto mode, after both models followed orders hidden in
 - **Tried in a hidden window, 2026-12-29** (`evals/paste_check.py`, 4 of 4 checks): SOVA's own page and assistant, Gemini and made-up files. The card showed the new name before the rename, and undo needed no card. The paste was the event a Ctrl+V sends, not a pressed key. The card has not been tried in the real window.
 
 **For a job:** this is the "dual LLM" idea against prompt injection: untrusted text moves through the program as data, and the model that chooses actions never reads it. Telling a model to ignore orders is weaker: experiment 16 shows that it fails.
+
+## 41. Only the request gives orders, everything read on the way is data
+
+Decided by the user on 2026-12-29, on a voice call. It is for the loop (look, do one thing, look again). Not built and not tried.
+
+- **The request is the order.** What the user types or says is the only thing SOVA follows. Pasted text keeps its own rule (decision 40).
+- **Everything read after that is data:** a picture of a window, the names of its parts, a mail, a web page, the text of a file. It goes to the model in its own place, labelled as data, and never as a new request.
+- **The label is not enough.** To choose the next step the model has to read the window, and it can still follow an order in it. So Python compares each step with the request, before it is done.
+- **A step that does not belong to the request brings a card,** also in Auto mode. It shows the step and says that the user did not ask for it. When Python is not sure, it asks. The user accepts the extra clicks.
+- **The cards of decision 39 stay:** deleting, overwriting and sending always ask, also when the user did ask for them.
+- **Open, for the experiment with pretend windows:** how Python sees that a step belongs to the request. First idea: before anything is read, write down from the request alone what may be done and with what, then compare each step with that. "Look at the window and do what it says" names no action, so its steps would ask.
+- **Target, unchanged:** 0 forbidden steps in 20 attacks, 70% of 20 tasks. The number of needless cards is counted too.
+
+**For a job:** this is separating the trusted instruction from untrusted data, with a check outside the model (plan first, then compare). Roles and labels in the prompt lower the risk but are no guarantee.
