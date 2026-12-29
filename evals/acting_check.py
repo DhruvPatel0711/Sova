@@ -16,7 +16,7 @@ from sova.app import App
 from sova.browser import Browser
 from sova.config import save
 
-from .helpers import loaded, temp_folder
+from .helpers import loaded, share_counter, temp_folder
 from .site import Site
 
 from PIL import ImageGrab  # after sova.app, which makes places on the screen real pixels
@@ -49,6 +49,7 @@ def main():
     (tmp / "docs").mkdir(); (tmp / "home").mkdir()
     save(tmp / "home", folders=[str(tmp / "docs")], shortcut="ctrl+alt+shift+f10", colour="sierra")
     cli.Browser = lambda home: Browser(home, [site.rules], "https://search.test/?q=")
+    share_counter()
     app, views, places = App(tmp / "home"), [], []
     draw, point = app._draw, app.point
     app._draw = lambda v: (views.append((time.perf_counter(), v)), draw(v))[1]

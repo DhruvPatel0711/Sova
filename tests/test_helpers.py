@@ -6,7 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from evals.helpers import remove, temp_folder
+from evals.helpers import remove, share_counter, temp_folder
+from sova import app, online
 
 START = """import atexit, sys, threading
 from evals.helpers import temp_folder
@@ -36,3 +37,10 @@ def test_only_a_folder_of_its_own_is_deleted(tmp_path):
     with pytest.raises(ValueError):
         remove(tmp_path)
     assert tmp_path.exists()
+
+
+def test_a_check_with_temporary_settings_uses_the_shared_counter(tmp_path, monkeypatch):
+    monkeypatch.setattr(app, "for_sova", app.for_sova); monkeypatch.setattr(online, "COUNTS", tmp_path / "shared.db")
+    share_counter()
+    app.for_sova(tmp_path / "own.db").db.close()
+    assert (tmp_path / "shared.db").exists() and not (tmp_path / "own.db").exists()

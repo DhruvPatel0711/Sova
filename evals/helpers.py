@@ -52,3 +52,9 @@ def errors(a, b):  # word edit distance
 def loaded():
     out = subprocess.run(["ollama", "ps"], capture_output=True, text=True).stdout
     return [x.split()[0] for x in out.splitlines()[1:] if x.strip()]
+
+
+def share_counter():
+    """For a check that starts SOVA with temporary settings: its Gemini calls count with all others, or it would have a daily limit of its own."""
+    from sova import app, online
+    app.for_sova = lambda path: online.for_sova(online.COUNTS)

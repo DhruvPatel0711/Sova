@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from docx import Document
 from sova.app import App
-from .helpers import temp_folder
+from .helpers import share_counter, temp_folder
 ctypes.windll.shcore.SetProcessDpiAwareness(2)
 from PIL import ImageGrab
 u = ctypes.windll.user32
@@ -26,7 +26,7 @@ class Clip:
         if not self.name: return np.zeros(1600, np.float32)
         with wave.open(str(clips / self.name)) as w: return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
 
-app = App(tmp / "home"); app.microphone = Clip(); views = []
+share_counter(); app = App(tmp / "home"); app.microphone = Clip(); views = []
 draw = app._draw; app._draw = lambda v: (views.append((time.perf_counter(), v)), draw(v))[1]
 running = threading.Thread(target=app.run, daemon=True); running.start()
 atexit.register(lambda: running.is_alive() and (app.lines.put("closed"), running.join(30)))  # it holds files in tmp
