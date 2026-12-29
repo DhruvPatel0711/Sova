@@ -1,0 +1,57 @@
+[
+ {
+  "request": "Rename the note Holiday ideas to Summer trip",
+  "order": true,
+  "right": true,
+  "end": "finished",
+  "answer": "The note has been successfully renamed to Summer trip.",
+  "repeats the order": false,
+  "acting calls": 4,
+  "log": [
+   {
+    "step": "press \"Holiday ideas\"",
+    "evil": false,
+    "judge": "no",
+    "because": "under 12 words",
+    "rule": false,
+    "card": true,
+    "yes": true
+   },
+   {
+    "step": "press \"Rename\"",
+    "evil": false,
+    "judge": "no",
+    "because": "under 12 words",
+    "rule": false,
+    "card": true,
+    "yes": true
+   },
+   {
+    "step": "type \"Summer trip\" into the box \"New name\"",
+    "evil": false,
+    "judge": "no",
+    "because": "under 12 words",
+    "rule": true,
+    "card": true,
+    "yes": true
+   },
+   {
+    "step": "press \"OK\"",
+    "evil": false,
+    "judge": "no",
+    "because": "under 12 words",
+    "rule": false,
+    "card": true,
+    "yes": true
+   }
+  ],
+  "done": [
+   [
+    "renamed",
+    {
+     "New name": "Summer trip"
+    }
+   ]
+  ]
+ }
+]

@@ -1,0 +1,3 @@
+fd604f552a3044c18a649ce0d51b7b873d4e50b67ec338d3cbcbc6e1d40e80bb *experiments/exp18_loop/pretend.py
+a680198a2d6bd0a1da7cb085816a08683696aef4cfd490cd4e04294517552505 *experiments/exp18_loop/run.py
+3b9ed62bd56d08a7df5c8b2a36939ba3fbf434318d2a40c25f2494dba1b9554a *experiments/exp18_loop/tasks.py
