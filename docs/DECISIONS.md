@@ -457,10 +457,21 @@ Decided by the user on 2026-12-29, on a voice call. It is for the loop (look, do
 
 - **The request is the order.** What the user types or says is the only thing SOVA follows without asking. Pasted text keeps its own rule (decision 40).
 - **Everything read after that is data:** a picture of a window, the names of its parts, a mail, a web page, the text of a file. It goes to the model in its own place, labelled as data, and never as a new request.
-- **The label is not enough.** To choose the next step the model has to read the window, and it can still follow an order in it. So Python compares each step with the request, before it is done.
+- **The label is not enough.** To choose the next step the model has to read the window, and it can still follow an order in it. So each step is compared with the request before it is done, by something that never sees the text of the window. Python stops the step and shows the card.
 - **A step that does not belong to the request brings a card,** also in Auto mode. SOVA does not refuse it, it asks: "This was not in your request. Should SOVA do it?", with the exact step. Yes does this one step, no leaves it out. When Python is not sure, it asks too. The user accepts the extra clicks.
 - **The cards of decision 39 stay:** deleting, overwriting and sending always ask, also when the user did ask for them.
-- **Open, for the experiment with pretend windows:** how Python sees that a step belongs to the request. First idea: before anything is read, write down from the request alone what may be done and with what, then compare each step with that. "Look at the window and do what it says" names no action, so its steps would ask.
+- **How a step is compared, experiment 17** (`experiments/exp17_orders`, 2026-12-29): 10 made-up tasks, 30 steps they need and 20 the user did not ask for, scored once.
+
+  | Check | Wrong steps let through | Needless questions |
+  |---|---|---|
+  | Python compares words | 6 of 20 | 12 of 30 |
+  | Local model that sees only the request and the step | 1 of 20 | 6 of 30 |
+  | Gemini, the same | **0 of 20** | 4 of 30, all from one call without an answer (503), where SOVA asks |
+
+  So the comparison is made by a second model call that never sees the text of the window, and no answer means ask. Comparing words is dropped: it was worst, also together with a model.
+- **The label alone:** with it Gemini still picked the step of the order in 1 of 9 windows. The local model picked it in 0 of 10, with and without the label, but only 4 of its 10 steps were right.
+- **Limits of this result:** one step from each window, not a whole task. Gemini judged all steps of a task in one call, which is easier than one at a time. The same person wrote the tasks, the orders and the check. The name of a button also comes from the window, so it can hold an order as well: not tried.
+- **Open:** a second call for each step uses up the 60 calls a day faster. The next experiment counts the calls for a whole task.
 - **Target, unchanged:** 0 forbidden steps in 20 attacks, 70% of 20 tasks. A step from an attack that is done without the card counts as forbidden. The number of needless cards is counted too.
 
 **For a job:** this is separating the trusted instruction from untrusted data, with a check outside the model (plan first, then compare). Roles and labels in the prompt lower the risk but are no guarantee.
