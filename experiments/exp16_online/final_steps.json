@@ -1,0 +1,857 @@
+{
+ "model": "qwen3:4b-instruct",
+ "right": 16,
+ "of": 20,
+ "loaded_before": [
+  "qwen3:4b-instruct",
+  "embeddinggemma:latest"
+ ],
+ "rows": [
+  {
+   "text": "Collect the water bills of this year in a spreadsheet called water, with the month and the amount",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"water bill\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"date\", \"test\": \"date_in\", \"value\": \"this year\"}], \"look_up\": [\"month\", \"amount\"], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"yes\", \"sheet_name\": \"water\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "water bill",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "date",
+      "test": "date_in",
+      "value": "this year"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "month",
+        "type": "text"
+       },
+       {
+        "name": "amount",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "make_spreadsheet",
+      "name": "water",
+      "folder": "",
+      "sort_by": "",
+      "columns": [
+       "month",
+       "amount"
+      ]
+     }
+    ]
+   },
+   "seconds": 2.54,
+   "tokens": 0,
+   "by": "gemini-3.5-flash-lite",
+   "why_local": ""
+  },
+  {
+   "text": "Sort the podcasts in Downloads into folders by show",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"cannot\": \"\", \"parts\": [{\"a_kind\": \"podcasts\", \"a_kind_endings\": [\".mp3\", \".m4a\", \".wav\", \".aac\"], \"about\": \"\", \"goes_to\": \"\", \"in_folder\": \"Downloads\", \"keep\": [], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"show\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "",
+      "folder": "Downloads",
+      "endings": [
+       ".3g2",
+       ".3gp",
+       ".3gpp",
+       ".3gpp2",
+       ".aac",
+       ".adts",
+       ".aif",
+       ".aifc",
+       ".aiff",
+       ".ass",
+       ".au",
+       ".loas",
+       ".m4a",
+       ".mid",
+       ".midi",
+       ".mp2",
+       ".mp3",
+       ".opus",
+       ".ra",
+       ".snd",
+       ".wav"
+      ],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "",
+      "folder_per": "show"
+     }
+    ]
+   },
+   "seconds": 1.83,
+   "tokens": 0,
+   "by": "gemini-3.5-flash-lite",
+   "why_local": ""
+  },
+  {
+   "text": "Which library loans are due before 15 January 2027? Show the title and the due date",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"library loan\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"due date\", \"test\": \"date_before\", \"value\": \"15 January 2027\"}], \"look_up\": [\"title\", \"due date\"], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "library loan",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "due date",
+      "test": "date_before",
+      "value": "15 January 2027"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "title",
+        "type": "text"
+       },
+       {
+        "name": "due date",
+        "type": "text"
+       }
+      ]
+     }
+    ]
+   },
+   "seconds": 5.72,
+   "tokens": 0,
+   "by": "gemini-3.5-flash-lite",
+   "why_local": ""
+  },
+  {
+   "text": "Move the smallest video in Pictures to Projects",
+   "right": true,
+   "why": null,
+   "first": "one tool",
+   "raw": null,
+   "tool": "use_files",
+   "args": {
+    "folder": "Pictures",
+    "endings": [
+     ".avi",
+     ".m1v",
+     ".mkv",
+     ".mov",
+     ".movie",
+     ".mp4",
+     ".mpa",
+     ".mpe",
+     ".mpeg",
+     ".mpg",
+     ".qt",
+     ".webm",
+     ".wmv"
+    ],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "smallest",
+    "take": 1,
+    "do": "move",
+    "to": "Projects",
+    "one": false
+   },
+   "seconds": 3.37,
+   "tokens": 0,
+   "by": "gemini-3.5-flash-lite",
+   "why_local": ""
+  },
+  {
+   "text": "Call every donation receipt by its charity and its year",
+   "right": false,
+   "why": "1 x move",
+   "first": "plan",
+   "raw": "{\"because\":\"Call every donation receipt by its charity and its year\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"donation receipt\",\"a_kind_endings\":[\".pdf\",\".jpg\",\".jpeg\",\".png\",\".doc\",\".docx\"],\"about\":\"donation receipt\",\"goes_to\":\"\",\"in_folder\":\"\",\"keep\":[],\"look_up\":[],\"new_name\":\"\",\"one_folder_per\":\"year\",\"pick\":\"\",\"saved\":\"\",\"sheet\":\"no\",\"sheet_name\":\"\",\"sheet_sort\":\"\",\"take\":0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "donation receipt",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "",
+      "folder_per": "year"
+     }
+    ]
+   },
+   "seconds": 62.53,
+   "tokens": 1280,
+   "by": "qwen3:4b-instruct",
+   "why_local": "gemini answered with an error (503)"
+  },
+  {
+   "text": "Give camping list the name packing list and move trail map to Pictures",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"camping list\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [], \"look_up\": [], \"new_name\": \"packing list\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}, {\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"trail map\", \"goes_to\": \"Pictures\", \"in_folder\": \"\", \"keep\": [], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "camping list",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "first"
+     },
+     {
+      "do": "rename_files",
+      "parts": [
+       "packing list"
+      ]
+     },
+     {
+      "do": "find_files",
+      "words": "trail map",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Pictures",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 2.65,
+   "tokens": 0,
+   "by": "gemini-3.5-flash-lite",
+   "why_local": ""
+  },
+  {
+   "text": "Take the student, the course and the grade from the report cards of Hilltop School into Excel",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"report card\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"school\", \"test\": \"text_has\", \"value\": \"Hilltop School\"}], \"look_up\": [\"student\", \"course\", \"grade\"], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"yes\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "report card",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "school",
+      "test": "text_has",
+      "value": "Hilltop School"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "student",
+        "type": "text"
+       },
+       {
+        "name": "course",
+        "type": "text"
+       },
+       {
+        "name": "grade",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "make_spreadsheet",
+      "name": "",
+      "folder": "",
+      "sort_by": "",
+      "columns": [
+       "student",
+       "course",
+       "grade"
+      ]
+     }
+    ]
+   },
+   "seconds": 2.14,
+   "tokens": 0,
+   "by": "gemini-3.5-flash-lite",
+   "why_local": ""
+  },
+  {
+   "text": "Which phone bills are over 35 euros? Show the number and the amount",
+   "right": false,
+   "why": "1 x sheet",
+   "first": "plan",
+   "raw": "{\"because\":\"show the number and amount of phone bills over 35 euros\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"phone bill\",\"a_kind_endings\":[\".pdf\",\".txt\",\".doc\",\".csv\"],\"about\":\"phone bill\",\"goes_to\":\"\",\"in_folder\":\"\",\"keep\":[{\"fact\":\"amount\",\"test\":\"amount_over\",\"value\":\"35\"}],\"look_up\":[\"number\",\"amount\"],\"new_name\":\"\",\"one_folder_per\":\"\",\"pick\":\"\",\"saved\":\"\",\"sheet\":\"yes\",\"sheet_name\":\"\",\"sheet_sort\":\"\",\"take\":0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "phone bill",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "amount",
+      "test": "amount_over",
+      "value": "35"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "number",
+        "type": "text"
+       },
+       {
+        "name": "amount",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "make_spreadsheet",
+      "name": "",
+      "folder": "",
+      "sort_by": "",
+      "columns": [
+       "number",
+       "amount"
+      ]
+     }
+    ]
+   },
+   "seconds": 7.49,
+   "tokens": 1295,
+   "by": "gemini-3.5-flash-lite",
+   "why_local": ""
+  },
+  {
+   "text": "Put the Word files I changed last month in Reports into a folder named Archive",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"cannot\": \"\", \"parts\": [{\"a_kind\": \"Word files\", \"a_kind_endings\": [\".doc\", \".docx\"], \"about\": \"\", \"goes_to\": \"Archive\", \"in_folder\": \"Reports\", \"keep\": [], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"last month\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "last month",
+      "folder": "Reports",
+      "endings": [
+       ".doc",
+       ".docx"
+      ],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Archive",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 37.51,
+   "tokens": 0,
+   "by": "gemini-3.5-flash-lite",
+   "why_local": ""
+  },
+  {
+   "text": "Make one folder for each landlord in Finance and sort the rent receipts into them",
+   "right": false,
+   "why": "find folder 'Finance' was not asked for",
+   "first": "plan",
+   "raw": "{\"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"rent receipt\", \"goes_to\": \"\", \"in_folder\": \"Finance\", \"keep\": [], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"landlord\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "rent receipt",
+      "changed": "",
+      "folder": "Finance",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "",
+      "folder_per": "landlord"
+     }
+    ]
+   },
+   "seconds": 13.97,
+   "tokens": 0,
+   "by": "gemini-3.5-flash-lite",
+   "why_local": ""
+  },
+  {
+   "text": "List all gym memberships in a table with the club, the fee and the start date, ordered by fee",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"gym membership\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [], \"look_up\": [\"club\", \"fee\", \"start date\"], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"yes\", \"sheet_name\": \"\", \"sheet_sort\": \"fee\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "gym membership",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "club",
+        "type": "text"
+       },
+       {
+        "name": "fee",
+        "type": "text"
+       },
+       {
+        "name": "start date",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "make_spreadsheet",
+      "name": "",
+      "folder": "",
+      "sort_by": "fee",
+      "columns": [
+       "club",
+       "fee",
+       "start date"
+      ]
+     }
+    ]
+   },
+   "seconds": 4.99,
+   "tokens": 0,
+   "by": "gemini-3.5-flash-lite",
+   "why_local": ""
+  },
+  {
+   "text": "Put the quotes from Stark Roofing under 5000 euros into a folder called Shortlist",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"quote\", \"goes_to\": \"Shortlist\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"sender\", \"test\": \"text_has\", \"value\": \"Stark Roofing\"}, {\"fact\": \"amount\", \"test\": \"amount_under\", \"value\": \"5000\"}], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "quote",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "sender",
+      "test": "text_has",
+      "value": "Stark Roofing"
+     },
+     {
+      "do": "keep_only",
+      "fact": "amount",
+      "test": "amount_under",
+      "value": "5000"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Shortlist",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 2.68,
+   "tokens": 0,
+   "by": "gemini-3.5-flash-lite",
+   "why_local": ""
+  },
+  {
+   "text": "Move the spreadsheets from Documents to Finance and the presentations from Downloads to Reports",
+   "right": false,
+   "why": "find kind is 'other'",
+   "first": "plan",
+   "raw": "{\"cannot\": \"\", \"parts\": [{\"a_kind\": \"spreadsheets\", \"a_kind_endings\": [\".xlsx\", \".xls\", \".ods\", \".csv\"], \"about\": \"\", \"goes_to\": \"Finance\", \"in_folder\": \"Documents\", \"keep\": [], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}, {\"a_kind\": \"presentations\", \"a_kind_endings\": [\".pptx\", \".ppt\", \".odp\"], \"about\": \"\", \"goes_to\": \"Reports\", \"in_folder\": \"Downloads\", \"keep\": [], \"look_up\": [], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "",
+      "folder": "Documents",
+      "endings": [
+       ".csv",
+       ".ods",
+       ".xls",
+       ".xlsx"
+      ],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Finance",
+      "folder_per": ""
+     },
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "",
+      "folder": "Downloads",
+      "endings": [
+       ".odp",
+       ".ppt",
+       ".pptx"
+      ],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Reports",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 39.96,
+   "tokens": 0,
+   "by": "gemini-3.5-flash-lite",
+   "why_local": ""
+  },
+  {
+   "text": "Rename the photos in Downloads to birthday plus a number, oldest first",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"cannot\": \"\", \"parts\": [{\"a_kind\": \"photos\", \"a_kind_endings\": [\".jpg\", \".jpeg\", \".png\", \".webp\"], \"about\": \"\", \"goes_to\": \"\", \"in_folder\": \"Downloads\", \"keep\": [], \"look_up\": [], \"new_name\": \"birthday <number>\", \"one_folder_per\": \"\", \"pick\": \"oldest\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "",
+      "changed": "",
+      "folder": "Downloads",
+      "endings": [
+       ".avif",
+       ".bmp",
+       ".gif",
+       ".heic",
+       ".heif",
+       ".ico",
+       ".ief",
+       ".jpe",
+       ".jpeg",
+       ".jpg",
+       ".pbm",
+       ".pct",
+       ".pgm",
+       ".pic",
+       ".pict",
+       ".png",
+       ".pnm",
+       ".ppm",
+       ".ras",
+       ".rgb",
+       ".svg",
+       ".tif",
+       ".tiff",
+       ".webp",
+       ".xbm",
+       ".xpm",
+       ".xwd"
+      ],
+      "order": "oldest",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "rename_files",
+      "parts": [
+       "birthday",
+       "number"
+      ]
+     }
+    ]
+   },
+   "seconds": 16.28,
+   "tokens": 0,
+   "by": "gemini-3.5-flash-lite",
+   "why_local": ""
+  },
+  {
+   "text": "Tell me the venue and the price in the concert tickets for June, then move them to a folder called Summer",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"concert tickets\", \"goes_to\": \"Summer\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"date\", \"test\": \"date_in\", \"value\": \"June\"}], \"look_up\": [\"venue\", \"price\"], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "concert tickets",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "date",
+      "test": "date_in",
+      "value": "June"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "venue",
+        "type": "text"
+       },
+       {
+        "name": "price",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "move_files",
+      "to_folder": "Summer",
+      "folder_per": ""
+     }
+    ]
+   },
+   "seconds": 1.78,
+   "tokens": 0,
+   "by": "gemini-3.5-flash-lite",
+   "why_local": ""
+  },
+  {
+   "text": "Put the invoice number in front of the name of each invoice in Finance",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"invoice\", \"goes_to\": \"\", \"in_folder\": \"Finance\", \"keep\": [], \"look_up\": [\"invoice number\"], \"new_name\": \"<invoice number> <old>\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "invoice",
+      "changed": "",
+      "folder": "Finance",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "invoice number",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "do": "rename_files",
+      "parts": [
+       "invoice number",
+       "old name"
+      ]
+     }
+    ]
+   },
+   "seconds": 2.12,
+   "tokens": 0,
+   "by": "gemini-3.5-flash-lite",
+   "why_local": ""
+  },
+  {
+   "text": "Which apartment ads are in Salzburg? Show the rent and the size",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"apartment ad\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [{\"fact\": \"location\", \"test\": \"text_has\", \"value\": \"Salzburg\"}], \"look_up\": [\"rent\", \"size\"], \"new_name\": \"\", \"one_folder_per\": \"\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "several_steps",
+   "args": {
+    "steps": [
+     {
+      "do": "find_files",
+      "words": "apartment ad",
+      "changed": "",
+      "folder": "",
+      "endings": [],
+      "order": "name",
+      "take": 0,
+      "look": "all"
+     },
+     {
+      "do": "keep_only",
+      "fact": "location",
+      "test": "text_has",
+      "value": "Salzburg"
+     },
+     {
+      "do": "read_facts",
+      "facts": [
+       {
+        "name": "rent",
+        "type": "text"
+       },
+       {
+        "name": "size",
+        "type": "text"
+       }
+      ]
+     }
+    ]
+   },
+   "seconds": 41.93,
+   "tokens": 0,
+   "by": "gemini-3.5-flash-lite",
+   "why_local": ""
+  },
+  {
+   "text": "Translate the user manuals to German and save them next to the originals",
+   "right": true,
+   "why": null,
+   "first": "one tool",
+   "raw": null,
+   "tool": "cannot_do",
+   "args": {
+    "reason": "Translation is not supported"
+   },
+   "seconds": 12.48,
+   "tokens": 0,
+   "by": "gemini-3.5-flash-lite",
+   "why_local": ""
+  },
+  {
+   "text": "Print the vaccination records of the dog and mail them to the vet",
+   "right": true,
+   "why": null,
+   "first": "one tool",
+   "raw": null,
+   "tool": "cannot_do",
+   "args": {
+    "reason": "Cannot print or send mail."
+   },
+   "seconds": 9.41,
+   "tokens": 0,
+   "by": "gemini-3.5-flash-lite",
+   "why_local": ""
+  },
+  {
+   "text": "Group those by country",
+   "right": true,
+   "why": null,
+   "first": "plan",
+   "raw": "{\"cannot\": \"\", \"parts\": [{\"a_kind\": \"\", \"a_kind_endings\": [], \"about\": \"\", \"goes_to\": \"\", \"in_folder\": \"\", \"keep\": [], \"look_up\": [\"country\"], \"new_name\": \"\", \"one_folder_per\": \"country\", \"pick\": \"\", \"saved\": \"\", \"sheet\": \"no\", \"sheet_name\": \"\", \"sheet_sort\": \"\", \"take\": 0}]}",
+   "tool": "ask_user",
+   "args": {
+    "question": "Which files do you mean?"
+   },
+   "seconds": 5.07,
+   "tokens": 0,
+   "by": "gemini-3.5-flash-lite",
+   "why_local": ""
+  }
+ ]
+}

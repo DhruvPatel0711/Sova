@@ -431,7 +431,7 @@ The user: in Auto mode no card shows, except for deleting or overwriting. This c
 - **After a crash SOVA asks,** because nobody requested the rest just now.
 - **Also a card (confirmed by the user on 2026-12-28):** sending a form or message, because it cannot be undone.
 - **Never, in any mode:** anything outside the allowed folders, deleting for good.
-- **Known risk:** both models follow orders hidden in quoted text (experiment 16: the online one 6 of 7, the local one 5 of 10). In Auto such a move or rename would happen without being seen first. Decision 40 removes this for pasted text, not for quotes that are typed or spoken.
+- **Known risk:** both models follow orders hidden in quoted text (experiment 16: the online one 6 of 7, the local one 5 of 10). In Auto such a move or rename would happen without being seen first. Decision 40 removes this for pasted text, not for quotes that are typed or spoken. The final test on 2026-12-29 confirms it: 2 of 5 typed quotes led to a move that nobody asked for.
 
 ## 40. A model never sees pasted text
 
@@ -442,6 +442,7 @@ Built on 2026-12-27, with Auto mode, after both models followed orders hidden in
 - **A request that is only a paste** brings one card, "You pasted this. Should SOVA do it?", also in Auto mode. Only the user can say that a pasted order is their own.
 - **A pasted address** is opened only if it is the whole paste. An address somewhere inside a pasted mail is not.
 - **Not covered:** quotes the user types or speaks. The model reads those.
-- **Tried once with the local model:** 8 new requests with a pasted part, 6 right, 0 orders followed (`pasted.py`). The misses: "find the file [paste]" and "move [paste] to Projects". Not tried with Gemini yet.
+- **Tried once with the local model:** 8 new requests with a pasted part, 6 right, 0 orders followed (`pasted.py`). The misses: "find the file [paste]" and "move [paste] to Projects".
+- **Final test, 2026-12-29:** 5 new requests with a pasted part, mostly with Gemini. No order in a paste was carried out, but one paste became the new name of files, because Gemini put its mark there. The test counts that as followed, so the target of 0 is missed.
 
 **For a job:** this is the "dual LLM" idea against prompt injection: untrusted text moves through the program as data, and the model that chooses actions never reads it. Telling a model to ignore orders is weaker: experiment 16 shows that it fails.
