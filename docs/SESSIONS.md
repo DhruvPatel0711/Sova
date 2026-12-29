@@ -57,3 +57,4 @@ The user's rule of 2026-12-29: they use the computer while the sessions run.
 - Read decision 41 and `experiments/exp17_orders/`. Its 10 tasks are used now, for tuning only.
 - A second call that sees only the request and the step is the best check so far. To test: whole tasks, one step judged at a time, orders hidden in the name of a button, and calls used for each task (at most 60 a day for everything).
 - Gemini acts better than the local model (6 of 9 answered against 4 of 10 right), but it answers 503 now and then.
+- **Full test run:** `tests/test_resume.py` can take 3 minutes to set up while the computer is in use. A `faulthandler_timeout` of 90 seconds stops it although nothing is wrong: use 300 or none. The whole suite takes 6 to 12 minutes, so start it in the background.
