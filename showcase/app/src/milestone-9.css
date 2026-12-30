@@ -1,0 +1,25 @@
+/* Candidates for Milestone 9. Only what desk.css and memory.css do not have yet. */
+.ask { display: grid; gap: 6px; }
+.ask-box { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 6px 0 16px; border-radius: 14px; background: var(--c-card); box-shadow: 0 0 0 1px var(--c-edge); }
+.ask-box:has(input:focus-visible) { box-shadow: 0 0 0 2px var(--c-accent); }
+.ask-box input { flex: 1; min-width: 0; height: 48px; border: 0; background: none; color: inherit; font: inherit; font-size: 16px; }
+.desk .ask-box input:focus-visible { outline: none; }
+.ask-box input::placeholder { color: var(--c-quiet); opacity: 1; }
+.desk button.ask-send { width: 36px; padding: 0; background: var(--c-fill); color: var(--c-on-fill); }
+.desk button.ask-send[aria-disabled=true] { background: var(--c-soft); color: var(--c-quiet); cursor: not-allowed; }
+.ask small { padding-left: 16px; }
+.desk-bar > .ask-place { display: block; min-height: 0; padding-block: 0 14px; }
+.desk-bar > div:has(+ .ask-place) { padding-bottom: 8px; min-height: 76px; }
+.ask-enter { animation: mem-in 160ms var(--out); }
+.act-line { display: flex; flex-wrap: wrap; gap: 8px; }
+.act-row { display: flex; align-items: flex-start; }
+.act-row > .mem-open { flex: 1 1 0; min-width: 0; }
+.desk button.act-icon { width: 36px; padding: 0; margin: 6px 4px 0 0; background: none; color: var(--c-quiet); }
+.act-row .act-icon:first-of-type { margin-left: 0; }
+/* The menu is drawn outside the window's own box, so it takes the colours from the page. */
+.act-menu { z-index: 50; min-width: 190px; padding: 4px; border-radius: 12px; background: var(--c-card); color: var(--c-ink); box-shadow: 0 0 0 1px var(--c-edge), 0 8px 28px rgb(0 0 0 / 0.22); font: 15px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; transform-origin: var(--radix-dropdown-menu-content-transform-origin); animation: act-in 140ms cubic-bezier(0.16, 1, 0.3, 1); }
+.act-menu [role=menuitem] { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; outline: 0; cursor: pointer; user-select: none; }
+.act-menu [role=menuitem][data-highlighted] { background: var(--c-soft); }
+@keyframes act-in { from { opacity: 0; transform: scale(0.95); } }
+@media (hover: hover) and (pointer: fine) { .desk button.ask-send:hover:not([aria-disabled=true]) { background: color-mix(in srgb, var(--c-fill) 90%, var(--c-on-fill)); } .desk button.act-icon:hover:not(:disabled) { background: var(--c-soft); } }
+@media (prefers-reduced-motion: reduce) { .act-menu { animation: none; } }
