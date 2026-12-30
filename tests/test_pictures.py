@@ -175,7 +175,7 @@ def test_another_kind_of_file_is_read_as_before(looking):
 
 
 def test_the_file_decides_whichever_reading_function_was_chosen(looking):
-    """A picture where reading finds nothing is looked at. What reading does find in a scanned paper is shown as before."""
+    """A fact asked from a picture is answered by looking, also where reading would find a value: it may be the wrong one. Any other file is read as before."""
     Image.new("RGB", (300, 200), "blue").save(looking.folder / "sky.png")
     looking.plan.append(("read_document", dict(file="sky", folder="")))
     looking.say("what does sky say")
@@ -188,11 +188,11 @@ def test_the_file_decides_whichever_reading_function_was_chosen(looking):
     paper.save(looking.folder / "bill.png")
     looking.plan.append(("extract_fields", dict(covers="one picture", file="bill", folder="", fields=[dict(name="total", type="money", labels=["total"])])))
     looking.say("what is the total on bill")
-    assert looking.until()["ask"]["rows"][0]["to"] == "58.00" and len(looking.asked) == 2
+    assert looking.until()["ask"]["quote"] == ORDER and "58.00" in looking.asked[2][1]
     (looking.folder / "vet bill.txt").write_text("Total: 41.00")
     looking.plan.append(("extract_fields", dict(covers="one picture", file="vet bill", folder="", fields=[dict(name="total", type="money", labels=["total"])])))
     looking.say("how much was the vet bill")
-    assert looking.until()["ask"]["rows"][0]["to"] == "41.00" and len(looking.asked) == 2
+    assert looking.until()["ask"]["rows"][0]["to"] == "41.00" and len(looking.asked) == 3
 
 
 def test_the_only_picture_with_a_similar_name_is_looked_at(looking):

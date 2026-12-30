@@ -1,0 +1,21 @@
+PICTURE by reading budget want 1410 | got [(None, 'unclear number: 1 A10.00')]
+PICTURE by reading budget want 185 | got [(None, 'unclear number: 1 ,480.oo')]
+PICTURE by reading rainfall want Wed | got [(None, 'not found')]
+PICTURE by reading ticket want none | got [(None, 'not found')]
+doc24.png vendor want Müller & Söhne GmbH | read True Müller & Söhne GmbH read from an image | look True The invoice is from Müller & Söhne GmbH.
+doc24.png number want INV-1888 | read True INV-1888 read from an image | look True The invoice number is INV-1888.
+doc24.png date want 2025-12-15 | read True 2025-12-15 read from an image | look True The invoice date is 2025-12-15.
+doc24.png total want 38494.76 | read True 38494.76 read from an image | look True The total on the document is $38,494.76.
+doc25.png vendor want Acme Supplies Ltd | read True Acme Supplies Ltd read from an image | look True The invoice is from Acme Supplies Ltd.
+doc25.png number want INV-1925 | read True INV-1925 read from an image | look True The invoice number is INV-1925.
+doc25.png date want 2026-12-11 | read True 2026-12-11 read from an image | look True The invoice date is 11 December 2026.
+doc25.png total want 41914.86 | read False None unclear number: USD 41 ,914.86 | look True The total amount due is USD 41,914.86.
+doc26.png vendor want Northwind Traders | read True Northwind Traders read from an image | look True The invoice is from Northwind Traders.
+doc26.png number want INV-1962 | read True INV-1962 read from an image | look True The invoice number is INV-1962.
+doc26.png date want 2026-12-30 | read True 2026-12-30 read from an image | look True The invoice date is 2026-12-30.
+doc26.png total want 40797.53 | read True 40797.53 read from an image | look True The total on the document is $40,797.53.
+doc27.jpg vendor want Blue Harbor Cafe | read True Blue Harbor Cafe read from an image | look True The invoice is from Blue Harbor Cafe.
+doc27.jpg number want INV-1999 | read False None not found | look True The invoice number is INV-1999.
+doc27.jpg date want 2027-01-01 | read True 2027-01-01 read from an image | look True The invoice date is 01.01.2027.
+doc27.jpg total want 22373.42 | read True 22373.42 read from an image | look True The total on the document is 22.373,42 EUR.
+SCANS {'read': 14, 'look': 16} of 16
