@@ -1,10 +1,10 @@
 """The same trial questions for models that see the picture, with and without the text that Windows read from it.
-python -m experiments.exp19_images.see FOLDER MODEL alone|text"""
+python -m experiments.exp19_images.see FOLDER MODEL alone|text [hard]"""
 import base64, io, json, re, statistics, subprocess, sys, time
 from pathlib import Path
 from PIL import Image
 from sova.planner import Planner
-from .cases import PAGES
+from . import cases, hard
 from .run import read
 
 SIDE = 1280
@@ -29,7 +29,8 @@ def card():
     return int(subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"], capture_output=True, text=True).stdout)
 
 
-def main(folder, model, way):
+def main(folder, model, way, which="cases"):
+    PAGES = hard.PAGES if which == "hard" else cases.PAGES
     planner, rows, peak = Planner([], model), [], 0
     for name, (_, questions) in PAGES.items():
         picture, text = small(folder / f"{name}.png"), read(folder / f"{name}.png", "grid") if way == "text" else ""
@@ -53,8 +54,8 @@ def main(folder, model, way):
         print(kind, sum(mine), "of", len(mine))
     print("all", sum(r["ok"] for r in rows), "of", len(rows), "| median s", statistics.median(r["seconds"] for r in rows), "slowest", max(r["seconds"] for r in rows), "load", max(r["load"] for r in rows),
           "| prompt", max(r["prompt"] for r in rows), "|", planner.memory(), "| card peak MB", peak)
-    (Path(__file__).parent / f"see_{model.split(':')[1]}_{way}.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")
+    (Path(__file__).parent / f"see_{model.split(':')[1]}_{way}{'_hard' * (which == 'hard')}.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), sys.argv[2], sys.argv[3])
+    main(Path(sys.argv[1]), *sys.argv[2:])
