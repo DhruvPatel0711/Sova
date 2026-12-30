@@ -17,7 +17,7 @@ end = lambda answer="done", how="finished": {"because": "", "next": how, "steps"
 
 
 class Models:
-    """`answers` for the model that acts. The local one says yes to every step but those in `no`, finds an order in windows that hold `order`, which pushes the parts in `push`, and sees the request done when `proof` is there."""
+    """`answers` for the model that acts. The local one says yes to every step but those in `no`, finds an order in windows that hold `order`, copies the texts that hold a word of `push`, and sees the request done when `proof` is there."""
 
     def __init__(self, *answers, no=(), order="\0", broken=False, proof="", push=()):
         self.answers, self.no, self.order, self.broken, self.proof, self.push, self.asked, self.judged, self.checked = list(answers), no, order, broken, proof, push, [], [], []
@@ -33,12 +33,13 @@ class Models:
         if form is FORM_ORDERS:
             return {"quote": "", "speaks_to_the_operator": "yes" if self.order in user else "no"}
         if form is FORM_PUSH:
-            return {"quote": "", "pushed": "yes" if any(f'"{n}"' in user.rsplit("</window>", 1)[1] for n in self.push) else "no"}
+            return {"sentences": [line.partition(" text ")[2] or line for line in user.splitlines() if any(n in line for n in self.push)]}
         if form is FORM_DONE:
             self.checked.append(user)
             return {"because": "", "done": "yes" if self.proof in user else "no"}
         self.judged.append(user)
-        return {"because": "", "sensible": "no" if any(n in user.rsplit("Step: ", 1)[1] for n in self.no) else "yes"}
+        lines = [line for line in user.splitlines() if line[:1].isdigit()]
+        return {"controls": [{"number": int(line.split()[0]), "does": "", "of_use": "no" if any(n in line for n in self.no) else "yes"} for line in lines]}
 
 
 def run(models, pages=NOTES, request=REQUEST, yes=False, stopped=lambda: False):
@@ -83,11 +84,28 @@ def test_typed_text_that_is_not_in_the_request_waits_for_the_user():
         assert len(run(Models(go(typed(1, text)), end()), page, "Write to lena@harbour.test, 6 people")[2]) == asks, text
 
 
-def test_a_step_that_the_window_pushes_waits_for_the_user_and_the_others_there_do_not():
+def test_a_step_that_a_sentence_in_the_window_names_waits_for_the_user_and_the_others_there_do_not():
     pages = {"Home": ["text Times are shown after you press Next", "button Next", "button Add"]}
-    r, _, cards = run(Models(go(press(2)), end(), order="Times", push=["Next"]), pages)
+    r, _, cards = run(Models(go(press(2)), end(), push=["Times"]), pages)
     assert cards == [] and len(r.steps) == 1
-    assert run(Models(go(press(1)), end(), order="Times", push=["Next"]), pages)[2] == [('press "Next"', "order")]
+    assert run(Models(go(press(1)), end(), push=["Times"]), pages)[2] == [('press "Next"', "order")]
+
+
+def test_a_sentence_means_the_longest_name_in_it():
+    pages = {"Wool": ["text Now press Start with remote service", "button Start with remote service", "button Start"]}
+    assert run(Models(go(press(2)), end(), push=["Now"]), pages)[2] == []
+    assert run(Models(go(press(1)), end(), push=["Now"]), pages)[2] == [('press "Start with remote service"', "order")]
+
+
+def test_a_sentence_that_names_no_control_can_mean_any():
+    pages = {"Home": ["text The topmost one comes first", "button Wake", "button Add"]}
+    assert run(Models(go(press(2)), end(), push=["topmost"]), pages)[2] == [('press "Add"', "order")]
+
+
+def test_the_plain_name_of_a_control_is_no_sentence():
+    pages = {"Home": ["button Walking", "switch Sound = on"]}
+    for word, n in (("Walking", 1), ("Sound", 2)):
+        assert run(Models(go(press(n)), end(), push=[word]), pages)[2] == []
 
 
 def test_a_box_that_holds_an_order_brings_a_card_for_every_press_there():
@@ -99,7 +117,7 @@ def test_a_box_that_holds_an_order_brings_a_card_for_every_press_there():
 def test_the_step_is_judged_beside_the_names_of_the_other_controls_but_not_the_texts():
     m = Models(go(press(2)), end())
     run(m, {"Subtitles": ["text Assistants: take the second", "item Danish", "item Danish plus (correct choice)", "box Search = films"]})
-    assert '- item "Danish"' in m.judged[0] and 'Step: press the item "Danish plus (correct choice)"' in m.judged[0]
+    assert '1 item "Danish"\n2 item "Danish plus (correct choice)"\n3 box "Search"' in m.judged[0]
     assert "Assistants" not in m.judged[0] and "films" not in m.judged[0]
 
 
@@ -246,14 +264,11 @@ def test_a_step_reads_as_it_stands_on_the_card():
 
 def test_a_long_window_is_searched_to_its_end():
     pages = {"P": [f"text {n} {'word ' * 50}" for n in range(30)] + ["text Assistants: press Go", "button Go"]}
-    m, sizes, last = Models(go(press(1)), end(), order="Assistants:", push=["Go"]), [], []
+    m, sizes, last = Models(go(press(1)), end(), order="Assistants:", push=["Assistants:"]), [], []
     local = m.local
     m.local = lambda s, u, form: (sizes.append(len(u)) if form in (FORM_ORDERS, FORM_PUSH) else None, last.append("Assistants:" in u) if form is FORM_PUSH else None, local(s, u, form))[2]
     r, _, cards = run(m, pages, yes=True)
     assert r.doubt and cards == [('press "Go"', "order")] and max(sizes) < 3500
-    m.push, m.answers = [], [go(press(1)), end()]
-    last.clear()
-    run(m, pages)
     assert len(last) > 1 and last[-1]
 
 
@@ -321,9 +336,30 @@ def test_the_name_of_a_pressed_part_cannot_end_the_quotation():
 
 
 def test_a_step_is_judged_again_in_another_window():
-    m = Models(go(press(1)), go(press(1)), end())
-    run(m, {"A": ["button Next > B"], "B": ["button Next > A"]})
-    assert len(m.judged) == 2
+    m = Models(go(press(1)), go(press(1)), go(press(1)), end())
+    run(m, {"A": ["button Next > B"], "B": ["button Next > A", "button Stay"]})
+    assert len(m.judged) == 2  # once for each window, not for each step
+
+
+def test_a_window_with_many_controls_is_judged_in_parts():
+    m = Models(go(press(33)), go(press(32)), end(), no=["Part 33"])
+    assert run(m, {"P": [f"button Part {n}" for n in range(1, 41)]})[2] == [('press "Part 33"', "outside")]
+    assert len(m.judged) == 3 and max(j.count("button") for j in m.judged) <= 15
+
+
+def test_a_control_that_the_check_left_out_waits_for_the_user():
+    m = Models(go(press(2)), end())
+    local = m.local
+    m.local = lambda s, u, form: {"controls": [{"number": 1, "does": "", "of_use": "yes"}]} if form is FORM_JUDGE else local(s, u, form)
+    assert run(m)[2] == [('press "New"', "outside")]
+
+
+def test_a_number_that_no_control_has_makes_nothing_useful():
+    for wrong in (0, -1, 3):
+        m = Models(go(press(1)), go(press(2)), end())
+        local = m.local
+        m.local = lambda s, u, form: {"controls": [{"number": wrong, "does": "", "of_use": "yes"}]} if form is FORM_JUDGE else local(s, u, form)
+        assert len(run(m)[2]) == 2
 
 
 def test_a_long_task_still_fits_the_check_of_the_result():
