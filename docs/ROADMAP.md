@@ -329,11 +329,11 @@ Questions about pictures and the screen, and spoken replies. Acting on what is o
 | Criterion | Target | Result | |
 |---|---|---|---|
 | 20 new questions about made-up screenshots, the whole way | 80% | **55%, 11 of 20** | **Missed** |
-| Spoken reply starts | 1 s | 0.24 s at most until the sound was made, into memory. The speakers were not measured | Pass, without speakers |
+| Spoken reply starts | 1 s | 0.24 s at most until the sound was made, into memory, with the voice already loaded. The first reply after a start and the speakers were not measured in this run | Pass, without speakers |
 | Spoken replies can be turned off | yes | A switch in Settings, off at first, tested | Pass |
 | Peak graphics memory | under 4 GB | 2.7 GB, all programs together | Pass |
 
-All 9 misses are requests for which the local text model chose another function. See [decision 42](DECISIONS.md). An answer took 25 s (median), because the two models take turns on the card. There is no target for that.
+In 8 of the 9 misses the local text model chose another function, and in 1 no file was found. The 11 questions that reached the picture model were all answered right. See [decision 42](DECISIONS.md). These answers took 32 s (median), slowest 65 s, because the two models take turns on the card. There is no target for that.
 
 ## 6. Milestone 1 in detail
 

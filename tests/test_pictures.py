@@ -157,6 +157,6 @@ def test_the_only_picture_with_a_similar_name_is_looked_at(looking):
     looking.say("what is in the harbour picture")
     assert looking.until()["ask"]["title"] == "From harbour.png"
     screen((900, 400)).save(looking.folder / "harbour2.png")
-    looking.plan.append(("use_files", dict(do="describe_picture", name="harbour picture")))
+    looking.plan.append(("use_files", dict(do="describe_picture", name="harbour picture", take=1)))
     looking.say("what is in the harbour picture")
     assert sorted(Path(p).name for p in looking.until()["ask"]["pick"]) == ["harbour.png", "harbour2.png"] and len(looking.asked) == 1

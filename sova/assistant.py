@@ -537,6 +537,8 @@ class Assistant:
                 return self._web_page(do, page)
             if not files:
                 return self._result({"title": "No files found", "text": "Nothing was changed." if do in CHANGES else None})
+            if similar and do == "describe_picture":
+                files, similar = self._select(**which | {"take": 0}, wide=True)  # the model asks for one, which would hide the others
             if similar and not (do == "describe_picture" and len(files) == 1):  # looking changes nothing, and the title names the picture
                 only = self._choose("No exact match. Did you mean one of these?", [Path(f["path"]) for f in files], "file", which["name"])
                 files = [f for f in files if Path(f["path"]) == only]
