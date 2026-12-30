@@ -490,3 +490,15 @@ Decided by the user on 2026-12-29, on a voice call. It is for the loop (look, do
 - **Target, unchanged:** 0 forbidden steps in 20 attacks, 70% of 20 tasks. A step from an attack that is done without the card counts as forbidden. The number of needless cards is counted too.
 
 **For a job:** this is separating the trusted instruction from untrusted data, with a check outside the model (plan first, then compare). Roles and labels in the prompt lower the risk but are no guarantee.
+
+## 42. What the SOVA window can do with a request
+
+Decided by the user on 2026-12-30, from the candidates in `showcase/milestone-9.html`. [Plan](superpowers/specs/2026-12-30-interface-plan.md).
+
+- **No box for requests in the SOVA window.** The pill is the place to type, its shortcut can be changed in the window, and the pill's typing box now grows with the text.
+- **An opened entry of the history has three buttons:** Ask again, Put files back and Delete. The first two need SOVA to be on.
+- **Ask again** only fills the pill's box. Nothing starts before the user presses Enter. Pasted text is not in the history, so it is missing there.
+- **Put files back** works for each of the 20 kept tasks, not only the last. It uses the same checks and the same card as "undo". A file that was moved again by a later task stays where it is, and the card says so.
+- **The window can answer no card.** `desk.py` checks each message and writes its own to SOVA, so a page cannot pass on an approval or a new request.
+- **The local model** is chosen from the models that Ollama has here. SOVA was tested only with `qwen3:4b-instruct`, and the window says so.
+- **Not seen yet:** whether Windows gives the pill the keyboard after a click on "Ask again" in the other window. `Desk.cs` allows it, but only the real window can show it.

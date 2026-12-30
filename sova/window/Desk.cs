@@ -39,6 +39,7 @@ class Desk : Form {
   [DllImport("user32.dll")] static extern uint GetDpiForWindow(IntPtr h);
   [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int RegisterWindowMessageW(string name);
   [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
+  [DllImport("user32.dll")] static extern bool AllowSetForegroundWindow(int process);
   [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr h, IntPtr a, int x, int y, int w, int hh, uint f);
   [StructLayout(LayoutKind.Sequential)] struct Box { public int left, top, right, bottom; }
 
@@ -67,7 +68,7 @@ class Desk : Form {
 
   void Heard(string json) {
     if (json == "{\"add\":true}") BeginInvoke((Action)Choose); // not from inside the page's own message
-    else Panel.Say("page " + json);
+    else { AllowSetForegroundWindow(-1); Panel.Say("page " + json); } // the pill is another program, and "Ask again" gives it the keyboard
   }
 
   void Choose() {

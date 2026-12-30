@@ -136,13 +136,13 @@ export function Card({ ask, onAnswer }: { ask: Ask; onAnswer: (a?: Answer, parts
   )
 }
 
-/** Typed words. Enter sends them, the same as speaking them. `onDone` also gets them in parts: typed, pasted, typed and so on,
+/** Typed words. The box grows with them, so that a long request stays in sight. Enter sends them, the same as speaking them. `onDone` also gets them in parts: typed, pasted, typed and so on,
     because SOVA does not follow orders in text that came from somewhere else. */
 export function WriteBox({ label, start = "", parts, onDone, focus }: { label: string; start?: string; parts?: string[]; onDone: (text: string, parts: string[]) => void; focus?: boolean }) {
-  const box = useRef<HTMLInputElement>(null)
+  const box = useRef<HTMLTextAreaElement>(null)
   const pasted = useRef<{ old: string; at: Place[]; cut: Place }>(undefined)
   pasted.current ??= { old: start, at: placesOf(parts ?? [start]), cut: [0, 0] }
-  const input = (e: FormEvent<HTMLInputElement>) => {
+  const input = (e: FormEvent<HTMLTextAreaElement>) => {
     const el = e.currentTarget, how = (e.nativeEvent as InputEvent).inputType, p = pasted.current!
     p.at = movedPlaces(p.at, how === "insertText" || how === "insertFromPaste" ? p.cut : changed(p.old, el.value), el.value.length - p.old.length)
     // A paste ends at the cursor. Dropped text is selected.
@@ -158,9 +158,14 @@ export function WriteBox({ label, start = "", parts, onDone, focus }: { label: s
     addEventListener("focus", go) // the window was given the keyboard
     return () => { removeEventListener("focus", go); el.removeEventListener("beforeinput", before) }
   }, [focus])
-  return <input ref={box} aria-label={label} placeholder="Type here, then Enter" defaultValue={start} maxLength={1500} spellCheck={false} autoComplete="off"
+  return <textarea ref={box} rows={1} aria-label={label} placeholder="Type here, then Enter" defaultValue={start} maxLength={1500} spellCheck={false} autoComplete="off"
     onInput={input}
-    onKeyDown={(e) => { const v = e.currentTarget.value; if (e.key === "Enter" && !e.nativeEvent.isComposing && v.trim()) onDone(v.trim(), partsOf(v, pasted.current!.at)) }} />
+    onKeyDown={(e) => {
+      if (e.key !== "Enter" || e.nativeEvent.isComposing) return
+      e.preventDefault()
+      const line = (t: string) => t.replace(/\s*\n\s*/g, " "), v = e.currentTarget.value // a request is one line, also when several were pasted
+      if (v.trim()) onDone(line(v.trim()), partsOf(v, pasted.current!.at).map(line))
+    }} />
 }
 
 export function Mark(props: Pick<VoiceOrbProps, "state" | "level" | "simulate">) {

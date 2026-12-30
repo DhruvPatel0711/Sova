@@ -2,6 +2,7 @@ import json
 import threading
 import time
 import tomllib
+from pathlib import Path
 
 import pytest
 
@@ -22,6 +23,7 @@ def desk(tmp_path, monkeypatch):
     monkeypatch.setattr(M, "Program", FakeWindow)
     monkeypatch.setattr(M, "microphones", lambda: ["Microphone Array (Realtek)", "Headset"])
     monkeypatch.setattr(M, "ollama", lambda: True)
+    monkeypatch.setattr(M, "models", lambda: ["qwen3:4b-instruct"])
     (tmp_path / "home").mkdir(); (tmp_path / "Work").mkdir()
     d = M.Desk(tmp_path / "home")
     d.microphones = M.microphones()
@@ -211,6 +213,31 @@ def test_the_last_app_can_be_removed_and_an_app_that_is_gone_is_named(apps_desk)
     assert apps_desk.names() == ["old.app (not found)"]
     apps_desk.press(disallow="old.app_x!App")
     assert apps_desk.names() == [] and settings(apps_desk.home)["apps"] == []
+
+
+def test_only_a_model_on_this_computer_can_be_chosen(apps_desk):
+    d = apps_desk; d.models = ["qwen3:4b-instruct", "other:1b"]
+    for bad in ("not here", None, ["other:1b"], True):
+        d.press(model=bad)
+    assert "model" not in settings(d.home) and d.state()["model"] == ""
+    d.press(model="other:1b"); assert settings(d.home)["model"] == "other:1b" == d.state()["model"]
+    d.press(model=""); assert settings(d.home)["model"] == ""
+    d.status, d.app = "on", type("A", (), {"window": FakeWindow()})()
+    d.press(model="other:1b"); assert settings(d.home)["model"] == ""
+
+
+def test_a_model_that_only_makes_numbers_from_text_is_left_out():
+    assert M.can_answer({"models": [{"name": "b", "capabilities": ["embedding"]}, {"name": "a", "capabilities": ["completion", "tools"]}, {"name": "old"}]}) == ["a", "old"]
+
+
+def test_the_window_names_the_tested_model():
+    from sova.planner import MODEL
+    assert f'TESTED = "{MODEL}"' in (Path(__file__).parents[1] / "showcase/app/src/sova/desk.tsx").read_text(encoding="utf-8")
+
+
+def test_the_list_is_read_again_when_a_request_ends(desk):
+    desk.told("ended")
+    assert desk.window.sent[-1] == {"ended": True}
 
 
 def test_apps_and_browser_are_locked_while_sova_is_on_but_the_cursor_is_not(apps_desk):

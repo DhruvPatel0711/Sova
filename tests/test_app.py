@@ -220,6 +220,27 @@ def test_pasted_words_arrive_marked_and_stay_marked_when_corrected(app):
     assert app.calls() == []
 
 
+def test_an_old_request_from_the_window_only_fills_the_box(app):
+    app.from_window('again "move the lease"')
+    assert app.view["typing"] == "move the lease" and app.view["parts"] == ["move the lease"] and [c[0] for c in app.calls()] == ["stop"]  # an open question is over, or the words would answer it
+    app.show(None); app.assistant.hands.acquire()
+    app.from_window('again "x"')
+    assert app.view is None and app.calls() == []
+
+
+def test_the_window_hears_when_a_request_has_ended(app):
+    news = []; app.told = news.append
+    app.assistant.ended()
+    assert news == ["ended"]
+
+
+def test_the_local_model_can_be_chosen(tmp_path, app):
+    config = tmp_path / "home" / "config.toml"; text = config.read_text()
+    for line, want in (("", M.MODEL), ("model = ''", M.MODEL), ("model = 'other:1b'", "other:1b")):
+        config.write_text(f"{text}\n{line}\n")
+        assert M.App(tmp_path / "home").assistant.planner.model == want
+
+
 def test_gemini_is_on_unless_it_was_switched_off(tmp_path, app):
     assert app.assistant.planner.gate
     config = tmp_path / "home" / "config.toml"

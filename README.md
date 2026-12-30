@@ -34,7 +34,7 @@ This puts a SOVA icon on the desktop and in the Start menu. Both use this copy o
 
 Open **SOVA** from its icon. Add the folders it may use, then press **Run**. Nothing is allowed by default. Choose folders with up to a few thousand files: SOVA looks through them for each request.
 
-The window also holds the apps SOVA may use, its browser, the shortcut, the microphone and the style: light or dark, six colours, a glass or solid pill, and SOVA's cursor on or off. A second page holds the history. The style changes at once. The rest can be changed while SOVA is off. Closing the window while SOVA is on leaves it on: the icon near the clock opens the window again or quits SOVA.
+The window also holds the apps SOVA may use, its browser, the local model, the shortcut, the microphone and the style: light or dark, six colours, a glass or solid pill, and SOVA's cursor on or off. A second page holds the history. The style changes at once. The rest can be changed while SOVA is off. Closing the window while SOVA is on leaves it on: the icon near the clock opens the window again or quits SOVA.
 
 - **Hold `Ctrl+Shift+Space`** and speak, then let go.
 - **Tap it** to type instead.
@@ -50,16 +50,16 @@ The window also holds the apps SOVA may use, its browser, the shortcut, the micr
 - **Apps:** "In Clock, go to Timer and press Start", "Use Calculator to add 15 and 27", "Type hello in Notepad". One card shows every step, and one click starts them. SOVA works in Notepad, Calculator, Clock and the apps you add. It never controls games, terminals or password managers. In Notepad it always takes a new tab.
 - **Web:** "Search the web for red shoes", "When is example.com open on Saturday?", "On example.com fill in the name Ada and 4 guests". Opening and reading start at once. A search shows the words on a card first, because they leave this computer. Filling in needs a click. SOVA uses its own Edge window, not Chrome, and asks for the site if you name none. If no box has the name you used, SOVA asks which one you mean. Every button on a page has its own card with a picture of the form, and you hold it to send.
 - **Signing in** is yours: press Open browser in the SOVA window, sign in, then close that browser window. SOVA never enters passwords, codes or card numbers.
-- **History:** SOVA keeps your requests on this computer: your words, the time, how it ended, and the names of files, apps and sites. Ask "When did I move the lease?" or "Show my history", or open History in the SOVA window to search and delete. It never keeps what it typed for you, text from documents or pages, or requests that mention passwords, codes or card numbers. If such a request renames a file, the undo list still holds the new file name. Deleting an entry also deletes its log and its undo.
+- **History:** SOVA keeps your requests on this computer: your words, the time, how it ended, and the names of files, apps and sites. Ask "When did I move the lease?" or "Show my history", or open History in the SOVA window to search, ask again, put files back and delete. "Ask again" opens the pill with the old words, so you can change them first; text you had pasted is not kept, so it is missing there. It never keeps what it typed for you, text from documents or pages, or requests that mention passwords, codes or card numbers. If such a request renames a file, the undo list still holds the new file name. Deleting an entry also deletes its log and its undo.
 - **Choices** you make on a card, such as "Which file?", come first the next time. SOVA still asks. You can delete them in the same place.
 - **SOVA's cursor** stays beside your mouse and shows what SOVA uses. It never moves your mouse and is hidden over full screen films and games.
 - What was pressed, typed or sent cannot be undone, and after a crash SOVA only says how far it came.
-- **Undo:** press the Undo button after a task, or say or type "undo" at any later time. A card shows every file going back and waits for your click. Each further "undo" goes one task back, up to 20 tasks. Files that you changed or moved since then stay where they are, and SOVA says which. Deleted files come back from the Recycle Bin if they are still in it. New files and emptied folders stay. An undo cannot itself be undone.
+- **Undo:** press the Undo button after a task, or say or type "undo" at any later time. A card shows every file going back and waits for your click. Each further "undo" goes one task back, up to 20 tasks. To put back one task and leave the later ones, open it in the history and press "Put files back". Files that you changed or moved since then stay where they are, and SOVA says which. Deleted files come back from the Recycle Bin if they are still in it. New files and emptied folders stay. An undo cannot itself be undone.
 - If SOVA or the laptop stops in the middle, the next start shows what is left and asks before it continues.
 - An unfinished task is saved on this computer, with the values read from your documents, and erased when it ends or you stop it. If you close SOVA in the middle, or press Escape on the card that asks to continue, it stays saved and SOVA asks again at the next start. "Leave it" erases it.
 - Escape or the square button stops. Stop in the SOVA window ends it.
 
-The window saves to `.sova\config.toml` in your user folder. The one setting it does not show is `model` (an Ollama model). `uv run sova start` runs SOVA from a terminal without the window, with the same settings.
+The window saves to `.sova\config.toml` in your user folder. `uv run sova start` runs SOVA from a terminal without the window, with the same settings.
 
 Fixed tasks without a model:
 

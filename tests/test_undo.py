@@ -67,6 +67,35 @@ def test_each_undo_goes_one_task_further_back(desk):
     assert desk.files() == before
 
 
+def entry_of(desk, said):
+    desk._words.join()
+    s = Store(desk.folder.parent / "home" / "log.db"); hit = next(e for e in s.entries()[1] if e["said"] == said); s.close()
+    return hit
+
+
+def test_the_window_can_put_back_a_task_that_is_not_the_last(desk):
+    desk.plan += [move(to="archive"), move("lease", "archive")]
+    yes(desk, say(desk, "move my notes")); yes(desk, say(desk, "move the lease"))
+    old = entry_of(desk, "move my notes")
+    desk.put_back(old["id"])
+    view = desk.until()
+    assert view["ask"]["rows"] == [{"name": r"Documents\Archive\notes.txt", "to": r"Documents\notes.txt"}] and "Archive/notes.txt" in desk.files()
+    yes(desk, view)
+    assert "notes.txt" in desk.files() and "Archive/Lease agreement.txt" in desk.files()
+    assert not entry_of(desk, "move my notes")["undo"] and entry_of(desk, "move the lease")["undo"] and entry_of(desk, "Put files back")
+    desk.put_back(old["id"])
+    assert desk.until()["ask"]["title"] == "Nothing to undo"  # and not the task after it
+    assert say(desk, "undo")["ask"]["rows"][0]["to"] == r"Documents\Lease agreement.txt"
+
+
+def test_putting_back_does_not_disturb_an_open_card(desk):
+    desk.plan += [move(to="archive"), move("lease", "archive")]
+    yes(desk, say(desk, "move my notes")); old = entry_of(desk, "move my notes")
+    card = say(desk, "move the lease")
+    desk.put_back(old["id"])
+    assert yes(desk, card)["line"].endswith("Lease agreement.txt") and desk._words.empty()
+
+
 def test_changed_missing_and_blocked_files_are_left_alone(desk):
     yes(desk, go(desk, find_step(kind="text"), BIN))
     (desk.folder / "Bin" / "notes.txt").write_text("edited since")

@@ -119,19 +119,19 @@ function Page() {
   useEffect(() => { document.documentElement.classList.toggle("dark", dark); document.documentElement.dataset.colour = colour }, [dark, colour])
   return (
     <main className="mx-auto max-w-[1500px] px-4 py-6 text-[15px]">
-      <div className="flex flex-wrap items-center gap-2"><h1 className="mr-auto text-2xl font-semibold">Milestone 9: two things to choose</h1>
+      <div className="flex flex-wrap items-center gap-2"><h1 className="mr-auto text-2xl font-semibold">Milestone 9: chosen on 30 December 2026</h1>
         <select className="ctl" aria-label="Situation" value={now} onChange={(e) => setNow(e.target.value as Situation)}><option value="on">SOVA is on</option><option value="off">SOVA is off</option><option value="changing">SOVA is changing files</option></select>
         <select className="ctl" aria-label="Colour" value={colour} onChange={(e) => setColour(e.target.value)}>{Object.entries(COLOURS).map(([id, [, name]]) => <option key={id} value={id}>{name}</option>)}</select>
         <button className="ctl" onClick={() => setRound(round + 1)}>Reset</button><button className="ctl" onClick={() => setDark(!dark)}>Light / dark</button></div>
-      <p className="text-muted-foreground mt-2 max-w-prose">Made-up data, and nothing is connected. Type, send, open an entry and try its buttons. The parts they are based on are at the end, untouched.</p>
-      <section className="mt-8" key={round}><h2 className="text-xl font-semibold">1. Where you type a request in the SOVA window</h2>
+      <p className="text-muted-foreground mt-2 max-w-prose">The user chose 2A and no request box: the pill and its shortcut are the place to type. The rest stays here as a record. Made-up data, and nothing is connected. Type, send, open an entry and try its buttons. The parts they are based on are at the end, untouched.</p>
+      <section className="mt-8" key={round}><h2 className="text-xl font-semibold">1. Where you type a request in the SOVA window: none of these, the pill does it</h2>
         <div className="pair mt-3" style={THREE}>
           <Cell name="1A. Always in the bar" why="In sight on every page, one click less. The bar gets taller."><Window where="bar" look="line" now={now} /></Cell>
           <Cell name="1B. A button that opens it" why="Calmest. The box is there only when you want it."><Window where="button" look="line" now={now} /></Cell>
           <Cell name="1C. A page of its own" why="Most room, but you leave the page you are on."><Window where="page" look="line" now={now} /></Cell></div></section>
-      <section className="mt-10" key={`e${round}`}><h2 className="text-xl font-semibold">2. What you can do with an entry</h2>
+      <section className="mt-10" key={`e${round}`}><h2 className="text-xl font-semibold">2. What you can do with an entry: 2A</h2>
         <div className="pair mt-3" style={THREE}>
-          <Cell name="2A. Buttons inside the open entry" why="The list stays as calm as it is now. Open an entry to see them."><Window where="bar" look="line" now={now} /></Cell>
+          <Cell name="2A. Buttons inside the open entry (chosen)" why="The list stays as calm as it is now. Open an entry to see them."><Window where="bar" look="line" now={now} /></Cell>
           <Cell name="2B. A menu on each line" why="No need to open the entry. One more button on every line."><Window where="bar" look="menu" now={now} /></Cell>
           <Cell name="2C. Small buttons on each line" why="Fastest, one click. Busiest, and long requests get less room."><Window where="bar" look="icons" now={now} /></Cell></div></section>
       <section className="mt-10"><h2 className="text-xl font-semibold">The originals, untouched</h2><p className="text-muted-foreground mb-3">The 21st.dev previews need the internet. Aceternity has no match for the actions of an entry.</p>

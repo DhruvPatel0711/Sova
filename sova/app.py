@@ -42,18 +42,19 @@ class Window(Program):
 
 class App:
     def __init__(self, home):
-        self.home, self.told = home, lambda news: None  # whoever started SOVA can listen for "ready" and "shortcut taken"
+        self.home, self.told = home, lambda news: None  # whoever started SOVA can listen for "ready", "shortcut taken" and "ended"
         config = settings(home)
         self.shortcut = config.get("shortcut", "ctrl+shift+space")
         self.lines, self.view, self._down, self._warm = queue.Queue(), None, 0.0, 0.0
         self._there, self._working = threading.Event(), None
         self.window = Window(home, self.shortcut, self._line)
         self.microphone = Microphone(config.get("microphone", ""))
-        planner = Planner([], config.get("model", MODEL))
+        planner = Planner([], config.get("model") or MODEL)
         if config.get("online", "on") == "on":
             planner.gate = for_sova(home / "online.db")
         self._gate = planner.gate
         self.assistant = Assistant(lambda: open_session(home), planner, self.show, self.point)
+        self.assistant.ended = lambda: self.told("ended")
         self.recognizer = self._deaf = None  # the speech model, or why it could not be loaded
         self._ears = threading.Thread(target=self._load_speech, daemon=True)
 
@@ -183,6 +184,16 @@ class App:
             same = plain(unmarked(self.assistant.marked)) == m["edit"]  # so that what was pasted stays marked
             self.type(self.assistant.marked if same else m["edit"])
 
+    def from_window(self, line):
+        """A click on an entry of the history in the SOVA window."""
+        what, _, value = line.partition(" ")
+        if self.assistant.hands.locked():  # a request began meanwhile
+            return
+        if what == "back":
+            return self.assistant.put_back(int(value))
+        self.assistant.stop()  # also a question that is still open, or the words would become its answer
+        self.type(json.loads(value))
+
     def _next(self):
         while True:
             try:
@@ -205,6 +216,8 @@ class App:
                     self.release(int(line[7:]) / 1000)
                 elif line.startswith("page "):
                     self._message(json.loads(line[5:]))
+                elif line.startswith(("again ", "back ")):
+                    self.from_window(line)
                 elif line == "shortcut taken":
                     self.show({"line": "Shortcut in use", "mark": "error", "ask": {"id": "", "title": f"Another program already uses {self.shortcut}", "text": "Stop SOVA, choose another shortcut in its settings, then run it again."}})
                     self.told(line)
