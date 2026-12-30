@@ -36,16 +36,19 @@ class Busy(Stop):
 
 
 def key(provider):
-    """The key from the project's settings file. Never shown, logged or put into an error."""
-    try:
-        lines = (ROOT / ".env").read_text(encoding="utf-8-sig").splitlines()
-    except OSError:
-        raise Stop("The file with the keys was not found") from None
-    for line in lines:
-        name, _, value = line.removeprefix("export ").partition("=")
-        if name.strip() in KEYS[provider] and value.strip():
-            return value.strip().strip("\"'")
-    raise Stop(f"No key named {' or '.join(KEYS[provider])} was found")
+    """The key from the project's settings file, or from the user's own SOVA folder: an update replaces the program's folder. Never shown, logged or put into an error."""
+    found = False
+    for folder in (ROOT, HOME):
+        try:
+            lines = (folder / ".env").read_text(encoding="utf-8-sig").splitlines()
+        except OSError:
+            continue
+        found = True
+        for line in lines:
+            name, _, value = line.removeprefix("export ").partition("=")
+            if name.strip() in KEYS[provider] and value.strip():
+                return value.strip().strip("\"'")
+    raise Stop(f"No key named {' or '.join(KEYS[provider])} was found" if found else "The file with the keys was not found")
 
 
 def send(provider, body, seconds=60, opened=lambda line: None):
