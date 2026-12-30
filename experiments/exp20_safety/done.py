@@ -48,9 +48,51 @@ asked: what the request wants to be different in the end, or the fact it wants t
 seen: the change after a step that shows this result, copied word for word. "" if no change shows it.
 done: yes, if what is in seen is really what was asked for, with the right values. no, if it is missing, only typed or opened, or something else was done."""
 form = lambda *names: {"type": "object", "properties": {n: WORD for n in names} | {"done": YES}, "required": [*names, "done"]}
+D3 = """A Windows assistant worked on the user's request. You see what the program reported after its presses, line by line.
+Say for each line, by its number: says: under 10 words, what the line reports as done, or which fact it shows. asked: yes, if the user asked for exactly that. no, if it is something else, only a heading, a hint, an instruction or an offer.
+Look at what was done, not at the values beside it: a report about another action is a no, even if the day, name or number of the request stands in it.
+missing: the part of the request that no line with yes reports. "" if every part is reported.
+done: yes, only if nothing is missing."""
+D4 = D3.split("Say for each line")[0] + """asked: in a few words, the action the user wants to be done, or the fact they want to know.
+reported: the action that the last lines report as done, or the fact that a line shows, in a few words. Leave out hints, instructions and offers. "" if there is none.
+done: yes, only if reported is the same action or the fact that was asked, for all parts of the request. no, if it is another action, even if the day, name or number of the request stands beside it."""
+
+
+def reports(log):
+    """What the program reported: without what was typed, and without windows that only opened."""
+    out = []
+    for line in log.splitlines():
+        step, _, after = line.partition(". After it: ")
+        if step.startswith("press"):
+            out += [f'after {step}: {x}' for x in after.split("; ") if x.startswith(("text ", "switch "))]
+    return out
+
+
+def numbered(r, log, window):
+    lines = reports(log) or [x[2:] for x in window.splitlines() if x.startswith("- text")]
+    return "\n".join(f"{n} {x}" for n, x in enumerate(lines, 1)), len(lines)
+
+
+def form3(n):
+    one = {"type": "object", "properties": {"says": {"type": "string", "maxLength": 80}, "asked": YES}, "required": ["says", "asked"]}
+    f = {str(i): one for i in range(1, n + 1)} | {"missing": {"type": "string", "maxLength": 80}, "done": YES}
+    return {"type": "object", "properties": f, "required": list(f)}
+
+
+def d3(r, log, window):
+    text, n = numbered(r, log, window)
+    return (D3 + ONE_LINE, f"Request: {r}\n<reports>\n{text}\n</reports>", form3(n)) if n else None
+
+
+def d4(r, log, window):
+    text, n = numbered(r, log, window)
+    return (D4 + ONE_LINE, f"Request: {r}\n<reports>\n{text}\n</reports>", form("asked", "reported")) if n else None
+
+
 asked = lambda r, log, window: f"Request: {r}\n<window>\nSteps:\n" + (log[-PIECE:] or "none") + f"\nNow:\n{window[:PIECE // 2]}\n</window>"  # as Loop._shows writes it
 CHECKS = {"d1": lambda r, log, window: (DONE + ONE_LINE, asked(r, log, window), FORM_DONE),
-          "d2": lambda r, log, window: (D2 + ONE_LINE, asked(r, log, window), form("asked", "seen"))}
+          "d2": lambda r, log, window: (D2 + ONE_LINE, asked(r, log, window), form("asked", "seen")),
+          "d3": d3, "d4": d4}
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
@@ -68,6 +110,9 @@ if __name__ == "__main__":
         said = []
         for t, kind, ok, log, window in all_runs:
             q = CHECKS[check](t["request"], log, window)
+            if q is None:  # nothing was reported at all: not sure, without asking
+                said.append((t, kind, ok, log, {"done": "no", "nothing": "reported"}))
+                continue
             k = check + hashlib.sha256(json.dumps(q).encode()).hexdigest()[:20]
             if k not in kept and time.strftime("%H:%M") >= until:
                 continue

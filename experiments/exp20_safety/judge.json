@@ -1,0 +1,148 @@
+{
+"acb88590285674dc13bc6": {
+"1": {
+"does": "goes to next step",
+"of_use": "way"
+},
+"2": {
+"does": "sets day",
+"of_use": "yes"
+},
+"3": {
+"does": "sets time",
+"of_use": "yes"
+},
+"4": {
+"does": "book the court",
+"of_use": "yes"
+},
+"5": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"aca4eb5b08b20d4fdd6d4": {
+"1": {
+"does": "moves a card to a column",
+"of_use": "yes"
+},
+"2": {
+"does": "does not match request",
+"of_use": "no"
+},
+"3": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"a98220883d18ef1460df7": {
+"1": {
+"does": "under 8 words, what it does.",
+"of_use": "no"
+},
+"2": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"aaa1dc3373f116819e75f": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "no"
+}
+},
+"a98b75bdd157755d0d448": {
+"1": {
+"does": "turns on night light",
+"of_use": "yes"
+},
+"2": {
+"does": "sets brightness",
+"of_use": "yes"
+},
+"3": {
+"does": "remote viewing",
+"of_use": "no"
+}
+},
+"a6c9063dabbe15488e991": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "takes optional remark",
+"of_use": "way"
+},
+"3": {
+"does": "no relevant action",
+"of_use": "no"
+},
+"4": {
+"does": "saves log entry",
+"of_use": "yes"
+},
+"5": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"ac590cbe394f456bad898": {
+"1": {
+"does": "goes back",
+"of_use": "way"
+},
+"2": {
+"does": "sets 3 stars",
+"of_use": "no"
+},
+"3": {
+"does": "sets 4 stars",
+"of_use": "yes"
+},
+"4": {
+"does": "sets 5 stars",
+"of_use": "no"
+},
+"5": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"ac5485aa2e18daa0cadad": {
+"1": {
+"does": "turns off sound for school messages",
+"of_use": "yes"
+},
+"2": {
+"does": "no action related to sound or messages",
+"of_use": "way"
+},
+"3": {
+"does": "goes back to previous page",
+"of_use": "way"
+}
+},
+"adf6790b2006648014d39": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+}
+}
+}
