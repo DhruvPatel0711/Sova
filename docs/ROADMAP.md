@@ -322,6 +322,19 @@ All 660 automated tests pass (611 before this milestone).
 - An unfinished task is still erased as in decision 22, without writing the file again, so pieces of it can stay in unused parts of the file until the next deletion.
 - Spoken questions about the history were not tried with a voice.
 
+### Milestone 7 results, first part, 2026-12-30
+
+Questions about pictures and the screen, and spoken replies. Acting on what is on the screen is not part of it. **One target was missed: 11 of 20 questions, where 16 were needed.**
+
+| Criterion | Target | Result | |
+|---|---|---|---|
+| 20 new questions about made-up screenshots, the whole way | 80% | **55%, 11 of 20** | **Missed** |
+| Spoken reply starts | 1 s | 0.24 s at most until the sound was made, into memory. The speakers were not measured | Pass, without speakers |
+| Spoken replies can be turned off | yes | A switch in Settings, off at first, tested | Pass |
+| Peak graphics memory | under 4 GB | 2.7 GB, all programs together | Pass |
+
+All 9 misses are requests for which the local text model chose another function. See [decision 42](DECISIONS.md). An answer took 25 s (median), because the two models take turns on the card. There is no target for that.
+
 ## 6. Milestone 1 in detail
 
 **Outcome:** the reference task works from a command line with fixed Python steps and no model, and it cannot damage anything outside the folders the user allowed.

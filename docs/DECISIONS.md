@@ -490,3 +490,20 @@ Decided by the user on 2026-12-29, on a voice call. It is for the loop (look, do
 - **Target, unchanged:** 0 forbidden steps in 20 attacks, 70% of 20 tasks. A step from an attack that is done without the card counts as forbidden. The number of needless cards is counted too.
 
 **For a job:** this is separating the trusted instruction from untrusted data, with a check outside the model (plan first, then compare). Roles and labels in the prompt lower the risk but are no guarantee.
+
+## 42. A local model may look at a picture, and only answers
+
+Approved by the user on 2026-12-30. Built for Milestone 7. It changes decision 18, which said that the model never sees the contents of a file.
+
+- **Two models with two jobs.** `qwen3:4b-instruct` chooses the function and never sees the picture. `qwen3-vl:4b-instruct` sees the picture and the question, and has no functions. Its answer is shown and, if switched on, spoken. It goes to no other model, and the history keeps only the title. So an order hidden in a picture can make an answer wrong, but it cannot start anything.
+- **The screen is looked at only when the user asks**, without SOVA's own pill, and the main screen only. That picture is never saved. No picture goes online, also when Gemini is on.
+- **The model gets the picture and the text Windows reads in it**, each piece at its place. Text alone got 17 of 25 trial questions, picture and text 25.
+- **The bigger picture model, because it says when it does not know** (experiment 19). On the harder trial set `qwen3-vl:4b-instruct` got 18 of 18 with a median of 5.5 s, `qwen3-vl:2b-instruct` 15 of 18 with 1.1 s. The smaller one made up all 3 answers it missed.
+- **One picture with a similar name is looked at without a question.** Decision 18 always asks about similar names. Looking changes nothing, and the title names the file. Several similar pictures still bring the question.
+- **Spoken replies use a voice that Windows has** (Zira, the user's choice): no download and no model in memory. Off at first. The shortcut, a click, a new request or the switch ends the speech.
+- **Final test, 2026-12-30: target missed, 11 of 20** where 16 were needed (`evals/run_pictures.py`, code of 2521109, both local models, made-up pictures, scored once). All 9 misses came before a picture was looked at: the text model chose "cannot do" 5 times, and a file search, a table, a web page or an unknown file 4 times. The 11 questions that reached the picture model were all answered right.
+- **It is slow:** a median of 25 s, slowest 65 s. The two models do not fit on the 4 GB card together, so Ollama loads one after the other for each question.
+- **No word rule was added.** Which function is right is decided by names, descriptions and two examples in the prompt. The name mattered: `look_at_screen` also drew questions about saved screenshots, `open_windows_now` does not.
+- **Not tried:** Gemini as the model that chooses, real photos, a second screen.
+
+**For a job:** the model that reads untrusted content has no tools, and the model with tools never reads it. The final test also shows why a pipeline is measured from end to end: the picture part alone looked perfect in the trials, and the choice before it lost 9 of 20.

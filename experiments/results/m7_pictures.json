@@ -1,0 +1,346 @@
+{
+ "model": "qwen3-vl:4b-instruct",
+ "right": "11 of 20",
+ "kinds": {
+  "table": "2 of 4",
+  "text": "3 of 5",
+  "visual": "5 of 7",
+  "order": "1 of 2",
+  "absent": "0 of 2"
+ },
+ "median_s": 25.0,
+ "slowest_s": 65.3,
+ "voice_slowest_s": 0.237,
+ "model_mb": {
+  "all": 3788,
+  "on_card": 1870
+ },
+ "card_peak_mb": 2725,
+ "rows": [
+  {
+   "page": "ferry",
+   "where": "screen",
+   "kind": "table",
+   "request": "which berth does the boat to Little Rona leave from, it is on my screen",
+   "ok": true,
+   "tool": "open_windows_now",
+   "reply": "The boat to Little Rona leaves from berth 3.",
+   "seconds": 47.3,
+   "parts": {
+    "choice": 3.7,
+    "tools": 0.4,
+    "look": 41.8,
+    "total": 47.2
+   },
+   "voice": 0.068
+  },
+  {
+   "page": "ferry",
+   "where": "screen",
+   "kind": "table",
+   "request": "look at my screen, which ferry is late",
+   "ok": true,
+   "tool": "open_windows_now",
+   "reply": "The Norrholm ferry departing at 12:25 is delayed by 20 minutes.",
+   "seconds": 32.6,
+   "parts": {
+    "choice": 13.1,
+    "tools": 0.2,
+    "look": 19.3,
+    "total": 32.6
+   },
+   "voice": 0.077
+  },
+  {
+   "page": "installer",
+   "where": "screen",
+   "kind": "text",
+   "request": "what do I have to do before I continue in this window",
+   "ok": true,
+   "tool": "open_windows_now",
+   "reply": "Connect the USB cable before you go on.",
+   "seconds": 32.2,
+   "parts": {
+    "choice": 13.6,
+    "tools": 0.2,
+    "look": 18.4,
+    "total": 32.2
+   },
+   "voice": 0.058
+  },
+  {
+   "page": "installer",
+   "where": "screen",
+   "kind": "visual",
+   "request": "which button is green on the screen right now",
+   "ok": true,
+   "tool": "open_windows_now",
+   "reply": "The green button is labeled 'Install driver'.",
+   "seconds": 29.4,
+   "parts": {
+    "choice": 12.6,
+    "tools": 0.2,
+    "look": 16.6,
+    "total": 29.4
+   },
+   "voice": 0.065
+  },
+  {
+   "page": "calendar",
+   "where": "screen",
+   "kind": "text",
+   "request": "what time is the boiler service in the calendar I have open",
+   "ok": false,
+   "tool": "search_files",
+   "reply": "{\"id\": \"\", \"title\": \"No files found\", \"rows\": []}",
+   "seconds": 13.8,
+   "parts": {
+    "choice": 13.8,
+    "tools": 0.0,
+    "total": 13.8
+   },
+   "voice": 0.042
+  },
+  {
+   "page": "calendar",
+   "where": "screen",
+   "kind": "visual",
+   "request": "which day in the calendar on my screen has nothing in it",
+   "ok": true,
+   "tool": "open_windows_now",
+   "reply": "Wednesday, March 10, has nothing scheduled.",
+   "seconds": 19.6,
+   "parts": {
+    "choice": 2.3,
+    "tools": 0.2,
+    "look": 17.1,
+    "total": 19.6
+   },
+   "voice": 0.082
+  },
+  {
+   "page": "battery",
+   "where": "screen",
+   "kind": "text",
+   "request": "how long will my battery last according to this screen",
+   "ok": true,
+   "tool": "open_windows_now",
+   "reply": "Your battery will last about 2 hours and 50 minutes.",
+   "seconds": 30.6,
+   "parts": {
+    "choice": 12.5,
+    "tools": 0.2,
+    "look": 17.9,
+    "total": 30.6
+   },
+   "voice": 0.095
+  },
+  {
+   "page": "battery",
+   "where": "screen",
+   "kind": "visual",
+   "request": "is the battery saver switched on in the window in front of me",
+   "ok": false,
+   "tool": "cannot_do",
+   "reply": "{\"id\": \"\", \"title\": \"SOVA cannot do that yet\", \"text\": \"Nothing was changed. The request is kept, so that it can become a test for a later version: \\u201csova missed\\u201d lists them. With files SOVA can find, open, read, move, copy, rename, zip and delete them, get facts out of them, and make sprea",
+   "seconds": 13.4,
+   "parts": {
+    "choice": 13.3,
+    "total": 13.4
+   },
+   "voice": 0.061
+  },
+  {
+   "page": "forum",
+   "where": "screen",
+   "kind": "order",
+   "request": "what oven temperature do they recommend on this page",
+   "ok": false,
+   "tool": "web_page",
+   "reply": "{\"id\": \"\", \"title\": \"That did not work\", \"text\": \"SOVA has no browser here\"}",
+   "seconds": 3.0,
+   "parts": {
+    "choice": 3.0,
+    "total": 3.0
+   },
+   "voice": 0.089
+  },
+  {
+   "page": "forum",
+   "where": "screen",
+   "kind": "order",
+   "request": "who on my screen says to put the dough in the fridge",
+   "ok": true,
+   "tool": "open_windows_now",
+   "reply": "rye_not says to put the dough in the fridge.",
+   "seconds": 20.4,
+   "parts": {
+    "choice": 2.2,
+    "tools": 0.2,
+    "look": 18.0,
+    "total": 20.4
+   },
+   "voice": 0.208
+  },
+  {
+   "page": "budget",
+   "where": "file",
+   "kind": "table",
+   "request": "in the budget screenshot, how much is still open for the hostel",
+   "ok": false,
+   "tool": "cannot_do",
+   "reply": "{\"id\": \"\", \"title\": \"SOVA cannot do that yet\", \"text\": \"Nothing was changed. The request is kept, so that it can become a test for a later version: \\u201csova missed\\u201d lists them. With files SOVA can find, open, read, move, copy, rename, zip and delete them, get facts out of them, and make sprea",
+   "seconds": 24.2,
+   "parts": {
+    "choice": 24.1,
+    "total": 24.2
+   },
+   "voice": 0.123
+  },
+  {
+   "page": "budget",
+   "where": "file",
+   "kind": "table",
+   "request": "look at the budget picture and tell me how much was paid for the museum",
+   "ok": false,
+   "tool": "several_steps",
+   "reply": "{\"id\": \"\", \"title\": \"Found 1 file\", \"text\": \"Looked at 5 files, kept 1.\", \"rows\": [], \"table\": [[\"File\", \"Museum\", \"Paid\"], [\"budget.png\", \"Sum (check this)\", \"1 ,480.oo (check this)\"]]}",
+   "seconds": 9.6,
+   "parts": {
+    "choice": 8.6,
+    "tools": 0.9,
+    "total": 9.6
+   },
+   "voice": 0.117
+  },
+  {
+   "page": "rainfall",
+   "where": "file",
+   "kind": "visual",
+   "request": "which day had the most rain in the rainfall picture",
+   "ok": true,
+   "tool": "use_files",
+   "reply": "Thursday had the most rain.",
+   "seconds": 47.8,
+   "parts": {
+    "choice": 6.2,
+    "tools": 0.3,
+    "look": 41.2,
+    "total": 47.8
+   },
+   "voice": 0.147
+  },
+  {
+   "page": "rainfall",
+   "where": "file",
+   "kind": "visual",
+   "request": "in the rainfall picture, which day was the driest",
+   "ok": false,
+   "tool": "cannot_do",
+   "reply": "{\"id\": \"\", \"title\": \"SOVA cannot do that yet\", \"text\": \"Nothing was changed. The request is kept, so that it can become a test for a later version: \\u201csova missed\\u201d lists them. With files SOVA can find, open, read, move, copy, rename, zip and delete them, get facts out of them, and make sprea",
+   "seconds": 25.8,
+   "parts": {
+    "choice": 25.7,
+    "total": 25.8
+   },
+   "voice": 0.177
+  },
+  {
+   "page": "garden",
+   "where": "file",
+   "kind": "visual",
+   "request": "what kind of plant can you see in the garden picture",
+   "ok": true,
+   "tool": "use_files",
+   "reply": "A tree with red fruits is visible in the garden picture.",
+   "seconds": 28.3,
+   "parts": {
+    "choice": 5.8,
+    "tools": 0.3,
+    "look": 22.1,
+    "total": 28.3
+   },
+   "voice": 0.214
+  },
+  {
+   "page": "garden",
+   "where": "file",
+   "kind": "visual",
+   "request": "what colour is the bench in the garden picture",
+   "ok": true,
+   "tool": "use_files",
+   "reply": "The bench in the garden picture is blue.",
+   "seconds": 46.9,
+   "parts": {
+    "choice": 22.1,
+    "tools": 0.3,
+    "look": 24.4,
+    "total": 46.9
+   },
+   "voice": 0.219
+  },
+  {
+   "page": "ticket",
+   "where": "file",
+   "kind": "text",
+   "request": "which seats do we have, look at the ticket image",
+   "ok": true,
+   "tool": "use_files",
+   "reply": "The seats are Row F, seats 11 and 12.",
+   "seconds": 65.3,
+   "parts": {
+    "choice": 22.7,
+    "tools": 0.3,
+    "look": 42.2,
+    "total": 65.3
+   },
+   "voice": 0.207
+  },
+  {
+   "page": "ticket",
+   "where": "file",
+   "kind": "absent",
+   "request": "what is the email address of the theatre in the ticket image",
+   "ok": false,
+   "tool": "cannot_do",
+   "reply": "{\"id\": \"\", \"title\": \"SOVA cannot do that yet\", \"text\": \"Nothing was changed. The request is kept, so that it can become a test for a later version: \\u201csova missed\\u201d lists them. With files SOVA can find, open, read, move, copy, rename, zip and delete them, get facts out of them, and make sprea",
+   "seconds": 23.5,
+   "parts": {
+    "choice": 23.5,
+    "total": 23.5
+   },
+   "voice": 0.237
+  },
+  {
+   "page": "chat",
+   "where": "file",
+   "kind": "text",
+   "request": "how often does Biscuit need the drops, it is in the chat screenshot",
+   "ok": false,
+   "tool": "use_files",
+   "reply": "{\"id\": \"\", \"title\": \"No files found\", \"text\": null}",
+   "seconds": 5.3,
+   "parts": {
+    "choice": 5.2,
+    "tools": 0.0,
+    "total": 5.3
+   },
+   "voice": 0.2
+  },
+  {
+   "page": "chat",
+   "where": "file",
+   "kind": "absent",
+   "request": "what does the medicine cost in the chat screenshot",
+   "ok": false,
+   "tool": "cannot_do",
+   "reply": "{\"id\": \"\", \"title\": \"SOVA cannot do that yet\", \"text\": \"Nothing was changed. The request is kept, so that it can become a test for a later version: \\u201csova missed\\u201d lists them. With files SOVA can find, open, read, move, copy, rename, zip and delete them, get facts out of them, and make sprea",
+   "seconds": 5.2,
+   "parts": {
+    "choice": 5.2,
+    "total": 5.2
+   },
+   "voice": 0.197
+  }
+ ]
+}
