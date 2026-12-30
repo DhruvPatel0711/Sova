@@ -221,3 +221,13 @@ def test_apps_and_browser_are_locked_while_sova_is_on_but_the_cursor_is_not(apps
     d.press(allow="paint!App"); d.press(disallow=M.ALLOWED[0]); d.press(browser=True); d.press(cursor="off"); d.press(cursor="big")
     assert d.opened == [d.home] and settings(d.home) == tomllib.loads(EXAMPLE) | {"cursor": "off"}
     assert "cursor off" in d.app.window.sent and d.state()["cursor"] == "off"
+
+
+def test_spoken_replies_can_be_switched_while_sova_runs_and_off_is_silent_at_once(desk):
+    hushed = []
+    desk.status, desk.app = "on", type("A", (), {"window": FakeWindow(), "speaker": type("S", (), {"hush": lambda self: hushed.append(1)})()})()
+    assert desk.state()["spoken"] == "off"
+    desk.press(spoken="on")
+    assert settings(desk.home)["spoken"] == "on" and not hushed
+    desk.press(spoken="off"); desk.press(spoken="loud")
+    assert settings(desk.home)["spoken"] == "off" and hushed == [1]

@@ -23,7 +23,7 @@ from .store import Store
 from .window.program import COLOURS, Program, look, parse_shortcut
 
 SHORTCUT = "ctrl+shift+space"
-STYLE = {"theme": ("auto", "light", "dark"), "colour": COLOURS, "pill": ("glass", "solid"), "cursor": ("on", "off")}
+STYLE = {"theme": ("auto", "light", "dark"), "colour": COLOURS, "pill": ("glass", "solid"), "cursor": ("on", "off"), "spoken": ("off", "on")}
 WORK = {"mode": ("ask", "auto"), "online": ("on", "off")}  # read when SOVA starts
 NO_OLLAMA = "Ollama is not running, so SOVA cannot understand a request. Start Ollama from the Start menu."
 
@@ -186,6 +186,8 @@ class Desk:
                 save(self.home, **{key: m[key]})
                 for window in filter(None, (self.window, self.app and self.app.window)):
                     look(window, settings(self.home))
+        if m.get("spoken") == "off" and self.app:
+            self.app.speaker.hush()
         if self.status != "off":  # SOVA reads the rest only when it starts
             return
         for key, allowed in WORK.items():

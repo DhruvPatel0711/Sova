@@ -24,11 +24,11 @@ export type DeskState = {
   /** Empty for the one Windows uses. */
   microphone: string
   microphones: string[]
-  theme: keyof typeof THEMES; colour: keyof typeof COLOURS; pill: keyof typeof PILLS; cursor: keyof typeof CURSORS
+  theme: keyof typeof THEMES; colour: keyof typeof COLOURS; pill: keyof typeof PILLS; cursor: keyof typeof CURSORS; spoken: keyof typeof SWITCH
   mode: keyof typeof MODES; online: keyof typeof SWITCH
 }
 /** `add` opens Windows' folder window. The page cannot name a folder itself. */
-export type DeskMessage = { run: true } | { stop: true } | { add: true } | { remove: string } | { allow: string } | { disallow: string } | { browser: true } | { shortcut: string } | { microphone: string } | { theme: string } | { colour: string } | { pill: string } | { cursor: string } | { mode: string } | { online: string }
+export type DeskMessage = { run: true } | { stop: true } | { add: true } | { remove: string } | { allow: string } | { disallow: string } | { browser: true } | { shortcut: string } | { microphone: string } | { theme: string } | { colour: string } | { pill: string } | { cursor: string } | { spoken: string } | { mode: string } | { online: string }
 type Send = (m: DeskMessage | HistoryMessage) => void
 const PAGES = { settings: "Settings", history: "History" }
 
@@ -145,6 +145,7 @@ export function Desk({ state: s, history, send }: { state: DeskState; history: H
                 <label key={c}><input type="radio" name="Colour" checked={c === s.colour} onChange={() => send({ colour: c })} /><i style={{ background: COLOURS[c][0] }} />{COLOURS[c][1]}{c === s.colour && <Icon name="tick" />}</label>))}</div></div>
             <div className="desk-row"><div className="desk-name"><h3>Pill</h3><small>Glass lets the desktop shine through.</small></div><Segments name="Pill" options={PILLS} value={s.pill} onChange={(pill) => send({ pill })} /></div>
             <div className="desk-row"><div className="desk-name"><h3>Cursor</h3><small>SOVA's own cursor stays beside your mouse and shows what SOVA uses.</small></div><Segments name="Cursor" options={CURSORS} value={s.cursor} onChange={(cursor) => send({ cursor })} /></div>
+            <div className="desk-row"><div className="desk-name"><h3>Spoken replies</h3><small>SOVA reads its answers aloud. Press the shortcut to end it.</small></div><Segments name="Spoken replies" options={SWITCH} value={s.spoken} onChange={(spoken) => send({ spoken })} /></div>
           </div>
         </section></>}
       </main>
