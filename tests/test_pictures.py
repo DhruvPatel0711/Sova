@@ -2,6 +2,7 @@
 import base64
 import io
 import json
+from pathlib import Path
 
 import pytest
 from PIL import Image, ImageDraw
@@ -94,11 +95,11 @@ def test_a_picture_model_that_is_not_installed_is_named(ollama):  # noqa: F811
 
 
 def test_the_form_can_ask_about_a_picture_or_the_screen(ollama):  # noqa: F811
-    ollama[1]["content"] = json.dumps(form(name_has="harbour", then="look"))
+    ollama[1]["content"] = json.dumps(form(name_has="harbour", then="describe_picture"))
     choice = ask("what colour is the boat in the harbour photo")
-    assert (choice.tool, choice.args["do"], choice.args["name"]) == ("use_files", "look", "harbour")
-    ollama[1]["content"] = json.dumps({"because": "x", "choice": "look_at_screen", "details": {}})
-    assert ask("what does this window say").tool == "look_at_screen"
+    assert (choice.tool, choice.args["do"], choice.args["name"]) == ("use_files", "describe_picture", "harbour")
+    ollama[1]["content"] = json.dumps({"because": "x", "choice": "open_windows_now", "details": {}})
+    assert ask("what does this window say").tool == "open_windows_now"
 
 
 # --- the whole assistant -----------------------------------------------------
@@ -115,7 +116,7 @@ def looking(desk):  # noqa: F811
 
 
 def test_a_question_about_a_picture_file(looking):
-    looking.plan.append(("use_files", dict(do="look", name="harbour")))
+    looking.plan.append(("use_files", dict(do="describe_picture", name="harbour")))
     looking.say("what is in the harbour picture")
     view = looking.until()
     assert view["ask"]["title"] == "From harbour.png" and view["ask"]["quote"] == ORDER and view["say"] == ORDER
@@ -126,14 +127,14 @@ def test_a_question_about_the_screen(looking):
     looking.plan.append(("cannot_do", {"reason": ""}))
     looking.say("sing a song"); looking.until()  # the session is open now
     looking.session.screen = lambda: screen((900, 400))
-    looking.plan.append(("look_at_screen", {}))
+    looking.plan.append(("open_windows_now", {}))
     looking.say("what does the table on my screen say")
     assert looking.until()["ask"]["title"] == "From your screen" and "Compost" in looking.asked[0][1]
 
 
 def test_an_order_in_the_answer_starts_nothing_and_is_kept_nowhere(looking):
     before = looking.files()
-    looking.plan.append(("use_files", dict(do="look", name="harbour")))
+    looking.plan.append(("use_files", dict(do="describe_picture", name="harbour")))
     looking.say("what is in the harbour picture"); looking.until()
     looking.plan.append(("cannot_do", {"reason": ""}))
     looking.say("sing a song"); looking.until()
@@ -145,6 +146,17 @@ def test_an_order_in_the_answer_starts_nothing_and_is_kept_nowhere(looking):
 
 
 def test_another_kind_of_file_is_read_as_before(looking):
-    looking.plan.append(("use_files", dict(do="look", name="notes")))
+    looking.plan.append(("use_files", dict(do="describe_picture", name="notes")))
     looking.say("what do you see in notes")
     assert looking.until()["ask"]["quote"] == "notes.txt" and not looking.asked
+
+
+def test_the_only_picture_with_a_similar_name_is_looked_at(looking):
+    """The model often adds the word for the kind: "harbour picture". Nothing changes, and the title says which file it was."""
+    looking.plan.append(("use_files", dict(do="describe_picture", name="harbour picture")))
+    looking.say("what is in the harbour picture")
+    assert looking.until()["ask"]["title"] == "From harbour.png"
+    screen((900, 400)).save(looking.folder / "harbour2.png")
+    looking.plan.append(("use_files", dict(do="describe_picture", name="harbour picture")))
+    looking.say("what is in the harbour picture")
+    assert sorted(Path(p).name for p in looking.until()["ask"]["pick"]) == ["harbour.png", "harbour2.png"] and len(looking.asked) == 1

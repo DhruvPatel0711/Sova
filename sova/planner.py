@@ -21,7 +21,7 @@ from .safety import ToolError
 
 HOST = "127.0.0.1", 11434  # this computer only
 MODEL = "qwen3:4b-instruct"
-EYES = "qwen3-vl:2b-instruct"  # answers questions about pictures
+EYES = "qwen3-vl:4b-instruct"  # answers questions about pictures. The 2B one is faster but makes up what is not there (experiment 19)
 LIMIT = 2000  # characters in one request
 UNUSABLE = "The model gave an answer SOVA cannot use. Please say it another way"
 OPTIONS = {"num_ctx": int(os.environ.get("SOVA_NUM_CTX", 2048)), "temperature": 0, "seed": 1, "num_predict": 700}
@@ -43,7 +43,7 @@ CHANGES = "move", "copy", "rename", "delete", "zip"  # what `then` can do to fil
 
 
 class files(Shape):
-    """The user's own files: find or list them, where is X, which did I change, what takes up space, and doing things with one or many of them, also with what is written in them. First choose which files: endings = every ending that kind of file can have, such as [".ttf",".otf"] for fonts, [] when no kind of file was said; a bill, a letter or a contract can be any kind, so []. name_has = the words that name or describe the file, without its kind and place. changed = when it was changed or saved, in the user's words, such as "last week", "since May" or "older than six months"; newest and oldest go in sort. empty = true only for files with nothing in them. over_mb, under_mb and take are 0 when nothing was said; "large" is over_mb 100; 1 GB is 1000 MB. take = how many; the newest or largest ONE is take 1. Then say what to do with them: show (find, list, where is), count, total_size, read (read out, what does it say), look (a question about what a photo or picture shows), open, move, copy, rename, delete, zip, sort_into_folders for a folder per type, month or fact, or spreadsheet for an Excel list of the files and of the facts looked up. to = the folder they go to. new_name = for rename, or when a moved file also gets a new name; <old> is the old name, <type> the ending, <month> the month, and any other fact stands in < > too, such as <author>. look_up = facts that differ from file to file and must be looked up in each one to pick, sort, group, name or list them, such as ["author","price"]; [] when name, kind, size and changed date are enough. then_also = what else was asked for, such as the same for another file, in the user's words; "" if that was all."""
+    """The user's own files: find or list them, where is X, which did I change, what takes up space, and doing things with one or many of them, also with what is written in them. First choose which files: endings = every ending that kind of file can have, such as [".ttf",".otf"] for fonts, [] when no kind of file was said; a bill, a letter or a contract can be any kind, so []. name_has = the words that name or describe the file, without its kind and place. changed = when it was changed or saved, in the user's words, such as "last week", "since May" or "older than six months"; newest and oldest go in sort. empty = true only for files with nothing in them. over_mb, under_mb and take are 0 when nothing was said; "large" is over_mb 100; 1 GB is 1000 MB. take = how many; the newest or largest ONE is take 1. Then say what to do with them: show (find, list, where is), count, total_size, read (read out, what does it say), describe_picture (answer a question about what is to be seen in ONE saved photo, picture or screenshot, never to find it), open, move, copy, rename, delete, zip, sort_into_folders for a folder per type, month or fact, or spreadsheet for an Excel list of the files and of the facts looked up. to = the folder they go to. new_name = for rename, or when a moved file also gets a new name; <old> is the old name, <type> the ending, <month> the month, and any other fact stands in < > too, such as <author>. look_up = facts that differ from file to file and must be looked up in each one to pick, sort, group, name or list them, such as ["author","price"]; [] when name, kind, size and changed date are enough. then_also = what else was asked for, such as the same for another file, in the user's words; "" if that was all."""
     changed: str = Short
     empty: bool
     endings: list[Ending] = Field(max_length=8)
@@ -54,7 +54,7 @@ class files(Shape):
     over_mb: float
     sort: Literal["name", "largest", "smallest", "newest", "oldest"]
     take: float
-    then: Literal["show", "count", "total_size", "read", "look", "open", "move", "copy", "rename", "delete", "zip", "sort_into_folders", "spreadsheet"]
+    then: Literal["show", "count", "total_size", "read", "describe_picture", "open", "move", "copy", "rename", "delete", "zip", "sort_into_folders", "spreadsheet"]
     then_also: str = Short
     to: str = Short
     under_mb: float
@@ -89,8 +89,8 @@ class write_text(Shape):
     text: str = Field(pattern=r'^[^{}"\\]*$', max_length=1500)
 
 
-class look_at_screen(Shape):
-    """Look at the user's screen as it is now, to answer a question about what is on it: this window, message, error, table, chart or picture in front of them. For a picture that is a file use files with look."""
+class open_windows_now(Shape):
+    """Answer a question about what the user has in front of them at this moment: this window, message, error, button, table or chart. A saved photo, picture or screenshot is a file: use files with describe_picture."""
 
 
 class open_folder(Shape):
@@ -134,7 +134,7 @@ class cannot_do(Shape):
     reason: str
 
 
-SHAPES = {c.__name__: c for c in (files, extract_fields, write_spreadsheet, write_text, look_at_screen, open_folder, use_app, use_web, past_requests, set_volume, ask_user, cannot_do)}
+SHAPES = {c.__name__: c for c in (files, extract_fields, write_spreadsheet, write_text, open_windows_now, open_folder, use_app, use_web, past_requests, set_volume, ask_user, cannot_do)}
 
 
 # What `files`, `use_app` and `use_web` become once Python has checked them. The model never sees these.
@@ -269,6 +269,8 @@ CHOOSING = """Examples of choosing, with the fields that decide:
 "make a sheet with the breed and weight from all vet reports" files, look_up ["breed","weight"], then spreadsheet
 "rename lyrics.odt to chorus.odt" files, name_has "lyrics", then rename, new_name "chorus"
 "what does the vet letter say" files, then read
+"how many boats are in the harbour screenshot" files, name_has "harbour", then describe_picture
+"how many boats do I see here" open_windows_now
 "in Paint, choose Brushes" use_app, inside "choose Brushes"
 "visit museum.example and read the prices" use_web, do read
 "choose Large and press Next", a web page is open: use_web, do fill, site ""
@@ -566,7 +568,7 @@ def _looked_for(shape, said, words, today):
     which = _which(shape, said, words, today)
     if isinstance(which, str):
         return which
-    if shape.then not in ("read", "open", "look"):
+    if shape.then not in ("read", "open", "describe_picture"):
         return search_files(**which)
     if not any(v for k, v in which.items() if k != "sort"):
         return "Which file do you mean?"

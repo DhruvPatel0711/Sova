@@ -526,7 +526,7 @@ class Assistant:
             files = [{"path": str(path), "size": info.st_size}]
         else:
             files, similar = self._select(**which, wide=True)
-            if self._wide and do in ("read", "open", "look"):
+            if self._wide and do in ("read", "open", "describe_picture"):
                 return self._list(which, files, similar)  # nothing is read or opened that does not fit the name
             if self._wide:  # the model wrote the word for the kind as a name, or no such file is there. Only the user can say
                 rows = [{"name": self._short(f["path"])} for f in files[:SHOWN]]
@@ -537,11 +537,11 @@ class Assistant:
                 return self._web_page(do, page)
             if not files:
                 return self._result({"title": "No files found", "text": "Nothing was changed." if do in CHANGES else None})
-            if similar:
+            if similar and not (do == "describe_picture" and len(files) == 1):  # looking changes nothing, and the title names the picture
                 only = self._choose("No exact match. Did you mean one of these?", [Path(f["path"]) for f in files], "file", which["name"])
                 files = [f for f in files if Path(f["path"]) == only]
         paths = [Path(f["path"]) for f in files]
-        if do == "look":
+        if do == "describe_picture":
             return self._look(paths[0] if len(paths) == 1 else self._choose("Which picture?", paths))
         if do == "read":
             return self._read(paths[0] if len(paths) == 1 else self._choose("Which file?", paths))
@@ -601,7 +601,7 @@ class Assistant:
         self._view(f"Looking at {path.name}")
         return self._answer(self._call("look_at_picture", path=str(path)), f"From {plain(path.name)}")
 
-    def _look_at_screen(self):
+    def _open_windows_now(self):
         self._view("Looking at your screen")
         return self._answer(self._call("look_at_screen"), "From your screen")
 

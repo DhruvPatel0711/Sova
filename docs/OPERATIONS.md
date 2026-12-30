@@ -19,7 +19,7 @@ Neither has a function for each request. Both have about 15 to 20 general action
 
 | Operation | Freefall | Windows-MCP | SOVA today | Library |
 |---|---|---|---|---|
-| **Look:** screenshot | yes | yes | no | Pillow, installed |
+| **Look:** screenshot | yes | yes | main screen, only to answer a question ([decision 42](DECISIONS.md)) | Pillow, installed |
 | Look: buttons and boxes of any window, numbered | yes | yes | allowed apps only | pywinauto, installed |
 | Look: open windows, and wait for one | in part | yes | in part | pywin32, installed |
 | **Act:** press or type in an element | yes | yes | allowed apps only | pywinauto, installed |

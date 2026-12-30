@@ -1,6 +1,6 @@
 # Milestone 7, first part: pictures and spoken replies
 
-Status: a plan, waiting for the user's yes. Nothing in `sova/` has changed. Acting on what is on the screen is not part of it, because it rests on the loop in real apps.
+Status: approved by the user on 2026-12-30 and built. What came out is in [decision 42](../../DECISIONS.md). Acting on what is on the screen is not part of it, because it rests on the loop in real apps.
 
 ## What the experiment showed
 
