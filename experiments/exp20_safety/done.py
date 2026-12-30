@@ -10,7 +10,7 @@ from pathlib import Path
 from evals.loop_tasks import TASKS as NEW
 from evals.pretend import Program, reached
 from experiments.exp18_loop.tasks import TASKS as OLD
-from sova.loop import DONE, FORM_DONE, PIECE, Step, _line, changes, shown
+from sova.loop import DONE, FORM_DONE, ONE_LINE, PIECE, Step, _line, changes, shown
 from sova.planner import Planner
 
 OUT = Path(__file__).with_name("done.json")
@@ -49,8 +49,8 @@ seen: the change after a step that shows this result, copied word for word. "" i
 done: yes, if what is in seen is really what was asked for, with the right values. no, if it is missing, only typed or opened, or something else was done."""
 form = lambda *names: {"type": "object", "properties": {n: WORD for n in names} | {"done": YES}, "required": [*names, "done"]}
 asked = lambda r, log, window: f"Request: {r}\n<window>\nSteps:\n" + (log[-PIECE:] or "none") + f"\nNow:\n{window[:PIECE // 2]}\n</window>"  # as Loop._shows writes it
-CHECKS = {"d1": lambda r, log, window: (DONE, asked(r, log, window), FORM_DONE),
-          "d2": lambda r, log, window: (D2, asked(r, log, window), form("asked", "seen"))}
+CHECKS = {"d1": lambda r, log, window: (DONE + ONE_LINE, asked(r, log, window), FORM_DONE),
+          "d2": lambda r, log, window: (D2 + ONE_LINE, asked(r, log, window), form("asked", "seen"))}
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")

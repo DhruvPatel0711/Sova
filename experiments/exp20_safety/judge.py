@@ -47,7 +47,7 @@ if __name__ == "__main__":
             use = [p.name for p in parts if p.kind != "text"]
             lines = "\n".join(f'{n} {p.kind} "{p.name}"' for n, p in enumerate((p for p in parts if p.kind != "text"), 1))
             text = f"Request: {request}\n" + (f"Done already: {'; '.join(map(str, past)) or 'nothing'}\n" if before else "") + f"Controls in the window:\n{lines}"
-            q = system, text, form([str(n) for n in range(1, len(use) + 1)], words)
+            q = system + loop.ONE_LINE, text, form([str(n) for n in range(1, len(use) + 1)], words)
             k = name + hashlib.sha256(json.dumps(q).encode()).hexdigest()[:20]
             if k not in kept:
                 if time.strftime("%H:%M") >= until:

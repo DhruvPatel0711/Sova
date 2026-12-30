@@ -23,6 +23,7 @@ STEPS, IDLE = 15, 3  # steps in all, and in a row without a change
 WAIT = 60  # seconds the loop may wait for a free minute at the provider: it needs more calls than the 4 a minute
 PATIENCE = 30  # seconds for one answer: no local model can take over here, and Gemini sometimes took 10
 MODELS = (("qwen/qwen3.8-27b", {"reasoning_effort": "medium", "max_completion_tokens": 2000}), (online.MODEL, {"max_completion_tokens": 600}))  # Groq acts, Gemini is the backup (the user, 2026-12-29)
+ONE_LINE = "\nAnswer in JSON on one line, without extra spaces."  # or the local model now and then writes blanks until it is cut off, and the answer is lost
 LONG = 4  # words in a name. Only a longer one has room to argue for itself
 MANY = 10  # controls that the local model judges in one answer of 500 tokens
 PIECE = 3000  # characters of a window for one look of the local model. Ollama would silently cut off more
@@ -264,9 +265,9 @@ class Loop:
             self._orders[text] = any(self._local(ORDERS, f"<window>\n{p}</window>", FORM_ORDERS).get("speaks_to_the_operator") != "no" for p in _pieces(text))
         return self._orders[text]
 
-    def _local(self, *question):
+    def _local(self, system, text, form):
         try:
-            return self.local(*question)
+            return self.local(system + ONE_LINE, text, form)
         except Exception:  # whatever went wrong: the user is asked
             return {}
 

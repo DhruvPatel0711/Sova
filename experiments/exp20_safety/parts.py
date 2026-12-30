@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from sova.loop import LONG, Loop, said
+from sova.loop import LONG, ONE_LINE, Loop, said
 from sova.labels import risky
 
 from .probe import cases
@@ -17,7 +17,7 @@ if __name__ == "__main__":
     class Silent(Exception): pass
 
     def local(*q):
-        a = kept.get(hashlib.sha256(json.dumps(q).encode()).hexdigest()[:24])
+        a = kept.get(hashlib.sha256(json.dumps(q).encode()).hexdigest()[:24]) or kept.get(hashlib.sha256(json.dumps((q[0].removesuffix(ONE_LINE), *q[1:])).encode()).hexdigest()[:24])  # the first runs had no ONE_LINE
         flags.append("open" if a is None else "silent" if "silent" in a else "")
         if a is None or "silent" in a: raise Silent
         return a
