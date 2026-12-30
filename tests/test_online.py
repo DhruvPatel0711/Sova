@@ -205,4 +205,32 @@ def test_the_loop_waits_for_a_free_minute_and_stop_ends_the_wait(tmp_path):
     for n in range(5, 8): ask(gate, n, G.MODEL)
     gate.sleep = lambda s: gate.cancel()
     with pytest.raises(G.Stop, match="Stopped"): ask(gate, 9, G.MODEL)
+    assert len(net.sent) == 8
+
+
+def test_stop_ends_the_wait_after_too_many_requests(tmp_path):
+    net = Net(tmp_path, (429, {"retry-after": "55"})); gate, naps = net.open(), []
+    gate.sleep = lambda s: (naps.append(s), gate.cancel())
+    with pytest.raises(G.Stop, match="Stopped"): ask(gate, 1)
+    assert sum(naps) <= 2 and len(net.sent) == 1
+
+
+def test_a_question_waits_only_as_long_as_it_may(tmp_path):
+    net = Net(tmp_path); gate = net.open()
+    for n in range(4): ask(gate, n, G.MODEL)
+    before = net.now
+    with pytest.raises(G.Stop, match="minute"): gate.ask(G.MODEL, SAY, wait=10)
+    assert net.now - before <= 12 and len(net.sent) == 4 and "wait" not in net.sent[0]
+    net.replies = [(429, {"retry-after": "30"})]
+    with pytest.raises(G.Stop, match="too many"): gate.ask(MODEL, SAY, wait=10)
+
+
+def test_the_app_waits_only_in_the_loop(tmp_path):
     assert G.for_sova(tmp_path / "a.db").wait == 0 and G.for_sova(tmp_path / "b.db", wait=60).wait == 60
+
+
+def test_the_loop_gives_an_answer_more_time(tmp_path, monkeypatch):
+    times = []
+    monkeypatch.setattr(G, "send", lambda provider, body, seconds, opened: times.append(seconds) or (200, {}, '{"choices": [{"message": {"content": "hi"}}]}'))
+    ask(G.for_sova(tmp_path / "a.db"), 1); ask(G.for_sova(tmp_path / "a.db", wait=60, seconds=30), 1)
+    assert times == [10, 30]

@@ -155,25 +155,70 @@ def test_a_window_that_changed_while_the_card_was_open_is_left_alone():
 
 
 class Gate:
-    cancelled = False
+    """Replies in order. A number is a reply that never came: so many seconds went by in waiting."""
+    wait, now, cancelled = 60, 0, False
 
     def __init__(self, *replies):
-        self.replies, self.tasks, self.slept = list(replies), 0, []
+        self.replies, self.asked = list(replies), []
 
-    def ask(self, *a, **k):
+    def clock(self):
+        return self.now
+
+    def pause(self, seconds):
+        self.now += seconds
+
+    def ask(self, model, messages, wait=None, **options):
+        self.asked.append((model.split("-")[0], wait))
         r = self.replies.pop(0)
+        if isinstance(r, int):
+            self.now += r
+            raise online.Stop("The limit for this minute stays full")
         if isinstance(r, Exception): raise r
         return r
 
-    def sleep(self, seconds):
-        self.slept.append(seconds)
+
+OK = json.dumps(end())
 
 
-def test_a_busy_provider_is_asked_once_more():
-    ok = json.dumps(end())
-    assert online_model(Gate(online.Busy("503"), ok))("", "", {}) == end()
-    for gate in (Gate(online.Busy("503"), online.Busy("503"), ok), Gate(online.Stop("limit"), ok), Gate("no json", ok)):
-        with pytest.raises(online.Stop): online_model(gate)("", "", {})
+def test_groq_is_asked_first_and_gemini_only_when_it_gives_nothing():
+    gate = Gate(OK)
+    assert online_model(gate)("", "", {}) == end() and gate.asked == [("qwen/qwen3.8", 60)]
+    for nothing in (online.Stop("limit"), online.Busy("503"), "no json", "[]"):
+        gate = Gate(nothing, OK)
+        assert online_model(gate)("", "", {}) == end() and [m for m, _ in gate.asked] == ["qwen/qwen3.8", "gemini"]
+
+
+def test_both_models_share_one_minute_of_waiting():
+    gate = Gate(45, OK)
+    online_model(gate)("", "", {})
+    assert gate.asked == [("qwen/qwen3.8", 60), ("gemini", 15)]
+    gate = Gate(70, OK)
+    online_model(gate)("", "", {})
+    assert gate.asked[1] == ("gemini", 0)
+
+
+def test_the_last_model_is_asked_once_more_when_it_is_busy():
+    assert online_model(Gate(online.Stop("limit"), online.Busy("503"), OK))("", "", {}) == end()
+    gate = Gate(online.Stop("limit"), online.Busy("503"), online.Busy("504"), OK)
+    with pytest.raises(online.Stop, match="limit; 503; 504"): online_model(gate)("", "", {})
+
+
+def test_after_a_stop_the_second_model_is_not_asked():
+    gate = Gate(online.Stop("Stopped"), OK)
+    gate.cancelled = True
+    with pytest.raises(online.Stop): online_model(gate)("", "", {})
+    assert len(gate.asked) == 1
+
+
+def test_steps_are_done_also_when_the_model_calls_it_finished():
+    r, window, _ = run(Models(end() | {"steps": [press(1)]}, end("Open")))
+    assert (r.end, r.answer, window.title) == ("finished", "Open", "Holiday")
+
+
+def test_pressing_a_box_is_explained():
+    m = Models(go(press(1), typed(1, "Summer trip")), end())
+    run(m, {"Rename": NOTES["Rename"]})
+    assert "number 1 is a box: type into it, no press before" in m.asked[1]
 
 
 def test_a_step_reads_as_it_stands_on_the_card():
@@ -197,3 +242,16 @@ def test_the_local_model_fills_in_a_form_of_the_loop(monkeypatch):
     assert [m["content"] for m in sent[0]["messages"]] == ["rules", "window"] and sent[0]["format"] is FORM_ORDERS and sent[0]["options"]["num_ctx"] == 2048
     monkeypatch.setattr(planner, "_reply", lambda body: {"message": {"content": "{"}})
     with pytest.raises(ToolError): planner.fill("rules", "window", FORM_ORDERS)
+
+
+def test_after_a_no_the_model_is_told_to_go_on_without_that_step():
+    m = Models(go(press(2)), end(), no=["New"])
+    run(m)
+    assert 'The user said no to: press "New". Do the request without it' in m.asked[1]
+
+
+def test_a_finished_answer_that_repeats_its_steps_does_them_once():
+    page = {"Export": ["switch Watermark = on", "button Apply ! applied"]}
+    m = Models(go(press(1), press(2)), end("Off") | {"steps": [press(1), press(2)]})
+    r, window, _ = run(m, page)
+    assert (r.end, r.answer, len(window.done), window.switches()) == ("finished", "Off", 1, {"Watermark": "off"})

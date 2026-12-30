@@ -402,6 +402,13 @@ For requests that no function covers, SOVA will look at a screenshot, do one thi
 - **The same checks for both models.** The local model answers when Gemini is down, takes over 10 seconds, is over its limit (4 calls a minute, 60 a day) or writes something SOVA cannot use.
 - **Numbers:** on 23 new requests of every kind, Gemini got 22 right and the local model 17. On 20 with several steps it was 20 and 13 (experiment 16, each scored once).
 
+**Added by the user on 2026-12-29 ("use both"): in the loop Groq picks the steps, and Gemini is the backup.** Built on 2026-12-30 in `sova/loop.py`, for pretend programs so far.
+
+- **What goes to Groq:** the request and the text of the window, in the loop only. All other requests still go to Gemini first. The checks before each step stay on this computer.
+- **Why:** `qwen/qwen3.8-27b` finished 9 of 12 used tasks, the local model 3 of 12. It has its own 80 calls a day beside Gemini's 60.
+- **Both models share one minute of waiting** for each step. An answer may take 30 seconds there, because no local model can take over and Gemini sometimes needed 10.
+- **Groq's hidden limit:** 1,000 written tokens a minute for this model, not on its public page. It leads to short waits.
+
 **For a job:** routing between models with a fallback is common in production: know the cost, delay and accuracy of each path, a time limit, a circuit breaker, and how to test it without the network. The loop itself is a computer-use agent. Know the observe, act, verify cycle, prompt injection from the screen, rate limits with a budget and backoff, and why each step costs a call.
 
 ## 38. MCP is built last

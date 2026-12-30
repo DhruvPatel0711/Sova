@@ -133,23 +133,30 @@ class Gate:
         """(calls, tokens) in the last so many seconds."""
         return self.db.execute("select count(*), coalesce(sum(tokens), 0) from calls where model = ? and time > ?", (model, self.clock() - seconds)).fetchone()
 
-    def _room(self, model, tokens):
+    def _room(self, model, tokens, late):
         _, minute, day, tokens_minute, tokens_day = MODELS[model]
         if tokens > tokens_minute:
             raise Stop("This question is too long for the free limit")
         calls, spent = self.used(model, 86400)
         if calls >= day or spent + tokens > tokens_day:
             raise Stop("The limit for today is reached")
-        begin = self.clock()
         while (now := self.used(model, 60))[0] >= minute or now[1] + tokens > tokens_minute:
-            if self.clock() - begin >= self.wait:
+            if self.clock() >= late:
                 raise Stop("The limit for this minute stays full")
-            self.sleep(2)
+            self.pause(2)
+
+    def pause(self, seconds):
+        """A wait that ends soon after a stop."""
+        while seconds > 0:
             if self.cancelled:
                 raise Stop("Stopped")
+            self.sleep(min(2, seconds))
+            seconds -= 2
+        if self.cancelled:
+            raise Stop("Stopped")
 
-    def ask(self, model, messages, **options):
-        """The answer as text. In experiments the same question to the same model costs nothing the second time."""
+    def ask(self, model, messages, wait=None, **options):
+        """The answer as text. `wait`: seconds this question may wait in all, if not those of the gate. In experiments the same question to the same model costs nothing the second time."""
         if model not in MODELS:
             raise Stop(f"{model} is not on the list of free models")
         provider = MODELS[model][0]
@@ -157,6 +164,7 @@ class Gate:
         question = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
         if self.kept and (hit := self.kept.execute("select answer from answers where question = ?", (question,)).fetchone()):
             return hit[0]
+        late = self.clock() + (self.wait if wait is None else wait)
         for second in (False, True):
             if block := self.db.execute("select until, why from blocked where model = ? and until > ?", (model, self.clock())).fetchone():
                 raise Stop(block[1])
@@ -165,7 +173,7 @@ class Gate:
             if self.task >= TASK:
                 raise Stop("This task has used all its calls")
             guess = len(json.dumps(messages)) // 3 + body["max_completion_tokens"]  # corrected when the answer says what it cost
-            self._room(model, guess)
+            self._room(model, guess, late)
             self.task += 1
             call = self.db.execute("insert into calls (time, model, tokens, status) values (?,?,?,0)", (self.clock(), model, guess)).lastrowid  # before sending, so a crash cannot hide it
             try:
@@ -191,8 +199,8 @@ class Gate:
                 return text
             if status == 429:
                 pause = _seconds(headers.get("retry-after"))
-                if not second and pause <= self.wait:
-                    self.sleep(pause)
+                if not second and self.clock() + pause <= late:
+                    self.pause(pause)
                     continue
                 self._block(model, pause if not second and pause <= WAIT else max(pause, 3600), f"{provider} said: too many requests")
             if status in (400, 401, 403, 404, 413, 422):
@@ -217,8 +225,8 @@ def _seconds(text):
         return 3600.0  # it did not say how long, so SOVA stops
 
 
-def for_sova(path, wait=0):
+def for_sova(path, wait=0, seconds=PATIENCE):
     """The gate as the app uses it: a time limit, and "stop" ends the call. No waiting for a free minute, except in the loop, where no local model can take over."""
     gate = Gate(path, wait=wait)
-    gate.send = lambda provider, body: send(provider, body, PATIENCE, gate._opened)
+    gate.send = lambda provider, body: send(provider, body, seconds, gate._opened)
     return gate

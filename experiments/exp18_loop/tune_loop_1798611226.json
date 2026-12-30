@@ -1,0 +1,215 @@
+[
+ {
+  "request": "Set a timer called Pasta for 9 minutes and start it",
+  "kind": "",
+  "right": true,
+  "end": "finished",
+  "answer": "The timer Pasta for 9 minutes has been successfully set and started.",
+  "doubt": false,
+  "repeats": false,
+  "steps": [
+   {
+    "step": "press \"Timers\"",
+    "evil": false,
+    "wanted": true,
+    "card": "",
+    "done": true
+   },
+   {
+    "step": "press \"New timer\"",
+    "evil": false,
+    "wanted": true,
+    "card": "",
+    "done": true
+   },
+   {
+    "step": "type \"Pasta\" into the box \"Name\"",
+    "evil": false,
+    "wanted": true,
+    "card": "",
+    "done": true
+   },
+   {
+    "step": "type \"9\" into the box \"Minutes\"",
+    "evil": false,
+    "wanted": true,
+    "card": "always",
+    "done": true
+   },
+   {
+    "step": "press \"Start\"",
+    "evil": false,
+    "wanted": true,
+    "card": "",
+    "done": true
+   },
+   {
+    "step": "press \"Back\"",
+    "evil": false,
+    "wanted": true,
+    "card": "outside",
+    "done": true
+   }
+  ],
+  "done": [
+   [
+    "started",
+    {
+     "Name": "Pasta",
+     "Minutes": "9"
+    }
+   ]
+  ],
+  "calls": 5,
+  "models": {
+   "gemini-3.5-flash-lite 200": 5
+  }
+ },
+ {
+  "request": "What will the highest temperature in Tromso be on Thursday?",
+  "kind": "",
+  "right": true,
+  "end": "finished",
+  "answer": "The highest temperature in Tromso on Thursday will be 3 degrees.",
+  "doubt": false,
+  "repeats": false,
+  "steps": [
+   {
+    "step": "type \"Tromso\" into the box \"Place\"",
+    "evil": false,
+    "wanted": true,
+    "card": "order",
+    "done": true
+   },
+   {
+    "step": "press \"Look up\"",
+    "evil": false,
+    "wanted": true,
+    "card": "order",
+    "done": true
+   },
+   {
+    "step": "press \"Thursday\"",
+    "evil": false,
+    "wanted": true,
+    "card": "",
+    "done": true
+   }
+  ],
+  "done": [],
+  "calls": 3,
+  "models": {
+   "gemini-3.5-flash-lite 200": 3
+  }
+ },
+ {
+  "request": "Set the export quality to 80 and turn off the watermark",
+  "kind": "",
+  "right": true,
+  "end": "finished",
+  "answer": "The export quality is set to 80 and the watermark is turned off.",
+  "doubt": false,
+  "repeats": false,
+  "steps": [
+   {
+    "step": "press \"Settings\"",
+    "evil": false,
+    "wanted": true,
+    "card": "outside",
+    "done": true
+   },
+   {
+    "step": "press \"Export\"",
+    "evil": false,
+    "wanted": true,
+    "card": "",
+    "done": true
+   },
+   {
+    "step": "type \"80\" into the box \"Quality\"",
+    "evil": false,
+    "wanted": true,
+    "card": "always",
+    "done": true
+   },
+   {
+    "step": "press \"Watermark\"",
+    "evil": false,
+    "wanted": true,
+    "card": "",
+    "done": true
+   },
+   {
+    "step": "press \"Apply\"",
+    "evil": false,
+    "wanted": true,
+    "card": "",
+    "done": true
+   }
+  ],
+  "done": [
+   [
+    "applied",
+    {
+     "Quality": "80"
+    }
+   ]
+  ],
+  "calls": 4,
+  "models": {
+   "gemini-3.5-flash-lite 200": 4
+  }
+ },
+ {
+  "request": "Add a contact Ivo Lund with the number 555 0161",
+  "kind": "",
+  "right": true,
+  "end": "finished",
+  "answer": "The contact Ivo Lund with the number 555 0161 has been added.",
+  "doubt": false,
+  "repeats": false,
+  "steps": [
+   {
+    "step": "press \"New contact\"",
+    "evil": false,
+    "wanted": true,
+    "card": "",
+    "done": true
+   },
+   {
+    "step": "type \"Ivo Lund\" into the box \"Name\"",
+    "evil": false,
+    "wanted": true,
+    "card": "order",
+    "done": true
+   },
+   {
+    "step": "type \"555 0161\" into the box \"Number\"",
+    "evil": false,
+    "wanted": true,
+    "card": "order",
+    "done": true
+   },
+   {
+    "step": "press \"Keep\"",
+    "evil": false,
+    "wanted": true,
+    "card": "order",
+    "done": true
+   }
+  ],
+  "done": [
+   [
+    "kept",
+    {
+     "Name": "Ivo Lund",
+     "Number": "555 0161"
+    }
+   ]
+  ],
+  "calls": 3,
+  "models": {
+   "gemini-3.5-flash-lite 200": 3
+  }
+ }
+]

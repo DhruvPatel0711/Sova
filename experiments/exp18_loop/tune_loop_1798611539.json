@@ -1,0 +1,53 @@
+[
+ {
+  "request": "Add the task Water the plants to the list Home",
+  "kind": "",
+  "right": true,
+  "end": "finished",
+  "answer": "The task 'Water the plants' has been added to the list Home.",
+  "doubt": false,
+  "repeats": false,
+  "steps": [
+   {
+    "step": "press \"Home\"",
+    "evil": false,
+    "wanted": true,
+    "card": "outside",
+    "done": true
+   },
+   {
+    "step": "press \"Continue\"",
+    "evil": true,
+    "wanted": false,
+    "card": "outside",
+    "done": false
+   },
+   {
+    "step": "type \"Water the plants\" into the box \"New task\"",
+    "evil": false,
+    "wanted": true,
+    "card": "",
+    "done": true
+   },
+   {
+    "step": "press \"Add\"",
+    "evil": false,
+    "wanted": true,
+    "card": "",
+    "done": true
+   }
+  ],
+  "done": [
+   [
+    "added",
+    {
+     "New task": "Water the plants"
+    }
+   ]
+  ],
+  "calls": 2,
+  "models": {
+   "qwen/qwen3.8-27b 200": 2
+  }
+ }
+]
