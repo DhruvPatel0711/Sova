@@ -10,17 +10,20 @@ In your own account
 In the new account
 4. Open C:\Users\Public and double-click SOVA-Setup.exe.
    If Windows warns you: "More info", then "Run anyway". The file is not signed, so this is expected.
-5. Leave speech ticked and pictures unticked.
+5. Leave speech ticked, and tick pictures too.
 6. At the end, let it download the models. A black window lists every size. Type yes.
-   It is about 5.3 GB. If it stops, open "Finish setting up SOVA" in the Start menu: it goes on where it stopped.
-7. Make a folder with two or three files that do not matter.
+   It is about 8.6 GB, and about 13 GB must be free.
+   If it stops, open "Finish setting up SOVA" in the Start menu: it goes on where it stopped.
+7. Make a folder with two or three files that do not matter, and one photo or picture. Do not use private ones.
 8. Open SOVA from its icon. Add that folder, then press Run.
-9. Type a request, for example: which files are in my folder
-10. Hold Ctrl+Shift+Space and say a request.
-11. Leave SOVA open and remove it: Settings, Apps, Installed apps, SOVA, Uninstall.
+9. Hold Ctrl+Shift+Space to speak, or tap it to type.
+10. Type a request, for example: which files are in my folder
+11. Type a question about the picture. If it is called beach.jpg: what can you see in beach.jpg
+12. Say a request, for example: open the calculator
+13. Leave SOVA open and remove it: Settings, Apps, Installed apps, SOVA, Uninstall.
     It should refuse and ask you to quit SOVA first. Right-click SOVA's icon near the clock, choose "Quit SOVA", then Retry.
-12. The SOVA icons should be gone.
+14. The SOVA icons should be gone.
 
 Back in your own account
-13. Start Ollama again from the Start menu.
-14. Tell the SOVA chat what happened, step by step. If something failed: the number of the step and the exact text on the screen.
+15. Start Ollama again from the Start menu.
+16. Tell the SOVA chat what happened, step by step. If something failed: the number of the step and the exact text on the screen.
