@@ -13,11 +13,11 @@ export function Stage() {
   const box = useRef<HTMLDivElement>(null), run = useRef(0), guide = useRef(guideAt(60, 260))
   const [busy, setBusy] = useState(false), [values, setValues] = useState(["", ""]), [line, setLine] = useState("Move your mouse in here"), [pressed, setPressed] = useState(false)
   useEffect(() => () => { run.current++ }, [])
-  const fly = (name: string) => new Promise<void>((land) => { guide.current.onLand = land; guide.current.goal = inside(box.current!.querySelector(`[data-goal="${name}"]`)!, box.current!) })
+  const fly = (name: string) => new Promise<void>((land) => { guide.current.onLand = land; guide.current.button = name === "Check times"; guide.current.goal = inside(box.current!.querySelector(`[data-goal="${name}"]`)!, box.current!) })
   const rest = () => { guide.current.goal = null; guide.current.working = false; setPressed(false) }
   const work = async () => {
     const id = ++run.current, gone = () => id !== run.current, g = guide.current
-    setBusy(true); setValues(["", ""]); g.done = 0; g.working = true
+    setBusy(true); setValues(["", ""]); g.done = 0; g.working = true; setLine("Thinking"); await wait(4200); if (gone()) return
     for (const [i, name, text] of [[0, "Name", "Ada Lovelace"], [1, "Guests", "4"]] as const) {
       setLine(`Typing in ${name}`); await fly(name); if (gone()) return
       g.press++; await wait(250)

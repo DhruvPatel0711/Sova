@@ -321,7 +321,7 @@ The user picked it from 37 drawings on 2026-12-25: four corners around a pane of
 - **It is only a drawing.** SOVA waits for it at most 1.5 s, so that the user can see what comes next, and works the same with the cursor switched off.
 - **It is hidden over anything that fills the screen**, such as a film, a talk or a game.
 
-**2026-12-30, open:** the user keeps the four corners and the glass, and wants to see more clearly that it is a cursor. `showcase/cursor-pairs.html` holds 20 additions to it, each with a pointer for pressing, a text cursor for typing, and a movement between the corners for thinking. The user picks, also "as now" for any of the three. Until then the app changes nothing.
+**2026-12-30, changed by the user:** the corners and the glass stay, but it must be clear that this is a cursor. For a button the four corners now join into an arrow. Around a field nothing changed. For thinking the user left the choice open: a deeper breath with a quarter turn, because it uses the same corners and cannot be mistaken for pointing. The app says which one it is: `cursor click` for a button, a checkbox or a round option, `cursor go` for a field. 20 other additions were drawn first and not taken (commit 9453545).
 
 ## 33. Searching the history: SQLite FTS5, no embeddings
 

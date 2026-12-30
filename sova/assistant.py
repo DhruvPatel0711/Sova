@@ -125,9 +125,9 @@ def mend(text, names, folders=()):
 
 
 class Assistant:
-    def __init__(self, open_session, planner, show, point=lambda box, press=False: None, screen=None):
+    def __init__(self, open_session, planner, show, point=lambda box, press=False, button=False: None, screen=None):
         """`open_session()` runs on the worker thread. `show(view)` draws a view, or hides everything when it is None.
-        `point(box)` sends SOVA's cursor to a place on the screen and waits until it is there. It is only a drawing.
+        `point(box)` sends SOVA's cursor to a place on the screen and waits until it is there; `button` says that it will be pressed. It is only a drawing.
         `screen()` gives a picture of the screen as it is now."""
         self._open, self.planner, self._show, self._point, self._screen = open_session, planner, show, point, screen
         self._words, self._answers = queue.Queue(), queue.Queue()

@@ -114,15 +114,16 @@ class App:
         else:
             self.lines.put(line)
 
-    def point(self, box, press=False):
-        """Send SOVA's cursor to a place on the screen, so that the user sees what is used next. It waits for the cursor, but never long."""
+    def point(self, box, press=False, button=False):
+        """Send SOVA's cursor to a place on the screen, so that the user sees what is used next. It waits for the cursor, but never long.
+        For a `button` the cursor becomes an arrow, around a field it closes."""
         if press:
             self.window.do("cursor press")
         elif box is None:
             self.window.do("cursor home")
         else:
             self._there.clear()
-            self.window.do("cursor go " + " ".join(str(round(x)) for x in box))
+            self.window.do(f"cursor {'click' if button else 'go'} " + " ".join(str(round(x)) for x in box))
             self._there.wait(1.5)
 
     def _say(self, line, mark="idle"):

@@ -55,8 +55,8 @@ def main():
     app._draw = lambda v: (views.append((time.perf_counter(), v)), draw(v))[1]
     cursor = lambda: win32gui.FindWindow(None, "SOVA cursor")
 
-    def watched(box, press=False):
-        point(box, press)
+    def watched(box, press=False, button=False):
+        point(box, press, button)
         if box and not press:
             time.sleep(0.25)
             places.append((tuple(box), win32gui.GetWindowRect(cursor())))

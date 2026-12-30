@@ -185,6 +185,8 @@ def test_the_cursor_goes_to_a_place_and_sova_waits_for_it(app):
     threading.Timer(.1, lambda: app._line("cursor there")).start()
     begin = time.monotonic(); app.point((10.4, 20, 110.6, 60))
     assert app.window.sent[-1] == "cursor go 10 20 111 60" and .05 < time.monotonic() - begin < 1.2 and app.lines.empty()
+    threading.Timer(.1, lambda: app._line("cursor there")).start(); app.point((1, 2, 3, 4), button=True)
+    assert app.window.sent[-1] == "cursor click 1 2 3 4"  # for a button the corners join into an arrow
     app.point((0, 0, 1, 1), True); app.point(None)
     assert app.window.sent[-2:] == ["cursor press", "cursor home"]
 

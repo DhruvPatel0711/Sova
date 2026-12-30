@@ -137,7 +137,7 @@ def _in_own_words(work):
 class Browser:
     def __init__(self, home, args=(), search=SEARCH, headless=False):
         self.profile, self.args, self.search, self.headless = Path(home) / "browser", list(args), search, headless
-        self.point = lambda box, press=False: None
+        self.point = lambda box, press=False, button=False: None
         self._tool = self._window = None
 
     # --- the window ----------------------------------------------------------
@@ -295,7 +295,7 @@ class Browser:
         try:
             for x in a.boxes:
                 e, b = there[x.n]
-                self.point(self._place(page, e))
+                self.point(self._place(page, e), button=b.type in ("checkbox", "radio"))
                 self._put(e, b, x.value)
                 e.evaluate("(e) => e.blur()")  # some pages react only when a box is left, and that must happen while nothing can be sent
                 self.point(self._place(page, e), True)
@@ -359,7 +359,7 @@ class Browser:
         page = self._page()
         self._same(page, a.address)
         (element, button), _, _ = self._state(page, a.n)
-        self.point(self._place(page, element))
+        self.point(self._place(page, element), button=True)
         (element, button), _, mark = self._state(page, a.n)  # looked at again after the cursor's flight
         if mark != a.state or button.label != a.button:
             raise ToolError("The page changed after you approved, so nothing was sent. Please ask again")

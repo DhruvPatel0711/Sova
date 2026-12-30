@@ -212,7 +212,7 @@ class Desktop:
 
     def __init__(self, allowed=ALLOWED):
         self.allowed = tuple(allowed)
-        self.point = lambda box, press=False: None  # shows on screen what is used next
+        self.point = lambda box, press=False, button=False: None  # shows on screen what is used next
 
     def _allowed(self, app, title):
         if app not in self.allowed:
@@ -292,7 +292,7 @@ class Desktop:
         c = self._wait_for(a.app, a.title, a.button, PRESS)
         if risky(c.label) and not risky(a.button):  # it appeared after the list was made, so nobody has seen its real name
             raise ToolError(f"The button is called {plain(c.label)}. Say that name if you want it pressed")
-        self.point(c.box)
+        self.point(c.box, button=True)
         ways = {"invoke": lambda: c.element.iface_invoke.Invoke(), "select": lambda: c.element.iface_selection_item.Select(), "toggle": lambda: c.element.iface_toggle.Toggle(), "open": lambda: c.element.iface_expand_collapse.Expand()}
         first = {"CheckBox": "toggle", "ListItem": "select", "TabItem": "select", "RadioButton": "select", "TreeItem": "select"}.get(c.kind, "invoke")
         from pywinauto.uia_defines import NoPatternInterfaceError

@@ -1,4 +1,5 @@
-// SOVA's own cursor: four corners around a pane of glass, beside the user's pointer. It flies to what SOVA uses and closes around it.
+// SOVA's own cursor: four corners around a pane of glass, beside the user's pointer. It flies to what SOVA uses. Around a field it closes,
+// for a button the corners join into an arrow that points at it, and while SOVA thinks they draw together and open again.
 // It is only a drawing. Clicks and keys pass through it, it never takes focus, and it never presses anything.
 // The same movement and lines as showcase/app/src/sova/cursors.ts, where the user chose it. Change both together.
 using System; using System.Drawing; using System.Drawing.Drawing2D; using System.Drawing.Imaging; using System.Globalization; using System.Runtime.InteropServices; using System.Windows.Forms;
@@ -31,7 +32,7 @@ class Companion : Form {
   readonly System.Diagnostics.Stopwatch time = System.Diagnostics.Stopwatch.StartNew();
   readonly Func<bool> moves; readonly Corner[] four = new Corner[4]; readonly IntPtr dc = CreateCompatibleDC(IntPtr.Zero);
   IntPtr dib; Bitmap sheet; int sheetW, sheetH;
-  double k = 1, t, x, y, fromX, fromY, began, press, wide, spin, turn, stirred, looked = -9; RectangleF goal; bool aimed, landed = true, ready, on, working, blocked, shown;
+  double k = 1, t, x, y, fromX, fromY, began, press, wide, spin, turn, arrow, beat, swung, deep, stirred, looked = -9; RectangleF goal; bool aimed, button, landed = true, ready, on, working, blocked, shown;
   Color tint = Own;
 
   /// `moves`: may things move, or does Windows say no animations?
@@ -43,18 +44,18 @@ class Companion : Form {
   protected override CreateParams CreateParams { get { var c = base.CreateParams; c.ExStyle |= 0x80000 | 0x20 | 0x08000000 | 0x80 | 8; return c; } } // layered, clicks pass through, never active, not in Alt+Tab, on top
   protected override bool ShowWithoutActivation { get { return true; } }
 
-  // on | off | work on | work off | go LEFT TOP RIGHT BOTTOM | press | home
+  // on | off | work on | work off | go LEFT TOP RIGHT BOTTOM (a field) | click LEFT TOP RIGHT BOTTOM (a button) | press | home
   public void Do(string text) {
     var p = text.Split(' ');
     if (p[0] == "on" || p[0] == "off") { on = p[0] == "on"; if (on) { Show(); ready = false; looked = -9; clock.Start(); } else { clock.Stop(); aimed = false; shown = false; Hide(); } }
     else if (p[0] == "work") working = p[1] == "on";
     else if (p[0] == "press") press = 1;
     else if (p[0] == "home") aimed = false;
-    else if (p[0] == "go" && p.Length == 5) {
+    else if ((p[0] == "go" || p[0] == "click") && p.Length == 5) {
       if (!on || blocked) { Panel.Say("cursor there"); return; } // nobody waits for what is not drawn
       double l = Num(p[1]) / k, u = Num(p[2]) / k, w = Num(p[3]) / k - l, h = Num(p[4]) / k - u;
       goal = new RectangleF((float)l, (float)u, (float)Clamp(w, 8, 620), (float)Clamp(h, 8, 320)); // of something very large only the start, where the text begins
-      aimed = true; landed = false; fromX = x; fromY = y; began = time.Elapsed.TotalSeconds; SetWindowPos(Handle, new IntPtr(-1), 0, 0, 0, 0, 0x13);
+      aimed = true; button = p[0] == "click"; landed = false; fromX = x; fromY = y; began = time.Elapsed.TotalSeconds; SetWindowPos(Handle, new IntPtr(-1), 0, 0, 0, 0, 0x13);
     }
     stirred = time.Elapsed.TotalSeconds; clock.Interval = Fast;
   }
@@ -83,7 +84,7 @@ class Companion : Form {
     double bx = px + (px + RestX > screen.Right / k - 20 ? -RestX : RestX), by = py + (py + RestY > screen.Bottom / k - 20 ? -RestY : RestY), wasX = x, wasY = y;
     if (!ready) { x = bx; y = by; foreach (var c in four) { c.x = x; c.y = y; c.vx = c.vy = 0; } ready = true; }
     if (aimed) {
-      double toX = goal.X + Math.Min(goal.Width - 4, 170), toY = goal.Bottom - 6, far = Math.Sqrt((toX - fromX) * (toX - fromX) + (toY - fromY) * (toY - fromY));
+      double toX = button ? goal.X + goal.Width / 2 + Math.Min(goal.Width * .2, 24) : goal.X + Math.Min(goal.Width - 4, 170), toY = button ? goal.Y + goal.Height * .55 : goal.Bottom - 6, far = Math.Sqrt((toX - fromX) * (toX - fromX) + (toY - fromY) * (toY - fromY));
       double u = still ? 1 : Clamp((now - began) / Clamp(far / 700, .42, .85), 0, 1), e = u < .5 ? 4 * u * u * u : 1 - Math.Pow(-2 * u + 2, 3) / 2;
       x = On(e, fromX, toX, 0); y = On(e, fromY, toY, Math.Min(far * .2, 80));
       if (u == 1 && !landed) Land();
@@ -91,22 +92,38 @@ class Companion : Form {
     press = Math.Max(0, press - dt / .42);
     if (aimed || working || press > 0 || Math.Abs(x - wasX) + Math.Abs(y - wasY) > .2) stirred = now;
     clock.Interval = now - stirred > 1 ? Calm : Fast; // resting beside a still pointer needs few frames
-    Corners(dt, still); Draw();
+    Corners(dt, still, x - wasX, y - wasY); Draw();
   }
   void Land() { landed = true; Panel.Say("cursor there"); }
   static double On(double e, double a, double c, double up) { return (1 - e) * (1 - e) * a + 2 * (1 - e) * e * ((a + c) / 2 - up) + e * e * c; }
   double Bump { get { return Math.Sin(Math.PI * press); } }
 
-  void Corners(double dt, bool still) {
-    double quarter = Math.PI / 2, near = Math.Round(spin / quarter) * quarter; // around a box the corners stand straight
-    wide = still ? (aimed ? 1 : 0) : wide + ((aimed ? 1 : 0) - wide) * (1 - Math.Exp(-dt * 9));
-    spin = aimed || !working ? spin + (near - spin) * (1 - Math.Exp(-dt * 14)) : spin + dt * 1.5;
-    turn = still ? 0 : aimed ? spin - near : spin % quarter; double cs = Math.Cos(turn), sn = Math.Sin(turn), inside = 7 - 6 * Bump, open = 10.5 + (still ? 0 : Math.Sin(t * 2.2) * 1.5);
+  // Where the corners go for the arrow: the tip, one wing, the notch, the other wing.
+  static readonly double[] ArrowX = { 0, 25, 13.4, 9 }, ArrowY = { 0, 9, 13.4, 25 };
+  static double Mix(double a, double b, double u) { return a + (b - a) * u; }
+
+  void Corners(double dt, bool still, double movedX, double movedY) {
+    double quarter = Math.PI / 2, soft = 1 - Math.Exp(-dt * 14), into = aimed && button ? 1 : 0, around = aimed && !button ? 1 : 0; bool thinks = working && !aimed && !still;
+    arrow = still ? into : Mix(arrow, into, 1 - Math.Exp(-dt * 13)); wide = still ? around : Mix(wide, around, 1 - Math.Exp(-dt * 9));
+    // Thinking is a deeper breath: the corners draw in until they touch, and open again a quarter further round.
+    if (thinks) { if (beat == 0) swung = 0; beat += dt / 1.9; } else beat = 0;
+    double part = beat % 1, drawn = (1 - Math.Cos(2 * Math.PI * part)) / 2, half = Clamp((part - .3) / .5, 0, 1); deep = Mix(deep, drawn, soft);
+    spin = thinks ? swung + quarter * (Math.Floor(beat) + half * half * (3 - 2 * half)) : Mix(spin, 0, soft);
+    int on = (int)Math.Round(spin / quarter);
+    if (on != 0) { // past half a quarter each corner takes over the place of the next one. All four look the same, so nobody sees it, and nothing has to turn back
+      var was = new double[4][]; for (int i = 0; i < 4; i++) was[i] = new[] { four[i].x, four[i].y, four[i].vx, four[i].vy };
+      for (int i = 0; i < 4; i++) { var c = four[(i + on) % 4]; c.x = was[i][0]; c.y = was[i][1]; c.vx = was[i][2]; c.vy = was[i][3]; }
+      spin -= on * quarter; swung -= on * quarter;
+    }
+    turn = still ? 0 : spin; double cs = Math.Cos(turn), sn = Math.Sin(turn), wave = still ? 0 : Math.Sin(t * 2.2);
+    double inside = 7 - 6 * Bump, open = 10.5 + wave * 1.5 * (1 - deep) - 4.2 * drawn, big = (1 + wave * .05) * (1 - Bump * .2);
     for (int i = 0; i < 4; i++) {
       var c = four[i]; double toX, toY;
-      if (aimed) { toX = goal.X + goal.Width / 2 + c.sx * (goal.Width / 2 + inside); toY = goal.Y + goal.Height / 2 + c.sy * (goal.Height / 2 + inside); }
+      if (aimed && button) { toX = x + ArrowX[i] * big; toY = y + ArrowY[i] * big; }
+      else if (aimed) { toX = goal.X + goal.Width / 2 + c.sx * (goal.Width / 2 + inside); toY = goal.Y + goal.Height / 2 + c.sy * (goal.Height / 2 + inside); }
       else { toX = x + (c.sx * cs - c.sy * sn) * open; toY = y + (c.sx * sn + c.sy * cs) * open; }
       if (still) { c.x = toX; c.y = toY; continue; }
+      c.x += movedX * arrow; c.y += movedY * arrow; // the arrow flies in one piece
       for (int n = 0; n < 2; n++) { // two half steps keep the springs calm when a frame comes late
         c.vx += ((toX - c.x) * (300 - i * 35) - c.vx * 25) * dt / 2; c.vy += ((toY - c.y) * (300 - i * 35) - c.vy * 25) * dt / 2; c.x += c.vx * dt / 2; c.y += c.vy * dt / 2;
       }
@@ -121,20 +138,15 @@ class Companion : Form {
     using (var g = Graphics.FromImage(sheet)) {
       g.SetClip(new Rectangle(0, 0, w, h)); g.Clear(Color.Transparent); g.SmoothingMode = SmoothingMode.AntiAlias; g.PixelOffsetMode = PixelOffsetMode.HighQuality;
       g.TranslateTransform(-at.x, -at.y); g.ScaleTransform((float)k, (float)k);
-      using (var pane = Pane(5)) {
+      using (var pane = Pane(Mix(5, 2.2, arrow))) {
         g.TranslateTransform(0, 2); foreach (var size in new[] { 9f, 6f, 3f }) using (var soft = new Pen(Color.FromArgb(9, 0, 0, 0), size) { LineJoin = LineJoin.Round }) g.DrawPath(soft, pane);
         g.TranslateTransform(0, -2);
         using (var white = new SolidBrush(Color.FromArgb(77, 255, 255, 255))) g.FillPath(white, pane);
-        double a = (tint.ToArgb() == Own.ToArgb() ? .16 : .34) + Bump * .3; using (var glass = new SolidBrush(Color.FromArgb((int)(a * 255), tint))) g.FillPath(glass, pane);
+        double a = (tint.ToArgb() == Own.ToArgb() ? .16 : .34) + Bump * .3 + arrow * .3 + deep * .3; using (var glass = new SolidBrush(Color.FromArgb((int)(Math.Min(a, .9) * 255), tint))) g.FillPath(glass, pane);
         using (var rim = new Pen(Color.FromArgb(178, 255, 255, 255), 1)) g.DrawPath(rim, pane);
       }
-      foreach (var c in four) {
-        var was = g.Save(); g.TranslateTransform((float)c.x, (float)c.y); g.RotateTransform((float)(turn * 180 / Math.PI));
-        using (var bend = Bend(c, (float)(5 + wide * 5), 4.5f)) {
-          using (var white = Line(Color.White, 4.8f)) g.DrawPath(white, bend); using (var ink = Line(Color.FromArgb(0x16, 0x16, 0x16), 2.6f)) g.DrawPath(ink, bend);
-        }
-        g.Restore(was);
-      }
+      foreach (var pen in new[] { Line(Color.White, 4.8f), Line(Color.FromArgb(0x16, 0x16, 0x16), 2.6f) }) // all rims first, or one would cut the next corner
+        using (pen) for (int i = 0; i < 4; i++) using (var bend = Bend(i, 5 + wide * 5)) g.DrawPath(pen, bend);
     }
     var full = new Pt { x = w, y = h }; var zero = new Pt(); int blend = 0x01FF0000; UpdateLayeredWindow(Handle, IntPtr.Zero, ref at, ref full, dc, ref zero, 0, ref blend, 2);
   }
@@ -151,9 +163,18 @@ class Companion : Form {
     p.CloseFigure(); return p;
   }
   static PointF Along(Corner from, Corner to, double r) { double dx = to.x - from.x, dy = to.y - from.y, d = Math.Sqrt(dx * dx + dy * dy), s = d < .01 ? 0 : Math.Min(r, d / 2) / d; return new PointF((float)(from.x + dx * s), (float)(from.y + dy * s)); }
-  // One corner: an arm to the side, a bend, an arm up or down.
-  static GraphicsPath Bend(Corner c, float a, float r) {
-    var p = new GraphicsPath(); float q = r * .4477f; p.AddLine(-c.sx * a, 0, -c.sx * r, 0); p.AddBezier(-c.sx * r, 0, -c.sx * q, 0, 0, -c.sy * q, 0, -c.sy * r); p.AddLine(0, -c.sy * r, 0, -c.sy * a); return p;
+  // One corner: an arm, a bend, an arm. Loose corners keep their arms level and upright. In the arrow each arm reaches for its neighbour, until they meet.
+  GraphicsPath Bend(int i, double arm) {
+    var c = four[i]; double r = Mix(4.5, i == 0 ? 1.6 : 2.2, arrow); var p = new GraphicsPath();
+    PointF a = Arm(c, four[i ^ 1], -c.sx, 0), b = Arm(c, four[3 - i], 0, -c.sy); double la = Reach(c, four[i ^ 1], arm, r), lb = Reach(c, four[3 - i], arm, r), q = r * .4477;
+    p.AddLine(On(c, a, la), On(c, a, r)); p.AddBezier(On(c, a, r), On(c, a, q), On(c, b, q), On(c, b, r)); p.AddLine(On(c, b, r), On(c, b, lb)); return p;
+  }
+  static PointF On(Corner c, PointF way, double far) { return new PointF((float)(c.x + way.X * far), (float)(c.y + way.Y * far)); }
+  static double Away(Corner c, Corner n) { double d = Math.Sqrt((n.x - c.x) * (n.x - c.x) + (n.y - c.y) * (n.y - c.y)); return d < .01 ? 1 : d; }
+  double Reach(Corner c, Corner n, double arm, double r) { return Math.Max(r, Mix(arm, Away(c, n) / 2, arrow)); }
+  PointF Arm(Corner c, Corner n, double wayX, double wayY) {
+    double cs = Math.Cos(turn), sn = Math.Sin(turn), d = Away(c, n), ax = Mix(wayX * cs - wayY * sn, (n.x - c.x) / d, arrow), ay = Mix(wayX * sn + wayY * cs, (n.y - c.y) / d, arrow), l = Math.Sqrt(ax * ax + ay * ay);
+    return l < .01 ? new PointF((float)wayX, (float)wayY) : new PointF((float)(ax / l), (float)(ay / l));
   }
 
   void Sheet(int w, int h) {
