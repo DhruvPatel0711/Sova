@@ -47,6 +47,8 @@ Filename: "{app}\python\python.exe"; Parameters: "-I -m sova.fetch{code:Parts}";
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}\python"
+; Half a download of Ollama, up to 2.1 GB (PART in sova/fetch.py)
+Type: filesandordirs; Name: "{%TEMP|{app}}\sova-setup"
 
 [Messages]
 FinishedLabel=SOVA is installed. It still needs its models, 2.5 GB or more. Without them it cannot understand a request.%n%nLater you can start this from "Finish setting up SOVA" in the Start menu.
@@ -59,8 +61,36 @@ begin
   if WizardIsTaskSelected('pictures') then Result := Result + ' --pictures';
 end;
 
+// Windows lets nobody write to this file while SOVA or its download window runs. Half of SOVA would stay, or an update would mix two versions
+function StillOpen: Boolean;
+var
+  Name: String;
+begin
+  Name := ExpandConstant('{app}\python\python312.dll');
+  Result := False;
+  if FileExists(Name) then
+  try
+    TFileStream.Create(Name, fmOpenReadWrite).Free;
+  except
+    Result := True;
+  end;
+end;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+begin
+  Result := '';
+  if StillOpen then Result := 'SOVA is still open. Right-click its icon near the clock and choose "Quit SOVA", close its download window too, then start this setup again.';
+end;
+
+function InitializeUninstall: Boolean;
+begin
+  Result := True;
+  while Result and StillOpen do
+    Result := SuppressibleMsgBox('SOVA is still open. Right-click its icon near the clock and choose "Quit SOVA", and close its download window too. Then choose Retry.', mbError, MB_RETRYCANCEL, IDCANCEL) = IDRETRY;
+end;
+
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
   if (CurUninstallStep = usPostUninstall) and not UninstallSilent then
-    MsgBox('SOVA is removed.' #13#10#13#10 'Your settings, history and undo list are still in ' + GetEnv('USERPROFILE') + '\.sova. Delete that folder if you do not want them.' #13#10#13#10 'Ollama and the models are still there too, because other programs may use them.', mbInformation, MB_OK);
+    MsgBox('SOVA is removed.' #13#10#13#10 'Your settings, history and undo list are still in ' + GetEnv('USERPROFILE') + '\.sova, and so are the sign-ins of SOVA''s browser and a Gemini key, if you put one there. Delete that folder if you do not want them.' #13#10#13#10 'Ollama and its models are still there too, because other programs may use them. The speech model is in ' + GetEnv('USERPROFILE') + '\.cache\huggingface.', mbInformation, MB_OK);
 end;

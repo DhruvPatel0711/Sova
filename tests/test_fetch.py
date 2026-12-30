@@ -1,8 +1,10 @@
 """The part that fetches Ollama and the models. Every download here is a pretend one, from this computer."""
+import errno
 import hashlib
 import json
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from types import SimpleNamespace
 
 import pytest
 
@@ -11,6 +13,7 @@ from sova.planner import EYES, MODEL
 from sova.safety import ToolError
 
 SETUP = bytes(range(256)) * 400
+SPEECH = M.speech
 
 
 class Pretend(BaseHTTPRequestHandler):
@@ -32,7 +35,7 @@ class Pretend(BaseHTTPRequestHandler):
             body = b""
             self.send_response(404)
         self.send_header("Content-Length", str(len(body))); self.end_headers()
-        self.wfile.write(body)
+        self.wfile.write(body[:s.cut] if self.path == "/setup.exe" else body)
 
     def do_POST(self):
         s, wanted = self.server, json.loads(self.rfile.read(int(self.headers["Content-Length"])))["model"]
@@ -45,7 +48,7 @@ class Pretend(BaseHTTPRequestHandler):
 @pytest.fixture
 def pc(tmp_path, monkeypatch):
     server = ThreadingHTTPServer(("127.0.0.1", 0), Pretend)
-    server.models, server.begins, server.pulled = [], [], []
+    server.models, server.begins, server.pulled, server.cut = [], [], [], None  # cut: the line breaks after so many bytes
     server.lines = [{"status": "pulling manifest"}, {"status": "pulling a", "digest": "a", "total": 200, "completed": 100}, {"status": "success"}]
     threading.Thread(target=server.serve_forever, args=(0.01,), daemon=True).start()
     port = server.server_address[1]
@@ -102,6 +105,23 @@ def test_no_connection_is_a_plain_sentence_and_keeps_the_part(pc, monkeypatch):
     assert M.PART.stat().st_size == 5000
 
 
+def test_a_line_that_breaks_again_and_again_still_gets_there(pc):
+    pc.cut = 40_000
+    M.download()
+    assert pc.begins == [0, 40_000, 80_000] and M.PART.read_bytes() == SETUP
+
+
+def test_a_line_that_brings_nothing_more_is_given_up(pc):
+    pc.cut = 0
+    with pytest.raises(ToolError, match="internet"): M.download()
+    assert len(pc.begins) == 1
+
+
+def test_a_file_that_cannot_be_written_is_not_blamed_on_the_internet(pc):
+    M.PART.mkdir(parents=True)  # curl gives the same error for a full disk
+    with pytest.raises(ToolError, match="could not be written"): M.download()
+
+
 def test_the_setup_is_started_only_after_the_check_and_deleted_after_it(pc):
     M.install()
     assert [a[0] for a in pc.programs] == [M.PART] and not M.PART.exists()
@@ -141,6 +161,13 @@ def test_an_error_inside_a_good_answer_counts_as_an_error(pc):
 def test_a_pull_that_ends_too_early_is_an_error(pc):
     pc.lines = [{"status": "pulling a", "digest": "a", "total": 200, "completed": 100}]
     with pytest.raises(ToolError, match="broke off"): M.pull("some:model")
+
+
+def test_a_full_disk_is_named_when_the_speech_model_comes(monkeypatch):
+    import huggingface_hub
+    def full(*a, **k): raise OSError(errno.ENOSPC, "No space left on device")
+    monkeypatch.setattr(huggingface_hub, "snapshot_download", full)
+    with pytest.raises(ToolError, match="disk is full"): SPEECH(True)
 
 
 # --- the whole thing -----------------------------------------------------------
@@ -196,3 +223,29 @@ def test_a_problem_is_a_plain_sentence_and_says_how_to_go_on(pc, capsys):
     assert M.main([]) == 1
     said = capsys.readouterr().out
     assert "no space left" in said and "Finish setting up SOVA" in said
+
+
+def test_too_little_room_is_told_before_the_question(pc, monkeypatch, capsys):
+    monkeypatch.setattr(M.shutil, "disk_usage", lambda p: SimpleNamespace(free=2 * 10**9))
+    pc.say = ""; M.main([])
+    assert "too little" in capsys.readouterr().out and pc.pulled == []
+
+
+def test_enough_room_is_not_a_warning(pc, monkeypatch, capsys):
+    monkeypatch.setattr(M.shutil, "disk_usage", lambda p: SimpleNamespace(free=10**12))
+    M.main([])
+    assert "too little" not in capsys.readouterr().out
+
+
+def test_a_second_window_does_not_touch_the_download_of_the_first(pc, capsys):
+    with M.only_one():
+        assert M.main([]) == 1
+    assert "already open" in capsys.readouterr().out and pc.pulled == []
+    assert M.main([]) == 0  # the first one is closed
+
+
+def test_any_other_fault_of_windows_can_be_read_before_the_window_closes(pc, monkeypatch, capsys):
+    def refused(wanted): raise PermissionError(13, "Access is denied")
+    monkeypatch.setattr(M, "work", refused)
+    assert M.main([]) == 1
+    assert "Access is denied" in capsys.readouterr().out and len(pc.asked) == 1

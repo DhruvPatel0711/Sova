@@ -1,15 +1,17 @@
 """`python -m sova.fetch [--speech] [--pictures]`: what the installer does not pack, in a plain text window. It shows every size and asks before it fetches anything.
 A download that broke off goes on where it stopped when this is started again."""
+import errno
 import hashlib
 import http.client
 import json
+import msvcrt
 import os
 import shutil
 import subprocess
 import sys
 import tempfile
 import time
-from contextlib import closing
+from contextlib import closing, contextmanager
 from pathlib import Path
 
 from .planner import EYES, HOST, MODEL
@@ -22,6 +24,7 @@ APP = Path(os.environ["LOCALAPPDATA"]) / "Programs" / "Ollama" / "ollama app.exe
 CURL = Path(os.environ["SystemRoot"]) / "System32" / "curl.exe"  # part of Windows
 RETRY = "--retry", "5"
 START = 90  # seconds Ollama may take to start
+UNPACKED = 3.8  # GB Ollama takes once installed, besides its setup file
 
 
 def run(*command):
@@ -57,8 +60,12 @@ def wake():
 def download():
     address, size, _ = OLLAMA
     PART.parent.mkdir(parents=True, exist_ok=True)
-    if not PART.exists() or PART.stat().st_size < size:
-        if subprocess.run([CURL, "-fL", "--progress-bar", *RETRY, "-C", "-", "-o", PART, address]).returncode:
+    there = lambda: PART.stat().st_size if PART.exists() else 0
+    while (before := there()) < size:  # curl gives up when the line breaks in the middle. As long as more arrives, it goes on from there
+        failed = subprocess.run([CURL, "-fL", "--progress-bar", *RETRY, "-C", "-", "-o", PART, address]).returncode
+        if failed == 23:
+            raise ToolError("The setup of Ollama could not be written. The disk may be full")
+        if there() <= before:
             raise ToolError("The download of Ollama broke off. Check the internet connection")
 
 
@@ -108,11 +115,25 @@ def speech(fetch):
         return True
     except Exception as e:  # the library has many kinds, also for a half finished download
         if fetch:
+            if getattr(e, "errno", None) == errno.ENOSPC:
+                raise ToolError("The speech model could not be written, because the disk is full") from e
             raise ToolError(f"The speech model could not be fetched ({type(e).__name__}). Check the internet connection") from e
         return False
 
 
 # --- all of it -------------------------------------------------------------
+
+@contextmanager
+def only_one():
+    """Two of these windows would write into the same file."""
+    PART.parent.mkdir(parents=True, exist_ok=True)
+    with open(PART.with_name("open.lock"), "w") as lock:
+        try:
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        except OSError:
+            raise ToolError("This is already open in another window") from None
+        yield
+
 
 def missing(wanted):
     """[(what, GB, the function that fetches it)]"""
@@ -138,7 +159,10 @@ def work(wanted):
         print("SOVA still needs these downloads:\n")
         for what, size, _ in parts:
             print(f"  {size:4.1f} GB  {what}")
-        print(f"\n  {sum(size for _, size, _ in parts):4.1f} GB in all. Free on this disk: {shutil.disk_usage(Path.home()).free / 1e9:.0f} GB.\n")
+        total, free = sum(size for _, size, _ in parts), shutil.disk_usage(Path.home()).free / 1e9
+        print(f"\n  {total:4.1f} GB in all. Free on this disk: {free:.0f} GB.\n")
+        if free < (needed := total + (UNPACKED if models() is None else 0)):
+            print(f"That is probably too little: about {needed:.0f} GB are needed on the way. It is better to make room first.\n")
         if input("Type yes to download them now: ").strip().casefold() != "yes":
             raise ToolError("Nothing was downloaded")
         for what, _, fetch in parts:
@@ -149,9 +173,10 @@ def work(wanted):
 
 def main(wanted):
     try:
-        work(wanted)
+        with only_one():
+            work(wanted)
         failed = 0
-    except ToolError as e:
+    except (ToolError, OSError) as e:  # anything else would close the window before it can be read
         print(f"\n{e}. To go on later, open \"Finish setting up SOVA\" in the Start menu.")
         failed = 1
     input("\nPress Enter to close this window. ")

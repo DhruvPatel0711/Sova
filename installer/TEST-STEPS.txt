@@ -1,0 +1,26 @@
+TESTING SOVA IN A NEW WINDOWS ACCOUNT
+
+Wait until your SOVA chat says that you can start.
+
+In your own account
+1. Settings, Accounts, Other users, Add account. A local account without an email address is enough.
+2. Right-click the Ollama icon near the clock and choose Quit. Otherwise the new account uses your Ollama, and the test proves nothing.
+3. Switch to the new account. Do not sign out of your own.
+
+In the new account
+4. Open C:\Users\Public and double-click SOVA-Setup.exe.
+   If Windows warns you: "More info", then "Run anyway". The file is not signed, so this is expected.
+5. Leave speech ticked and pictures unticked.
+6. At the end, let it download the models. A black window lists every size. Type yes.
+   It is about 5.3 GB. If it stops, open "Finish setting up SOVA" in the Start menu: it goes on where it stopped.
+7. Make a folder with two or three files that do not matter.
+8. Open SOVA from its icon. Add that folder, then press Run.
+9. Type a request, for example: which files are in my folder
+10. Hold Ctrl+Shift+Space and say a request.
+11. Leave SOVA open and remove it: Settings, Apps, Installed apps, SOVA, Uninstall.
+    It should refuse and ask you to quit SOVA first. Right-click SOVA's icon near the clock, choose "Quit SOVA", then Retry.
+12. The SOVA icons should be gone.
+
+Back in your own account
+13. Start Ollama again from the Start menu.
+14. Tell the SOVA chat what happened, step by step. If something failed: the number of the step and the exact text on the screen.
