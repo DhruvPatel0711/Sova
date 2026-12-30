@@ -119,6 +119,10 @@ def test_pictures_without_a_name_are_listed(ollama):  # noqa: F811
     ollama[1]["content"] = json.dumps(form(changed="yesterday", endings=[".jpg", ".png"], sort="newest", then="describe_picture"))
     choice = ask("Find pictures changed yesterday")
     assert (choice.tool, choice.args["changed_from"], choice.args["changed_to"]) == ("search_files", "2026-12-23", "2026-12-23")
+    ollama[1]["content"] = json.dumps(form(changed="yesterday", endings=[".jpg", ".png"], name_has="picture", sort="newest", then="describe_picture"))
+    assert ask("Find pictures changed yesterday").tool == "search_files"  # the model may write the kind as a name too
+    ollama[1]["content"] = json.dumps(form(changed="yesterday", name_has="harbour", sort="newest", take=1, then="describe_picture"))
+    assert ask("what is in the harbour photo from yesterday").args["do"] == "describe_picture"
     ollama[1]["content"] = json.dumps(form(name_has="screenshot", sort="newest", take=1, then="describe_picture"))
     assert ask("what does the last screenshot show").args["do"] == "describe_picture"
     ollama[1]["content"] = json.dumps(form(endings=[".jpg", ".png"], sort="newest", take=1, then="describe_picture"))

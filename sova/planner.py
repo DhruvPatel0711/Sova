@@ -570,7 +570,7 @@ def _looked_for(shape, said, words, today):
     which = _which(shape, said, words, today)
     if isinstance(which, str):
         return which
-    if shape.then not in ("read", "open", "describe_picture") or shape.then == "describe_picture" and not which["name"] and which["take"] != 1:  # looking needs one picture, so several are listed
+    if shape.then not in ("read", "open", "describe_picture") or shape.then == "describe_picture" and (not which["name"] or which["changed_from"] or which["changed_to"]) and which["take"] != 1:  # looking needs one picture, so several are listed
         return search_files(**which)
     if not any(v for k, v in which.items() if k != "sort"):
         return "Which file do you mean?"
