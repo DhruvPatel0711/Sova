@@ -7,7 +7,9 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 
 from sova import assistant as A
+from sova.safety import Folders
 from sova.store import KEEP, Store
+from sova.tools import Session
 from tests.kill_child import POINTS
 from tests.test_assistant import desk, find, move  # noqa: F401 (desk is a fixture)
 from tests.test_resume import fill, life
@@ -68,7 +70,8 @@ def test_each_undo_goes_one_task_further_back(desk):
 
 
 def entry_of(desk, said):
-    desk._words.join()
+    if desk._thread.is_alive():
+        desk._words.join()
     s = Store(desk.folder.parent / "home" / "log.db"); hit = next(e for e in s.entries()[1] if e["said"] == said); s.close()
     return hit
 
@@ -82,10 +85,28 @@ def test_the_window_can_put_back_a_task_that_is_not_the_last(desk):
     assert view["ask"]["rows"] == [{"name": r"Documents\Archive\notes.txt", "to": r"Documents\notes.txt"}] and "Archive/notes.txt" in desk.files()
     yes(desk, view)
     assert "notes.txt" in desk.files() and "Archive/Lease agreement.txt" in desk.files()
-    assert not entry_of(desk, "move my notes")["undo"] and entry_of(desk, "move the lease")["undo"] and entry_of(desk, "Put files back")
+    assert not entry_of(desk, "move my notes")["undo"] and entry_of(desk, "move the lease")["undo"]
+    assert entry_of(desk, "")["did"].startswith("Now at")  # shown by how it ended. Without words it cannot be asked again
     desk.put_back(old["id"])
     assert desk.until()["ask"]["title"] == "Nothing to undo"  # and not the task after it
     assert say(desk, "undo")["ask"]["rows"][0]["to"] == r"Documents\Lease agreement.txt"
+
+
+def test_a_put_back_that_was_cut_off_goes_on_with_the_same_task(desk):
+    desk.plan += [move(to="archive"), move("lease", "archive")]
+    yes(desk, say(desk, "move my notes")); yes(desk, say(desk, "move the lease"))
+    old = entry_of(desk, "move my notes")
+    s = Store(desk.folder.parent / "home" / "log.db"); batch, rows = s.last_task(old["id"])
+    task = s.begin({"undo": batch}); s.plan(task, [("move_file", {"source": rows[0][3], "destination": rows[0][2]})]); s.close()
+    desk.quit(); desk._thread.join(20)
+    again = A.Assistant(lambda: Session(Folders([desk.folder], [desk.folder.parent / "home"]), Store(desk.folder.parent / "home" / "log.db")), desk.planner, desk.views.put)
+    again.start()
+    card = desk.until()
+    assert card["ask"]["title"] == "Finish what was interrupted?"
+    again.answer(card["ask"]["id"], "yes"); desk.until()
+    again.quit(); again._thread.join(20)
+    assert "notes.txt" in desk.files() and "Archive/Lease agreement.txt" in desk.files()
+    assert not entry_of(desk, "move my notes")["undo"] and entry_of(desk, "move the lease")["undo"]
 
 
 def test_putting_back_does_not_disturb_an_open_card(desk):

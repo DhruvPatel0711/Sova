@@ -132,7 +132,7 @@ export function Desk({ state: s, history, send }: { state: DeskState; history: H
             <label className="desk-row"><span className="desk-name"><h3>Model on this computer</h3><small>It answers when Gemini is off or gives no answer. The list shows what Ollama has here. SOVA was tested only with {TESTED}.</small></span>
               <select disabled={!off} value={s.model} onChange={(e) => send({ model: e.target.value })}>
                 <option value="">{TESTED} (tested)</option>
-                {s.model && !s.models.includes(s.model) && <option value={s.model}>{s.model} (not found)</option>}
+                {s.model && !s.models.includes(s.model) && <option value={s.model}>{s.model}{s.models.length > 0 && " (not found)"}</option>}
                 {s.models.filter((m) => m !== TESTED).map((m) => <option key={m} value={m}>{m}</option>)}
               </select></label>
             <div className="desk-row"><div className="desk-name"><h3>Browser</h3><small>SOVA has its own browser window. Open it here to sign in to a site yourself. Close it before you press Run.</small></div>

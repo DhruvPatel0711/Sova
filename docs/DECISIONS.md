@@ -493,7 +493,7 @@ Decided by the user on 2026-12-29, on a voice call. It is for the loop (look, do
 
 ## 42. What the SOVA window can do with a request
 
-Decided by the user on 2026-12-30, from the candidates in `showcase/milestone-9.html`. [Plan](superpowers/specs/2026-12-30-interface-plan.md).
+The user decided the first two points on 2026-12-30, from the candidates in `showcase/milestone-9.html`, and said that the pill should adjust to long text. The rest was built from the plan. [Plan](superpowers/specs/2026-12-30-interface-plan.md).
 
 - **No box for requests in the SOVA window.** The pill is the place to type, its shortcut can be changed in the window, and the pill's typing box now grows with the text.
 - **An opened entry of the history has three buttons:** Ask again, Put files back and Delete. The first two need SOVA to be on.

@@ -253,8 +253,7 @@ class Assistant:
                 outcome = self._resume(*text)
             elif how == "back":
                 self._text = self.marked = "Put files back"
-                self._view(self._text)
-                self._keep(self._text)
+                self._view(self._text)  # not kept as words: nobody said them, so nobody can ask them again
                 outcome = self._undo(self._text, entry=text)
             else:
                 self._text, self.marked = unmarked(text), text
