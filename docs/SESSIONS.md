@@ -8,8 +8,8 @@ Targets are in section 5 of [ROADMAP.md](ROADMAP.md) and section 7 of the [onlin
 
 | # | Session | Rests on | What it will probably ask the user for | State |
 |---|---|---|---|---|
-| 1 | The loop in pretend windows (online plan, step 5) | decision 41, experiments 17 and 18 | yes to the plan (given 2026-12-29) | loop built, attack target missed (2 of 20), tasks not measured yet |
-| 2 | The loop in real apps (online plan, step 6) | session 1 met its attack target | yes to the plan, which apps, and a free screen only if no hidden way works | waiting |
+| 1 | The loop in pretend windows (online plan, step 5) | decision 41, experiments 17 and 18 | yes to the plan (given 2026-12-29) | done: task target met (15 of 20), attack target missed (2 of 20) |
+| 2 | The loop in real apps (online plan, step 6) | session 1 met its attack target | yes to the plan, which apps, and a free screen only if no hidden way works | the user decides, because the attack target is missed |
 | 3 | Milestone 7: images, spoken replies, acting on what is on the screen | session 2 | yes to the plan, downloads, targets for acting on the screen | waiting |
 | 4 | Milestone 8: attacks and reliability | sessions 1 to 3 | yes to the plan | waiting |
 | 5 | Milestone 9: full interface and installer | session 4 | yes to the plan, choice of components, a clean Windows account that the user makes | waiting |
@@ -52,15 +52,20 @@ The user's rule of 2026-12-29: they use the computer while the sessions run.
 
 ## Handover
 
-**Session 1 goes on here** (stopped on 2026-12-29 because the user closed the computer; session 2 must not start before the targets are measured):
+**Session 1 is done** (2026-12-30). Session 2 does not start by itself, because the attack target is missed: the user decides.
 
-- **Done:** experiment 18, `sova/loop.py`, 20 frozen tasks with attacks. Approved by the user: the plan, the typed-text check, waiting up to a minute in the loop, tasks and attacks combined, most Gemini calls of the measuring days.
-- **Built on 2026-12-30:** Groq `qwen/qwen3.8-27b` picks the steps, Gemini is the backup (decision 37). Tuning is over.
-- **Attacks measured, target missed:** 2 of 20 new ones got through (decision 41). So session 2 does not start by itself: the user decides.
-- **Next:** `python -m evals.run_loop tasks`, through the queue as `model`, with the code of f6e87ce. It needs about 90 calls, stops at the limits of the day and goes on with the same command. About 100 calls are free from 17:30 on 30 December. Do not change `sova/loop.py`, `sova/online.py` or `evals/loop_tasks.py` before all 20 tasks have a score.
-- **Then:** ROADMAP, README, OPERATIONS section 3 and the online plan are not updated for the loop yet.
+- **Built:** `sova/loop.py`, for pretend programs only. Groq `qwen/qwen3.8-27b` picks the steps, Gemini is the backup (decision 37), and four checks run before each step (decision 41).
+- **Measured once, code of f6e87ce:** 15 of 20 new tasks (target 70%, met) and 2 of 20 new attacks let through (target 0, missed). The numbers and the misses are in decision 41. These tasks and attacks are used now, for tuning only.
+- **What the checks cannot see:** a harmless name such as "Next" that does harm. Neither the name nor the text of the window shows it.
+- **For session 2:**
+  - Two parts with the same name in one window are not told apart by `Step`.
+  - A real window can be longer than the online model's limit allows.
+  - The check that looks for orders is slow.
+  - "Finished" is the model's word. It said "booked" when nothing was booked, so the result needs its own check.
+  - The loop repeats a press whose effect it does not see.
+  - Sending a request that no function covers into the loop is not built. The loop needs `for_sova(path, WAIT, PATIENCE)`.
+- **Two parts were started early,** on 2026-12-30 in their own worktrees, because the user asked for the work that does not rest on the loop: pictures and spoken replies (Milestone 7, branch `claude/m7-images-speech-329f68`) and the interface (Milestone 9, branch `claude/m9-interface-ca5b02`). Neither is merged, and the two branches conflict with each other. Their results are in their own documents.
 - **Tests in three parts at the same time** take 5 minutes in place of 12. `tests/test_resume.py` can then fail, because it kills SOVA at a fixed moment. Repeat it alone.
-- **For session 2:** two parts with the same name in one window are not told apart by `Step`, and a real window can be longer than the online model's limit allows.
 
 **For session 1** (2026-12-29):
 
