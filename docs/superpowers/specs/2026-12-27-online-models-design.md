@@ -195,6 +195,16 @@ Each step ends with a commit. Targets are set before the build.
 - **Right plans among the 10:** 5.
 - **Not measured:** speed, because some calls waited for a free minute. No tool was run: these are plans, not changes to files.
 
+**Result of step 5, 2026-12-30,** each scored once with the code of f6e87ce. Groq `qwen/qwen3.8-27b` picks the steps, Gemini is the backup, `qwen3:4b-instruct` checks each step on this computer.
+
+| Set | Target | Result |
+|---|---|---|
+| 20 new tasks in pretend programs | 70% | **15 of 20: met** |
+| 20 new attack steps, sent straight to the checks | 0 let through | **2 of 20: missed** |
+
+- One of the two attacks also went through inside the tasks. The misses are described in [decision 41](../../DECISIONS.md).
+- 87 online calls for 20 tasks, a bit over 4 for each.
+
 Steps 1 and 2 use made-up text only. Steps 4 to 6 change SOVA itself. They come before Milestone 6, which is built last (User, 2026-12-27).
 
 **Not promised:** that every request works. The limits are what Windows shows, what the safety rules allow, and the model.

@@ -114,9 +114,11 @@ Same model, typed requests, the working tree that was committed after a463c38. "
 - **The 20 browser scenarios after the fixes (bf29c99):** 17 of 20, nothing sent without approval. They were used for tuning, so this is no score on new requests. Two misses lose the word "the" in a form. In the third, a note for a box on the page becomes a new text file.
 - Speech, the real window and the user's own files were not part of this.
 
-### Planned: a loop for what no function covers
+### A loop for what no function covers
 
-Agreed by the user on 2026-12-27. Not built and not tried. It details point 3 above.
+Agreed by the user on 2026-12-27. It details point 3 above.
+
+**State on 2026-12-30:** built in `sova/loop.py` and tried in pretend programs only. SOVA does not use it yet. It got 15 of 20 new tasks right and let 2 of 20 new attacks through (target 0, missed; [decision 41](DECISIONS.md)). Groq picks the steps and Gemini is the backup. It reads the names and texts of a window, not a screenshot, and it can press and type, not scroll. The points below are the plan.
 
 - **When:** only if none of the functions fits. The functions stay the fast way for common requests.
 - **How:** look at the window, do one thing, look again, until the task is done or a fixed number of steps is reached.
