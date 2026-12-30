@@ -1,11 +1,11 @@
-"""The whole app, driven like a user: python -m evals.app_check CLIPS_DIR OUT_DIR [MODEL]. Uses the real window, shortcut, keys, mouse, speech and language model
+"""The whole app, driven like a user: python -m evals.app_check CLIPS_DIR OUT_DIR [MODEL]. Uses the real window, shortcut, keys, speech and language model, never the mouse,
 on a temporary folder. Only the microphone is replaced, by recordings. Presses keys for about a minute, so leave the computer alone meanwhile."""
 import atexit, ctypes, json, subprocess, sys, threading, time, wave
-from ctypes import wintypes
 from pathlib import Path
 import numpy as np
 from docx import Document
 from sova.app import App
+from pywinauto import Desktop
 from .helpers import share_counter, temp_folder
 ctypes.windll.shcore.SetProcessDpiAwareness(2)
 from PIL import ImageGrab
@@ -70,11 +70,9 @@ said("spoken request becomes an approval", bool(v2.get("ask", {}).get("yes")), f
 before = names(); yes = app.recognizer.text; app.recognizer.text = lambda _: "Yes, approve it."
 t = hold(.9); _, v = until(lambda v: "on screen" in v["line"], t); said("a spoken yes approves nothing", names() == before and app.assistant.deciding, repr(v["line"])); shot("spoken_yes")
 app.recognizer.text = yes
-rect = wintypes.RECT(); h = u.FindWindowW(None, "SOVA pill"); u.GetWindowRect(h, ctypes.byref(rect)); k = u.GetDpiForWindow(h) / 96
-x, y = rect.left + int(55 * k), rect.bottom - int(36 * k); old = wintypes.POINT(); u.GetCursorPos(ctypes.byref(old))
-if u.GetAncestor(u.WindowFromPoint(wintypes.POINT(x, y)), 2) == h:
-    t = time.perf_counter(); u.SetCursorPos(x, y); time.sleep(.05); u.mouse_event(2, 0, 0, 0, 0); u.mouse_event(4, 0, 0, 0, 0); until(gone, t); u.SetCursorPos(old.x, old.y)
-said("a click on the button approves", names() != before, str(names()))
+button = next(p for p in Desktop(backend="uia").window(handle=u.FindWindowW(None, "SOVA pill")).descendants() if p.window_text() == v2["ask"]["yes"])
+t = time.perf_counter(); button.iface_invoke.Invoke(); until(gone, t)
+said("pressing the button approves", names() != before, str(names()))
 t = hold(.9, "16.wav"); b, v = until(ask, t); said("reading a file shows its text as a quote", "Page one of user guide" in (v["ask"].get("quote") or ""), json.dumps(v["ask"])[:160]); shot("quote")
 t = hold(.9, "30.wav"); time.sleep(1.5); said("saying stop clears the screen", app.view is None or bool(app.view.get("gone")), str(app.view))
 from sova.store import Store

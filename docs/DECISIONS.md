@@ -321,6 +321,8 @@ The user picked it from 37 drawings on 2026-12-25: four corners around a pane of
 - **It is only a drawing.** SOVA waits for it at most 1.5 s, so that the user can see what comes next, and works the same with the cursor switched off.
 - **It is hidden over anything that fills the screen**, such as a film, a talk or a game.
 
+**2026-12-30, open:** the user keeps the four corners and the glass, and wants to see more clearly that it is a cursor. `showcase/cursor-pairs.html` holds 20 additions to it, each with a pointer for pressing, a text cursor for typing, and a movement between the corners for thinking. The user picks, also "as now" for any of the three. Until then the app changes nothing.
+
 ## 33. Searching the history: SQLite FTS5, no embeddings
 
 The search puts each word in quotes, joins them with "or", and ranks with bm25, which favours entries with more and rarer words. Word endings are cut ("bikes" finds "bike"), a word that is in no entry is replaced by the ones most like it, and "yesterday" or "last month" choose by date in Python. No model is used.

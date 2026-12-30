@@ -1,0 +1,31 @@
+.cp { max-width: 1320px; margin: 0 auto; padding: 24px 16px 64px; color: var(--c-ink); font: 15px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+.cp h1 { font-size: 26px; font-weight: 650; line-height: 1.2; }
+.cp-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cp-top h1 { margin-right: auto; }
+.cp-lead { max-width: 68ch; margin: 8px 0 20px; color: var(--c-quiet); }
+.cp-try { position: sticky; top: 0; z-index: 4; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; align-items: center; margin: 0 -16px 24px; padding: 12px 16px; background: var(--c-page); border-bottom: 1px solid var(--c-line); }
+.cp-try p { margin: 4px 0 10px; color: var(--c-quiet); }
+.cp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.cp-card { display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: 14px; background: var(--c-card); box-shadow: 0 0 0 1px var(--c-line); }
+.cp-card[data-picked=true] { box-shadow: 0 0 0 2px var(--c-accent); }
+.cp-card h2 { font-size: 17px; font-weight: 650; }
+.cp-card h2 span { color: var(--c-quiet); font-weight: 400; }
+.cp-card p { color: var(--c-quiet); min-height: 3em; }
+.cp-stage { position: relative; height: 150px; border-radius: 10px; background: var(--c-page); overflow: hidden; user-select: none; }
+.cp-stage > div { position: absolute; border-radius: 8px; font-size: 14px; }
+.cp-button { left: 150px; top: 22px; width: 104px; height: 34px; display: grid; place-items: center; background: var(--c-fill); color: var(--c-on-fill); }
+.cp-field { left: 20px; top: 92px; width: 234px; height: 38px; display: flex; align-items: center; padding-left: 14px; background: var(--c-card); box-shadow: 0 0 0 1px var(--c-edge); white-space: pre; }
+.cp-art { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; transform-origin: 0 0; will-change: transform; }
+.cp-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.cp-glass { fill: var(--c-glass); fill-opacity: 0.34; }
+html:not([data-colour]) .cp-glass, html[data-colour=grey] .cp-glass { fill-opacity: 0.16; }
+.cp-stills { border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--c-line); }
+.cp-stills > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cp-stills svg { width: 100%; height: 88px; }
+.cp-pick { display: flex; gap: 8px; margin-top: auto; }
+.cp-pick button { flex: 1; min-height: 38px; border-radius: 8px; background: var(--c-soft); color: var(--c-ink); cursor: pointer; user-select: none; touch-action: manipulation; transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1); }
+.cp-pick button:active { transform: scale(0.97); }
+.cp-pick button[aria-pressed=true] { background: var(--c-fill); color: var(--c-on-fill); }
+.cp button:focus-visible, .cp select:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .cp-pick button:not([aria-pressed=true]):hover { box-shadow: inset 0 0 0 1px var(--c-edge); } }
+@media (max-width: 760px) { .cp-try { position: static; grid-template-columns: minmax(0, 1fr); } }

@@ -164,7 +164,7 @@ Blocks describe the shape of data, never a task. Use the fewest that do the job:
 - Do give only the glass of the cursor the Style colour (`--c-glass`). The corners stay black with a white rim. Reason: the user wants it calm, and black with white can be seen on any window.
 - Do show every step in an app on one card with one button, such as "Do 3 things in Clock?" and "Do all 3". Reason: the user chose this over a click for each step.
 - Do keep filling in a form and sending it on two cards. The second shows the page and must be held. Reason: the user looks at the real page before anything leaves the computer.
-- Don't move the user's mouse or type through the keyboard. Reason: SOVA and the user work at the same time.
+- Don't move the user's mouse or type through the keyboard. Checks and tests never move the mouse either: they press buttons directly. Reason: SOVA and the user work at the same time, and the user said so again on 2026-12-30 after a check had moved it.
 - Don't take the keyboard away from the user's app, except to type or when they tap the shortcut. Reason: SOVA appears while they work.
 - Do put focus on the card's title when it opens, never on a button. Reason: a stray Enter must approve nothing.
 - Do build every screen from the general blocks. Reason: SOVA cannot know which task comes next, so a screen made for one task will not fit others.
