@@ -67,8 +67,8 @@ class Wanted(Shape):
 
 
 class extract_fields(Shape):
-    """Answer a question from ONE paper that asks for a certain fact: a total, a date, a name or a number in it. To hear all it says use files with read. For facts from several papers use files with look_up. labels: words that may be printed beside the fact, such as total, amount due, sum. covers = "several papers" when the question is about more than one, such as every invoice or which bills."""
-    covers: Literal["one paper", "several papers"]
+    """Answer a question from ONE paper that asks for a certain fact: a total, a date, a name or a number in it. To hear all it says use files with read. For facts from several papers use files with look_up. labels: words that may be printed beside the fact, such as total, amount due, sum. covers = "one picture" when the file is a photo, picture or screenshot, "several papers" when the question is about more than one file, such as every invoice."""
+    covers: Literal["one paper", "one picture", "several papers"]
     file: str = Name
     folder: str = Name
     fields: list[Wanted] = Field(min_length=1, max_length=8)
@@ -90,7 +90,7 @@ class write_text(Shape):
 
 
 class open_windows_now(Shape):
-    """Answer a question about what the user has in front of them at this moment: this window, message, error, button, table or chart. A saved photo, picture or screenshot is a file: use files with describe_picture."""
+    """Look at the screen and answer a question about what the user has in front of them at this moment, whatever it is about: this window, page, message, setting, button, table or chart. A saved photo, picture or screenshot is a file: use files with describe_picture."""
 
 
 class open_folder(Shape):
@@ -99,7 +99,7 @@ class open_folder(Shape):
 
 
 class use_app(Shape):
-    """An app on this computer: start it, or press, type or calculate inside it. inside: what to do inside it, in the user's words, "" to only start it."""
+    """An app on this computer: start it, or press, type or calculate inside it. A name with a dot, such as museum.example, is a web page: use_web. inside: what to do inside it, in the user's words, "" to only start it."""
     app: str = Short
     inside: str = Field(pattern=r'^[^{}"\\]*$', max_length=300)
 
@@ -130,7 +130,7 @@ class ask_user(Shape):
 
 
 class cannot_do(Shape):
-    """No tool fits: sending, playing music or films, printing, translating, other settings, or closing things."""
+    """No tool fits: sending, playing music or films, printing, translating, changing other settings, or closing things."""
     reason: str
 
 
@@ -568,7 +568,7 @@ def _looked_for(shape, said, words, today):
     which = _which(shape, said, words, today)
     if isinstance(which, str):
         return which
-    if shape.then not in ("read", "open", "describe_picture"):
+    if shape.then not in ("read", "open", "describe_picture") or shape.then == "describe_picture" and not which["name"] and which["take"] != 1:  # looking needs one picture, so several are listed
         return search_files(**which)
     if not any(v for k, v in which.items() if k != "sort"):
         return "Which file do you mean?"

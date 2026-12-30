@@ -606,6 +606,8 @@ class Assistant:
         self._view(f"Reading {path.name}")
         found = self._call("read_document", path=str(path))
         text = "\n".join(line.rstrip() for line in map(plain, found.text.splitlines()) if line.strip())
+        if not text and path.suffix.lower() in IMAGES:
+            return self._look(path)
         notes = [note] * bool(note) + ["Read from an image, so letters may be wrong."] * found.ocr + ["Only the first part is shown."] * (len(text) > TEXT)
         return self._result({"title": plain(path.name), "text": " ".join(notes) or None, "quote": text[:TEXT] or "This file has no text."})
 
@@ -630,12 +632,16 @@ class Assistant:
         return self._result({"title": title, "quote": reply, "text": "SOVA can misread a picture."}, say=reply)
 
     def _extract_fields(self, file, folder, fields):
-        path = self._file(file, folder)
+        near, _ = self._select(folder, [], file, "", "", 0, 0, "name", 0)
+        near = [Path(f["path"]) for f in near]
+        path = near[0] if len(near) == 1 and near[0].suffix.lower() in IMAGES else self._file(file, folder)  # "budget picture" is budget.png. Looking changes nothing, and the title names it
         self._view(f"Reading {path.name}")
         specs = [FieldSpec(name=f["name"], type=f["type"], labels=list(dict.fromkeys([f["name"], *(x for x in f["labels"] if x.strip())]))) for f in fields if f["name"].strip()]
         if not specs:
             raise ToolError("Say which fact you want from the file")
         found = self._call("extract_fields", path=str(path), fields=[s.model_dump() for s in specs])
+        if all(f.review == "not found" for f in found) and path.suffix.lower() in IMAGES:
+            return self._look(path)
         if all(f.review == "not found" for f in found):  # the paper may use another word for it than the model did, so the user sees the paper
             return self._read(path, f"SOVA found no {plain(' or '.join(f.name for f in found))} by that name. This is what the file says.")
         rows = [{"name": plain(f.name).capitalize(), "to": plain(" ".join(filter(None, (f.currency, f.value)))) or "Not found",
