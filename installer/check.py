@@ -7,6 +7,7 @@ import pkgutil
 import subprocess
 import sys
 import tempfile
+import winreg
 from ctypes import wintypes
 from pathlib import Path
 
@@ -22,8 +23,17 @@ def loaded():
     handles, size, name = (wintypes.HMODULE * 4096)(), wintypes.DWORD(), ctypes.create_unicode_buffer(1024)
     assert p.EnumProcessModules(k.GetCurrentProcess(), handles, ctypes.sizeof(handles), ctypes.byref(size))
     for h in handles[:size.value // ctypes.sizeof(wintypes.HMODULE)]:
-        k.GetModuleFileNameW(h, name, 1024)
-        yield Path(name.value)
+        if k.GetModuleFileNameW(h, name, 1024):  # nothing when it was unloaded in the meantime
+            yield Path(name.value)
+
+
+def scanners():
+    """The virus scanners of this PC. Windows itself loads them into programs (AMSI), so SOVA does not need them."""
+    with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Microsoft\AMSI\Providers") as key:
+        names = [winreg.EnumKey(key, i) for i in range(winreg.QueryInfoKey(key)[0])]
+    for name in names:
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, rf"SOFTWARE\Classes\CLSID\{name}\InprocServer32") as key:
+            yield Path(os.path.expandvars(winreg.QueryValueEx(key, "")[0].strip('"')))
 
 
 def inside():
@@ -33,17 +43,18 @@ def inside():
         importlib.import_module(name)
     for name in ("onnx_asr", "winocr", "playwright.sync_api", "pywinauto", "docx", "pptx", "openpyxl", "pdfplumber", "huggingface_hub"):  # some are loaded only when they are needed
         importlib.import_module(name)
-    from playwright._impl._driver import get_driver_path
+    from playwright._impl._driver import compute_driver_executable
     from sova.window.build import EXE, HERE, SOURCES
     strange = [p for p in sys.path if not Path(p).is_relative_to(PACK)]
     strange += [m.__file__ for m in list(sys.modules.values()) if getattr(m, "__file__", None) and not Path(m.__file__).is_relative_to(PACK) and m.__name__ != "__main__"]
-    files = list(loaded())
+    foreign = set(scanners())
+    files = [f for f in loaded() if f not in foreign]
     strange += [f for f in files if not f.is_relative_to(PACK) and not f.is_relative_to(WINDOWS)]
     strange += [f for f in files if f.name.casefold().startswith(("msvcp140", "vcruntime140")) and not f.is_relative_to(PACK)]  # Windows has them here, but not on every PC
     assert not strange, f"From outside the copy: {strange}"
     here = {f.name.casefold() for f in files}
     assert {"msvcp140.dll", "msvcp140_1.dll"} <= here, "The Microsoft files were not used, so this proves nothing about them"
-    assert all(Path(p).is_relative_to(PACK) and Path(p).exists() for p in get_driver_path())
+    assert all(Path(p).is_relative_to(PACK) and Path(p).exists() for p in compute_driver_executable())
     assert EXE.stat().st_mtime >= max(s.stat().st_mtime for s in (*SOURCES, HERE / "sova.ico")), "SOVA would build its window program again on the new PC"
     print(f"PASS: {len(names)} parts of SOVA and {len(files)} program files, all from {PACK} or Windows")
 
