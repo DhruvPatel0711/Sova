@@ -258,3 +258,13 @@ def test_spoken_replies_can_be_switched_while_sova_runs_and_off_is_silent_at_onc
     assert settings(desk.home)["spoken"] == "on" and not hushed
     desk.press(spoken="off"); desk.press(spoken="loud")
     assert settings(desk.home)["spoken"] == "off" and hushed == [1]
+
+
+@pytest.mark.parametrize("python", ["Scripts/python.exe", "python.exe", "pythonw.exe"])
+def test_the_icons_start_the_python_that_made_them(tmp_path, monkeypatch, python):
+    """The project keeps its Python in Scripts, an installed SOVA has it directly in its folder."""
+    seen = {}
+    monkeypatch.setattr(M.sys, "executable", str(tmp_path / python))
+    monkeypatch.setattr(M.subprocess, "run", lambda *a, env, **k: seen.update(env) or type("Done", (), {"returncode": 0, "stdout": ""}))
+    M.icons()
+    assert Path(seen["SOVA_EXE"]) == (tmp_path / python).with_name("pythonw.exe")

@@ -357,7 +357,7 @@ def main(home):
 def icons():
     """Shortcuts on the desktop and in the Start menu, for this copy of the project."""
     project = Path(__file__).parent.parent
-    values = {"SOVA_EXE": str(Path(sys.prefix) / "Scripts" / "pythonw.exe"), "SOVA_DIR": str(project), "SOVA_ICO": str(Path(__file__).parent / "window" / "sova.ico")}
+    values = {"SOVA_EXE": str(Path(sys.executable).with_name("pythonw.exe")), "SOVA_DIR": str(project), "SOVA_ICO": str(Path(__file__).parent / "window" / "sova.ico")}
     script = """$ErrorActionPreference = 'Stop'; $shell = New-Object -ComObject WScript.Shell
 foreach ($place in 'Desktop', 'Programs') {
   $link = $shell.CreateShortcut((Join-Path ([Environment]::GetFolderPath($place)) 'SOVA.lnk'))
