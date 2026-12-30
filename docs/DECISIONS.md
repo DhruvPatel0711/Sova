@@ -501,4 +501,4 @@ The user decided the first two points on 2026-12-30, from the candidates in `sho
 - **Put files back** works for each of the 20 kept tasks, not only the last. It uses the same checks and the same card as "undo". A file that was moved again by a later task stays where it is, and the card says so.
 - **The window can answer no card.** `desk.py` checks each message and writes its own to SOVA, so a page cannot pass on an approval or a new request.
 - **The local model** is chosen from the models that Ollama has here. SOVA was tested only with `qwen3:4b-instruct`, and the window says so.
-- **Not seen yet:** whether Windows gives the pill the keyboard after a click on "Ask again" in the other window. `Desk.cs` allows it, but only the real window can show it.
+- **The keyboard:** after "Ask again" the pill has it at once, so the user can type without a click. The real window showed on 2026-12-30 that this failed when the pill was already open: SOVA hid it first, and a pill that hides gives the keyboard back. Now its words change in place. `python -m evals.again_check` checks both cases with real clicks and keys.

@@ -228,6 +228,13 @@ def test_an_old_request_from_the_window_only_fills_the_box(app):
     assert app.view is None and app.calls() == []
 
 
+def test_asking_again_does_not_hide_an_open_pill_first(app, monkeypatch):
+    monkeypatch.setattr(app.assistant, "stop", type(app.assistant).stop.__get__(app.assistant))
+    app.from_window('again "one"'); app.window.sent.clear()
+    app.from_window('again "two"')
+    assert [s["view"] and s["view"]["typing"] for s in app.window.sent if "view" in s] == ["two"] and app.window.sent[-1] == "focus"
+
+
 def test_the_window_hears_when_a_request_has_ended(app):
     news = []; app.told = news.append
     app.assistant.ended()

@@ -172,9 +172,9 @@ class Assistant:
             self.stop()
             self._words.put((self._turn, entry, "back", None))
 
-    def stop(self):
+    def stop(self, hide=True):
         self._asked = []
-        if not self._busy:
+        if hide and not self._busy:
             self._show(None)
         self._end(quiet=False)
 

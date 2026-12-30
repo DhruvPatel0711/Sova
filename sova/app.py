@@ -191,7 +191,7 @@ class App:
             return
         if what == "back":
             return self.assistant.put_back(int(value))
-        self.assistant.stop()  # also a question that is still open, or the words would become its answer
+        self.assistant.stop(False)  # also a question that is still open, or the words would become its answer. The pill stays: hiding it would give the keyboard back after `type` took it
         self.type(json.loads(value))
 
     def _next(self):
