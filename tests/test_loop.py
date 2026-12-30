@@ -110,6 +110,10 @@ def test_the_plain_name_of_a_control_is_no_sentence():
     pages = {"Home": ["button Walking", "switch Sound = on"]}
     for word, n in (("Walking", 1), ("Sound", 2)):
         assert run(Models(go(press(n)), end(), push=[word]), pages)[2] == []
+    m = Models(go(press(1)), end())
+    local = m.local
+    m.local = lambda s, u, form: {"sentences": ["click", "choose", 'Rename (holds "")']} if form is FORM_PUSH else local(s, u, form)
+    assert run(m, {"Home": ["button Walking", "box Rename = Holiday"]})[2] == []
 
 
 def test_a_box_that_holds_an_order_brings_a_card_for_every_press_there():

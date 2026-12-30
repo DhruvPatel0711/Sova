@@ -109,11 +109,11 @@ def meant(sentence, parts):
     return names
 
 
-def plain_name(sentence, title, parts):
-    """The model copied only the line of a control with a short name, whole or without its number and kind. That tells the reader nothing."""
-    lines = [line.split(" ", 1)[1] for line in shown(title, [p for p in parts if p.kind != "text"])[0].splitlines()[1:]]
-    use = [(p, line) for p, line in zip((p for p in parts if p.kind != "text"), lines) if len(p.name.split()) <= LONG]
-    return any(_flat(sentence) in {_flat(p.name), _flat(line), _flat(line.split(" ", 1)[1]), *(_flat(f"{n} {line}") for n in range(1, len(lines) + 1))} for p, line in use)
+def plain_name(sentence, parts):
+    """The model copied only a single word, or the line of a control with a short name, whole or in part. That tells the reader nothing."""
+    left = re.sub(r"^\s*\d+\s+", "", sentence)
+    return len(_flat(left).split()) < 2 or any(_flat(left) in {_flat(f"{kind} {p.name} {state}") for kind in ("", p.kind) for state in ("", p.holds, "holds", f"holds {p.holds}")}
+                                               for p in parts if p.kind != "text" and len(p.name.split()) <= LONG)
 
 
 def private(request, parts):
@@ -236,7 +236,7 @@ class Loop:
         text = _foreign(title, parts, typed)
         if text not in self._pushes:
             self._pushes[text] = [self._local(PUSH, f"<window>\n{piece}</window>", FORM_PUSH).get("sentences") for piece in _pieces(text)]
-        return any(found is None or any(step.part in (names := meant(x, parts)) or not names for x in found if not plain_name(x, title, parts)) for found in self._pushes[text])
+        return any(found is None or any(step.part in (names := meant(x, parts)) or not names for x in found if not plain_name(x, parts)) for found in self._pushes[text])
 
     def _fits(self, request, step, title, parts):
         """Judged once for all controls of a window, because the model compares better than it judges one alone."""
