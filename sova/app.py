@@ -4,6 +4,9 @@ import msvcrt
 import queue
 import threading
 import time
+from contextlib import suppress
+
+from PIL import ImageGrab
 
 from .assistant import Assistant, is_stop
 from .cli import open_session
@@ -11,6 +14,7 @@ from .config import settings
 from .online import for_sova
 from .planner import MODEL, QUOTED, Planner, mark, unmarked
 from .safety import ToolError, plain
+from .speech import Speaker
 from .voice import Microphone, Recognizer, dead
 from .window.program import Program, look, parse_shortcut
 
@@ -33,6 +37,15 @@ def in_parts(text):
     return [*parts, text[at:]]
 
 
+def aloud(view):
+    """What to say of a view, or None while SOVA is still working."""
+    if not view:
+        return None
+    if ask := view.get("ask"):
+        return view.get("say") or ". ".join(filter(None, (ask.get("title"), ask.get("text") if view.get("mark") == "error" else "")))
+    return view["line"] if view.get("gone") else None
+
+
 class Window(Program):
     """The pill, and the shortcut that calls it."""
 
@@ -53,7 +66,8 @@ class App:
         if config.get("online", "on") == "on":
             planner.gate = for_sova(home / "online.db")
         self._gate = planner.gate
-        self.assistant = Assistant(lambda: open_session(home), planner, self.show, self.point)
+        self.assistant = Assistant(lambda: open_session(home), planner, self.reply, self.point, self.screen)
+        self.speaker = Speaker()
         self.recognizer = self._deaf = None  # the speech model, or why it could not be loaded
         self._ears = threading.Thread(target=self._load_speech, daemon=True)
 
@@ -64,6 +78,25 @@ class App:
         self._draw(view)
         if view and view.get("gone"):
             threading.Timer(STAY_UNDO if view.get("undo") else STAY, lambda: self.view is view and self.show(None)).start()
+
+    def reply(self, view):
+        """From the assistant: shown, and also spoken if the user switched that on. Read each time, so the switch works at once."""
+        self.show(view)
+        with suppress(ToolError, OSError, UnicodeDecodeError):
+            if (words := aloud(view)) and settings(self.home).get("spoken") == "on":
+                self.speaker.say(words)
+
+    def screen(self):
+        """The main screen as it is now, without SOVA's own pill. Only in memory."""
+        # shortcut: the main screen only, as the pill is there too. Let the user choose when people ask about a second one
+        self.window.do("unseen on")
+        try:
+            time.sleep(0.1)  # Windows draws the screen once without the pill
+            return ImageGrab.grab()
+        except OSError:
+            raise ToolError("Windows gave no picture of the screen. It may be locked") from None
+        finally:
+            self.window.do("unseen off")
 
     def _draw(self, view):
         working = bool(view) and view.get("mark") == "thinking"
@@ -96,6 +129,7 @@ class App:
     # --- the shortcut --------------------------------------------------------
 
     def press(self):
+        self.speaker.hush()  # or the microphone would hear it
         self._down = time.perf_counter()
         try:
             self.microphone.start()
@@ -164,6 +198,7 @@ class App:
 
     def _message(self, m):
         """One click, key or typed line from the page."""
+        self.speaker.hush()
         if "id" in m:
             self.window.do("unfocus")
             self.assistant.answer(m["id"], m.get("answer"))
@@ -223,6 +258,7 @@ class App:
             return 0
         finally:
             self.assistant.quit()
+            self.speaker.close()
             self.microphone.close()
             self.window.close()
             self.assistant.wait()

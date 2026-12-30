@@ -129,7 +129,7 @@ def do(s, tool, ask=lambda a: True, **args):
 
 
 def test_everything_that_presses_types_fills_or_sends_needs_approval():
-    assert {n for n, t in TOOLS.items() if t.risk in (Risk.READ, Risk.OPEN)} == {"search_files", "read_document", "extract_fields", "open_app", "open_item", "open_page", "read_page", "search_history"}
+    assert {n for n, t in TOOLS.items() if t.risk in (Risk.READ, Risk.OPEN)} == {"search_files", "read_document", "look_at_picture", "look_at_screen", "extract_fields", "open_app", "open_item", "open_page", "read_page", "search_history"}
     assert TOOLS["send_form"].risk is Risk.SEND
 
 

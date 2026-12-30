@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 
 from sova import app as M
+from sova.config import save
 from sova.safety import ToolError
 
 
@@ -232,3 +233,40 @@ def test_the_counter_of_online_calls_is_closed_when_sova_ends(app):
     app.lines.put("closed")
     app.run()
     (app.home / "online.db").unlink()  # Windows refuses this while the file is open
+
+
+# --- spoken replies ----------------------------------------------------------
+
+class FakeSpeaker:
+    def __init__(self): self.did = []
+    def say(self, text): self.did.append(text)
+    def hush(self): self.did.append("(quiet)")
+    def close(self): pass
+
+
+def test_replies_are_spoken_only_when_the_switch_is_on(app):
+    app.speaker = FakeSpeaker()
+    reply = {"line": "Moved 2 files", "mark": "idle", "gone": True}
+    app.reply(reply)
+    assert app.speaker.did == []  # off at first
+    save(app.home, spoken="on")  # while SOVA runs
+    app.reply(reply)
+    assert app.speaker.did == ["Moved 2 files"]
+    save(app.home, spoken="off")
+    app.reply(reply)
+    assert app.speaker.did == ["Moved 2 files"]
+
+
+def test_speech_stops_when_the_user_talks_types_or_stops(app):
+    app.speaker = FakeSpeaker()
+    app.press()
+    assert app.speaker.did == ["(quiet)"] and app.microphone.on  # before the microphone could hear it
+    app._message({"stop": True}); app._message({"text": "find x"})
+    assert app.speaker.did == ["(quiet)"] * 3
+
+
+def test_the_picture_of_the_screen_leaves_out_sova(app, monkeypatch):
+    monkeypatch.setattr(M.ImageGrab, "grab", lambda: app.window.sent.append("grab") or "picture")
+    monkeypatch.setattr(M.time, "sleep", lambda s: None)
+    assert app.screen() == "picture"
+    assert app.window.sent == ["unseen on", "grab", "unseen off"]

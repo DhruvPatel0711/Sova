@@ -39,6 +39,14 @@ class ReadDocument(Args):
     picture: bool = False
 
 
+class LookAtPicture(Args):
+    path: str
+
+
+class LookAtScreen(Args):
+    pass
+
+
 class ExtractFields(Args):
     path: str
     fields: list[documents.FieldSpec] = Field(min_length=1)
@@ -170,6 +178,10 @@ def read_document(folders, a):
     if a.picture:
         found.picture = documents.picture(path)
     return found
+
+
+def look_at_picture(folders, a):
+    return documents.look(_file(folders, a.path))
 
 
 def extract_fields(folders, a):
@@ -429,6 +441,8 @@ class Tool(NamedTuple):
 TOOLS = {
     "search_files": Tool(search_files, SearchFiles, Risk.READ),
     "read_document": Tool(read_document, ReadDocument, Risk.READ),
+    "look_at_picture": Tool(look_at_picture, LookAtPicture, Risk.READ),
+    "look_at_screen": Tool(lambda screen, a: documents.see(screen()), LookAtScreen, Risk.READ, uses="screen"),
     "extract_fields": Tool(extract_fields, ExtractFields, Risk.READ),
     "move_file": Tool(move_file, MoveFile, Risk.CHANGE, lambda folders, a: _sha(_file(folders, a.source)), _moved),
     "copy_file": Tool(copy_file, CopyFile, Risk.CHANGE, lambda folders, a: _sha(_file(folders, a.original)), _copied),
@@ -474,6 +488,7 @@ def needs_card(tool, a):
 class Session:
     def __init__(self, folders, store, desktop=None, web=None, auto=False):
         self.folders, self.store, self.desktop, self.web, self.auto = folders, store, desktop or apps.Desktop(), web, auto
+        self.screen = None  # a way to take a picture of the screen. Only the running app gives one
 
     def approve(self, actions, ask, sure=True):
         """Show the user an exact list of (tool, arguments). Returns an Approval, or None if they say no.
@@ -530,7 +545,7 @@ class Session:
             log("started")
             work = getattr(self, tool.uses)
             if work is None:
-                raise ToolError("SOVA has no browser here")
+                raise ToolError("SOVA cannot see the screen here" if tool.uses == "screen" else "SOVA has no browser here")
             result = tool.run(work, a)
         except Unknown as e:
             log(str(e), "unknown")

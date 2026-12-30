@@ -64,7 +64,7 @@ def test_open_file_is_reported(box):
 
 def test_every_tool_refuses_outside_paths(box, tmp_path):
     out = tmp_path / "secret.pdf"; out.write_text("x"); inside = box.folder / "a.pdf"; inside.write_text("x")
-    calls = [("search_files", dict(folder=str(tmp_path))), ("read_document", dict(path=str(out))), ("extract_fields", dict(path=str(out), fields=[dict(name="a", labels=["a"])])),
+    calls = [("search_files", dict(folder=str(tmp_path))), ("look_at_picture", dict(path=str(out))), ("read_document", dict(path=str(out))), ("extract_fields", dict(path=str(out), fields=[dict(name="a", labels=["a"])])),
              ("move_file", dict(source=str(out), destination=str(box.folder / "b.pdf"))), ("move_file", dict(source=str(inside), destination=str(tmp_path / "b.pdf"))),
              ("write_spreadsheet", dict(path=str(tmp_path / "x.xlsx"), rows=[["a"]])), ("read_document", dict(path=str(tmp_path / "home" / "log.db"))),
              ("copy_file", dict(original=str(out), path=str(box.folder / "b.pdf"))), ("copy_file", dict(original=str(inside), path=str(tmp_path / "b.pdf"))), ("zip_files", dict(path=str(box.folder / "b.zip"), files=[str(out)])),

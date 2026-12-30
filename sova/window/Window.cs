@@ -78,6 +78,7 @@ class Panel : Bare {
   [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr h, int a, ref int v, int s);
   [DllImport("user32.dll")] static extern uint GetDpiForWindow(IntPtr h);
   [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr h, IntPtr a, int x, int y, int w, int hh, uint f);
+  [DllImport("user32.dll")] static extern bool SetWindowDisplayAffinity(IntPtr h, uint a);
   [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
   [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
   [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")] static extern IntPtr GetLong(IntPtr h, int i);
@@ -212,6 +213,7 @@ class Panel : Bare {
   public void Do(string text) {
     if (text.StartsWith("page ")) { if (web.CoreWebView2 != null) web.CoreWebView2.PostWebMessageAsJson(text.Substring(5)); }
     else if (text == "focus") TakeFocus(); else if (text == "unfocus") GiveBack();
+    else if (text.StartsWith("unseen ")) { uint a = text.EndsWith("on") ? 0x11u : 0; SetWindowDisplayAffinity(Handle, a); SetWindowDisplayAffinity(shade.Handle, a); } // left out of pictures of the screen
     else if (text.StartsWith("cursor ")) cursor.Do(text.Substring(7));
     else if (text.StartsWith("solid ")) { solid = text.Substring(6); Theme(); }
     else if (text.StartsWith("theme ")) { theme = text.Substring(6); Theme(); }

@@ -2,6 +2,7 @@
 import base64
 import io
 import re
+import statistics
 import zipfile
 from dataclasses import dataclass
 from datetime import date, datetime
@@ -58,6 +59,68 @@ def _ocr(image):
     image = ImageOps.exif_transpose(image).convert("RGBA")
     image.thumbnail((MAX_SIDE, MAX_SIDE))
     return "\n".join(line["text"] for line in winocr.recognize_pil_sync(image, "en-US")["lines"])
+
+
+@dataclass
+class Seen:
+    picture: bytes  # small enough for the model
+    text: str
+
+
+SIDE = 1280  # the longest side the model gets; the text is read before it is made smaller
+
+
+def see(image):
+    """A picture for the model that answers questions about it, together with the text Windows reads in it."""
+    import winocr
+    image = ImageOps.exif_transpose(image).convert("RGBA")
+    image.thumbnail((MAX_SIDE, MAX_SIDE))
+    page = Image.new("RGB", image.size, "white")
+    page.paste(image, mask=image.getchannel("A"))
+    text = _placed(winocr.recognize_pil_sync(page.convert("RGBA"), "en-US")["lines"])
+    page.thumbnail((SIDE, SIDE))
+    out = io.BytesIO()
+    page.save(out, "PNG")
+    return Seen(out.getvalue(), text)
+
+
+def _placed(lines):
+    """Every piece of text at its place, as on a typewriter, so that columns stand under each other and an empty cell stays empty."""
+    cells = []
+    for line in filter(lambda line: line["words"], lines):
+        boxes = [w["bounding_rect"] for w in line["words"]]
+        cells.append((min(b["y"] for b in boxes), max(b["y"] + b["height"] for b in boxes), min(b["x"] for b in boxes), max(b["x"] + b["width"] for b in boxes), line["text"]))
+    if not cells:
+        return ""
+    letter = max(1, statistics.median((right - left) / len(text) for _, _, left, right, text in cells))
+    rows = []
+    for cell in sorted(cells, key=lambda c: c[0] + c[1]):
+        if rows and rows[-1][0][0] < (cell[0] + cell[1]) / 2 < rows[-1][0][1]:
+            rows[-1].append(cell)
+        else:
+            rows.append([cell])
+    out = []
+    for row in rows:
+        text = ""
+        for _, _, left, _, words in sorted(row, key=lambda c: c[2]):
+            text = text.ljust(max(round(left / letter), len(text) + 2 * bool(text))) + words
+        out.append(text)
+    return "\n".join(out)
+
+
+def look(path):
+    """`see` for a picture file."""
+    if path.stat().st_size > MAX_BYTES:
+        raise Unreadable("File is too large")
+    try:
+        with Image.open(path, formats=("PNG", "JPEG", "MPO")) as image:
+            return see(image)
+    except OSError as e:
+        if type(e) in (PermissionError, FileNotFoundError):
+            raise
+        raise Unreadable("Damaged, or not a real picture") from e
+    except Exception as e:  # damaged files make the library raise almost anything
+        raise Unreadable(f"Damaged, or not a real picture ({type(e).__name__})") from e
 
 
 def _cell(value):

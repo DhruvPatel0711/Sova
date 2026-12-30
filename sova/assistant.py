@@ -15,7 +15,7 @@ from pathlib import Path
 
 from . import acting, apps, steps as _steps, tasks
 from .browser import HELP, fitting, host, search_address
-from .documents import FieldSpec, Found, load_libraries, parse
+from .documents import IMAGES, FieldSpec, Found, load_libraries, parse
 from .labels import find, key, outward
 from .planner import CHANGES, GROUPS, QUOTED, SHAPES, _key, hide, in_app, move_file, open_app, put_back, read_document, search_files, search_web, unmarked, use_files, web_page
 from .safety import NotVerified, Refused, ToolError, Unknown, clean_name, plain
@@ -125,10 +125,11 @@ def mend(text, names, folders=()):
 
 
 class Assistant:
-    def __init__(self, open_session, planner, show, point=lambda box, press=False: None):
+    def __init__(self, open_session, planner, show, point=lambda box, press=False: None, screen=None):
         """`open_session()` runs on the worker thread. `show(view)` draws a view, or hides everything when it is None.
-        `point(box)` sends SOVA's cursor to a place on the screen and waits until it is there. It is only a drawing."""
-        self._open, self.planner, self._show, self._point = open_session, planner, show, point
+        `point(box)` sends SOVA's cursor to a place on the screen and waits until it is there. It is only a drawing.
+        `screen()` gives a picture of the screen as it is now."""
+        self._open, self.planner, self._show, self._point, self._screen = open_session, planner, show, point, screen
         self._words, self._answers = queue.Queue(), queue.Queue()
         self.marked = ""  # the request with its pasted parts marked
         self._turn = self._mine = 0  # a new request or a stop raises _turn, and work for an older turn ends
@@ -204,6 +205,7 @@ class Assistant:
         self.session = self._open()
         for hands in filter(None, (self.session.desktop, self.session.web)):
             hands.point = self._point
+        self.session.screen = self._screen
         self.roots = {}
         for root in self.session.folders.allowed:
             name = root.name or str(root)
@@ -345,10 +347,11 @@ class Assistant:
         finally:
             self._card = None
 
-    def _result(self, ask):
+    def _result(self, ask, say=None):
+        """`say` is spoken in place of the title, if the user wants spoken replies."""
         self._check()
         self._ended = "SOVA asked a question" if "write" in ask else ask["title"]
-        self._show({"line": plain(self._text), "mark": "idle", "edit": True, "undo": self._can_undo, "ask": {"id": "", **ask}})
+        self._show({"line": plain(self._text), "mark": "idle", "edit": True, "undo": self._can_undo, "ask": {"id": "", **ask}, **({"say": say} if say else {})})
         return "done"
 
     def _call(self, tool, **args):
@@ -523,7 +526,7 @@ class Assistant:
             files = [{"path": str(path), "size": info.st_size}]
         else:
             files, similar = self._select(**which, wide=True)
-            if self._wide and do in ("read", "open"):
+            if self._wide and do in ("read", "open", "look"):
                 return self._list(which, files, similar)  # nothing is read or opened that does not fit the name
             if self._wide:  # the model wrote the word for the kind as a name, or no such file is there. Only the user can say
                 rows = [{"name": self._short(f["path"])} for f in files[:SHOWN]]
@@ -538,6 +541,8 @@ class Assistant:
                 only = self._choose("No exact match. Did you mean one of these?", [Path(f["path"]) for f in files], "file", which["name"])
                 files = [f for f in files if Path(f["path"]) == only]
         paths = [Path(f["path"]) for f in files]
+        if do == "look":
+            return self._look(paths[0] if len(paths) == 1 else self._choose("Which picture?", paths))
         if do == "read":
             return self._read(paths[0] if len(paths) == 1 else self._choose("Which file?", paths))
         if do == "open":
@@ -590,6 +595,26 @@ class Assistant:
         notes = [note] * bool(note) + ["Read from an image, so letters may be wrong."] * found.ocr + ["Only the first part is shown."] * (len(text) > TEXT)
         return self._result({"title": plain(path.name), "text": " ".join(notes) or None, "quote": text[:TEXT] or "This file has no text."})
 
+    def _look(self, path):
+        if path.suffix.lower() not in IMAGES:
+            return self._read(path)
+        self._view(f"Looking at {path.name}")
+        return self._answer(self._call("look_at_picture", path=str(path)), f"From {plain(path.name)}")
+
+    def _look_at_screen(self):
+        self._view("Looking at your screen")
+        return self._answer(self._call("look_at_screen"), "From your screen")
+
+    def _answer(self, seen, title):
+        """The answer is only shown and spoken. A picture can hold orders, so no other model gets to read it, and the history keeps only the title."""
+        begin = time.perf_counter()
+        try:
+            reply = plain(self.planner.look(self._said, seen.picture, seen.text))
+        finally:
+            self._check()
+            self._times["look"] = time.perf_counter() - begin
+        return self._result({"title": title, "quote": reply, "text": "SOVA can misread a picture."}, say=reply)
+
     def _extract_fields(self, file, folder, fields):
         path = self._file(file, folder)
         self._view(f"Reading {path.name}")
@@ -601,7 +626,7 @@ class Assistant:
             return self._read(path, f"SOVA found no {plain(' or '.join(f.name for f in found))} by that name. This is what the file says.")
         rows = [{"name": plain(f.name).capitalize(), "to": plain(" ".join(filter(None, (f.currency, f.value)))) or "Not found",
                  **({"note": f"Check this: {plain(f.review)}"} if f.review and f.review != "not found" else {})} for f in found]
-        return self._result({"title": f"From {plain(path.name)}", "rows": rows, "facts": True})
+        return self._result({"title": f"From {plain(path.name)}", "rows": rows, "facts": True}, say=". ".join(f"{r['name']}: {r['to']}" for r in rows))
 
     def _move_file(self, file, folder, to_folder, new_name):
         if not to_folder.strip() and not new_name.strip():
