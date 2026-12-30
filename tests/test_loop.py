@@ -352,7 +352,7 @@ def test_a_window_with_many_controls_is_judged_in_parts():
 
 
 def test_two_controls_with_one_name_both_have_to_fit():
-    assert run(Models(go(press(1)), end(), no=["item Danish"]), {"P": ["button Danish", "item Danish"]})[2] == [('press "Danish"', "outside")]
+    assert run(Models(go(press(1)), end(), no=['item "Danish"']), {"P": ["button Danish", "item Danish"]})[2] == [('press "Danish"', "outside")]
 
 
 def test_a_control_that_the_check_left_out_waits_for_the_user():
