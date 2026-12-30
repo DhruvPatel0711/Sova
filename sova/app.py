@@ -83,8 +83,9 @@ class App:
         """From the assistant: shown, and also spoken if the user switched that on. Read each time, so the switch works at once."""
         self.show(view)
         with suppress(ToolError, OSError, UnicodeDecodeError):
-            if (words := aloud(view)) and settings(self.home).get("spoken") == "on":
-                self.speaker.say(words)
+            words = aloud(view)
+            if (words or view and view.get("mark") == "thinking") and settings(self.home).get("spoken") == "on":
+                self.speaker.say(words or "")  # saying nothing loads the voice, so that the answer does not wait for it
 
     def screen(self):
         """The main screen as it is now, without SOVA's own pill. Only in memory."""

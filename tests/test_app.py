@@ -257,6 +257,16 @@ def test_replies_are_spoken_only_when_the_switch_is_on(app):
     assert app.speaker.did == ["Moved 2 files"]
 
 
+def test_the_voice_is_loaded_while_sova_still_works(app):
+    """Loading takes a quarter of a second, which made the first reply late."""
+    app.speaker = FakeSpeaker()
+    app.reply({"line": "Looking at your screen", "mark": "thinking"})
+    assert app.speaker.did == []  # not wanted
+    save(app.home, spoken="on")
+    app.reply({"line": "Looking at your screen", "mark": "thinking"})
+    assert app.speaker.did == [""]  # opens the voice and says nothing
+
+
 def test_speech_stops_when_the_user_talks_types_or_stops(app):
     app.speaker = FakeSpeaker()
     app.press()

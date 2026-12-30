@@ -329,7 +329,7 @@ Questions about pictures and the screen, and spoken replies. Acting on what is o
 | Criterion | Target | Result | |
 |---|---|---|---|
 | 20 new questions about made-up screenshots, the whole way | 80% | **55%, 11 of 20** | **Missed** |
-| Spoken reply starts | 1 s | 0.24 s at most until the sound was made, into memory, with the voice already loaded. The first reply after a start and the speakers were not measured in this run | Pass, without speakers |
+| Spoken reply starts | 1 s | 0.47 s through the real speakers, first reply after a start, one try (`evals/look_check.py`). It was 1.03 s before the voice was loaded while SOVA works | Pass |
 | Spoken replies can be turned off | yes | A switch in Settings, off at first, tested | Pass |
 | Peak graphics memory | under 4 GB | 2.7 GB, all programs together | Pass |
 

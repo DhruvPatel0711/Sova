@@ -21,7 +21,7 @@ class Timed:
 
     def Speak(self, text, flags):
         self.voice.Speak(text, flags)
-        for state in (2, 1):  # speaking, done
+        for state in (2, 1) if text else (1, 1):  # speaking, done
             end = time.perf_counter() + 20
             while self.voice.Status.RunningState != state and time.perf_counter() < end:
                 time.sleep(0.005)
@@ -56,6 +56,8 @@ def main():
         if box:
             print("in that place, against the screen without the pill: seen", changed(without, shown, box)[0], "| SOVA's picture", changed(without, taken, box)[0], "| the pill is back", changed(without, after, box)[0])
         app.speaker = speech.Speaker(lambda: Timed(told))
+        app.speaker.say("")  # as App.reply does while SOVA works
+        told.get(timeout=30), told.get(timeout=30)
         begin = time.perf_counter()
         app.speaker.say("Hello, this is SOVA. The gate closes at seven thirty five.")
         spoke, done = told.get(timeout=30), told.get(timeout=30)
