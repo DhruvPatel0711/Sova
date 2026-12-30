@@ -221,6 +221,34 @@ def test_pasted_words_arrive_marked_and_stay_marked_when_corrected(app):
     assert app.calls() == []
 
 
+def test_an_old_request_from_the_window_only_fills_the_box(app):
+    app.from_window('again "move the lease"')
+    assert app.view["typing"] == "move the lease" and app.view["parts"] == ["move the lease"] and [c[0] for c in app.calls()] == ["stop"]  # an open question is over, or the words would answer it
+    app.show(None); app.assistant.hands.acquire()
+    app.from_window('again "x"')
+    assert app.view is None and app.calls() == []
+
+
+def test_asking_again_does_not_hide_an_open_pill_first(app, monkeypatch):
+    monkeypatch.setattr(app.assistant, "stop", type(app.assistant).stop.__get__(app.assistant))
+    app.from_window('again "one"'); app.window.sent.clear()
+    app.from_window('again "two"')
+    assert [s["view"] and s["view"]["typing"] for s in app.window.sent if "view" in s] == ["two"] and app.window.sent[-1] == "focus"
+
+
+def test_the_window_hears_when_a_request_has_ended(app):
+    news = []; app.told = news.append
+    app.assistant.ended()
+    assert news == ["ended"]
+
+
+def test_the_local_model_can_be_chosen(tmp_path, app):
+    config = tmp_path / "home" / "config.toml"; text = config.read_text()
+    for line, want in (("", M.MODEL), ("model = ''", M.MODEL), ("model = 'other:1b'", "other:1b")):
+        config.write_text(f"{text}\n{line}\n")
+        assert M.App(tmp_path / "home").assistant.planner.model == want
+
+
 def test_gemini_is_on_unless_it_was_switched_off(tmp_path, app):
     assert app.assistant.planner.gate
     config = tmp_path / "home" / "config.toml"
@@ -273,6 +301,14 @@ def test_speech_stops_when_the_user_talks_types_or_stops(app):
     assert app.speaker.did == ["(quiet)"] and app.microphone.on  # before the microphone could hear it
     app._message({"stop": True}); app._message({"text": "find x"})
     assert app.speaker.did == ["(quiet)"] * 3
+
+
+def test_a_click_in_the_history_ends_the_speech_too(app, monkeypatch):
+    app.speaker = FakeSpeaker()
+    app.from_window('again "one"')
+    monkeypatch.setattr(app.assistant, "put_back", lambda entry: None, raising=False)
+    app.from_window("back 3")
+    assert app.speaker.did == ["(quiet)"] * 2
 
 
 def test_the_picture_of_the_screen_leaves_out_sova(app, monkeypatch):

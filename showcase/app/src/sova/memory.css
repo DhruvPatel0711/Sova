@@ -23,6 +23,7 @@
 .mem-open > .desk-icon { color: var(--c-quiet); transform: rotate(-90deg); transition: transform 160ms var(--out); }
 .mem-open[aria-expanded=true] > .desk-icon { transform: none; }
 .mem-more { display: grid; gap: 8px; justify-items: start; padding: 0 16px 14px 42px; animation: mem-in 160ms var(--out); }
+.mem-acts { display: flex; flex-wrap: wrap; gap: 8px; }
 .mem-sure { flex: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding-right: 8px; animation: mem-in 160ms var(--out); }
 .mem-sure p { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; }
 .mem-sure span { display: flex; gap: 8px; margin-left: auto; }

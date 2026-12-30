@@ -110,9 +110,9 @@ class Store:
                         (self.entry, batch, _now(), args.get("source", ""), args.get("destination") or args.get("path", ""), proof or args.get("title") or urlsplit(args.get("address", "")).hostname or ""))
         self.db.execute("delete from history where batch not in (select batch from history group by batch order by max(id) desc limit ?)", (KEEP,))
 
-    def last_task(self):
-        """(batch, [(id, time, source, destination, proof)]) of the last task that changed something, newest change first."""
-        rows = self.db.execute("select batch, id, time, source, destination, proof from history where batch = (select batch from history order by id desc limit 1) order by id desc").fetchall()
+    def last_task(self, entry=None):
+        """(batch, [(id, time, source, destination, proof)]) of the last task that changed something, newest change first. With `entry`: of that request."""
+        rows = self.db.execute("select batch, id, time, source, destination, proof from history where batch = (select batch from history where ? is null or entry = ? order by id desc limit 1) order by id desc", (entry, entry)).fetchall()
         return rows[0][0] if rows else None, [r[1:] for r in rows]
 
     def drop(self, ids):
@@ -176,6 +176,11 @@ class Store:
             entry = dict(zip(("id", "time", "said", "did", "names", "outcome"), self.db.execute("select id, time, said, did, names, outcome from entries where id = ?", (i,)).fetchone()))
             rows.append(entry | {"names": entry["names"].splitlines(), "undo": bool(self.db.execute("select 1 from history where entry = ? and source != '' limit 1", (i,)).fetchone())})
         return len(found), rows
+
+    def said(self, entry):
+        """The words of an entry, or None if it is gone."""
+        row = self.db.execute("select said from entries where id = ?", (entry,)).fetchone()
+        return row and row[0]
 
     def missed(self):
         """What the user asked for and SOVA could not do, oldest first. These are the test cases for a later version."""

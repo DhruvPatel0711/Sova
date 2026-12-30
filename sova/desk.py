@@ -4,6 +4,7 @@ The main thread runs SOVA. The thread that reads the window handles its messages
 Folders are allowed only here: by a choice in Windows' own folder window, never by a message from a page, the model or speech."""
 import ctypes
 import hashlib
+import http.client
 import json
 import msvcrt
 import os
@@ -68,13 +69,25 @@ def ollama():
         return False
 
 
+def can_answer(reply):
+    """The models that write answers. Others only turn text into numbers. An older Ollama does not say which is which."""
+    return sorted(m["name"].removesuffix(":latest") for m in reply["models"] if "completion" in m.get("capabilities", ["completion"]))
+
+
+def models():
+    from .planner import HOST
+    with closing(http.client.HTTPConnection(*HOST, timeout=3)) as line:
+        line.request("GET", "/api/tags")
+        return can_answer(json.loads(line.getresponse().read()))
+
+
 class Desk:
     def __init__(self, home):
         self.home, self.status, self.problem = home, "off", None
         self.app, self.leaving = None, False
         self.lock = threading.RLock()  # both threads change the status; nothing waits while holding it
         self.jobs = queue.Queue()  # for the main thread: True runs SOVA, None ends
-        self.microphones, self.start_menu = [], {}
+        self.microphones, self.start_menu, self.models = [], {}, []
         self.window = Program(self.line, "desk.html", home / "desk", "app", call_sign(home))
 
     # --- what the window shows -----------------------------------------------
@@ -93,6 +106,7 @@ class Desk:
             "more": [{"id": a, "name": n} for a, n in sorted(self.start_menu.items(), key=lambda x: x[1].casefold()) if a not in self.apps(config)],
             "shortcut": str(config.get("shortcut", SHORTCUT)),
             "microphone": mine and next((m for m in self.microphones if mine.casefold() in m.casefold()), mine), "microphones": self.microphones,
+            "model": str(config.get("model", "")), "models": self.models,
             **{key: config[key] if config.get(key) in allowed else allowed[0] for key, allowed in (STYLE | WORK).items()}})
 
     @staticmethod
@@ -148,6 +162,14 @@ class Desk:
                 raise ToolError("SOVA is starting, or runs without this window. Try again when it is on or off") from None
             yield
 
+    def _hand_over(self, line):
+        """Give SOVA an entry of the history. It asks and approves on the pill as always."""
+        if self.status != "on" or not self.app:
+            raise ToolError("Press Run first, then try again")
+        if self.app.assistant.hands.locked():
+            raise ToolError("SOVA is in the middle of a request. Finish or stop it, then try again")
+        self.app.lines.put(line)
+
     def memory(self, m):
         """Show the history, and delete from it. Only a click in this window can delete: no tool can, so neither can the model or a voice."""
         problem = None
@@ -162,6 +184,10 @@ class Desk:
                                 store.delete_entry(m["forget"])
                             if type(m.get("unpick")) is int:
                                 store.delete_pick(m["unpick"])
+                    if type(m.get("again")) is int and (said := store.said(m["again"])):
+                        self._hand_over("again " + json.dumps(said))
+                    if type(m.get("back")) is int and store.last_task(m["back"])[1]:
+                        self._hand_over(f"back {m['back']}")
                 except ToolError as e:
                     problem = plain(e)
                 query, count = m.get("history"), m.get("count")
@@ -210,6 +236,8 @@ class Desk:
             save(self.home, shortcut=m["shortcut"])
         if m.get("microphone") in ("", *self.microphones):
             save(self.home, microphone=m["microphone"])
+        if m.get("model") in ("", *self.models):
+            save(self.home, model=m["model"])
 
     def add(self, path):
         """`path` comes from Windows' folder window."""
@@ -252,12 +280,21 @@ class Desk:
                 app.lines.put("closed")
 
     def told(self, news):
+        if news == "ended":  # the page asks for the history again if it shows it
+            return self.window.page(ended=True)
         problem = "Another program already uses this shortcut. Stop SOVA, choose another one, then run it again." if news == "shortcut taken" else None if ollama() else NO_OLLAMA
         with self.lock:
             self.problem = problem or self.problem
             if news == "ready" and self.status == "starting":
                 self.status = "on"
             self.draw()
+
+    def _find_models(self):
+        with suppress(OSError, http.client.HTTPException, ValueError, KeyError):  # Ollama is off: the chosen model stays
+            found = models()
+            with self.lock:
+                self.models = found
+                self.draw()
 
     def work(self):
         try:
@@ -276,6 +313,7 @@ class Desk:
         with self.lock:
             self.start_menu = there
             self.draw()
+        threading.Thread(target=self._find_models, daemon=True).start()  # Run does not wait for it
         with suppress(ImportError):  # so that Run is quick. A real fault shows itself there
             from . import app
         while self.jobs.get() and not self.leaving:

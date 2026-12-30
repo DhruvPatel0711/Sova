@@ -1,6 +1,7 @@
 """The history: what is kept, finding it, and deleting it for real."""
 import hashlib
 import json
+import queue
 import re
 import sqlite3
 import subprocess
@@ -323,6 +324,22 @@ def test_nothing_is_deleted_in_the_middle_of_a_request(window):
     window.press(history="", forget=a); assert shown(window)["found"] == 1 and "middle of a request" in shown(window)["problem"]
     window.app.assistant.hands.release()
     window.press(history="", forget=a); assert shown(window)["found"] == 0 and window.app.assistant.hands.acquire(blocking=False)
+
+
+def test_the_window_asks_again_and_puts_back(window):
+    s = Store(window.home / "log.db"); a = add(s, "move the lease"); s.entry = a; s.remember(1, {"source": "x", "destination": "y"}, "p"); s.close()
+    window.press(history="", again=a); assert "Press Run" in shown(window)["problem"]
+    hands = threading.Lock()
+    window.status, window.app = "on", type("App", (), {"lines": queue.Queue(), "assistant": type("As", (), {"hands": hands})()})()
+    for bad in ("1", True, None, [a], 1.0, 999, -1):
+        window.press(history="", again=bad); window.press(history="", back=bad)
+    assert window.app.lines.empty()
+    window.press(history="", again=a); window.press(history="", back=a)
+    assert [window.app.lines.get(), window.app.lines.get()] == ['again "move the lease"', f"back {a}"] and shown(window)["problem"] is None
+    hands.acquire(); window.press(history="", back=a)
+    assert window.app.lines.empty() and "middle of a request" in shown(window)["problem"]
+    window.press(id="1", answer="yes"); window.press(text="delete all"); window.press(parts=["x"])
+    assert window.app.lines.empty()  # the window can start nothing by itself and answer no card
 
 
 def test_a_broken_database_is_said_and_not_replaced(window):

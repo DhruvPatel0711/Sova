@@ -138,10 +138,13 @@ Blocks describe the shape of data, never a task. Use the fewest that do the job:
 
 **The SOVA window** (`showcase/app/src/sova/desk.tsx`) follows Nina's rules. It has a bar with the state and the Run button, and two pages below it: Settings with Style, and History. The user chose a page of its own for the history on 2026-12-25, so that Settings stay short. Page, card and soft grey give depth, lines are faint, and one button is filled. Only the bar is glass, because the page scrolls under it. Run and Stop are one button that changes its name, so it keeps the keyboard focus. The field behind a choice slides to it in 280 ms, and only the ring on Run may loop, while SOVA starts or stops.
 
-**The history** (`showcase/app/src/sova/memory.tsx`) is one line for each request, which opens to show the time, the end, the files and Delete. The user chose it over a list with everything in sight and over groups by day, because it is the calmest.
+**The history** (`showcase/app/src/sova/memory.tsx`) is one line for each request, which opens to show the time, the end, the files and what can be done with it: Ask again, Put files back and Delete. The user chose buttons inside the opened entry on 2026-12-30, over a menu or icons on each line. The user chose it over a list with everything in sight and over groups by day, because it is the calmest.
 
 ## Do's and Don'ts
 
+- Do let a box for typing grow with its text, line by line, up to 240 pixels, then scroll. Reason: the user wants to keep track of a long request.
+- Don't add a second place to type a request. Reason: the pill and its shortcut are that place, and the shortcut can be changed in the SOVA window (the user, 2026-12-30).
+- Do say why a button is off, in words beside it. Reason: a grey button alone looks broken.
 - Do ask before deleting in the place of the entry itself, with the focus on Keep, and say what else goes, such as the undo. Reason: deleting is final, and a stray Enter must delete nothing.
 - Do say on a card when the first choice is the one picked last time. Reason: otherwise the changed order looks random.
 - Do lock what cannot change while SOVA is on, and say how to unlock it. Reason: a setting that looks changed but is not would mislead, above all for folders.

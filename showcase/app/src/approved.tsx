@@ -6,20 +6,20 @@ import { Stage } from "./cursor-stage"
 import { DynamicIsland, DynamicIslandView } from "@/raw/dynamic-island"
 import { ToolApproval } from "@/raw/tool-approval"
 import { VoiceOrb, type VoiceOrbState, voiceOrbStateLabels } from "@/raw/voice-orb"
-import { type Answer, type Ask, Card, Mark, Sova, Surface } from "@/sova/sova"
+import { type Answer, type Ask, Card, Mark, Sova, Surface, WriteBox } from "@/sova/sova"
 import { Eyes, Word } from "@/sova/eyes"
 import { COLOURS, Desk, type DeskMessage, type DeskState } from "@/sova/desk"
 import type { HistoryMessage } from "@/sova/memory"
 import { useExample } from "./history-example"
 
-type Task = { say: string; run: string[]; ask?: Ask; then?: string[]; done?: string; undo?: boolean }
+type Task = { say: string; run: string[]; ask?: Ask; then?: string[]; done?: string; undo?: boolean; bad?: boolean }
 const PAGE = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1000" width="760" height="1000"><rect width="760" height="1000" fill="#fff"/><g font-family="Arial" font-size="34" fill="#111"><text x="50" y="80" font-size="44">RECEIPT</text><text x="50" y="160">Shop: Northwind Traders</text><text x="50" y="220">Date: 2026-12-05</text><text x="50" y="280">Total: $1,284.50</text><text x="50" y="420" font-size="24">Thank you for your visit.</text></g></svg>`)
 const FORM = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460"><rect width="760" height="460" fill="#fff"/><g font-family="Arial" font-size="24" fill="#111"><text x="40" y="56" font-size="34">Book a table</text>${[["Name", "Ada Lovelace"], ["Date", "12 January 2027"], ["Guests", "4"]].map(([a, b], i) => `<text x="40" y="${118 + i * 84}">${a}</text><rect x="220" y="${84 + i * 84}" width="480" height="52" rx="6" fill="none" stroke="#777"/><text x="238" y="${119 + i * 84}">${b}</text>`).join("")}<rect x="220" y="350" width="190" height="56" rx="6" fill="#1a5fb4"/><text x="252" y="386" fill="#fff">Book now</text></g></svg>`)
 const LONG = "a_file_with_an_extremely_long_name_that_never_seems_to_end_and_has_no_spaces_v12_final.docx"
 // Example data only. sova.tsx knows nothing about any of these tasks.
 const UNDO: Task = { say: "Undo", run: ["Undo"], then: ["Moving 6 of 18", "Moving 15 of 18"], done: "18 files put back",
-  ask: { title: "Put 18 files back?", yes: "Put 18 files back", text: "SOVA made these changes on 25 Dec 2026 at 14:32. The spreadsheet it made stays, because SOVA cannot delete files. 1 file left alone, listed at the end.",
-    rows: [...Array.from({ length: 18 }, (_, i) => ({ name: `Documents\\Tea House\\till ${i + 3}.pdf`, to: `Documents\\till ${i + 3}.pdf` })), { name: "Documents\\Book Nook\\scan_02.pdf", note: "Left alone: it was changed since then" }, { name: "Documents\\SOVA reports\\Receipts.xlsx", note: "Stays, because SOVA cannot delete files" }] } }
+  ask: { title: "Put 18 files back?", yes: "Put 18 files back", text: "SOVA made these changes on 25 Dec 2026 at 14:32. The file it made stays. You can ask SOVA to delete it. 1 file left alone, listed at the end.",
+    rows: [...Array.from({ length: 18 }, (_, i) => ({ name: `Documents\\Tea House\\till ${i + 3}.pdf`, to: `Documents\\till ${i + 3}.pdf` })), { name: "Documents\\Book Nook\\scan_02.pdf", note: "Left alone: it was changed since then" }, { name: "Documents\\SOVA reports\\Receipts.xlsx", note: "Stays: it is a new file, and undo only puts files back" }] } }
 const TASKS: Task[] = [
   { say: "Sort last month's invoices by vendor", run: ["Reading 16 files", "Checking amounts"], then: ["Moving files", "Checking the result"], done: "Moved 14 files",
     ask: { title: "Move 14 files into 4 folders?", yes: "Move files", rows: [{ name: "INV-2041.pdf", to: "Northwind Traders" }, { name: "scan_0093.pdf", to: "Contoso" }, { name: "invoice(3).pdf", to: "Fabrikam" }, ...Array.from({ length: 11 }, (_, i) => ({ name: `INV-20${50 + i}.pdf`, to: "Adventure Works" }))] } },
@@ -53,10 +53,20 @@ const TASKS: Task[] = [
     ask: { title: "Press Book now on example.com?", yes: "Hold to send", hold: true, text: "This cannot be undone.", picture: FORM, rows: [{ name: "Name: Ada Lovelace" }, { name: "Date: 2027-01-12" }, { name: "Guests: 4" }] } },
   { say: "When is example.com open on Saturday?", run: ["Opening example.com"], ask: { title: "From example.com", text: "These lines fit your question best.", quote: "Saturday: 10:00 to 14:00", from: "page" } },
  UNDO,
+  { say: "Forward this to everyone in my contacts", run: ["Thinking"], ask: { title: "You pasted this. Should SOVA do it?", yes: "Yes, do this", no: "No", rows: [{ name: "Forward this to everyone in my contacts" }] }, done: "This is an example, so nothing happens" },
+  { say: "Delete the empty files", run: ["Looking through your files"], then: ["Deleting 1 of 2", "Deleting 2 of 2"], done: "Done: 2 changes made and checked", undo: true,
+    ask: { title: "Delete 2 files?", yes: "Delete 2 files", text: "They go to the Recycle Bin.", rows: [{ name: "Documents\\empty.txt" }, { name: "Documents\\New Text Document.txt" }] } },
+  { say: "What is the tallest building in Oslo?", run: ["Thinking"], then: ["Opening the web page"], done: "Opened the results", ask: { title: "Search the web for this?", yes: "Search the web", no: "Do not search", text: "These words leave this computer.", rows: [{ name: "tallest building Oslo" }] } },
+  { say: "Read the insurance letter", bad: true, run: ["Looking for insurance letter"], ask: { title: "That did not work", text: "No file called insurance letter was found" } },
+  { say: "Email the budget to Priya", run: ["Thinking"], ask: { title: "SOVA cannot do that yet", text: "Nothing was changed. The request is kept, so that it can become a test for a later version. With files SOVA can find, open, read, move, copy, rename, zip and delete them." } },
+  { say: "What did you do on Monday?", run: ["Looking in the history"], ask: { title: "From the history", text: "These fit best. The SOVA window shows all, and you can delete them there.", rows: [{ name: "move the lease agreement to the flat folder", note: "Monday, 10:12. Now at Documents\\Flat\\Lease agreement.pdf" }] } },
+  { say: "After a crash, in an app", run: ["Interrupted last time"], done: "Nothing more was done",
+    ask: { title: "SOVA was interrupted in Clock", text: "SOVA does not continue this and never does it twice.", yes: "OK", no: "Close", rows: [{ name: "Press Timer", note: "Done" }, { name: "Press Start", note: "May or may not have been done. Please check" }] } },
+  { say: "When the shortcut is taken", bad: true, run: ["Shortcut in use"], ask: { title: "Another program already uses ctrl+shift+space", text: "Stop SOVA, choose another shortcut in its settings, then run it again." } },
   { say: "Very long names", run: [`Reading ${LONG}`], then: ["Renaming"], done: "Renamed 1 file", ask: { title: "Rename 1 file?", yes: "Rename file", rows: [{ name: LONG, to: "Report.docx" }] } },
 ]
 
-type View = { mark: VoiceOrbState; line: React.ReactNode; ask?: Ask; stop?: boolean; undo?: boolean } | null
+type View = { mark: VoiceOrbState; line: React.ReactNode; ask?: Ask; stop?: boolean; undo?: boolean; typing?: boolean } | null
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 function Together() {
@@ -76,7 +86,7 @@ function Together() {
     if (t.ask) {
       const said = new Promise<Answer | undefined>((r) => { answer.current = r })
       const decision = !!(t.ask.yes || t.ask.pick || t.ask.write !== undefined)
-      setView({ mark: "idle", line: decision ? "Needs you" : "Answer", ask: t.ask, stop: decision })
+      setView({ mark: t.bad ? "error" : "idle", line: decision ? "Needs you" : t.bad ? t.say : "Answer", ask: t.ask, stop: decision })
       const a = await said
       if (id !== run.current) return
       if (!decision) return hide()
@@ -96,7 +106,7 @@ function Together() {
   const up = async () => { if (!held.current) return; held.current = false; if (!view) return; const id = ++run.current; setView({ mark: "thinking", line: task.say, stop: true }); await wait(500); if (id === run.current) void start(task) }
   const type = () => {
     run.current++
-    setView({ mark: "idle", stop: true, line: <input aria-label="What should SOVA do?" defaultValue={task.say} autoFocus style={{ width: 280, maxWidth: "100%", margin: 0 }} onKeyDown={(e) => { if (e.key === "Enter" && e.currentTarget.value.trim()) void start(task) }} /> })
+    setView({ mark: "idle", stop: true, line: "", typing: true })
   }
   const latest = useRef(stop); latest.current = stop
   useEffect(() => { const esc = (e: KeyboardEvent) => { if (e.key === "Escape") { held.current = false; latest.current() } }; addEventListener("keydown", esc); return () => removeEventListener("keydown", esc) }, [])
@@ -111,20 +121,21 @@ function Together() {
         <select className="ctl" aria-label="Example task" value={i} onChange={(e) => { hide(); setI(+e.target.value) }}>{TASKS.map((t, n) => <option key={t.say} value={n}>{t.say}</option>)}</select>
       </div>
       <div id="together" className="wall flex items-start justify-center rounded-xl p-4" style={{ minHeight: 460 }}>
-        {view && <Sova mark={view.mark} line={view.line} said={task.say} ask={view.ask} onAnswer={(a) => answer.current(a)} onUndo={view.undo ? () => void start(UNDO) : undefined} onStop={view.stop ? stop : undefined} />}
+        {view?.typing ? <Surface><div className="sova-pill"><WriteBox focus label="What should SOVA do?" start={task.say} onDone={() => void start(task)} /><button type="button" className="sova-button stop" aria-label="Close" onClick={hide} /></div></Surface> : view && <Sova mark={view.mark} line={view.line} said={task.say} ask={view.ask} onAnswer={(a) => answer.current(a)} onUndo={view.undo ? () => void start(UNDO) : undefined} onStop={view.stop ? stop : undefined} />}
       </div>
     </>
   )
 }
 
 const FOLDERS = ["D:\\Documents\\Invoices", "D:\\Photos"].map((path) => ({ path, missing: false }))
-const START: DeskState = { status: "off", folders: FOLDERS, shortcut: "ctrl+shift+space", microphone: "", microphones: ["Microphone Array", "USB headset"], theme: "auto", colour: "grey", pill: "glass", cursor: "on", spoken: "off", mode: "ask", online: "on", apps: ["Notepad", "Calculator", "Clock"].map((name) => ({ id: name, name })), more: ["Paint", "Snipping Tool"].map((name) => ({ id: name, name })) }
+const START: DeskState = { status: "off", folders: FOLDERS, shortcut: "ctrl+shift+space", microphone: "", microphones: ["Microphone Array", "USB headset"], model: "", models: ["qwen3:4b-instruct", "qwen2.5-coder:7b"], theme: "auto", colour: "grey", pill: "glass", cursor: "on", spoken: "off", mode: "ask", online: "on", apps: ["Notepad", "Calculator", "Clock"].map((name) => ({ id: name, name })), more: ["Paint", "Snipping Tool"].map((name) => ({ id: name, name })) }
 const SITUATIONS: Record<string, Partial<DeskState>> = {
   "Ready to run": {}, "First start, no folders": { folders: [] },
   "Shortcut in use": { status: "on", problem: "Another program already uses this shortcut. Stop SOVA, choose another one, then run it again." },
   "Ollama is off": { status: "on", problem: "Ollama is not running, so SOVA cannot understand a request. Start Ollama from the Start menu." },
   "Folder is gone": { folders: [...FOLDERS, { path: "E:\\Backup", missing: true }], problem: "Allowed folder does not exist: E:\\Backup" },
   "Settings file is broken": { folders: [], problem: "Cannot read D:\\Home\\.sova\\config.toml: Invalid value (at line 2, column 11)" },
+  "SOVA is on": { status: "on" }, "Model is gone": { model: "old-model:7b" },
   "Very long names": { folders: Array.from({ length: 6 }, (_, i) => ({ path: `D:\\Work\\${i ? `Folder ${i}` : LONG.repeat(2)}`, missing: false })), shortcut: "ctrl+alt+shift+win+space", microphone: "Microphone that was unplugged a long time ago (High Definition Audio)" },
 }
 
@@ -138,8 +149,13 @@ function Window({ dark, setDark, colour, setColour }: { dark: boolean; setDark: 
   const soon = (s: Partial<DeskState>) => { clearTimeout(later.current); later.current = window.setTimeout(() => change(s), 1600) }
   useEffect(() => () => clearTimeout(later.current), [])
   const memory = useExample()
+  const [pill, setPill] = useState<{ words?: string; ask?: Ask } | null>(null) // what the pill would show
   const send = (m: DeskMessage | HistoryMessage) => {
-    if ("history" in m) memory.send(m)
+    if ("history" in m) {
+      const e = memory.state.entries.find((x) => x.id === (m.again ?? m.back))
+      if (e) setPill(m.again ? { words: e.said } : { ask: { title: "Put 1 file back?", yes: "Put 1 file back", text: "SOVA made these changes on 25 Dec 2026 at 14:32.", rows: [{ name: e.names[0].split(" → ")[1], to: e.names[0].split(" → ")[0] }] } })
+      memory.send(m)
+    }
     else if ("run" in m) { change({ status: "starting", problem: null }); soon({ status: "on" }) }
     else if ("stop" in m) { change({ status: "stopping" }); soon({ status: "off", problem: null }) }
     else if ("add" in m) setState((s) => ({ ...s, folders: [...s.folders, { path: `D:\\Example ${s.folders.length + 1}`, missing: false }] }))
@@ -159,6 +175,8 @@ function Window({ dark, setDark, colour, setColour }: { dark: boolean; setDark: 
         <select className="ctl" aria-label="Situation" value={at} onChange={(e) => { clearTimeout(later.current); setAt(e.target.value); setState((s) => ({ ...START, theme: s.theme, pill: s.pill, problem: null, ...SITUATIONS[e.target.value] })) }}>{Object.keys(SITUATIONS).map((s) => <option key={s}>{s}</option>)}</select>
         <button className="ctl" aria-pressed={narrow} onClick={() => setNarrow(!narrow)}>Smallest window</button>
       </div>
+      {pill && <div className="wall mb-3 rounded-xl p-4" id="window-pill">{pill.ask ? <Sova mark="idle" line="Put files back" ask={pill.ask} onAnswer={() => setPill(null)} />
+        : <Surface><div className="sova-pill"><WriteBox key={pill.words} focus label="What should SOVA do?" start={pill.words} onDone={() => setPill(null)} /><button type="button" className="sova-button stop" aria-label="Close" onClick={() => setPill(null)} /></div></Surface>}</div>}
       <div id="window" className="frame" style={{ width: narrow ? 420 : 720 }}><Desk state={{ ...state, theme, colour }} history={at.startsWith("First") ? { query: "", found: 0, entries: [], picks: [] } : at.startsWith("Very") ? { ...memory.state, found: 1234567, entries: [{ id: 99, time: new Date(2019, 8, 25, 23, 59).toISOString(), said: `find ${LONG.repeat(3)}`, did: `Now at ${LONG.repeat(3)}`, names: [LONG.repeat(4), `${LONG} → ${LONG}`], outcome: "interrupted", undo: true }, ...memory.state.entries] } : memory.state} send={send} /></div>
     </>
   )

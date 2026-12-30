@@ -141,6 +141,7 @@ class Assistant:
         self._thread = None
         self._asked = []  # the conversation so far, while a question from SOVA is open
         self._asked_entry = None  # and its entry in the history
+        self.ended = lambda: None  # called after each request
         self.hands = threading.Lock()  # held during a request, so that nothing it needs is deleted meanwhile
 
     # --- called from other threads -------------------------------------------
@@ -166,9 +167,15 @@ class Assistant:
         self._end(quiet=True)
         self._words.put((self._turn, text, how, heard))
 
-    def stop(self):
+    def put_back(self, entry):
+        """The files of an earlier request, by its number in the history. Only a click in the SOVA window calls this."""
+        if not self.hands.locked():
+            self.stop()
+            self._words.put((self._turn, entry, "back", None))
+
+    def stop(self, hide=True):
         self._asked = []
-        if not self._busy:
+        if hide and not self._busy:
             self._show(None)
         self._end(quiet=False)
 
@@ -229,6 +236,7 @@ class Assistant:
     def _handle(self, *item):
         with self.hands:
             self._work(*item)
+        self.ended()
 
     def _work(self, turn, text, how, heard):
         self._mine, self._busy, self._times, self._did = turn, True, {"heard": heard}, {}
@@ -239,12 +247,16 @@ class Assistant:
         store.entry = None
         if how == "resumed":
             store.entry = store.entry_of(text[0])
-        elif acting.keepable(text):
+        elif how == "back" or acting.keepable(text):
             store.open_entry(self._asked_entry if self._asked else None)
         store.private = store.entry is None
         try:
             if how == "resumed":
                 outcome = self._resume(*text)
+            elif how == "back":
+                self._text = self.marked = "Put files back"
+                self._view(self._text)  # not kept as words: nobody said them, so nobody can ask them again
+                outcome = self._undo(self._text, entry=text)
             else:
                 self._text, self.marked = unmarked(text), text
                 if how == "spoken":
@@ -1197,13 +1209,13 @@ class Assistant:
             self._view("Doing it, then checking the result")
         return said
 
-    def _undo(self, text):
-        """Put the files of the last task back. It is a list of moves like any other, with its own approval."""
+    def _undo(self, text, entry=None):
+        """Put the files of the last task back, or of the request with the number `entry`. It is a list of moves like any other, with its own approval."""
         self._did["tool"], self._undoing = "undo", True
         if re.search(r"\b(and|then)\b", text, re.I):
             raise ToolError('Say only "undo" first. SOVA takes back one task at a time')
         store = self.session.store
-        batch, rows = store.last_task()
+        batch, rows = store.last_task(entry)
         if not rows:
             return self._result({"title": "Nothing to undo", "text": "SOVA has no move left to take back."})
         if not any(source or destination for _, _, source, destination, _ in rows):  # an app, a page or the volume: there is nothing to put back

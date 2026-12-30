@@ -10,6 +10,7 @@ const THEMES = { auto: "System", light: "Light", dark: "Dark" }
 const PILLS = { glass: "Glass", solid: "Solid" }
 const CURSORS = { on: "On", off: "Off" }
 const SWITCH = CURSORS
+const TESTED = "qwen3:4b-instruct"
 const MODES = { ask: "Ask", auto: "Auto" }
 
 type App = { id: string; name: string }
@@ -24,11 +25,14 @@ export type DeskState = {
   /** Empty for the one Windows uses. */
   microphone: string
   microphones: string[]
+  /** The local model. Empty for the one SOVA was tested with. */
+  model: string
+  models: string[]
   theme: keyof typeof THEMES; colour: keyof typeof COLOURS; pill: keyof typeof PILLS; cursor: keyof typeof CURSORS; spoken: keyof typeof SWITCH
   mode: keyof typeof MODES; online: keyof typeof SWITCH
 }
 /** `add` opens Windows' folder window. The page cannot name a folder itself. */
-export type DeskMessage = { run: true } | { stop: true } | { add: true } | { remove: string } | { allow: string } | { disallow: string } | { browser: true } | { shortcut: string } | { microphone: string } | { theme: string } | { colour: string } | { pill: string } | { cursor: string } | { spoken: string } | { mode: string } | { online: string }
+export type DeskMessage = { run: true } | { stop: true } | { add: true } | { remove: string } | { allow: string } | { disallow: string } | { browser: true } | { shortcut: string } | { microphone: string } | { model: string } | { theme: string } | { colour: string } | { pill: string } | { cursor: string } | { spoken: string } | { mode: string } | { online: string }
 type Send = (m: DeskMessage | HistoryMessage) => void
 const PAGES = { settings: "Settings", history: "History" }
 
@@ -99,7 +103,7 @@ export function Desk({ state: s, history, send }: { state: DeskState; history: H
       <main className="desk-main">
         {s.problem && <div className="desk-problem" role="alert"><Icon name="alert" /><p>{s.problem}</p></div>}
         <Segments name="Page" options={PAGES} value={page} onChange={(p) => { setPage(p); if (p === "history") send({ history: "", count: 20 }) }} />
-        {page === "history" ? <section aria-labelledby="desk-history"><h2 id="desk-history">History</h2>{history && <History state={history} send={send} />}</section> : <>
+        {page === "history" ? <section aria-labelledby="desk-history"><h2 id="desk-history">History</h2>{history && <History state={history} on={s.status === "on"} send={send} />}</section> : <>
         <section aria-labelledby="desk-settings">
           <h2 id="desk-settings">Settings</h2>
           <p>{off ? "Changes are saved at once." : "Stop SOVA to change these."}</p>
@@ -125,6 +129,12 @@ export function Desk({ state: s, history, send }: { state: DeskState; history: H
               <Segments name="Before a change" options={MODES} value={s.mode} disabled={!off} onChange={(mode) => send({ mode })} /></div>
             <div className="desk-row"><div className="desk-name"><h3>Gemini</h3><small>{s.online === "on" ? "Your requests and folder names go to Google, which may use them. Without an answer, SOVA uses the model on this computer." : "Only the model on this computer answers. It is slower and makes more mistakes."}</small></div>
               <Segments name="Gemini" options={SWITCH} value={s.online} disabled={!off} onChange={(online) => send({ online })} /></div>
+            <label className="desk-row"><span className="desk-name"><h3>Model on this computer</h3><small>It answers when Gemini is off or gives no answer. The list shows what Ollama has here. SOVA was tested only with {TESTED}.</small></span>
+              <select disabled={!off} value={s.model} onChange={(e) => send({ model: e.target.value })}>
+                <option value="">{TESTED} (tested)</option>
+                {s.model && !s.models.includes(s.model) && <option value={s.model}>{s.model}{s.models.length > 0 && " (not found)"}</option>}
+                {s.models.filter((m) => m !== TESTED).map((m) => <option key={m} value={m}>{m}</option>)}
+              </select></label>
             <div className="desk-row"><div className="desk-name"><h3>Browser</h3><small>SOVA has its own browser window. Open it here to sign in to a site yourself. Close it before you press Run.</small></div>
               <button type="button" disabled={!off} onClick={() => send({ browser: true })}>Open browser</button></div>
             <div className="desk-row"><Shortcut value={s.shortcut} disabled={!off} onChange={(shortcut) => send({ shortcut })} /></div>

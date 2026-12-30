@@ -5,10 +5,10 @@ import "./memory.css"
 export type Entry = { id: number; time: string; said: string; did: string; names: string[]; outcome: string; undo: boolean }
 export type Pick = { id: number; kind: string; words: string; picked: string }
 export type HistoryState = { query: string; found: number; entries: Entry[]; picks: Pick[]; problem?: string | null }
-export type HistoryMessage = { history: string; count: number; forget?: number; unpick?: number; forgetAll?: true }
+export type HistoryMessage = { history: string; count: number; forget?: number; unpick?: number; forgetAll?: true; again?: number; back?: number }
 const STEP = 20
 
-const PATHS = { search: "M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L20 20", bin: "M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12", close: "M6 6l12 12M18 6L6 18", down: "M7 10l5 5 5-5", alert: "M12 7v6M12 16.6v.1M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z" }
+const PATHS = { search: "M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L20 20", bin: "M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12", close: "M6 6l12 12M18 6L6 18", again: "M5 12a7 7 0 1 0 2.2-5.1M5 4.5V8h3.5", back: "M9 7L4.5 11.5 9 16M5 11.5h9a5 5 0 0 1 0 10h-2", down: "M7 10l5 5 5-5", alert: "M12 7v6M12 16.6v.1M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z" }
 const Icon = ({ name }: { name: keyof typeof PATHS }) => <svg className="desk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={PATHS[name]} /></svg>
 
 const dayOf = (time: string) => {
@@ -17,7 +17,7 @@ const dayOf = (time: string) => {
 }
 const short = (time: string) => /day$/.test(dayOf(time)) ? dayOf(time) : new Date(time).toLocaleDateString("en-GB", { day: "numeric", month: "short", ...(new Date(time).getFullYear() !== new Date().getFullYear() && { year: "numeric" }) })
 const clock = (time: string) => new Date(time).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })
-const ENDS: Record<string, string> = { declined: "You said no", stopped: "Stopped", failed: "Did not work", refused: "Not allowed", interrupted: "Interrupted", partly: "Partly done", "put off": "Not finished", started: "Working on it" }
+const ENDS: Record<string, string> = { declined: "You said no", stopped: "Stopped", failed: "Did not work", refused: "Not allowed", interrupted: "Interrupted", partly: "Partly done", "put off": "Not finished. SOVA asks about it the next time you press Run", started: "Working on it" }
 const KINDS: Record<string, string> = { file: "File for", folder: "Folder for", app: "App for", "new spreadsheet": "New spreadsheets" }
 
 /** A question in the place of what it is about. The first thing with the focus is the answer that deletes nothing. */
@@ -29,7 +29,7 @@ function Sure({ children, yes, onYes, onNo }: { children: ReactNode; yes: string
   )
 }
 
-function Row({ e, onDelete }: { e: Entry; onDelete: () => void }) {
+function Row({ e, on, onAgain, onBack, onDelete }: { e: Entry; on: boolean; onAgain: () => void; onBack: () => void; onDelete: () => void }) {
   const [open, setOpen] = useState(false), [sure, setSure] = useState(false)
   const bin = useRef<HTMLButtonElement>(null)
   const title = e.said || e.did || "A request without words"
@@ -39,12 +39,16 @@ function Row({ e, onDelete }: { e: Entry; onDelete: () => void }) {
     <li className="mem-entry">
       <button type="button" className="mem-open" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name="down" /><span>{title}</span><time dateTime={e.time}>{short(e.time)}</time></button>
       {open && <div className="mem-more"><small>{end}</small>{e.names.length > 0 && <ul className="mem-names">{e.names.map((n, i) => <li key={i}>{n}</li>)}</ul>}
-        <button type="button" ref={bin} onClick={() => setSure(true)}><Icon name="bin" />Delete</button></div>}
+        <div className="mem-acts">
+          {e.said && <button type="button" disabled={!on} title="Opens the pill with these words. You can change them first" onClick={onAgain}><Icon name="again" />Ask again</button>}
+          {e.undo && <button type="button" disabled={!on} onClick={onBack}><Icon name="back" />Put files back</button>}
+          <button type="button" ref={bin} onClick={() => setSure(true)}><Icon name="bin" />Delete</button></div>
+        {!on && (e.said || e.undo) && <small>Press Run to {[e.said && "ask again", e.undo && "put files back"].filter(Boolean).join(" or ")}.</small>}</div>}
     </li>
   )
 }
 
-export function History({ state: s, send }: { state: HistoryState; send: (m: HistoryMessage) => void }) {
+export function History({ state: s, on, send }: { state: HistoryState; on: boolean; send: (m: HistoryMessage) => void }) {
   const [query, setQuery] = useState(""), [count, setCount] = useState(STEP), [all, setAll] = useState(false)
   const box = useRef<HTMLInputElement>(null), first = useRef(true)
   useEffect(() => {
@@ -54,8 +58,9 @@ export function History({ state: s, send }: { state: HistoryState; send: (m: His
   }, [query]) // eslint-disable-line
   useEffect(() => {  // what SOVA did meanwhile shows when the user comes back to the window
     const again = () => send({ history: query, count })
-    window.addEventListener("focus", again)
-    return () => window.removeEventListener("focus", again)
+    const news = ["focus", "sova-ended"]
+    news.forEach((n) => window.addEventListener(n, again))
+    return () => news.forEach((n) => window.removeEventListener(n, again))
   }, [query, count]) // eslint-disable-line
   const erase = (what: Partial<HistoryMessage>) => { send({ history: query, count, ...what }); box.current?.focus() }
   return (
@@ -67,7 +72,7 @@ export function History({ state: s, send }: { state: HistoryState; send: (m: His
       {s.problem && <div className="desk-problem" role="alert"><Icon name="alert" /><p>{s.problem}</p></div>}
       <p className="desk-hidden" role="status">{s.query ? `${s.found} found` : `${s.found} entries`}</p>
       {!s.entries.length && <p className="mem-none">{s.query ? "Nothing fits. Try another word, or part of a file name." : "Nothing here yet. Your next request will be the first."}</p>}
-      {s.entries.length > 0 && <ul className="desk-group mem-list" aria-label="Entries">{s.entries.map((e) => <Row key={e.id} e={e} onDelete={() => erase({ forget: e.id })} />)}</ul>}
+      {s.entries.length > 0 && <ul className="desk-group mem-list" aria-label="Entries">{s.entries.map((e) => <Row key={e.id} e={e} on={on} onAgain={() => send({ history: query, count, again: e.id })} onBack={() => send({ history: query, count, back: e.id })} onDelete={() => erase({ forget: e.id })} />)}</ul>}
       {s.found > s.entries.length && <button type="button" onClick={() => { setCount(count + STEP); send({ history: query, count: count + STEP }) }}>Show more ({(s.found - s.entries.length).toLocaleString("en-GB")})</button>}
       {!s.query && <section aria-labelledby="mem-picks"><h2 id="mem-picks">Remembered choices</h2><p>When SOVA asks again, these come first. It still asks.</p>
         {s.picks.length ? <ul className="desk-group mem-list">{s.picks.map((p) => <li className="mem-row" key={p.id}><div className="mem-text"><p>{KINDS[p.kind] ?? p.kind}{p.words && ` “${p.words}”`}</p><small>{p.picked}</small></div>

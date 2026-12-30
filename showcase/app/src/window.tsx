@@ -43,7 +43,7 @@ function App() {
     const seen = new ResizeObserver(() => send({ w: Math.ceil(box.current!.offsetWidth), h: Math.ceil(box.current!.offsetHeight) }))
     seen.observe(box.current!)
     // The window does not take focus on a click, so a box to type in has to ask for it.
-    const focus = (e: Event) => { if (e.target instanceof HTMLInputElement) send({ focus: true }) }
+    const focus = (e: Event) => { if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) send({ focus: true }) }
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") send({ stop: true }) }
     addEventListener("pointerdown", focus)
     addEventListener("keydown", esc)

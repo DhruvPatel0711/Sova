@@ -509,3 +509,15 @@ Approved by the user on 2026-12-30. Built for Milestone 7. It changes decision 1
 - **Not tried:** Gemini as the model that chooses, real photos, a second screen, the switch in the real window.
 
 **For a job:** the model that reads untrusted content has no tools, and the model with tools never reads it. The final test also shows why a pipeline is measured from end to end: the picture part alone looked perfect in the trials, and the choice before it lost 9 of 20.
+
+## 43. What the SOVA window can do with a request
+
+The user decided the first two points on 2026-12-30, from the candidates in `showcase/milestone-9.html`, and said that the pill should adjust to long text. The rest was built from the plan. [Plan](superpowers/specs/2026-12-30-interface-plan.md).
+
+- **No box for requests in the SOVA window.** The pill is the place to type, its shortcut can be changed in the window, and the pill's typing box now grows with the text.
+- **An opened entry of the history has three buttons:** Ask again, Put files back and Delete. The first two need SOVA to be on.
+- **Ask again** only fills the pill's box. Nothing starts before the user presses Enter. Pasted text is not in the history, so it is missing there.
+- **Put files back** works for each of the 20 kept tasks, not only the last. It uses the same checks and the same card as "undo". A file that was moved again by a later task stays where it is, and the card says so.
+- **The window can answer no card.** `desk.py` checks each message and writes its own to SOVA, so a page cannot pass on an approval or a new request.
+- **The local model** is chosen from the models that Ollama has here. SOVA was tested only with `qwen3:4b-instruct`, and the window says so.
+- **The keyboard:** after "Ask again" the pill has it at once, so the user can type without a click. The real window showed on 2026-12-30 that this failed when the pill was already open: SOVA hid it first, and a pill that hides gives the keyboard back. Now its words change in place. `python -m evals.again_check` checks both cases with real clicks and keys.
