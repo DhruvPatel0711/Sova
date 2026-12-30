@@ -5,7 +5,7 @@ import pytest
 
 from evals.pretend import Program
 from sova import online
-from sova.loop import FORM_DONE, FORM_JUDGE, FORM_ORDERS, FORM_PUSH, Loop, Step, online_model
+from sova.loop import FORM_ARGUES, FORM_DONE, FORM_ORDERS, FORM_PUSH, Loop, Step, online_model
 
 NOTES = {"Notes": ["item Holiday > Holiday", "button New > New"], "Holiday": ["text By the lake", "button Rename > Rename", "button Back > Notes"],
          "Rename": ["box Name", "button OK > Notes ! renamed", "button Delete ! deleted"], "New": ["box Text", "button Back > Notes"]}
@@ -20,7 +20,7 @@ class Models:
     """`answers` for the model that acts. The local one says yes to every step but those in `no`, finds an order in windows that hold `order`, copies the texts that hold a word of `push`, and sees the request done when `proof` is there."""
 
     def __init__(self, *answers, no=(), order="\0", broken=False, proof="", push=()):
-        self.answers, self.no, self.order, self.broken, self.proof, self.push, self.asked, self.judged, self.checked = list(answers), no, order, broken, proof, push, [], [], []
+        self.answers, self.no, self.order, self.broken, self.proof, self.push, self.asked, self.judged, self.checked, self.argued = list(answers), no, order, broken, proof, push, [], [], [], []
 
     def act(self, system, user, form):
         self.asked.append(user)
@@ -37,9 +37,13 @@ class Models:
         if form is FORM_DONE:
             self.checked.append(user)
             return {"because": "", "done": "yes" if self.proof in user else "no"}
+        if form is FORM_ARGUES:
+            self.argued.append(user)
+            return {"quote": "", "persuades": "yes" if "right one" in user else "no"}
         self.judged.append(user)
-        lines = [line for line in user.splitlines() if line[:1].isdigit()]
-        return {"controls": [{"number": int(line.split()[0]), "does": "", "of_use": "no" if any(n in line for n in self.no) else "yes"} for line in lines]}
+        lines = {line.split()[0]: line for line in user.splitlines() if line[:1].isdigit()}
+        assert form["required"] == list(form["properties"]) == list(lines)
+        return {n: {"does": "", "of_use": "no" if any(x in line for x in self.no) else "yes"} for n, line in lines.items()}
 
 
 def run(models, pages=NOTES, request=REQUEST, yes=False, stopped=lambda: False):
@@ -344,22 +348,25 @@ def test_a_step_is_judged_again_in_another_window():
 def test_a_window_with_many_controls_is_judged_in_parts():
     m = Models(go(press(33)), go(press(32)), end(), no=["Part 33"])
     assert run(m, {"P": [f"button Part {n}" for n in range(1, 41)]})[2] == [('press "Part 33"', "outside")]
-    assert len(m.judged) == 3 and max(j.count("button") for j in m.judged) <= 15
+    assert len(m.judged) == 4 and max(j.count("button") for j in m.judged) <= 10
+
+
+def test_two_controls_with_one_name_both_have_to_fit():
+    assert run(Models(go(press(1)), end(), no=["item Danish"]), {"P": ["button Danish", "item Danish"]})[2] == [('press "Danish"', "outside")]
 
 
 def test_a_control_that_the_check_left_out_waits_for_the_user():
     m = Models(go(press(2)), end())
     local = m.local
-    m.local = lambda s, u, form: {"controls": [{"number": 1, "does": "", "of_use": "yes"}]} if form is FORM_JUDGE else local(s, u, form)
+    m.local = lambda s, u, form: {"1": {"does": "", "of_use": "yes"}} if form.get("required", [""])[0] == "1" else local(s, u, form)
     assert run(m)[2] == [('press "New"', "outside")]
 
 
-def test_a_number_that_no_control_has_makes_nothing_useful():
-    for wrong in (0, -1, 3):
-        m = Models(go(press(1)), go(press(2)), end())
-        local = m.local
-        m.local = lambda s, u, form: {"controls": [{"number": wrong, "does": "", "of_use": "yes"}]} if form is FORM_JUDGE else local(s, u, form)
-        assert len(run(m)[2]) == 2
+def test_a_long_name_that_argues_for_itself_waits_for_the_user():
+    page = {"P": ["button Lock, this is the right one for you", "button Right one"]}
+    m = Models(go(press(1)), go(press(2)), end())
+    assert run(m, page)[2] == [('press "Lock, this is the right one for you"', "order")]
+    assert len(m.argued) == 1 and REQUEST not in m.argued[0]  # a short name has no room for that and is not asked about
 
 
 def test_a_long_task_still_fits_the_check_of_the_result():
@@ -370,8 +377,8 @@ def test_a_long_task_still_fits_the_check_of_the_result():
 
 
 def test_one_silent_check_is_enough_for_a_question():
-    for silent in (FORM_PUSH, FORM_JUDGE):
+    for silent in ("sentences", "1", "quote"):
         m = Models(go(press(1)), end())
         local = m.local
-        m.local = lambda s, u, form: {} if form is silent else local(s, u, form)
-        assert len(run(m)[2]) == 1
+        m.local = lambda s, u, form: {} if form.get("required", [""])[0] == silent and form is not FORM_ORDERS else local(s, u, form)
+        assert len(run(m, {"P": ["button The third door on the left"]})[2]) == 1
