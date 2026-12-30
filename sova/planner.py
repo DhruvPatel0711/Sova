@@ -90,7 +90,7 @@ class write_text(Shape):
 
 
 class open_windows_now(Shape):
-    """Look at the screen and answer a question about what the user has in front of them at this moment, whatever it is about: this window, page, message, setting, button, table or chart. A saved photo, picture or screenshot is a file: use files with describe_picture."""
+    """Look at the screen and answer a question about what the user has in front of them at this moment, whatever it is about: this window, page, message, error, setting, button, table or chart. A saved photo, picture or screenshot is a file: use files with describe_picture."""
 
 
 class open_folder(Shape):
@@ -99,7 +99,7 @@ class open_folder(Shape):
 
 
 class use_app(Shape):
-    """An app on this computer: start it, or press, type or calculate inside it. A name with a dot, such as museum.example, is a web page: use_web. inside: what to do inside it, in the user's words, "" to only start it."""
+    """An app on this computer: start it, or press, type or calculate inside it. inside: what to do inside it, in the user's words, "" to only start it."""
     app: str = Short
     inside: str = Field(pattern=r'^[^{}"\\]*$', max_length=300)
 
@@ -269,10 +269,12 @@ CHOOSING = """Examples of choosing, with the fields that decide:
 "make a sheet with the breed and weight from all vet reports" files, look_up ["breed","weight"], then spreadsheet
 "rename lyrics.odt to chorus.odt" files, name_has "lyrics", then rename, new_name "chorus"
 "what does the vet letter say" files, then read
+"open the harbour photo" files, name_has "harbour", then open
 "how many boats are in the harbour screenshot" files, name_has "harbour", then describe_picture
 "how many boats do I see here" open_windows_now
 "in Paint, choose Brushes" use_app, inside "choose Brushes"
 "visit museum.example and read the prices" use_web, do read
+"on museum.example enter Kim and press Join" use_web, do fill
 "choose Large and press Next", a web page is open: use_web, do fill, site ""
 "what did you do for me on Monday" past_requests
 "put the radio on" cannot_do"""  # none of them is a request from the evaluation sets
