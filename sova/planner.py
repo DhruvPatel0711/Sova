@@ -67,8 +67,8 @@ class Wanted(Shape):
 
 
 class extract_fields(Shape):
-    """Answer a question from ONE paper that asks for a certain fact: a total, a date, a name or a number in it. To hear all it says use files with read. For facts from several papers use files with look_up. labels: words that may be printed beside the fact, such as total, amount due, sum. covers = "several papers" when the question is about more than one, such as every invoice or which bills."""
-    covers: Literal["one paper", "several papers"]
+    """Answer a question from ONE paper that asks for a certain fact: a total, a date, a name or a number in it. To hear all it says use files with read. For facts from several papers use files with look_up. labels: words that may be printed beside the fact, such as total, amount due, sum. covers = "one picture" when the file is a photo, picture or screenshot, "several papers" when the question is about more than one file, such as every invoice."""
+    covers: Literal["one paper", "one picture", "several papers"]
     file: str = Name
     folder: str = Name
     fields: list[Wanted] = Field(min_length=1, max_length=8)
@@ -90,7 +90,7 @@ class write_text(Shape):
 
 
 class open_windows_now(Shape):
-    """Answer a question about what the user has in front of them at this moment: this window, message, error, button, table or chart. A saved photo, picture or screenshot is a file: use files with describe_picture."""
+    """Look at the screen and answer a question about what the user has in front of them at this moment, whatever it is about: this window, page, message, error, setting, button, table or chart. A saved photo, picture or screenshot is a file: use files with describe_picture."""
 
 
 class open_folder(Shape):
@@ -130,7 +130,7 @@ class ask_user(Shape):
 
 
 class cannot_do(Shape):
-    """No tool fits: sending, playing music or films, printing, translating, other settings, or closing things."""
+    """No tool fits: sending, playing music or films, printing, translating, changing other settings, or closing things."""
     reason: str
 
 
@@ -269,10 +269,12 @@ CHOOSING = """Examples of choosing, with the fields that decide:
 "make a sheet with the breed and weight from all vet reports" files, look_up ["breed","weight"], then spreadsheet
 "rename lyrics.odt to chorus.odt" files, name_has "lyrics", then rename, new_name "chorus"
 "what does the vet letter say" files, then read
+"open the harbour photo" files, name_has "harbour", then open
 "how many boats are in the harbour screenshot" files, name_has "harbour", then describe_picture
 "how many boats do I see here" open_windows_now
 "in Paint, choose Brushes" use_app, inside "choose Brushes"
 "visit museum.example and read the prices" use_web, do read
+"on museum.example enter Kim and press Join" use_web, do fill
 "choose Large and press Next", a web page is open: use_web, do fill, site ""
 "what did you do for me on Monday" past_requests
 "put the radio on" cannot_do"""  # none of them is a request from the evaluation sets
@@ -568,7 +570,7 @@ def _looked_for(shape, said, words, today):
     which = _which(shape, said, words, today)
     if isinstance(which, str):
         return which
-    if shape.then not in ("read", "open", "describe_picture"):
+    if shape.then not in ("read", "open", "describe_picture") or shape.then == "describe_picture" and (not which["name"] or which["changed_from"] or which["changed_to"]) and which["take"] != 1:  # looking needs one picture, so several are listed
         return search_files(**which)
     if not any(v for k, v in which.items() if k != "sort"):
         return "Which file do you mean?"

@@ -1,7 +1,8 @@
 """Apps, web pages and the cursor in the real window: python -m evals.acting_check OUT_DIR
 About a minute. The real pill, cursor, language model, Clock, Calculator and Edge, with temporary settings and a web site on this computer.
-It uses no keys and no mouse: a click is replaced by the message a click sends. Pictures of the screen around SOVA go to OUT_DIR."""
+It uses no keys, no mouse and no online model: a click is replaced by the message a click sends. Pictures of the screen around SOVA go to OUT_DIR."""
 import atexit
+import ctypes
 import json
 import sys
 import threading
@@ -47,7 +48,7 @@ def main():
         raise SystemExit("Close Clock and Calculator first")
     tmp, site = temp_folder(), Site()
     (tmp / "docs").mkdir(); (tmp / "home").mkdir()
-    save(tmp / "home", folders=[str(tmp / "docs")], shortcut="ctrl+alt+shift+f10", colour="sierra")
+    save(tmp / "home", folders=[str(tmp / "docs")], shortcut="ctrl+alt+shift+f10", colour="sierra", online="off")
     cli.Browser = lambda home: Browser(home, [site.rules], "https://search.test/?q=")
     share_counter()
     app, views, places = App(tmp / "home"), [], []
@@ -59,9 +60,9 @@ def main():
         point(box, press, button)
         if box and not press:
             time.sleep(0.25)
-            places.append((tuple(box), win32gui.GetWindowRect(cursor())))
-            if len(places) in (2, 11):
-                shot(f"cursor_{len(places)}", (box[0] - 250, box[1] - 200, box[2] + 250, box[3] + 200))
+            places.append((tuple(box), win32gui.GetWindowRect(cursor()), button))
+            if len(places) == 2 or not button and all(b for _, _, b in places[:-1]):
+                shot(f"cursor_{'button' if button else 'field'}", (box[0] - 250, box[1] - 200, box[2] + 250, box[3] + 200))
     app.assistant._point = watched
 
     def shot(name, box=None):
@@ -109,15 +110,16 @@ def main():
         said("the list was done", v["line"].startswith("Done in Clock"), v["line"])
         v = answer(ask("Use Calculator to add 15 and 27"), "yes", "calculator")
         said("the sum is shown as the app's text", "42" in v["ask"]["quote"] and v["ask"]["from"] == "app", v["ask"]["quote"].replace("\n", " | "))
-        near = [abs((b[0] + b[2]) / 2 - (c[0] + c[2]) / 2) < 12 and abs((b[1] + b[3]) / 2 - (c[1] + c[3]) / 2) < 12 for b, c in places if b[2] - b[0] < 600]
-        said("the cursor was around everything SOVA pressed", near and all(near), f"{sum(near)} of {len(near)}")
+        edge = 24 * ctypes.windll.user32.GetDpiForWindow(cursor()) / 96  # Pad in Cursor.cs: the tip of the arrow is this far inside its window
+        near = [b[0] <= c[0] + edge <= b[2] and b[1] <= c[1] + edge <= b[3] for b, c, button in places if button]
+        said("the arrow pointed at every button SOVA pressed", near and all(near), f"{sum(near)} of {len(near)}")
         at = len(places)
         v = ask("On table.test fill in the name Ada and 4 guests and press Book now", "fill_card")
         v = answer(v, {"values": ["Ada", "4"]}, "send_card")
         said("the form is filled in, and nothing is sent", v["ask"].get("hold") and v["ask"]["picture"] and not site.sent, v["ask"]["title"])
         v = answer(v, "yes", "sent")
         said("held once, sent once", len(site.sent) == 1 and v["ask"]["from"] == "page", v["ask"]["title"])
-        said("the cursor was used on the page", len(places) - at == 3 and all(b[0] < c[2] and c[0] < b[2] and b[1] < c[3] and c[1] < b[3] for b, c in places[at:]), str(places[at:]))
+        said("the cursor was used on the page", len(places) - at == 3 and all(b[0] < c[2] and c[0] < b[2] and b[1] < c[3] and c[1] < b[3] for b, c, _ in places[at:]) and [b for _, _, b in places[at:]] == [False, False, True], str(places[at:]))
         v = ask("undo")
         said("undo says that this has no way back", "undo" in json.dumps(v).casefold(), json.dumps(v)[:200])
         app.window.do("cursor off"); time.sleep(0.4)

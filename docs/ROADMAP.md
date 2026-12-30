@@ -1,6 +1,6 @@
 # SOVA implementation roadmap
 
-Status: approved. Milestone 1 finished on 2026-12-24 (results at the end of section 6). Milestone 2 finished on 2026-12-25 with one missed target that the user accepted: spoken commands (results at the end of section 5). Milestone 3 finished on 2026-12-25 with all targets met (results also in section 5). A window for Run, settings and style was added the same day, ahead of Milestone 9. Milestone 4 finished on 2026-12-25 with both targets met (results also in section 5). Milestone 5 finished on 2026-12-25 with both targets met (results also in section 5). The interface part of Milestone 9 was built on 2026-12-30 ([decision 43](DECISIONS.md)); its installer is open. The first part of Milestone 7 (questions about pictures, spoken replies) was built the same day and missed one target (results in section 5). The understanding of requests was rebuilt on 2026-12-27 ([decision 36](DECISIONS.md)). Next is the online model for plans, once the user has approved its build plan. Milestone 6 (MCP) comes last ([decision 38](DECISIONS.md)). Each milestone is built in its own session, one after another.
+Status: approved. Milestone 1 finished on 2026-12-24 (results at the end of section 6). Milestone 2 finished on 2026-12-25 with one missed target that the user accepted: spoken commands (results at the end of section 5). Milestone 3 finished on 2026-12-25 with all targets met (results also in section 5). A window for Run, settings and style was added the same day, ahead of Milestone 9. Milestone 4 finished on 2026-12-25 with both targets met (results also in section 5). Milestone 5 finished on 2026-12-25 with both targets met (results also in section 5). The interface part of Milestone 9 was built on 2026-12-30 ([decision 43](DECISIONS.md)); its installer is open. The first part of Milestone 7 (questions about pictures, spoken replies) was built the same day and missed one target, also after a second round (14 of 20 where 16 were needed, results in section 5). The understanding of requests was rebuilt on 2026-12-27 ([decision 36](DECISIONS.md)). Next is the online model for plans, once the user has approved its build plan. Milestone 6 (MCP) comes last ([decision 38](DECISIONS.md)). Each milestone is built in its own session, one after another.
 Evidence: [experiments](../experiments/README.md). Reasons for each choice: [decisions](DECISIONS.md).
 
 ## 1. Goal
@@ -334,6 +334,17 @@ Questions about pictures and the screen, and spoken replies. Acting on what is o
 | Peak graphics memory | under 4 GB | 2.7 GB, all programs together | Pass |
 
 In 8 of the 9 misses the local text model chose another function, and in 1 no file was found. The 11 questions that reached the picture model were all answered right. See [decision 42](DECISIONS.md). These answers took 32 s (median), slowest 65 s, because the two models take turns on the card. There is no target for that.
+
+### Milestone 7 results, second round, 2026-12-30
+
+SOVA now looks whenever the file is a picture, and the prompt describes the screen functions better ([decision 44](DECISIONS.md)). **The target was missed again: 14 of 20 other new questions, where 16 were needed.**
+
+| Criterion | Target | Result | |
+|---|---|---|---|
+| 20 new questions about made-up screenshots, the whole way (code of aae3143, scored once) | 80% | **70%, 14 of 20**: screen 6 of 10, files 8 of 10 | **Missed** |
+| Peak graphics memory | under 4 GB | 2.7 GB, all programs together | Pass |
+
+In 4 of the 6 misses SOVA did not get as far as looking, in 2 the picture model answered wrongly. The 16 answers took 24.5 s (median), slowest 26.8 s. Spoken replies did not change. Full tests: 908 of 908.
 
 ## 6. Milestone 1 in detail
 
