@@ -286,3 +286,32 @@ def test_the_icons_start_the_python_that_made_them(tmp_path, monkeypatch, python
     monkeypatch.setattr(M.subprocess, "run", lambda *a, env, **k: seen.update(env) or type("Done", (), {"returncode": 0, "stdout": ""}))
     M.icons()
     assert Path(seen["SOVA_EXE"]) == (tmp_path / python).with_name("pythonw.exe")
+
+
+def test_only_a_click_turns_full_control_on_and_stop_ends_it(working):
+    before = settings(working.home)
+    for wrong in ("yes", 1, None): working.press(full=wrong)
+    working.press(mode="full")
+    assert working.state()["full"] is False
+    working.press(full=True)
+    assert working.state()["full"] is True and settings(working.home) == before  # never in the file
+    working.press(run=True); working.until("on")
+    assert working.app.full is True
+    working.press(stop=True); working.until("off")
+    assert working.state()["full"] is False
+    working.press(run=True); working.until("on")
+    working.press(full=True)  # locked while SOVA is on
+    assert working.app.full is False and working.state()["full"] is False
+
+
+def test_another_mode_ends_full_control(desk):
+    desk.press(full=True); desk.press(mode="ask")
+    assert desk.state()["full"] is False
+
+
+def test_a_line_in_the_settings_file_gives_no_full_control(desk, tmp_path):
+    from sova.cli import open_session
+    save(desk.home, folders=[str(tmp_path / "Work")], mode="full", full="true")
+    session = open_session(desk.home)
+    assert not session.full and not session.auto and desk.state()["full"] is False
+    session.store.close()

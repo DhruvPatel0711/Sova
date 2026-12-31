@@ -65,7 +65,8 @@ class App:
         self.microphone = Microphone(config.get("microphone", ""))
         planner = Planner([], config.get("model") or MODEL)
         self._gate = None
-        self.assistant = Assistant(lambda: open_session(home), planner, self.reply, self.point, self.screen)
+        self.full = False  # Full control. The SOVA window sets it before SOVA runs
+        self.assistant = Assistant(lambda: open_session(home, self.full), planner, self.reply, self.point, self.screen)
         self.connect()
         self.speaker = Speaker()
         self.assistant.ended = lambda: self.told("ended")

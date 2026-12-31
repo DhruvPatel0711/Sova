@@ -86,6 +86,7 @@ class Desk:
     def __init__(self, home):
         self.home, self.status, self.problem = home, "off", None
         self.app, self.leaving = None, False
+        self.full = False  # Full control, for one run. Never saved, so that nobody forgets that it is on
         self.lock = threading.RLock()  # both threads change the status; nothing waits while holding it
         self.jobs = queue.Queue()  # for the main thread: True runs SOVA, None ends
         self.microphones, self.start_menu, self.models = [], {}, []
@@ -108,7 +109,7 @@ class Desk:
             "shortcut": str(config.get("shortcut", SHORTCUT)),
             "microphone": mine and next((m for m in self.microphones if mine.casefold() in m.casefold()), mine), "microphones": self.microphones,
             "model": str(config.get("model", "")), "models": self.models, "agreed": agreed(config),
-            **{key: config[key] if config.get(key) in allowed else allowed[0] for key, allowed in (STYLE | WORK).items()}})
+            **{key: config[key] if config.get(key) in allowed else allowed[0] for key, allowed in (STYLE | WORK).items()}, "full": self.full})
 
     @staticmethod
     def apps(config):
@@ -220,6 +221,10 @@ class Desk:
             self.app and self.app.connect()
         if self.status != "off":  # SOVA reads the rest only when it starts
             return
+        if "mode" in m:
+            self.full = False
+        if isinstance(m.get("full"), bool):  # the page sends true only from the button under "Are you sure?"
+            self.full = m["full"]
         for key, allowed in WORK.items():
             if m.get(key) in allowed:
                 save(self.home, **{key: m[key]})
@@ -279,7 +284,7 @@ class Desk:
 
     def started(self, app):
         with self.lock:
-            self.app, app.told = app, self.told
+            self.app, app.told, app.full = app, self.told, self.full
             if self.status == "stopping":  # Stop was pressed before there was anything to stop
                 app.lines.put("closed")
 
@@ -333,7 +338,7 @@ class Desk:
                 traceback.print_exc()
                 problem = f"SOVA could not run ({type(e).__name__}). Details are in {self.home / 'app.log'}"
             with self.lock:
-                self.app = None
+                self.app, self.full = None, False
                 self.become("off", problem)
         self.window.close()
 
