@@ -1,70 +1,112 @@
-# Own API keys, and a local model that is optional
+# Own API keys for any need, and local models that are optional
 
-Status: waiting for the user's yes. Nothing is built. Part of Milestone 9, decision 45.
+Status: second version, waiting for the user's yes. Nothing is built. Part of Milestone 9, decision 45.
 
-The user, 2026-12-31: "user must be given an option to attach thier api keys" and "local model downoading should not be compulsory".
+The user, 2026-12-31:
 
-## What the code does today (checked at a238e4a)
+- "user must be given an option to attach thier api keys" and "local model downoading should not be compulsory".
+- On the first version of this plan: keys "are not usually the same brand. User can add anyone", and somebody without the Parakeet speech model may have a key for speech instead.
 
-| Part | Needs the local model? | Where |
+**What changed in this version:** other companies than Google and Groq, an own choice for each need with speech included, a check for each new model, a limit the user sets, and the rules for own addresses. Step 1 is the same.
+
+## 1. What the code does today (checked at a238e4a)
+
+| Need | Today | Without the local model |
 |---|---|---|
-| One request | No, Gemini answers first | `decide` in `sova/planner.py` |
-| Several steps with files | Mostly no: Gemini fills in the steps in the same answer. **Yes when Gemini picks one function and Python sees that it takes several steps.** How often is not measured | `plan` in `sova/planner.py` |
-| Pressing and typing in an app, filling in a web form | **Yes**, for copying the user's words into the form | `copy_out`, called by `_copy` in `sova/assistant.py` |
-| A request with a password, code or card number | **Yes, on purpose:** it is never sent | `_secret` in `sova/planner.py` |
-| Questions about pictures and the screen | **Yes**, the picture model (3.3 GB) and Ollama | `look` in `sova/planner.py` |
-| Text and facts from files, also scanned PDFs | No. Python and the text reader of Windows | `sova/documents.py` |
-| Speech | No Ollama. Its own model, 0.7 GB | `sova/voice.py` |
-| Cards, undo, allowed folders | No, all Python | `sova/safety.py`, `needs_card` in `sova/tools.py` |
-| The loop's two checks | **Yes**, but the loop is not in the app yet | `sova/loop.py` |
+| Understanding a request | Gemini first, local model as backup (`decide` in `sova/planner.py`) | Works with a key |
+| Several steps | Mostly in Gemini's same answer, sometimes the local model (`plan`) | Can fail. How often is not measured |
+| Copying the user's words into an app or web form | Local model only (`copy_out`) | Fails |
+| Speech to text | Parakeet, 0.7 GB, on this computer (`sova/voice.py`) | Needs no Ollama |
+| Questions about pictures and the screen | Local picture model, 3.3 GB (`look`) | Fails |
+| A request with a password, code or card number | Local model only, on purpose (`_secret`) | Must be refused |
+| Files and their text, cards, undo, allowed folders | Python | Works |
 
 Three faults found on the way:
 
-1. **Without the speech model SOVA ends by itself.** Tried with a pretend window: over after 0.9 s. The trial installer says "Without it you can only type to SOVA", which is wrong today.
-2. **A missing or wrong key is silent.** The reason lands in `why_local`, which nobody shows. Without a local model the user only reads "Ollama is not running".
-3. **A Groq key does nothing in the app.** Only the loop uses Groq, and the loop runs only against pretend programs.
+1. **Without the speech model SOVA ends by itself**, after 0.9 s with a pretend window. The installer promises that typing works.
+2. **A missing or wrong key is silent.** The user only reads "Ollama is not running".
+3. **A Groq key does nothing in the app.** Only the loop uses Groq, and the loop is not in the app yet.
 
-## 1. The choice in the installer
+## 2. Which companies can work
 
-One page, nothing chosen in advance:
+Read in their official documents on 2026-12-31. No call was made to any of them, so "yes" means "the document says so".
 
-- **Online, with your own key.** No model for requests is downloaded.
-- **On this computer.** 4.6 GB: Ollama and the model.
-- **Both.** Online first, this computer as the backup. This is what SOVA does today.
-- **Decide later.**
+| Company | Requests | Pictures | Speech | What is special |
+|---|---|---|---|---|
+| Google Gemini | yes, in use | yes | only inside a chat message, not at the usual speech address | |
+| OpenAI | yes | yes | yes | refuses a form that starts with a list of choices, which is how SOVA's form starts |
+| Groq | yes, tried | not checked | yes | |
+| Mistral | yes | yes | yes | names one setting differently (`max_tokens`) |
+| OpenRouter | yes, for some models | yes, for some models | not checked | the company behind it differs for each model |
+| Claude | yes, through its OpenAI-style address | yes | **no** | newer models refuse `temperature: 0`, which SOVA always sends |
+| xAI | not checked at this address | not checked | not checked | |
+| DeepSeek | **no** at this address: it promises JSON, but not SOVA's form | no | not checked | |
+| Deepgram, AssemblyAI, ElevenLabs | no | no | own formats | each needs its own small adapter |
 
-Speech (0.7 GB) and pictures (3.3 GB, and Ollama if it is missing) stay separate ticks. The key is **not** typed into the installer: setup programs can write what they are given into a log. SOVA asks for it when it first opens.
+**The smallest honest set: two formats.**
 
-Everything can be changed later in Settings: add or remove a key, switch online off, or fetch a model with a button that opens the download window of today.
+1. **OpenAI-style chat**, for requests and pictures.
+2. **OpenAI-style transcription** (`/audio/transcriptions`), for speech.
 
-## 2. What somebody without the local model loses
+SOVA offers a list with Gemini, OpenAI, Groq, Mistral, OpenRouter and Claude, and **Other**: address, key and model name. So the promise in the app is "any provider that speaks the OpenAI format", not "any provider".
 
-After this work, without Ollama:
+**Left out at first:** Deepgram, AssemblyAI, ElevenLabs, and Gemini for speech. Each is one adapter more, added when the user wants it. A Gemini key therefore does not give speech at first, and the row says so.
 
-- Works: requests, several steps, apps and web forms, text and facts from files, speech, all cards and undo.
-- **Not without the picture model:** questions about pictures and the screen. SOVA says so and offers the download.
-- **Not at all:** a request that holds a password, code or card number. SOVA refuses it and says why, because it never goes online.
-- **No backup:** without internet, or after about 60 calls a day, SOVA cannot understand requests until the next day. Most requests take one call, apps and forms two. The 60 is SOVA's own limit, a low guess at Google's free plan.
+**A company's list of models is not built in.** The user types or picks the model name. SOVA suggests only those it was tested with.
 
-For this, two things that only the local model did would also go to Gemini, **only when no local model is there**: working out several steps, and copying the user's words into an app or form. Both hold the user's request, which Gemini gets today anyway. Pasted text still goes as a mark only. It is still a change of decision 37, so it is the user's to make.
+## 3. A choice for each need
 
-**Stays on this computer:** files, their text, pictures, the screen and speech.
+| Need | Choices | At first |
+|---|---|---|
+| Requests | this computer; online; online with this computer as backup; off | as today: online with backup |
+| Speech | this computer; online; off | this computer |
+| Pictures and screen | this computer; online; off | this computer |
 
-## 3. The place for the keys
+- One saved key can serve several needs. Each need has its own model name.
+- **Online may fall back to this computer. This computer never falls back to online.** Nothing leaves the PC that the user did not choose.
+- The switch of today, "online off", stays above everything and turns all three off.
+- With requests online and no local model, two more things go to the same provider: working out several steps, and copying the user's words into an app or form. Both hold the request, which goes there today anyway.
+- The loop gets a fourth row when it comes into the app. Until then there is no row that does nothing.
 
-A part "Online" in Settings, and the same part at first start when SOVA has neither a key nor a model. One row for each provider: add, replace, test, remove. Beside it stands where the request goes and that a free plan may use it, with a link to the page where the key is made.
+## 4. What leaves the PC: the user decides
 
-- **The key is never shown again.** The row says "Saved" or "From your .env file".
-- **Test** asks the provider for its list of models. No request of the user is sent. Whether that counts against a free plan is not checked.
-- **Clear sentences** for: no key, key refused, limit reached, no internet, no model here. They stand on the pill and in the window. When the local model takes over because of a refused key, SOVA says that once.
-- **Run** without a key and without a model says what is missing.
-- **Groq:** its key can be saved. Suggested use: it answers when Gemini gives no answer and there is no local model. On the same 20 requests Gemini got 20 right, Groq 14, the local model 13 (experiment 16). That sends requests to a second company, so the row says it.
+Speech and pictures stay on this PC today, and `CLAUDE.md` and decisions 17 and 37 say so. Online speech and pictures are new, so both are **off until the person who uses SOVA turns them on for that need**. Beside each stands one sentence:
 
-The look comes from the showcase: candidates for the key row, the first start and the messages, and the user picks before anything is built into the app.
+- **Speech:** "Your voice recording goes to <company>. SOVA cannot check it first, so a password you say out loud goes with it."
+- **Pictures:** "The picture or your screen goes to <company>, with everything visible on it, also passwords and private messages."
 
-## 4. How a key is kept
+**The rule "a password never goes online" is then no longer true for these two.** Python finds a password in text. It cannot look into a recording or a picture before it is sent. For typed requests the rule stays, and a spoken request is still checked before it goes on to the model for requests.
 
-**Windows Credential Manager**, through `pywin32`, which is packed already. Tried with a made-up key from the packed copy: written, read back and removed, 83 ms.
+Pasted text still goes as a mark only (decision 40). Files and their text stay on this PC, except a picture the user asks about while pictures are online.
+
+## 5. "Tested" and "not tested"
+
+The mark belongs to provider, model **and** need. Today only this was measured, on the same 20 requests (experiment 16):
+
+| Requests | Right |
+|---|---|
+| Gemini 3.5 flash-lite | 20 of 20 |
+| Groq gpt-oss-120b | 14 of 20 |
+| Local model | 13 of 20 |
+
+Everything else says "Not tested with SOVA", all online speech and pictures included.
+
+**The check when a model is added** uses SOVA's real form with something made up: a request, a small picture, or a short recording that ships with SOVA. It says one of: "Answers in the right form", "Answers, but SOVA cannot use it", "Key refused", "Model not found", "Cannot be reached". Passing is not the same as tested, and the window says so. The check makes one call per need, which may cost the user a little, and that stands on the button.
+
+Every card, the undo and the allowed folders stay the same for every model.
+
+## 6. Limits
+
+- The 60 calls a day were a guess for Google's free plan. They stay for Gemini until the user changes them.
+- For each key the user sets calls a day. The hidden limits for tokens and calls a minute follow it, or the setting would do nothing: today 200,000 tokens a day would stop a paid key too.
+- "No limit" is possible, with the sentence that SOVA then does not hold back costs. Speech is counted in calls as well.
+- 20 calls for one task stay for everyone.
+- Counts belong to key and model together, so two companies with the same model do not share one counter.
+- Saving a new key ends the pause that a refused key caused. Today that pause is 10 minutes, so a corrected key would look broken.
+
+## 7. Keys and addresses
+
+Kept in **Windows Credential Manager**, through `pywin32`, which is packed already. Tried with a made-up key from the packed copy: written, read back and removed, 83 ms.
 
 | Way | For | Against |
 |---|---|---|
@@ -74,27 +116,55 @@ The look comes from the showcase: candidates for the key row, the first start an
 
 **What neither can do:** a program that already runs in the user's account can read it too.
 
-- An existing `.env` keeps working. A key saved in Settings comes first.
+- **The address is kept in the same entry as the key**, and SOVA sends only there. Changing the address means typing the key again, so a changed settings file cannot send a key somewhere else. An answer that points to another address is not followed.
+- **Only `https`.** Plain `http` is allowed for this computer itself, matched exactly: `localhost`, `127.0.0.1` and `[::1]`.
+- An own address on this computer still counts as online for passwords, because SOVA cannot know whether that program passes them on.
+- The key is never shown again: "Saved" or "From your .env file". An existing `.env` keeps working for Gemini. A key saved in Settings comes first.
 - Never in logs, errors, history or the database. Tests look for a made-up key in all of them.
 - Removing SOVA removes its saved keys and says so. A `.env` in `.sova` stays and is named.
-- Tests never touch the real store, like they never touch the real `.sova`.
+- Tests never touch the real store.
 
-**For a job:** secrets belong in the store of the system: Credential Manager here, Keychain on a Mac, a vault such as Azure Key Vault or HashiCorp Vault on servers. An interviewer will ask what it protects from. Answer: from copied files and backups, not from malware in the same account.
+**For a job:** secrets belong in the store of the system: Credential Manager here, Keychain on a Mac, a vault such as Azure Key Vault or HashiCorp Vault on servers. An interviewer will ask what it protects from. Answer: from copied files and backups, not from malware in the same account. "OpenAI-compatible" is the usual way to support many providers, and its weak spot is that each supports a different part of it. That is why SOVA checks each model.
+
+## 8. Installer and first start
+
+- The installer has three download ticks, none set in advance: requests (4.6 GB with Ollama), speech (0.7 GB), pictures (3.3 GB, and Ollama if it is missing). All three may stay empty.
+- **No key is typed into the installer.** Setup programs can write what they are given into a log.
+- At first start, SOVA shows the three needs and what each still lacks. Each can be set, downloaded or left for later. The same page is in Settings.
+- Clear sentences for: no key, key refused, limit reached, no internet, no model here. They stand on the pill and in the window. When the local model takes over because of a refused key, SOVA says that once.
+
+The look comes from the showcase: candidates for the row of a need, adding a key, and the first start. The user picks before anything is built into the app.
+
+## 9. What must change in the code
+
+- A new file for saved connections and the key store. The fixed list of models stays as it is, because the loop, the evals and the experiments read it.
+- `sova/online.py`: sending to a saved address, a form wrapped in an object for providers that need it (Gemini's stays exactly as it is, or its 20 of 20 no longer counts), no `temperature` where it is refused, a clear message when an answer was cut off, and sending a recording.
+- `SEEN`, the form for pictures, goes through `strict()` like the other one.
+- `sova/voice.py`: online speech beside Parakeet, with the same limits of 0.3 and 30 seconds and the same check for silence before anything is sent.
+- `sova/app.py`, `sova/planner.py`, `sova/assistant.py`: the choice for each need.
+
+Limits and calls in `online.py` belong to loop safety and `voice.py` was not given to this session, so the scheduler is asked before either is touched. No word rule is needed.
 
 ## Order of work, each step tested and committed
 
 1. SOVA stays open without the speech model, and typing works.
-2. The key store, and reading from it before the `.env`.
-3. Clear messages, and online answers for several steps, apps and forms when there is no local model.
-4. Showcase candidates. **The user picks.** Then Settings and first start.
-5. Installer page, download window and removal.
-6. All tests, a new trial, new test steps: one run with a key and no local model.
+2. Saved connections and the key store, `.env` still read.
+3. Requests: the OpenAI-style format for any provider, the check, limits, clear messages, and several steps and forms without a local model.
+4. Speech online. Pictures online. Two separate commits, each only with the user's yes.
+5. Showcase candidates. **The user picks.** Then Settings and first start.
+6. Installer page, download window and removal. All tests, a new trial and new test steps: one run with a key and no local model at all.
 
-Steps 1 and 3 change `sova/app.py`, `sova/planner.py` and `sova/assistant.py`, which this session does not own: the scheduler is asked first. No word rule is needed.
+All of it is tried with pretend providers first. **Real companies are tried only with a key the user has put in and after their yes**, so most of the list will say "Not tested with SOVA" when it ships.
 
-## What needs the user again
+## What needs the user
 
+- The yes to this plan, and separately whether speech and pictures may go online.
 - The pick in the showcase.
-- Before the first real online call for the Test button. Until then it is tried with a pretend provider.
-- Fresh requests for several steps, apps and forms online are scored once, with made-up text. The number of calls is named before.
+- Before the first real online call. The number of calls is named before.
 - The merge into `main`.
+
+After a yes: `CLAUDE.md` ("Documents and recordings stay on this computer") and decisions 17, 37 and 45 get a dated line, because they would otherwise be wrong.
+
+## Sources
+
+Anthropic "OpenAI SDK compatibility" and "Structured outputs schema rules"; Google "OpenAI compatibility"; OpenAI "Structured model outputs" and "Create transcription"; Groq "Speech to Text"; Mistral "Chat" and "Audio Transcriptions"; OpenRouter "Structured Outputs"; DeepSeek "Chat Completions API" and "JSON Output"; Deepgram "Pre-recorded audio"; AssemblyAI "Upload a media file"; ElevenLabs "Create transcript".
