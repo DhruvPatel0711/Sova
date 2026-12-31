@@ -1,13 +1,15 @@
 # Own API keys for any need, and local models that are optional
 
-Status: second version, waiting for the user's yes. Nothing is built. Part of Milestone 9, decision 45.
+Status: third version, waiting for the user's yes. Nothing is built. Part of Milestone 9, decision 45.
 
 The user, 2026-12-31:
 
 - "user must be given an option to attach thier api keys" and "local model downoading should not be compulsory".
 - On the first version of this plan: keys "are not usually the same brand. User can add anyone", and somebody without the Parakeet speech model may have a key for speech instead.
 
-**What changed in this version:** other companies than Google and Groq, an own choice for each need with speech included, a check for each new model, a limit the user sets, and the rules for own addresses. Step 1 is the same.
+- On privacy: "privacy page where you list everything. [...] the page should have every privacy policy details. User click once that I agree, and that's it."
+
+**What changed in the third version:** one privacy page and one "I agree" (section 4), in place of a question for each need. **In the second:** other companies than Google and Groq, an own choice for each need with speech included, a check for each new model, a limit the user sets, and the rules for own addresses. Step 1 is the same.
 
 ## 1. What the code does today (checked at a238e4a)
 
@@ -68,16 +70,69 @@ SOVA offers a list with Gemini, OpenAI, Groq, Mistral, OpenRouter and Claude, an
 - With requests online and no local model, two more things go to the same provider: working out several steps, and copying the user's words into an app or form. Both hold the request, which goes there today anyway.
 - The loop gets a fourth row when it comes into the app. Until then there is no row that does nothing.
 
-## 4. What leaves the PC: the user decides
+## 4. One privacy page, one "I agree"
 
-Speech and pictures stay on this PC today, and `CLAUDE.md` and decisions 17 and 37 say so. Online speech and pictures are new, so both are **off until the person who uses SOVA turns them on for that need**. Beside each stands one sentence:
+The page opens at first start and stays readable in Settings. It has two buttons: **I agree** and **Use SOVA on this PC only**. After "I agree", choosing an online provider for a need asks no further privacy question. The choice for each need stays a setting, and speech and pictures start on this computer.
 
-- **Speech:** "Your voice recording goes to <company>. SOVA cannot check it first, so a password you say out loud goes with it."
-- **Pictures:** "The picture or your screen goes to <company>, with everything visible on it, also passwords and private messages."
+### What the page says
 
-**The rule "a password never goes online" is then no longer true for these two.** Python finds a password in text. It cannot look into a recording or a picture before it is sent. For typed requests the rule stays, and a spoken request is still checked before it goes on to the model for requests.
+Checked against the code at 76675c3. "New" is not built yet: the line goes on the page together with the feature, never before it.
 
-Pasted text still goes as a mark only (decision 40). Files and their text stay on this PC, except a picture the user asks about while pictures are online.
+**What leaves this PC, and only for a need that is set to online**
+
+| What | To whom | Checked in |
+|---|---|---|
+| The words of your request, and your answers to SOVA's questions. Words you want typed into an app or a form are part of it | The provider you chose for requests. Today that is Google | `_request` in `sova/assistant.py`, `_online` in `sova/planner.py` |
+| The names of the folders SOVA may use, the names of the allowed apps, today's date, and whether a web page is open | The same | `_system` in `sova/planner.py` |
+| Pasted text, only if you press "Yes, do this". Otherwise only a mark goes | The same | `_request`, `_own` |
+| New: your voice recording, up to 30 seconds each time you hold the keys, **with any password you say** | The provider you chose for speech | |
+| New: the picture or the screen you ask about, the text SOVA read from it and your question, **with everything visible, also passwords and private messages** | The provider you chose for pictures | |
+
+Providers have their own rules. On a free plan a provider may use what it gets, as Google does. The page links to the rules of each listed provider. For "Other" it says: read theirs.
+
+**What goes out without a model:** a web search goes to Bing and a page you ask for goes to that site, through SOVA's own Edge window. Downloads come from GitHub, Ollama and Hugging Face. SOVA sends no statistics to its maker. Edge and Ollama are programs of others and follow their own rules.
+
+**What never leaves through SOVA**
+
+- Files and the text in them. The one exception is a picture you ask about while pictures are online.
+- **Typed or recognised words in which SOVA finds a password, a code or a card number.** SOVA can miss one that nothing points to.
+- The history, the log and your keys, except each key to its own provider.
+
+**What SOVA keeps on this PC**, in the folder `.sova`
+
+| What | How long | How to delete it |
+|---|---|---|
+| History: your words, what was done, names of files, apps and sites. Not kept: requests with a password, and what is typed into apps or forms | Until you delete it | History, one entry or all |
+| Log: each action with file names and paths, and how long requests took. Of typed text only the length | Until you delete it | With the history |
+| What undo needs | The last 20 tasks | With the history |
+| A task in progress, with values from your documents | Until it ends. After a crash until you continue it or put it off | With the history |
+| Your picks on cards | Until you delete them | History |
+| Count of online calls: time, model, size. No words | **For ever today.** Changes to 31 days | Needs a button, see below |
+| The browser window's sign-ins, cookies and visits | Until you delete them | Today only by deleting the folder. Needs a button |
+| Settings, and SOVA's window data | Until you delete them | Delete the folder |
+| Error notes of the last run | Until the next start | Delete the folder |
+| New: keys, in Windows Credential Manager | Until you remove them | Settings, or removing SOVA |
+| Recordings and screenshots | Not written to disk by SOVA | |
+
+Removing SOVA leaves `.sova` in place, and the last window of the removal says so.
+
+**Found while checking, and added to the work:** the count of calls was never cleaned up, and there is no button for it or for the browser's data. Both get one on this page.
+
+### Without agreement, and asking again
+
+- **No agreement: SOVA works on this PC only.** Nothing goes to a model provider, also when a key is there. Web searches and pages still work when asked for. Without a local model SOVA says what is missing: agree and add a key, or download the model.
+- That also holds for people who have SOVA already. Today online is on without a question. After the update they see the page once, and until they answer nothing goes online.
+- **Asked again only when a new kind of data would leave**, or data would go for a new purpose. A new provider or model does not ask again, but the page always names the ones in use.
+- The agreement is kept with its date and the version of the page. It can be taken back in Settings, which turns everything online off at once.
+- A click in SOVA's own window is the only way to agree. No model, voice or document can.
+
+### What the agreement is not
+
+It is about data. Every card before SOVA changes, sends or deletes something stays, and so does Auto mode with its rules.
+
+**One rule cannot be kept in full, and the user should know it before the yes.** "Passwords never go online" stays true for words. For online speech and pictures it cannot be: Python finds a password in text, and cannot look into a recording or a picture before it is sent. A spoken request is still checked as text before it goes to the model for requests. The page says this in bold instead of promising more.
+
+**For a job:** one agreement for everything is simple to use. A product for customers in the EU would normally need a separate consent for each purpose. Here the separate setting for each need does part of that work.
 
 ## 5. "Tested" and "not tested"
 
@@ -130,17 +185,17 @@ Kept in **Windows Credential Manager**, through `pywin32`, which is packed alrea
 
 - The installer has three download ticks, none set in advance: requests (4.6 GB with Ollama), speech (0.7 GB), pictures (3.3 GB, and Ollama if it is missing). All three may stay empty.
 - **No key is typed into the installer.** Setup programs can write what they are given into a log.
-- At first start, SOVA shows the three needs and what each still lacks. Each can be set, downloaded or left for later. The same page is in Settings.
+- At first start comes the privacy page (section 4). Then SOVA shows the three needs and what each still lacks. Each can be set, downloaded or left for later. The same page is in Settings.
 - Clear sentences for: no key, key refused, limit reached, no internet, no model here. They stand on the pill and in the window. When the local model takes over because of a refused key, SOVA says that once.
 
-The look comes from the showcase: candidates for the row of a need, adding a key, and the first start. The user picks before anything is built into the app.
+The look comes from the showcase: candidates for the privacy page, the row of a need, adding a key, and the first start. The user picks before anything is built into the app.
 
 ## 9. What must change in the code
 
 - A new file for saved connections and the key store. The fixed list of models stays as it is, because the loop, the evals and the experiments read it.
 - `sova/online.py`: sending to a saved address, a form wrapped in an object for providers that need it (Gemini's stays exactly as it is, or its 20 of 20 no longer counts), no `temperature` where it is refused, a clear message when an answer was cut off, and sending a recording.
 - `SEEN`, the form for pictures, goes through `strict()` like the other one.
-- `sova/voice.py`: online speech beside Parakeet, with the same limits of 0.3 and 30 seconds and the same check for silence before anything is sent.
+- `sova/voice.py`: online speech beside Parakeet, with the same limits of 0.3 and 30 seconds and the same check for silence before anything is sent. **"Stop" must not wait for the internet:** while SOVA works, the user may hold the keys and say "stop". With online speech and no Parakeet that takes a call and can fail, so the Stop button stays the sure way and the window says so.
 - `sova/app.py`, `sova/planner.py`, `sova/assistant.py`: the choice for each need.
 
 Limits and calls in `online.py` belong to loop safety and `voice.py` was not given to this session, so the scheduler is asked before either is touched. No word rule is needed.
@@ -148,17 +203,17 @@ Limits and calls in `online.py` belong to loop safety and `voice.py` was not giv
 ## Order of work, each step tested and committed
 
 1. SOVA stays open without the speech model, and typing works.
-2. Saved connections and the key store, `.env` still read.
+2. Saved connections and the key store, `.env` still read. The agreement: nothing goes online without it, tested first.
 3. Requests: the OpenAI-style format for any provider, the check, limits, clear messages, and several steps and forms without a local model.
-4. Speech online. Pictures online. Two separate commits, each only with the user's yes.
-5. Showcase candidates. **The user picks.** Then Settings and first start.
+4. Speech online. Pictures online. Two separate commits.
+5. Showcase candidates. **The user picks.** Then the privacy page, Settings and first start. Each line of the page is checked against the code again, and a test compares the stored tables and files with the page.
 6. Installer page, download window and removal. All tests, a new trial and new test steps: one run with a key and no local model at all.
 
 All of it is tried with pretend providers first. **Real companies are tried only with a key the user has put in and after their yes**, so most of the list will say "Not tested with SOVA" when it ships.
 
 ## What needs the user
 
-- The yes to this plan, and separately whether speech and pictures may go online.
+- The yes to this plan. It includes that recordings and pictures may go online after the agreement.
 - The pick in the showcase.
 - Before the first real online call. The number of calls is named before.
 - The merge into `main`.
