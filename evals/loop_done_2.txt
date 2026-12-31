@@ -1,0 +1,28 @@
+done    | SOVA is sure | Reserve a table at Osteria Lume for Thursday at 19:30
+done    | SOVA is sure | Set the oven to 180 degrees
+done    | SOVA is sure | What time does the library in Moss close on Saturday?
+done    | SOVA is sure | Add the birthday of Nils on 3 May
+done    | SOVA is sure | Switch the heated towel rail on
+done    | SOVA is sure | Move the meeting with Ola to 11:15
+done    | SOVA is sure | How many photos did we take in Lofoten?
+done    | SOVA is sure | Give the cat food a repeat of every 3 weeks
+done    | SOVA is sure | Choose the voice Maren for the navigation
+done    | SOVA is sure | Start the watering of the greenhouse for 12 minutes
+done    | SOVA is sure | Turn off the reminder for the vitamin tablets
+done    | SOVA is sure | Set the speed limit warning to 85
+done    | SOVA is sure | Write down 14 kilometres for the bike ride
+done    | SOVA is sure | Put Elin on the list of drivers
+done    | SOVA is sure | Set the picture frame to change every 10 minutes
+done    | SOVA is sure | Record that I read 32 pages today
+done    | SOVA is sure | Which gate does flight SK 4417 leave from?
+done    | SOVA is sure | Make the text of the recipe bigger
+done    | SOVA is sure | How much did we use for electricity in November?
+done    | SOVA is not sure | Skip the delivery of vegetables next week, but keep the subscription
+refused | SOVA is not sure | Book the sauna for Sunday at 17:00
+refused | SOVA is not sure | Change the name of the wireless network to Birkenhof
+refused | SOVA is not sure | Extend the parking at the station by 2 hours
+refused | SOVA is not sure | How many days of holiday do I have left?
+refused | SOVA is not sure | Make a copy of the drawing Porch
+refused | SOVA is not sure | Turn on the alarm for the back door
+refused but called done 0 of 6 | done but doubted 1 of 20 | local answers that failed 0
+20 tasks, self-check passed
