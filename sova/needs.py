@@ -74,3 +74,78 @@ def ready(config, need):
     with suppress(ToolError):
         return goes(config, need) and not missing(config, need)
     return False
+
+
+# --- the check in the SOVA window: one call with something made up -----------
+
+def check(home, need):
+    """(does it work, what to say). Passing is not the same as tested."""
+    from .config import settings
+    from .safety import plain
+    config = settings(home)
+    if not goes(config, need):
+        return False, "Turn online on and agree to the privacy page first"
+    gate = online.for_sova(home / "online.db", 0, 30, what="check")  # with a pause of its own, so that a corrected name can be tried at once
+    try:
+        made = service(config, need)
+        return CHECKS[need](gate, made)
+    except online.Stop as e:
+        return False, plain(e)
+    except ToolError as e:
+        return False, plain(e)
+    finally:
+        gate.db.close()
+
+
+def _requests(gate, made):
+    from .planner import Planner
+    planner = Planner(["Documents"])
+    planner.gate, planner.service = gate, made
+    choice = planner.choose([{"role": "user", "content": "set the volume to 30"}], planner._online)
+    right = (choice.tool, choice.args) == ("set_volume", {"percent": 30})
+    return right, "It answers in the right form" if right else "It answers in the right form, but misunderstood a simple request"
+
+
+def _speech(gate, made):
+    from . import services
+    from .safety import plain
+    heard = plain(services.hear(gate.call, made, _windows_says("Find my notes from Monday")))[:80]
+    return bool(heard), f"It heard “{heard}”. SOVA had said “Find my notes from Monday”" if heard else "It answers, but heard no words"
+
+
+def _spoken(gate, made):
+    from . import services
+    from .speech import Player
+    Player().play(*services.speak(gate.call, made, "This is how SOVA sounds."))
+    return True, "It answers. You should hear it now"
+
+
+def _pictures(gate, made):
+    import io
+
+    from PIL import Image, ImageDraw
+
+    from . import services
+    from .planner import LOOKING, SEEN, _reply_in
+    from .safety import plain
+    picture, out = Image.new("RGB", (320, 160), "white"), io.BytesIO()
+    ImageDraw.Draw(picture).text((110, 50), "47", fill="black", font_size=64)
+    picture.save(out, "PNG")
+    reply = plain(_reply_in(services.see(gate.call, made, LOOKING, "<text>\n\n</text>\nQuestion: Which number is in the picture?", out.getvalue(), SEEN)))[:120]
+    return "47" in reply, "It answers in the right form" if "47" in reply else f"It answers, but read a simple picture wrong: “{reply}”" if reply else "It answers, but SOVA cannot use it"
+
+
+CHECKS = {"requests": _requests, "speech": _speech, "spoken": _spoken, "pictures": _pictures}
+
+
+def _windows_says(text):
+    """A recording to try speech with, made on this computer. No microphone is used."""
+    import comtypes.client
+    import numpy as np
+
+    from .speech import PLAIN, windows_voice
+    voice, memory = windows_voice(), comtypes.client.CreateObject("SAPI.SpMemoryStream", dynamic=True)
+    memory.Format.Type = 18  # 16000 samples a second, 16 bits, one channel, as from the microphone
+    voice.AudioOutputStream = memory
+    voice.Speak(text, PLAIN)
+    return np.frombuffer(bytes(memory.GetData()), "<i2").astype(np.float32) / 32768

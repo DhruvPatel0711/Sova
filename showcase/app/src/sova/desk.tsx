@@ -16,8 +16,6 @@ const CURSORS = { on: "On", off: "Off" }
 const SWITCH = CURSORS
 const TESTED = "qwen3:4b-instruct"
 const MODES = { ask: "Ask", auto: "Auto", full: "Full control" }
-const REQUESTS = { off: "This PC", on: "Online" }
-const VOICES = { on: "Windows", off: "Off" }
 
 type App = { id: string; name: string }
 export type DeskState = {
@@ -34,19 +32,22 @@ export type DeskState = {
   /** The local model. Empty for the one SOVA was tested with. */
   model: string
   models: string[]
-  theme: keyof typeof THEMES; colour: keyof typeof COLOURS; pill: keyof typeof PILLS; cursor: keyof typeof CURSORS; spoken: keyof typeof SWITCH
+  theme: keyof typeof THEMES; colour: keyof typeof COLOURS; pill: keyof typeof PILLS; cursor: keyof typeof CURSORS; spoken: "on" | "off" | "online"
   mode: "ask" | "auto"; online: keyof typeof SWITCH
   /** Full control, until SOVA stops. It stands beside `mode`, which comes back afterwards. */
   full: boolean
   /** The answer to the privacy page as it is now, and whether there is one. */
   agreed: boolean; answered: boolean
-  /** Saved keys, without the keys themselves. `ready`: one of them, or the file of before, serves requests. */
-  keys: { name: string; host: string }[]; companies: string[]; ready: boolean
+  /** Saved keys, without the keys themselves. `day`: calls a day, null for no limit. */
+  keys: { name: string; host: string; day: number | null }[]; companies: string[]
+  /** Who answers each need. `missing`: what an online one still lacks. `check`: how the last check went. */
+  needs: Record<"requests" | "speech" | "spoken" | "pictures", { by: string; key: string; model: string; voice: string; missing: string; tested: boolean; check?: { good: boolean; text: string } | "busy" | null }>
   /** Kept on this PC: online calls, `old` of them more than a day ago, and whether SOVA's browser has data. */
   calls: { all: number; old: number }; browsed: boolean
 }
 /** `add` opens Windows' folder window. The page cannot name a folder itself. */
 export type DeskMessage = { run: true } | { stop: true } | { add: true } | { remove: string } | { allow: string } | { disallow: string } | { browser: true } | { shortcut: string } | { microphone: string } | { model: string } | { theme: string } | { colour: string } | { pill: string } | { cursor: string } | { spoken: string } | { mode: string } | { online: string } | { full: boolean } | { agree: boolean } | { unkey: string } | { forgetCalls: true } | { forgetBrowser: true }
+  | { need: string; by: string } | { need: string; key: string } | { need: string; model: string } | { need: string; voice: string } | { check: string } | { limit: { name: string; day: number | null } }
   | { key: { company: string; address: string; name: string; key: string } }
 export type Send = (m: DeskMessage | HistoryMessage) => void
 const PAGES = { settings: "Settings", history: "History" }
@@ -117,24 +118,58 @@ function Before({ state: s, send }: { state: DeskState; send: Send }) {
   )
 }
 
-/** What answers each need. A need stands here only if there is something to choose. */
+type NeedName = keyof typeof NEEDS
+/** The choices for a need, what stands under its name, and what is said about each choice. */
+const NEEDS = {
+  requests: { title: "Requests", about: "Understanding what you want.", choices: { online: "Online", local: "This PC", off: "Off" }, local: "The model on this computer answers. It is slower and makes more mistakes.", off: "SOVA cannot understand any request now.", backup: "Without an answer, SOVA uses the model on this computer." },
+  speech: { title: "Speech to text", about: "Your voice becomes words.", choices: { local: "This PC", online: "Online", off: "Off" }, local: "The speech model on this computer listens.", off: "The microphone stays off. You can type.", backup: "Without an answer, the speech model on this computer takes over, if it is here. The Stop button is the sure way to stop." },
+  spoken: { title: "Spoken replies", about: "SOVA reads its answers aloud. Press the shortcut to end it.", choices: { on: "Windows", online: "Online", off: "Off" }, on: "The voice that Windows has.", off: "", backup: "Without an answer, the Windows voice speaks." },
+  pictures: { title: "Pictures and screen", about: "Questions about what can be seen.", choices: { local: "This PC", online: "Online", off: "Off" }, local: "The picture model on this computer looks.", off: "SOVA does not look at pictures or the screen.", backup: "Without an answer, the picture model on this computer takes over, if it is here." },
+} as const
+
+/** A name the user types. It is saved on Enter and when the field is left. */
+function Name({ label, value, hint, disabled, onSave }: { label: string; value: string; hint: string; disabled: boolean; onSave: (text: string) => void }) {
+  const [text, setText] = useState(value)
+  useEffect(() => setText(value), [value])
+  const save = () => { if (text.trim() !== value) onSave(text.trim()) }
+  return <label className="desk-field"><span>{label}</span><input value={text} disabled={disabled} maxLength={200} placeholder={hint} spellCheck={false} autoComplete="off" onChange={(e) => setText(e.target.value)} onBlur={save}
+    onKeyDown={(e) => { if (e.key === "Enter") save(); if (e.key === "Escape") setText(value) }} /></label>
+}
+
+function NeedRow({ name, state: s, send }: { name: NeedName; state: DeskState; send: Send }) {
+  const need = NEEDS[name], now = s.needs[name], off = s.status === "off", online = now.by === "online", check = now.check
+  const locked = !off && name !== "spoken" // the voice may change while SOVA is on
+  const said = (need as Record<string, unknown>)[now.by]
+  const own = [...(name === "requests" ? [{ value: "", text: "Google Gemini", note: "Tested with SOVA" }] : []), ...s.keys.map((k) => ({ value: k.name, text: k.name, note: k.host }))]
+  const stuck = s.online === "off" ? "Online is switched off above, so nothing goes out." : !s.agreed ? "Nothing goes online until you agree under Privacy." : now.missing && `${now.missing}.`
+  return (
+    <div className="desk-row"><div className="desk-name"><h3>{need.title}</h3><small>{need.about}</small></div>
+      <Segments name={need.title} options={need.choices as Record<string, string>} value={now.by} disabled={locked} onChange={(by) => send(name === "spoken" ? { spoken: by } : { need: name, by })} />
+      {!online ? typeof said === "string" && said && <small className="desk-more">{said}</small> : <div className="desk-more desk-online">
+        <div className="desk-field"><span>Company</span><Menu name={`Company for ${need.title}`} empty={s.keys.length || name === "requests" ? "Choose a key" : "Add a key below first"} disabled={!off} value={now.key} options={own} onChange={(key) => send({ need: name, key })} /></div>
+        {now.key && <Name label="Model" value={now.model} hint="As the company writes it" disabled={!off} onSave={(model) => send({ need: name, model })} />}
+        {now.key && name === "spoken" && <Name label="Voice" value={now.voice} hint="As the company writes it" disabled={!off} onSave={(voice) => send({ need: name, voice })} />}
+        <small role="status">{stuck || `${now.tested ? "Tested with SOVA: 20 of 20 requests right." : "Not tested with SOVA."} ${need.backup}`}</small>
+        <div className="desk-check"><button type="button" disabled={!off || !!stuck || check === "busy"} onClick={() => send({ check: name })}>{check === "busy" ? "Checking" : "Check it, 1 call"}</button>
+          <small role="status">{check && check !== "busy" ? <><Icon name={check.good ? "tick" : "alert"} />{check.text}.</> : "Sends something made up. It may cost a little."}</small></div>
+      </div>}
+    </div>
+  )
+}
+
+/** What answers each need: all choices in sight, picked by the user (2A). */
 function Answers({ state: s, send }: { state: DeskState; send: Send }) {
-  const off = s.status === "off", online = s.online === "on"
+  const off = s.status === "off"
   const local = [{ value: "", text: TESTED, note: "Tested with SOVA" }, ...(s.model && !s.models.includes(s.model) ? [{ value: s.model, text: s.model, note: s.models.length ? "Not found" : undefined }] : []), ...s.models.filter((m) => m !== TESTED).map((m) => ({ value: m, text: m, note: "Not tested with SOVA" }))]
   return (
     <section aria-labelledby="desk-answers">
       <h2 id="desk-answers">What answers</h2><p>{off ? "For each need: this PC, or a company you choose." : "Stop SOVA to change these."}</p>
       <div className="desk-group">
-        <div className="desk-row"><div className="desk-name"><h3>Requests</h3><small>Understanding what you want.</small></div>
-          <Segments name="Requests" options={REQUESTS} value={s.online} disabled={!off} onChange={(v) => send({ online: v })} />
-          <small className="desk-more" role="status">{!online ? "Only the model on this computer answers. It is slower and makes more mistakes."
-            : !s.agreed ? "Nothing goes online until you agree under Privacy. Until then the model on this computer answers."
-            : !s.ready ? "There is no key for Google Gemini yet. Add one below. Until then the model on this computer answers."
-            : "Google Gemini answers. Without an answer, SOVA uses the model on this computer."}</small></div>
-        <div className="desk-row"><div className="desk-name"><h3>Model on this computer</h3><small>It answers when requests stay on this PC, or when there is no answer from online.</small></div>
+        <div className="desk-row"><div className="desk-name"><h3>Online</h3><small>Off keeps every request, recording, reply and picture on this PC, whatever is chosen below.</small></div>
+          <Segments name="Online" options={SWITCH} value={s.online} disabled={!off} onChange={(online) => send({ online })} /></div>
+        {(Object.keys(NEEDS) as NeedName[]).map((n) => <NeedRow key={n} name={n} state={s} send={send} />)}
+        <div className="desk-row"><div className="desk-name"><h3>Model on this computer</h3><small>It answers requests that stay here, or get no answer from online.</small></div>
           <Menu name="Model on this computer" disabled={!off} value={s.model} options={local} onChange={(model) => send({ model })} /></div>
-        <div className="desk-row"><div className="desk-name"><h3>Spoken replies</h3><small>SOVA reads its answers aloud. Press the shortcut to end it.</small></div>
-          <Segments name="Spoken replies" options={VOICES} value={s.spoken} onChange={(spoken) => send({ spoken })} /></div>
       </div>
     </section>
   )

@@ -68,7 +68,7 @@ try:
         button("Delete: Count of online calls").click(); shot("delete"); button("Delete", exact=True).click(); check("the count is deleted but for the last day", until(lambda: M.traces.calls(home) == {"all": 1, "old": 0}, 5))
         button("Delete: Data of SOVA's browser").click(); button("Delete", exact=True).click(); check("the browser's data is deleted", until(lambda: not M.traces.browsed(home), 5))
         page.get_by_role("combobox", name="Microphone").click(); shot("microphone"); page.keyboard.press("Escape")
-        page.get_by_role("radiogroup", name="Requests").get_by_text("This PC", exact=True).click(); check("requests stay on this PC", until(lambda: settings(home).get("online") == "off", 5))
+        page.get_by_role("radiogroup", name="Requests").get_by_text("This PC", exact=True).click(); check("requests stay on this PC", until(lambda: settings(home).get("requests") == "local", 5))
         page.get_by_role("radiogroup", name="Before a change").get_by_text("Full control", exact=True).click(); hold = button("Hold to turn on"); hold.scroll_into_view_if_needed(); shot("sure")
         box = hold.bounding_box(); page.mouse.move(box["x"] + 20, box["y"] + 10); page.mouse.down(); page.wait_for_timeout(1500); page.mouse.up()
         check("holding turns Full control on", until(lambda: desks[0].full, 5))

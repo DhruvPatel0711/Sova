@@ -266,3 +266,28 @@ def test_the_users_number_counts_alone_and_a_broken_line_is_ignored(sova):
     assert needs.limits(config, saved["Groq"]) == (None, online.DAY, None, None) and needs.limits(config, saved["Google"]) == online.MODELS[online.MODEL][1:]
     config["limits"] = ["Google = 500", "Groq = no limit", "Groq", " = 5", "x = -1", "y = many", 7]
     assert needs.limits(config, saved["Google"]) == (None, 500, None, None) and needs.limits(config, saved["Groq"]) == (None,) * 4 and set(needs.days(config)) == {"Google", "Groq"}
+
+
+# --- the check in the window -------------------------------------------------
+
+@pytest.mark.parametrize("need,form,good", [("requests", {"answer": VOLUME}, True), ("requests", {"answer": {"because": "", "choice": "cannot_do", "details": {"reason": "x"}}}, False), ("requests", {"x": 1}, False),
+                                            ("speech", {}, True), ("spoken", {}, True), ("pictures", {"evidence": "", "found": True, "reply": "It says 47"}, True), ("pictures", {"reply": "a boat"}, False)])
+def test_a_check_makes_one_call_with_something_made_up(sova, company, monkeypatch, need, form, good):
+    from sova.speech import Player
+    played = []; monkeypatch.setattr(Player, "play", lambda self, *sound: played.append(sound))
+    company.form = form
+    assert needs.check(sova.home, need)[0] is good and len(company.got) == 1 and len(played) == (need == "spoken")
+
+
+@pytest.mark.parametrize("status,said", [(401, "did not accept the key"), (404, "does not know the model"), (500, "500")])
+def test_a_check_says_what_is_wrong_and_can_be_repeated_after_a_new_name(sova, company, status, said):
+    company.wrong = status
+    good, text = needs.check(sova.home, "speech")
+    assert not good and said in text
+    company.wrong = None; save(sova.home, speech_model="other")
+    assert needs.check(sova.home, "speech")[0]
+
+
+def test_no_check_without_the_agreement(sova, company):
+    save(sova.home, agreed="")
+    assert needs.check(sova.home, "speech")[0] is False and not company.got

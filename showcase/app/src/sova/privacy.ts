@@ -19,7 +19,7 @@ export const PRIVACY: Part[] = [
   { title: "What SOVA keeps", short: "On this PC only. You can delete it.", lines: [
     { what: "Your history, and a log of each action", more: "Until you delete it under History. Requests with a password, and what is typed into apps, are not kept." },
     { what: "What undo needs", more: "The last 20 tasks." },
-    { what: "The number of online calls", more: "Time, model and size, no words. For 31 days, or until you delete it under Privacy. The last 24 hours stay, because the limits count them." },
+    { what: "The number of online calls", more: "Time, name of the key, model and size, no words. For 31 days, or until you delete it under Privacy. The last 24 hours stay, because the limits count them." },
     { what: "Sign-ins, cookies and visits of SOVA's browser window", more: "Until you delete them under Privacy." },
     { what: "Your settings", more: "Until you delete the folder .sova in your user folder." },
     { what: "Your keys", more: "In Windows Credential Manager, until you remove them. Recordings and screenshots are never saved." },

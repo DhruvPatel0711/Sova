@@ -4,6 +4,8 @@ import { type DeskState, Icon, type Send } from "./desk"
 import { Menu } from "./menu"
 
 const OTHER = "Other"
+const DAYS = [20, 60, 100, 200, 500, 1000]
+const limits = (day: number | null) => [...[...new Set([...DAYS, ...(day ? [day] : [])])].sort((a, b) => a - b).map((n) => ({ value: `${n}`, text: `${n} calls a day` })), { value: "", text: "No limit", note: "SOVA does not hold back costs" }]
 
 function AddKey({ state, send, onDone }: { state: DeskState; send: Send; onDone: () => void }) {
   const [company, setCompany] = useState(state.companies[0] ?? OTHER), [address, setAddress] = useState(""), [key, setKey] = useState(""), [name, setName] = useState(""), [wrong, setWrong] = useState("")
@@ -38,12 +40,12 @@ export function OwnKeys({ state: s, send }: { state: DeskState; send: Send }) {
   useEffect(() => { if (!off) { setAdding(false); setSure("") } }, [off])
   return (
     <section aria-labelledby="desk-keys">
-      <h2 id="desk-keys">Your keys</h2><p>{off ? "For online models. One key can serve several needs." : "Stop SOVA to change these."}</p>
+      <h2 id="desk-keys">Your keys</h2><p>{off ? "For online models. One key can serve several needs. The limit counts all of them, speech too." : "Stop SOVA to change these."}</p>
       <div className="desk-group">
         {s.keys.length > 0 && <ul className="desk-keylist">{s.keys.map((k) => <li key={k.name}>{sure === k.name
-          ? <div className="desk-ask" role="group" aria-label={`Remove ${k.name}`} onKeyDown={(e) => { if (e.key === "Escape") { setSure(""); back() } }}><p>Remove the key “{k.name}”? SOVA cannot show it to you. To use it again you need a copy of your own.</p>
+          ? <div className="desk-ask" role="group" aria-label={`Remove ${k.name}`} onKeyDown={(e) => { if (e.key === "Escape") { setSure(""); back() } }}><p>Remove the key “{k.name}”? What uses it comes back to this PC. SOVA cannot show it to you. To use it again you need a copy of your own.</p>
               <div className="desk-buttons"><button type="button" autoFocus onClick={() => { setSure(""); back() }}>Keep</button><button type="button" className="desk-main-button" onClick={() => { setSure(""); send({ unkey: k.name }); back() }}>Remove</button></div></div>
-          : <><Icon name="key" /><span>{k.name}<small>Saved, for {k.host}</small></span><button type="button" className="desk-remove" disabled={!off} title="Remove this key" aria-label={`Remove the key ${k.name}`} onClick={() => setSure(k.name)}><Icon name="close" /></button></>}</li>)}</ul>}
+          : <><Icon name="key" /><span>{k.name}<small>Saved, for {k.host}</small></span><Menu name={`Limit for ${k.name}`} disabled={!off} value={k.day === null ? "" : `${k.day}`} options={limits(k.day)} onChange={(day) => send({ limit: { name: k.name, day: day ? +day : null } })} /><button type="button" className="desk-remove" disabled={!off} title="Remove this key" aria-label={`Remove the key ${k.name}`} onClick={() => setSure(k.name)}><Icon name="close" /></button></>}</li>)}</ul>}
         <div className="desk-add">{adding ? <AddKey state={s} send={send} onDone={() => { setAdding(false); back() }} /> : <button type="button" ref={add} disabled={!off} onClick={() => setAdding(true)}><Icon name="plus" />Add a key</button>}</div>
       </div>
     </section>
