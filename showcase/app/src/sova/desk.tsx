@@ -40,8 +40,8 @@ export type DeskState = {
   agreed: boolean; answered: boolean
   /** Saved keys, without the keys themselves. `day`: calls a day, null for no limit. */
   keys: { name: string; host: string; day: number | null }[]; companies: string[]
-  /** Who answers each need. `missing`: what an online one still lacks. `check`: how the last check went. */
-  needs: Record<"requests" | "speech" | "spoken" | "pictures", { by: string; key: string; model: string; voice: string; missing: string; tested: boolean; check?: { good: boolean; text: string } | "busy" | null }>
+  /** Who answers each need. `using`: the key it takes when none was chosen. `missing`: what an online one still lacks. `check`: how the last check went. */
+  needs: Record<"requests" | "speech" | "spoken" | "pictures", { by: string; key: string; model: string; voice: string; using: string; missing: string; tested: boolean; check?: { good: boolean; text: string } | "busy" | null }>
   /** Kept on this PC: online calls, `old` of them more than a day ago, and whether SOVA's browser has data. */
   calls: { all: number; old: number }; browsed: boolean
 }
@@ -149,7 +149,7 @@ function NeedRow({ name, state: s, send }: { name: NeedName; state: DeskState; s
         <div className="desk-field"><span>Company</span><Menu name={`Company for ${need.title}`} empty={s.keys.length || name === "requests" ? "Choose a key" : "Add a key below first"} disabled={!off} value={now.key} options={own} onChange={(key) => send({ need: name, key })} /></div>
         {now.key && <Name label="Model" value={now.model} hint="As the company writes it" disabled={!off} onSave={(model) => send({ need: name, model })} />}
         {now.key && name === "spoken" && <Name label="Voice" value={now.voice} hint="As the company writes it" disabled={!off} onSave={(voice) => send({ need: name, voice })} />}
-        <small role="status">{stuck || `${now.tested ? "Tested with SOVA: 20 of 20 requests right." : "Not tested with SOVA."} ${need.backup}`}</small>
+        <small role="status">{stuck || `${now.using ? `It uses your key “${now.using}”. ` : ""}${now.tested ? "Tested with SOVA: 20 of 20 requests right." : "Not tested with SOVA."} ${need.backup}`}</small>
         <div className="desk-check"><button type="button" disabled={!off || !!stuck || check === "busy"} onClick={() => send({ check: name })}>{check === "busy" ? "Checking" : "Check it, 1 call"}</button>
           <small role="status">{check && check !== "busy" ? <><Icon name={check.good ? "tick" : "alert"} />{check.text}.</> : "Sends something made up. It may cost a little."}</small></div>
       </div>}

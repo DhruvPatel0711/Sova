@@ -90,14 +90,14 @@ def _samples(headers, sound):
 def see(ask, service, system, question, picture, form):
     """What a model writes about a PNG picture, in the given form."""
     return _chat(ask, service, [{"role": "system", "content": system}, {"role": "user", "content": [
-        {"type": "text", "text": question}, {"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(picture).decode()}}]}], form, 600)
+        {"type": "text", "text": question}, {"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(picture).decode()}}]}], form, 600 + _thinking(service))
 
 
 def write(ask, service, messages, form, most):
     """What a model writes for a request, in the given form. Gemini gets exactly what it was tested with."""
     if service.address == COMPANIES["Google Gemini"]:
         return _chat(ask, service, messages, form, most, temperature=0)
-    most += 1500  # some models count what they think as well
+    most += _thinking(service)
     if "anyOf" not in form:
         return _chat(ask, service, messages, form, most)
     # some companies refuse a form that starts with a list of choices, so it stands one level deeper
@@ -108,6 +108,11 @@ def write(ask, service, messages, form, most):
         return json.dumps(json.loads(written)["answer"])
     except (KeyError, TypeError, ValueError):
         raise ToolError("The online model gave an answer SOVA cannot read") from None
+
+
+def _thinking(service):
+    """More tokens for an answer: some models count what they think as well. Gemini keeps what it was tested with."""
+    return 0 if service.address == COMPANIES["Google Gemini"] else 1500
 
 
 def _chat(ask, service, messages, form, most, **more):

@@ -128,7 +128,7 @@ function Together() {
 }
 
 const FOLDERS = ["D:\\Documents\\Invoices", "D:\\Photos"].map((path) => ({ path, missing: false }))
-const need = (by: string, more: Partial<DeskState["needs"]["requests"]> = {}) => ({ by, key: "", model: "", voice: "", missing: "", tested: false, ...more })
+const need = (by: string, more: Partial<DeskState["needs"]["requests"]> = {}) => ({ by, key: "", model: "", voice: "", using: "", missing: "", tested: false, ...more })
 const START: DeskState = { status: "off", folders: FOLDERS, shortcut: "ctrl+shift+space", microphone: "", microphones: ["Microphone Array", "USB headset"], model: "", models: ["qwen3:4b-instruct", "qwen2.5-coder:7b"], theme: "auto", colour: "grey", pill: "glass", cursor: "on", spoken: "off", mode: "ask", online: "on", full: false, agreed: true, answered: true, needs: { requests: need("online", { tested: true }), speech: need("local"), spoken: need("off"), pictures: need("local") }, calls: { all: 42, old: 30 }, browsed: true, keys: [{ name: "Google Gemini", host: "generativelanguage.googleapis.com", day: 60 }, { name: "Groq", host: "api.groq.com", day: 100 }], companies: ["Google Gemini", "OpenAI", "Groq", "Mistral", "OpenRouter", "Claude"], apps: ["Notepad", "Calculator", "Clock"].map((name) => ({ id: name, name })), more: ["Paint", "Snipping Tool"].map((name) => ({ id: name, name })) }
 const SITUATIONS: Record<string, Partial<DeskState>> = {
   "Ready to run": {}, "First start, privacy page": { folders: [], answered: false, agreed: false, keys: [] }, "First start, no folders": { folders: [] },

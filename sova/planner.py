@@ -975,6 +975,8 @@ class Planner:
         """The answer to a question about a picture, from a model that sees only this. It has no tools, and nothing it writes goes to another model."""
         if why := self.off.get("pictures"):
             raise ToolError(why)
+        if self._stopped:  # while the picture was taken
+            raise ToolError("Stopped")
         text, trouble = re.sub(r"</?text[^>]*>?", " ", text)[:LONGEST_TEXT], ""
         asked = lambda question: f"<text>\n{text}\n</text>\nQuestion: {question[:LIMIT]}"
         if (sight := self.sight) and not _secret([{"content": hide(question)}]):

@@ -373,6 +373,7 @@ def test_the_window_says_whether_requests_have_a_key(desk):
     desk.press(key={"company": "Groq", "key": SECRET})
     assert "Google Gemini" in missing()
     desk.press(key={"company": "Google Gemini", "name": "My Gemini", "key": SECRET})
+    assert desk.state()["needs"]["requests"]["using"] == "My Gemini"
     assert missing() == "" and desk.state()["needs"]["requests"]["tested"] is True
 
 
@@ -381,7 +382,7 @@ def test_each_need_gets_its_company_and_a_new_key_clears_the_model(desk):
     for company in ("Groq", "Mistral"): desk.press(key={"company": company, "key": SECRET})
     desk.press(need="speech", by="online"); assert need("speech")["missing"] == "Choose a key"
     desk.press(need="speech", key="Groq"); desk.press(need="speech", model=" whisper-x ")
-    assert need("speech") == {"by": "online", "key": "Groq", "model": "whisper-x", "voice": "", "missing": "", "tested": False, "check": None}
+    assert need("speech") == {"by": "online", "key": "Groq", "model": "whisper-x", "voice": "", "using": "", "missing": "", "tested": False, "check": None}
     desk.press(need="speech", key="Mistral"); assert need("speech")["model"] == ""
     desk.press(need="requests", key="Groq"); desk.press(need="requests", model="m"); assert need("requests")["tested"] is False
     for wrong in ({"need": "speech", "by": "on"}, {"need": "speech", "key": "Nobody"}, {"need": "files", "by": "online"}, {"need": ["speech"], "by": "off"}, {"need": "speech", "model": 5}):
@@ -422,6 +423,17 @@ def test_a_model_is_checked_only_by_a_click_and_an_old_result_goes(desk, monkeyp
     desk.press(need="speech", model="other"); assert state() is None
 
 
+def test_an_older_check_does_not_speak_for_a_newer_model(desk, monkeypatch):
+    ends = [threading.Event(), threading.Event()]; asked = iter(ends); texts = iter(("first", "second"))
+    monkeypatch.setattr(M.needs, "check", lambda home, need: (lambda text: (next(asked).wait(5), (True, text))[-1])(next(texts)))
+    state = lambda: desk.state()["needs"]["speech"]["check"]
+    before = set(threading.enumerate())
+    desk.press(check="speech"); old = (set(threading.enumerate()) - before).pop(); time.sleep(.05)
+    desk.press(need="speech", model="b"); desk.press(check="speech"); new = (set(threading.enumerate()) - before - {old}).pop(); time.sleep(.05)
+    ends[0].set(); old.join(5); assert state() == "busy"
+    ends[1].set(); new.join(5); assert state() == {"good": True, "text": "second"}
+
+
 def test_spoken_replies_change_company_while_sova_runs(desk):
     joined = []
     desk.status, desk.app = "on", type("A", (), {"window": FakeWindow(), "connect": lambda self: joined.append(settings(desk.home)["spoken"])})()
@@ -430,8 +442,8 @@ def test_spoken_replies_change_company_while_sova_runs(desk):
 
 
 def test_trouble_with_an_online_model_is_shown(desk):
-    desk.told("trouble Groq did not accept the key")
-    assert desk.state()["problem"].startswith("Groq did not accept the key. Requests went to")
+    desk.told("trouble speech Groq did not accept the key")
+    assert desk.state()["problem"].startswith("Groq did not accept the key. The speech model on this computer")
 
 
 def test_ollama_is_not_missed_when_requests_are_online(desk, monkeypatch):

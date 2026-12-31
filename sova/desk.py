@@ -33,6 +33,9 @@ WORK = {"mode": ("ask", "auto"), "online": ("on", "off")}  # read when SOVA star
 NO_OLLAMA = "Ollama is not running, so SOVA cannot understand a request. Start Ollama from the Start menu, or choose an online model."
 
 
+INSTEAD = {"requests": "Your request went to the model on this computer", "speech": "The speech model on this computer listened", "spoken": "The Windows voice spoke", "pictures": "The picture model on this computer looked"}
+
+
 def call_sign(home):
     """The message that brings this window forward. Another settings folder has another one."""
     return "SOVA.open." + hashlib.sha256(str(home).casefold().encode()).hexdigest()[:12]
@@ -90,6 +93,7 @@ class Desk:
         self.home, self.status, self.problem = home, "off", None
         self.app, self.leaving = None, False
         self.full = False  # Full control, for one run. Never saved, so that nobody forgets that it is on
+        self.checking = {}  # the check under way for each need, so that an older one cannot report for a newer model
         self.checks = {}  # what the last check of an online model said, for each need
         self.lock = threading.RLock()  # both threads change the status; nothing waits while holding it
         self.jobs = queue.Queue()  # for the main thread: True runs SOVA, None ends
@@ -133,7 +137,7 @@ class Desk:
                 made = needs.service(config, need) if need == "requests" else None
             except ToolError:
                 made = None
-            out[need] = {"by": by, "key": text("key"), "model": text("model"), "voice": text("voice"), "missing": needs.missing(config, need) if by == "online" else "",
+            out[need] = {"by": by, "key": text("key"), "model": text("model"), "voice": text("voice"), "using": made.key if made and not text("key") else "", "missing": needs.missing(config, need) if by == "online" else "",
                          "tested": need == "requests" and not text("key") and text("model") in ("", online.MODEL) or bool(made and (made.address, made.model) == (needs.GEMINI, online.MODEL)), "check": self.checks.get(need)}
         return out
 
@@ -261,8 +265,8 @@ class Desk:
         if m.get("need") in [*needs.NEEDS]:
             return self.choose(m["need"], m)
         if m.get("check") in [*needs.NEEDS] and self.checks.get(m["check"]) != "busy":
-            self.checks[m["check"]] = "busy"
-            threading.Thread(target=self._check, args=(m["check"],), daemon=True).start()
+            self.checks[m["check"]], self.checking[m["check"]] = "busy", (mark := object())
+            threading.Thread(target=self._check, args=(m["check"], mark), daemon=True).start()
         if "mode" in m:
             self.full = False
         if isinstance(m.get("full"), bool):  # the page sends true only from the button under "Are you sure?"
@@ -339,14 +343,14 @@ class Desk:
             self.checks.pop(need, None)
             save(self.home, **new)
 
-    def _check(self, need):
+    def _check(self, need, mark):
         try:
             good, text = needs.check(self.home, need)
         except Exception as e:  # such as no loudspeaker
             traceback.print_exc()
             good, text = False, f"The check did not work ({type(e).__name__})"
         with self.lock:
-            if self.checks.get(need) == "busy":  # not if the choice was changed meanwhile
+            if self.checks.get(need) == "busy" and self.checking[need] is mark:  # not if the choice was changed meanwhile
                 self.checks[need] = {"good": good, "text": text}
             self.draw()
 
@@ -395,7 +399,8 @@ class Desk:
             return self.window.page(ended=True)
         if news.startswith("trouble "):
             with self.lock:
-                self.problem = f"{news[8:].removesuffix('.')}. Requests went to the model on this computer, if there is one."
+                need, _, why = news[8:].partition(" ")
+                self.problem = f"{why.removesuffix('.')}. {INSTEAD[need]}, if there is one."
                 return self.draw()
         problem = {"shortcut taken": "Another program already uses this shortcut. Stop SOVA, choose another one, then run it again.",
                    "no speech": "SOVA cannot hear you, because its speech model is missing or could not be loaded. Typing works: tap the shortcut."}.get(news) or (None if needs.ready(settings(self.home), "requests") or ollama() else NO_OLLAMA)

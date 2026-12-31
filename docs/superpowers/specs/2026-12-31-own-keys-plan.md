@@ -2,7 +2,7 @@
 
 Status: fourth version, approved by the user on 2026-12-31, with the suggestions for the open points: "Yes, on key plan is good. You should do it." Part of Milestone 9, decision 45.
 
-Built so far: SOVA without a speech model (379700a), the key store with the agreement, Full control, the picked parts in the SOVA window (9486888), and the buttons to delete the count of calls and the browser's data (8647954). Speech, spoken replies and pictures can be written and read in the OpenAI format (`sova/services.py`, d7b4fd8), but nothing sends them yet: calls and limits in `online.py` wait for loop safety. Only Google Gemini answers requests. Do not merge before the privacy page is true in every line.
+Built so far: SOVA without a speech model (379700a), the key store with the agreement, Full control, the picked parts in the SOVA window (9486888), and the buttons to delete the count of calls and the browser's data (8647954). Since 2026-12-31 in the evening each need goes to the company chosen for it, with a limit for each key and a check of a model (`sova/needs.py`, `Gate.call` in `sova/online.py`), and requests, forms and steps work without a model on this computer. All of it was tried with a pretend company only. Not built yet: the installer page, removing the keys with SOVA, and links to the companies' own rules on the privacy page.
 
 The user, 2026-12-31:
 

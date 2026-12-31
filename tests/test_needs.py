@@ -176,7 +176,7 @@ def test_the_reason_from_online_is_said_when_nothing_takes_over(sova, company):
     with pytest.raises(ToolError, match="Google did not accept the key.*no picture model"): look(sova)
     news = []; sova.told = news.append
     sova._ended(); sova._ended()
-    assert news == ["ended", "trouble Groq did not accept the key", "ended"]
+    assert news == ["ended", "trouble requests Groq did not accept the key", "ended"]
 
 
 def test_requests_and_pictures_that_are_off_say_so(sova):
@@ -291,3 +291,71 @@ def test_a_check_says_what_is_wrong_and_can_be_repeated_after_a_new_name(sova, c
 def test_no_check_without_the_agreement(sova, company):
     save(sova.home, agreed="")
     assert needs.check(sova.home, "speech")[0] is False and not company.got
+
+
+# --- found in review ---------------------------------------------------------
+
+def test_a_picture_is_not_sent_after_a_stop_while_it_was_being_taken(sova, company):
+    planner = sova.assistant.planner; planner._stopped = False
+    planner.cancel()
+    with pytest.raises(ToolError, match="Stopped"): planner.look("how many boats", b"png", "")
+    with pytest.raises(online.Stopped): planner.sight("s", "q", b"png", {})  # also if the stop comes in between
+    assert not company.got
+
+
+def test_a_recording_cut_off_by_taking_the_agreement_back_leaves_no_busy_pill(sova, company):
+    def back(): save(sova.home, agreed=""); sova.connect(); raise OSError
+    company.wrong = back
+    sova.press(); sova.release(1)
+    assert [m["view"] for m in sova.window.sent if isinstance(m, dict) and "view" in m][-1] is None
+
+
+def test_a_refused_key_is_said_once_for_each_need(sova, company):
+    company.wrong = 401; news = []; sova.told = news.append
+    sova.recognizer = type("R", (), {"text": lambda self, audio: "local words"})()
+    for _ in range(2): everything(sova); sova._ended()
+    assert sorted(n for n in news if n != "ended") == ["trouble pictures Google did not accept the key", "trouble requests Groq did not accept the key", "trouble speech Groq did not accept the key", "trouble spoken Groq did not accept the key"]
+
+
+def test_with_pictures_off_the_screen_is_not_even_taken(sova, tmp_path):
+    save(sova.home, pictures="off"); sova.connect()
+    sova.assistant._call = lambda *a, **k: pytest.fail("a picture was taken")
+    for do in (sova.assistant._open_windows_now, lambda: sova.assistant._look(tmp_path / "a.png")):
+        with pytest.raises(ToolError, match="switched off"): do()
+
+
+def test_a_small_picture_costs_no_more_of_the_limit_than_a_large_one(sova, company):
+    company.form = {"reply": "Two"}; planner = sova.assistant.planner; planner._stopped = False
+    for size in (60_000, 600_000): planner.look("how many boats", b"x" * size, "")
+    assert sova._gates["pictures"].used("Google | ", 60) == (2, 4000)
+
+
+def test_a_check_after_a_fix_at_the_company_asks_again_and_ends_the_pause(sova, company):
+    company.wrong = 403
+    with pytest.raises(ToolError): look(sova)
+    assert not needs.check(sova.home, "pictures")[0]
+    company.wrong, company.form = None, {"reply": "47"}
+    assert needs.check(sova.home, "pictures")[0] and look(sova) == "47"
+
+
+def test_a_store_that_fails_does_not_stop_the_key_from_the_file(sova, monkeypatch):
+    def refuse(): raise ToolError("Windows did not give the saved keys (error 5)")
+    monkeypatch.setattr(keys, "saved", refuse); monkeypatch.setattr(online, "key", lambda provider: "made-up")
+    save(sova.home, requests_key="", requests_model=""); sova.connect()
+    assert sova.assistant.planner.gate and sova.assistant.planner.service is None and not needs.missing(settings(sova.home), "requests")
+    with pytest.raises(ToolError): needs.service(settings(sova.home), "speech")
+
+
+@pytest.mark.parametrize("quiet", [lambda app: app.press(), lambda app: app._message({"stop": True}), lambda app: app.speaker.online("Newer")])
+def test_the_rest_of_a_silenced_reply_is_not_sent(sova, company, quiet):
+    sova.window.sent.clear()
+    def first(): company.wrong = None; quiet(sova); company.wrong = None
+    company.wrong = lambda: first()
+    with pytest.raises(online.Stopped): sova.speaker.online("word " * 70)
+    assert sum(b'"word' in body for *_, body in company.got) == 1
+
+
+def test_a_thinking_model_gets_room_for_a_picture_too(sova, company):
+    company.form = {"reply": "Two"}; look(sova)
+    save(sova.home, pictures_key="Groq", pictures_model="p"); sova.connect(); look(sova)
+    assert [b["max_completion_tokens"] for b in company.sent] == [600, 2100]

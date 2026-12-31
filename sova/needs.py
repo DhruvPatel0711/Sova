@@ -41,7 +41,13 @@ def limits(config, own):
 def service(config, need):
     """The company for a need, or why there is none. For requests nothing chosen means the tested model with a key for Google. None then means the file of before is asked."""
     text = lambda name: str(config.get(f"{need}_{name}", "")).strip()
-    saved, name, model = keys.saved(), text("key"), text("model")
+    name, model = text("key"), text("model")
+    try:
+        saved = keys.saved()
+    except ToolError:
+        if need != "requests" or name:
+            raise
+        saved = []  # the key from the file still works
     own = next((k for k in saved if k.name == name), None)
     if need == "requests" and not name:
         own = next((k for k in saved if k.address == GEMINI), None)
@@ -88,7 +94,11 @@ def check(home, need):
     gate = online.for_sova(home / "online.db", 0, 30, what="check")  # with a pause of its own, so that a corrected name can be tried at once
     try:
         made = service(config, need)
-        return CHECKS[need](gate, made)
+        ends = lambda what: made and gate.db.execute("delete from blocked where model = ?", (f"{made.key} | {made.model} | {what}",))
+        ends("check")  # the user may have put it right at the company since
+        good, text = CHECKS[need](gate, made)
+        good and ends(need)
+        return good, text
     except online.Stop as e:
         return False, plain(e)
     except ToolError as e:

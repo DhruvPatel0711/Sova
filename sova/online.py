@@ -225,7 +225,7 @@ class Gate:
             raise Stop(str(e)) from None
         if not own or own.address != service.address:
             raise Stop(f"The key {service.key} is no longer there. Choose another one in Settings")
-        model, tokens = f"{service.key} | {service.model}", len(body) // 3 if len(body) < 100_000 else 2000  # a picture or a recording has far fewer tokens than letters
+        model, tokens = f"{service.key} | {service.model}", len(body) // 3 if self.what == "requests" else 2000  # a picture or a recording has far fewer tokens than letters
         refused = dict.fromkeys((401, 403), f"{service.key} did not accept the key") | {404: f"{service.key} does not know the model {service.model}"}
         number, headers, answer = self._try(model, f"{model} | {self.what}", service.key, lambda: self.post(own.address, own.key, path, headers, body), service.limits, tokens, self.clock() + self.wait, f"{service.key} | ", refused)
         with suppress(ValueError, KeyError, TypeError):  # sound has no such line

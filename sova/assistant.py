@@ -614,10 +614,16 @@ class Assistant:
     def _look(self, path):
         if path.suffix.lower() not in IMAGES:
             return self._read(path)
+        self._may_look()
         self._view(f"Looking at {path.name}")
         return self._answer(self._call("look_at_picture", path=str(path)), f"From {plain(path.name)}")
 
+    def _may_look(self):
+        if why := self.planner.off.get("pictures"):  # before a picture is taken or read
+            raise ToolError(why)
+
     def _open_windows_now(self):
+        self._may_look()
         self._view("Looking at your screen")
         return self._answer(self._call("look_at_screen"), "From your screen")
 
