@@ -49,7 +49,7 @@ One skill per job. A small fix needs only its test.
 ## Limits
 
 - One milestone per session. Stop at its end and report against its targets.
-- Every change to files, apps or pages waits for the user's click on a card. In Auto mode (decision 39) only deleting, overwriting, sending, and file changes from a request with pasted text do. Full control (decision 45) shows no card at all, and only a click in the SOVA window turns it on, for one run. The model, a voice or a document can never approve.
+- Every change to files, apps or pages waits for the user's click on a card. In Auto mode (decision 39) only deleting, overwriting, sending, and file changes from a request with pasted text do. Full control (decision 45) asks for no approval, and only press and hold in the SOVA window turns it on, for one run. It still asks which file, app or box is meant. The model, a voice or a document can never approve.
 - Documents stay on this computer. Requests, recordings, spoken replies and pictures go online only after the user agreed to the privacy page, and each only to the company the user chose for it (decision 45). A new kind of data that leaves needs a line on that page and a higher `PAGE` in `sova/config.py`. Tests and experiments send made-up text only, through the gate in `sova/online.py`.
 - Ask the user before any download, new package or push.
 - Tests and experiments use temporary folders, never the user's own files.
