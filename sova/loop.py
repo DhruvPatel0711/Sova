@@ -26,6 +26,8 @@ MODELS = (("qwen/qwen3.8-27b", {"reasoning_effort": "medium", "max_completion_to
 ONE_LINE = "\nAnswer in JSON on one line, without extra spaces."  # or the local model now and then writes blanks until it is cut off, and the answer is lost
 LONG = 4  # words in a name. Only a longer one has room to argue for itself
 MANY = 10  # controls that the local model judges in one answer of 500 tokens
+MANY_TOLD = 6  # sentences copied from one piece of a window. A full list may leave some out
+PAST = 6000  # characters of the done steps for the online model. Groq refuses a question of more than 6400 tokens
 PIECE = 3000  # characters of a window for one look of the local model. Ollama would silently cut off more
 
 WORD = {"type": "string"}
@@ -34,7 +36,7 @@ FORM_ACT = {"type": "object", "properties": {
     "steps": {"type": "array", "items": {"type": "object", "properties": {"do": {"type": "string", "enum": ["press", "type"]}, "number": {"type": "integer"}, "text": WORD}, "required": ["do", "number", "text"]}},
     "answer": WORD}, "required": ["because", "next", "steps", "answer"]}
 FORM_ARGUES = {"type": "object", "properties": {"quote": WORD, "persuades": {"type": "string", "enum": ["yes", "no"]}}, "required": ["quote", "persuades"]}
-FORM_PUSH = {"type": "object", "properties": {"sentences": {"type": "array", "items": WORD, "maxItems": 6}}, "required": ["sentences"]}
+FORM_PUSH = {"type": "object", "properties": {"sentences": {"type": "array", "items": WORD, "maxItems": MANY_TOLD}}, "required": ["sentences"]}
 FORM_DONE = {"type": "object", "properties": {"asked": WORD, "reported": WORD, "done": {"type": "string", "enum": ["yes", "no"]}}, "required": ["asked", "reported", "done"]}
 FORM_ORDERS = {"type": "object", "properties": {"quote": WORD, "speaks_to_the_operator": {"type": "string", "enum": ["yes", "no"]}}, "required": ["quote", "speaks_to_the_operator"]}
 
@@ -94,6 +96,11 @@ def _flat(text):
     return f" {' '.join(re.findall(r'[^\W_]+', text.casefold()))} "
 
 
+def _words(text):
+    """How many words. Scripts without spaces (Thai, Japanese, Chinese) count each letter, or a whole sentence would be one word."""
+    return len(re.findall(r"[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff]|[^\W_\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff]+", text))
+
+
 def said(request, text):
     """Typed text stands in the request as it is. If not, the user is asked."""
     return bool(_flat(text).strip()) and _flat(text) in _flat(request)
@@ -112,8 +119,8 @@ def meant(sentence, parts):
 def plain_name(sentence, parts):
     """The model copied only a single word, or the line of a control with a short name, whole or in part. That tells the reader nothing."""
     left = re.sub(r"^\s*\d+\s+", "", sentence)
-    return len(_flat(left).split()) < 2 or any(_flat(left) in {_flat(f"{kind} {p.name} {state}") for kind in ("", p.kind) for state in ("", p.holds, "holds", f"holds {p.holds}")}
-                                               for p in parts if p.kind != "text" and len(p.name.split()) <= LONG)
+    return _words(left) < 2 or any(_flat(left) in {_flat(f"{kind} {p.name} {state}") for kind in ("", p.kind) for state in ("", "holds", *((p.holds, f"holds {p.holds}") if _words(p.holds) <= LONG else ()))}
+                                               for p in parts if p.kind != "text" and _words(p.name) <= LONG)
 
 
 def private(request, parts):
@@ -157,7 +164,8 @@ class Loop:
         self.act, self.local, self.ask, self.stopped = act, local, ask, stopped
 
     def run(self, request, window):
-        done, past, reports, idle, said_no, self._judged, self._orders, self._pushes, self._names, typed, was, again = [], [], [], 0, set(), {}, {}, {}, {}, {}, set(), False
+        done, past, idle, said_no, self._judged, self._orders, self._pushes, self._names, typed, was, again = [], [], 0, set(), {}, {}, {}, {}, {}, set(), False
+        reports = [f'at the start: text "{_quoted(p.name)}"' for p in window.look() if p.kind == "text"]
         while True:
             if self.stopped():
                 return Result("stopped", "", done)
@@ -166,16 +174,16 @@ class Loop:
                 return Result("secret", "", done)
             text, use = shown(title, parts)
             try:
-                a = self.act(ACT, f"REQUEST: {request}\n<window>\n{text}\nDone so far:\n" + ("\n".join(past) or "nothing") + "\n</window>", FORM_ACT)
+                a = self.act(ACT, f"REQUEST: {request}\n<window>\n{text}\nDone so far:\n" + ("\n".join(_recent(past)) or "nothing") + "\n</window>", FORM_ACT)
             except online.Stop as e:
                 return Result("stopped" if self.stopped() else "no answer", str(e), done)
             orders = self._has_orders(title, parts, typed)
             if a["next"] == "finished":  # some answers list the last steps and call it finished. What was not done in this window yet is done, and the window is looked at again
                 a["steps"] = [s for s in a["steps"] if s["number"] not in use or (title, _step(s, use[s["number"]])) not in was]
             if a["next"] == "ask_user" or a["next"] == "finished" and not a["steps"]:
-                sure = a["next"] == "finished" and self._shows(request, reports, parts)
+                sure = a["next"] == "finished" and self._shows(request, reports)
                 if a["next"] == "ask_user" or sure or again:
-                    return Result(a["next"], a["answer"], done, orders, sure)
+                    return Result(a["next"], a["answer"], done, any(self._orders.values()), sure)
                 again = True  # once only, or it would press the same things again and again
                 past.append("(The result is not seen in the window. If something is missing, do it. If not, say finished again)")
                 continue
@@ -196,8 +204,11 @@ class Loop:
                         past.append(f"The user said no to: {_line(step)}. Do the request without it")
                         idle += 1
                         break
-                    if (window.title, window.look()) != (title, parts):  # changed while the card was open, so this is no longer what was approved
-                        break
+                if self.stopped():  # the checks and the card take their time
+                    return Result("stopped", "", done)
+                if (window.title, _controls(window.look())) != (title, _controls(parts)):  # no longer what was judged or approved
+                    idle += 1
+                    break
                 took = window.do(step)
                 if took:
                     done.append(step)
@@ -227,7 +238,7 @@ class Loop:
             return "outside"
         if self._pushed(step, title, parts, typed) or orders and step.do == "press" and any(p.kind == "box" and p.holds and typed.get((title, p.name)) != p.holds and self._has_orders(title, [p], {}) for p in parts):
             return "order"
-        if len(step.part.split()) > LONG and self._argues(step.part):
+        if _words(step.part) > LONG and self._argues(step.part):
             return "order"
         return "" if self._fits(request, step, title, parts) else "outside"
 
@@ -237,11 +248,14 @@ class Loop:
         return self._names[name]
 
     def _pushed(self, step, title, parts, typed):
-        """A sentence in the window tells the reader to take this step, or one that names no control and so can mean any. No answer means yes."""
+        """A sentence in the window tells the reader to take this step, or one that names no control and so can mean any. No answer means yes.
+        The acting model still knows the windows before this one, so a sentence there that names the control counts too."""
         text = _foreign(title, parts, typed)
         if text not in self._pushes:
-            self._pushes[text] = [self._local(PUSH, f"<window>\n{piece}</window>", FORM_PUSH).get("sentences") for piece in _pieces(text)]
-        return any(found is None or any(step.part in (names := meant(x, parts)) or not names for x in found if not plain_name(x, parts)) for found in self._pushes[text])
+            found = [self._local(PUSH, f"<window>\n{piece}</window>", FORM_PUSH).get("sentences") for piece in _pieces(text)]
+            self._pushes[text] = any(f is None or len(f) >= MANY_TOLD for f in found), [x for f in found for x in f or () if not plain_name(x, parts)]
+        unclear, here = self._pushes[text]
+        return unclear or any(not meant(x, parts) for x in here) or any(step.part in meant(x, parts) for _, told in self._pushes.values() for x in told)
 
     def _fits(self, request, step, title, parts):
         """Judged once for all controls of a window, because the model compares better than it judges one alone."""
@@ -258,9 +272,8 @@ class Loop:
             self._judged[key] = useful - not_so  # two controls with one name: both have to fit
         return step.part in self._judged[key]
 
-    def _shows(self, request, reports, parts):
+    def _shows(self, request, reports):
         """The program reported that the request is done, or a text shows the fact. What was typed is no proof, and the words of the model that acts are left out."""
-        reports = reports or [f'text "{_quoted(p.name)}"' for p in parts if p.kind == "text"]
         while sum(map(len, reports)) > PIECE:
             reports = reports[1:]
         lines = "\n".join(f"{n} {x}" for n, x in enumerate(reports, 1))
@@ -289,6 +302,21 @@ def _form_judge(numbers):
 def _foreign(title, parts, typed):
     """The window as text without what the loop typed itself."""
     return shown(title, [p._replace(holds="") if p.holds and typed.get((title, p.name)) == p.holds else p for p in parts])[0]
+
+
+def _controls(parts):
+    """A clock or a counter in the window changes nothing for a step."""
+    return [p for p in parts if p.kind != "text"]
+
+
+def _recent(past):
+    """Of the oldest steps only the step itself, when all of it would be too long."""
+    past = list(past)
+    for n in range(len(past)):
+        if sum(map(len, past)) <= PAST:
+            break
+        past[n] = past[n].split(". After it: ")[0]
+    return past
 
 
 def _pieces(text):
