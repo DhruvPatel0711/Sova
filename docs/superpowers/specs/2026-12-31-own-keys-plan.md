@@ -89,7 +89,7 @@ OpenAI is suggested for speech to text only. The order comes from the documents,
 
 ## 4. One privacy page, one "I agree"
 
-The page opens at first start and stays readable in Settings. It has two buttons: **I agree** and **Use SOVA on this PC only**. After "I agree", choosing an online provider for a need asks no further privacy question. The choice for each need stays a setting, and speech and pictures start on this computer.
+The page opens at first start and stays readable in Settings. It has two buttons: **I agree** and **Use SOVA on this PC only**. After "I agree", choosing an online provider for a need asks no further privacy question. The choice for each need stays a setting, and everything about voice and pictures starts on this computer.
 
 ### What the page says
 
@@ -162,7 +162,7 @@ The mark belongs to provider, model **and** need. Today only this was measured, 
 | Groq gpt-oss-120b | 14 of 20 |
 | Local model | 13 of 20 |
 
-Everything else says "Not tested with SOVA", all online speech and pictures included.
+Everything else says "Not tested with SOVA", all online speech, spoken replies and pictures included.
 
 **The check when a model is added** uses SOVA's real form with something made up: a request, a small picture, or a short recording that ships with SOVA. It says one of: "Answers in the right form", "Answers, but SOVA cannot use it", "Key refused", "Model not found", "Cannot be reached". Passing is not the same as tested, and the window says so. The check makes one call per need, which may cost the user a little, and that stands on the button.
 
@@ -238,7 +238,7 @@ A third mode beside Ask and Auto. **Suggested name: "Full control".** Others: "N
 >
 > **Turn on Full control** / **Cancel**
 
-**Can be undone:** moving, renaming, copying, new files, and deleting while the file is in the Recycle Bin. **Cannot be undone:** a sent form or message, a pressed button, text typed over other text in an app or on a page, and the old content of a spreadsheet that was overwritten.
+**Can be undone** (`_undo` in `sova/assistant.py`, the last 20 tasks): moving, renaming, and deleting while the file is in the Recycle Bin. **Stays, but SOVA can delete it when asked:** copies and new files. **Cannot be undone:** the volume, a sent form or message, a pressed button, text typed over other text in an app or on a page, and the old content of a spreadsheet that was overwritten.
 
 Only a click in SOVA's own window turns it on. No model, voice, document or line in `config.toml` can. The pill shows it as long as it is on.
 
