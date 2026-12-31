@@ -7,7 +7,7 @@ export const PRIVACY: Part[] = [
     { what: "Your request and your answers to SOVA", more: "Also words you want typed into an app or a form, the names of your allowed folders and apps, today's date, and whether a web page is open." },
     { what: "Your voice, if speech is online", more: "Up to 30 seconds each time you hold the shortcut. A password you say goes with it: SOVA cannot find it in a recording.", strong: true },
     { what: "What SOVA reads aloud, if spoken replies are online", more: "This can hold file names, values from your documents and answers about a picture." },
-    { what: "The picture or screen you ask about, if pictures are online", more: "With everything that can be seen on it, also passwords and private messages. SOVA cannot remove them.", strong: true },
+    { what: "The picture or screen you ask about, if pictures are online", more: "With your question, the text SOVA read from it, and everything that can be seen on it, also passwords and private messages. SOVA cannot remove them.", strong: true },
     { what: "Web searches and pages", more: "A search goes to Bing, and a page you ask for to its own site, through SOVA's Edge window." },
   ] },
   { title: "What stays here", short: "Your files, your history and your keys.", lines: [
@@ -25,4 +25,4 @@ export const PRIVACY: Part[] = [
     { what: "Your keys", more: "In Windows Credential Manager, until you remove them. Recordings and screenshots are never saved." },
   ] },
 ]
-export const RULES = "Each company has its own rules for what it gets. On a free plan it may use it, as Google does."
+export const RULES = "Each company has its own rules for what it gets. On a free plan it may use it, as Google does. OpenRouter passes it on to the company that runs the model."

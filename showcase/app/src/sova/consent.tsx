@@ -4,7 +4,7 @@ import { Icon, Logo } from "./desk"
 import { PRIVACY, RULES } from "./privacy"
 
 /** `onAnswer` gets true or false for an answer, and nothing when the page is only closed. */
-export function Privacy({ first, agreed, onAnswer }: { first: boolean; agreed: boolean; onAnswer: (agree?: boolean) => void }) {
+export function Privacy({ first, agreed, companies, onRules, onAnswer }: { first: boolean; agreed: boolean; companies: string[]; onRules: (company: string) => void; onAnswer: (agree?: boolean) => void }) {
   const title = useRef<HTMLHeadingElement>(null)
   useEffect(() => title.current?.focus({ preventScroll: true }), []) // never on a button, or a stray Enter would agree
   return (
@@ -16,7 +16,9 @@ export function Privacy({ first, agreed, onAnswer }: { first: boolean; agreed: b
             <summary><span className="desk-name"><h2>{p.title}</h2><small>{p.short}</small></span><Icon name="down" /></summary>
             {p.lines.map((l) => <div className="desk-row" key={l.what}><div className="desk-name"><h3>{l.strong && <Icon name="alert" />}{l.what}</h3><small data-strong={l.strong || undefined}>{l.more}</small></div></div>)}
           </details>))}</div>
-        <small>{RULES}</small>
+        <section aria-labelledby="desk-rules"><h2 id="desk-rules">Their rules</h2><p>{RULES}</p>
+          <div className="desk-rules">{companies.map((c) => <button type="button" key={c} onClick={() => onRules(c)}>{c}</button>)}</div>
+          <small>Each opens the company's page in your browser. For another address, read theirs before you agree.</small></section>
       </main>
       <footer className="desk-foot"><div className="desk-buttons">
         {first ? <button type="button" onClick={() => onAnswer(false)}>Use SOVA on this PC only</button>

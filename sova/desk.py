@@ -250,6 +250,8 @@ class Desk:
         if isinstance(m.get("agree"), bool):  # only this window can agree. Taking it back works at once
             save(self.home, agreed=f"{'' if m['agree'] else 'no '}{PAGE} {date.today()}")
             self.app and self.app.connect()
+        if m.get("rules") in [*keys.RULES]:  # a name from the list, so that the page cannot open anything else
+            os.startfile(keys.RULES[m["rules"]])
         if m.get("forgetCalls") is True:
             traces.forget_calls(self.home)
         if self.status != "off":  # SOVA reads the rest only when it starts

@@ -18,6 +18,11 @@ COMPANIES = {"Google Gemini": "https://generativelanguage.googleapis.com/v1beta/
              "Mistral": "https://api.mistral.ai/v1", "OpenRouter": "https://openrouter.ai/api/v1", "Claude": "https://api.anthropic.com/v1"}
 
 
+# What each company says it does with what it gets. The user opens these from the privacy page
+RULES = {"Google Gemini": "https://ai.google.dev/gemini-api/terms", "OpenAI": "https://developers.openai.com/api/docs/guides/your-data", "Groq": "https://console.groq.com/docs/your-data",
+         "Mistral": "https://legal.mistral.ai/terms/privacy-policy", "OpenRouter": "https://openrouter.ai/docs/guides/privacy/data-collection", "Claude": "https://www.anthropic.com/legal/commercial-terms"}
+
+
 @dataclass(frozen=True)
 class Saved:
     name: str

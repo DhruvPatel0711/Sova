@@ -120,6 +120,7 @@
 .desk-folds [open] > summary > .desk-icon { transform: rotate(180deg); }
 .desk-folds summary + .desk-row::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 1px; background: var(--c-line); }
 .desk-folds h3 > .desk-icon { display: inline-block; width: 18px; height: 18px; margin: -3px 6px 0 0; vertical-align: middle; }
+.desk-rules { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .desk small[data-strong] { color: var(--c-ink); font-weight: 600; }
 .desk-foot { position: sticky; bottom: 0; z-index: 2; background: color-mix(in srgb, var(--c-card) 80%, transparent); backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 -1px 0 var(--c-line); }
 .desk-foot > div { max-width: 640px; margin-inline: auto; padding: 14px 24px; }

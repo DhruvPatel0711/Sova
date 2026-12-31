@@ -482,6 +482,15 @@ def test_the_window_deletes_both(desk):
     assert "Cookies" not in json.dumps(desk.window.sent)
 
 
+def test_the_rules_of_a_company_open_from_a_fixed_list(desk, monkeypatch):
+    opened = []; monkeypatch.setattr(M.os, "startfile", opened.append)
+    for odd in ("Other", "https://evil.example", "", None, ["Groq"], {"Groq": 1}):
+        desk.press(rules=odd)
+    assert opened == [] and list(M.keys.RULES) == list(M.keys.COMPANIES) and all(a.startswith("https://") for a in M.keys.RULES.values())
+    desk.status = "on"; desk.press(rules="Groq")
+    assert opened == [M.keys.RULES["Groq"]]
+
+
 def test_the_browsers_data_waits_until_sova_is_off(desk):
     _browsed(desk.home); desk.status = "on"
     desk.press(forgetBrowser=True)

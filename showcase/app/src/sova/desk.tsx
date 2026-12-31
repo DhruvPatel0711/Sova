@@ -46,7 +46,7 @@ export type DeskState = {
   calls: { all: number; old: number }; browsed: boolean
 }
 /** `add` opens Windows' folder window. The page cannot name a folder itself. */
-export type DeskMessage = { run: true } | { stop: true } | { add: true } | { remove: string } | { allow: string } | { disallow: string } | { browser: true } | { shortcut: string } | { microphone: string } | { model: string } | { theme: string } | { colour: string } | { pill: string } | { cursor: string } | { spoken: string } | { mode: string } | { online: string } | { full: boolean } | { agree: boolean } | { unkey: string } | { forgetCalls: true } | { forgetBrowser: true }
+export type DeskMessage = { run: true } | { stop: true } | { add: true } | { remove: string } | { allow: string } | { disallow: string } | { browser: true } | { shortcut: string } | { microphone: string } | { model: string } | { theme: string } | { colour: string } | { pill: string } | { cursor: string } | { spoken: string } | { mode: string } | { online: string } | { full: boolean } | { agree: boolean } | { rules: string } | { unkey: string } | { forgetCalls: true } | { forgetBrowser: true }
   | { need: string; by: string } | { need: string; key: string } | { need: string; model: string } | { need: string; voice: string } | { check: string } | { limit: { name: string; day: number | null } }
   | { key: { company: string; address: string; name: string; key: string } }
 export type Send = (m: DeskMessage | HistoryMessage) => void
@@ -196,7 +196,7 @@ export function Desk({ state: s, history, send }: { state: DeskState; history: H
   const off = s.status === "off", busy = s.status === "starting" || s.status === "stopping", empty = off && !s.folders.length
   const words = s.shortcut.split("+").map(nameOf).join(" + ")
   const about = empty ? "Add a folder below, then press Run." : off ? "Press Run to use it." : s.status === "on" ? `Hold ${words} to talk, tap it to type.` : s.status === "starting" ? "This takes a few seconds." : "It finishes the file in hand first."
-  if (!s.answered || reading) return <Privacy first={!s.answered} agreed={s.agreed} onAnswer={(agree) => { setReading(false); if (agree !== undefined) send({ agree }) }} />
+  if (!s.answered || reading) return <Privacy first={!s.answered} agreed={s.agreed} companies={s.companies} onRules={(rules) => send({ rules })} onAnswer={(agree) => { setReading(false); if (agree !== undefined) send({ agree }) }} />
   return (
     <div className="desk">
       <header className="desk-bar"><div>
