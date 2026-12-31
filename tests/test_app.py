@@ -159,17 +159,41 @@ def test_typing_does_not_wait_for_the_speech_model_and_speaking_does(app, monkey
     assert not life.is_alive()
 
 
-@pytest.mark.parametrize("speaking", [False, True])
-def test_a_missing_speech_model_still_ends_sova_and_says_why(app, monkeypatch, speaking):
+@pytest.mark.parametrize("why", [ToolError("The speech model is not on this computer"), ImportError("a broken file")])
+def test_without_a_speech_model_sova_stays_open_and_typing_works(app, monkeypatch, why):
     def missing():
-        raise ToolError("The speech model is not on this computer")
-    go = slow_ears(app, monkeypatch, missing)
-    for line in ["ready", *["key down", "key up 1000"] * speaking]:
-        app.lines.put(line)
-    threading.Timer(0.3, go.set).start()
-    with pytest.raises(ToolError, match="not on this computer"):
-        app.run()
-    assert app.calls() == []
+        raise why
+    go, said, news = slow_ears(app, monkeypatch, missing), queue.Queue(), queue.Queue()
+    monkeypatch.setattr(app.assistant, "say", lambda *a: said.put(a)); app.told = news.put
+    ended = []
+    life = threading.Thread(target=lambda: ended.append(app.run())); life.start()
+    app.lines.put("ready"); assert news.get(timeout=5) == "ready"
+    go.set(); assert news.get(timeout=5) == "no speech"
+    assert "cannot hear" in app.view["line"] and "to type" in app.view["line"]
+    app.lines.put("key down"); app.lines.put("key up 1000")  # spoken: nothing is made up
+    app.lines.put('page {"text": "hello"}')
+    assert said.get(timeout=5) == ("hello",) and said.empty() and life.is_alive()
+    app.lines.put("key down"); app.lines.put("key up 0"); app.lines.put("closed"); life.join(5)
+    assert not life.is_alive() and ended == [1] and app.view["typing"] == ""  # a tap still opens the box
+
+
+def test_the_first_line_offers_no_speaking_when_the_model_was_missing_before_the_window_was_there(app, monkeypatch):
+    slow_ears(app, monkeypatch, lambda: 1 / 0).set()
+    app.lines.put("no speech"); app._deaf = True
+    app.lines.put("ready"); app.lines.put("closed")
+    app.run()
+    assert not any("to talk" in str(s) for s in app.window.sent) and "cannot hear" in app.view["line"]
+
+
+def test_a_missing_speech_model_leaves_an_open_card_alone(app):
+    app._deaf = ToolError("missing")
+    app.view = card = {"line": "x", "ask": {"id": "1", "title": "Move 1 file?", "yes": "Move 1 file"}}
+    app.assistant._card = "1"
+    app._no_speech()
+    assert app.view is card
+    assert talk(app, "stop") == []
+    drawn = app.window.sent[-1]["view"]
+    assert app.view is card and drawn["ask"]["id"] == "1" and "cannot hear" in drawn["line"]
 
 
 def test_a_second_sova_does_not_start(app, tmp_path, monkeypatch):

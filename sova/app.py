@@ -4,6 +4,7 @@ import msvcrt
 import queue
 import threading
 import time
+import traceback
 from contextlib import suppress
 
 from PIL import ImageGrab
@@ -55,7 +56,7 @@ class Window(Program):
 
 class App:
     def __init__(self, home):
-        self.home, self.told = home, lambda news: None  # whoever started SOVA can listen for "ready", "shortcut taken" and "ended"
+        self.home, self.told = home, lambda news: None  # whoever started SOVA can listen for "ready", "shortcut taken", "no speech" and "ended"
         config = settings(home)
         self.shortcut = config.get("shortcut", "ctrl+shift+space")
         self.lines, self.view, self._down, self._warm = queue.Queue(), None, 0.0, 0.0
@@ -174,8 +175,10 @@ class App:
             self._draw({"line": "One moment", "mark": "thinking", "stop": True})
         if self._ears.ident:
             self._ears.join()
-        if self._deaf:  # the main loop is about to end SOVA for it
-            return
+        if self._deaf:
+            if self.assistant.deciding:
+                return self.view and self._draw(self.view | {"line": self._cannot_hear(), "edit": False})
+            return self._say(self._cannot_hear(), "error")
         text = self.recognizer.text(audio)
         heard = time.perf_counter() - begin
         if self.assistant.deciding and not is_stop(text, spoken=True):
@@ -194,8 +197,18 @@ class App:
         try:
             self.recognizer = Recognizer()
         except BaseException as e:
+            traceback.print_exc()
             self._deaf = e
             self.lines.put("no speech")
+
+    def _cannot_hear(self):
+        return f"SOVA cannot hear you: no speech model. Tap {self.shortcut} to type"
+
+    def _no_speech(self):
+        """Typing still works. A card, the box or a running request stays on screen, and a press says it again."""
+        if not self.view or self.view.get("gone"):
+            self._say(self._cannot_hear(), "error")
+        self.told("no speech")
 
     # --- the main loop -------------------------------------------------------
 
@@ -260,12 +273,14 @@ class App:
                     self.show({"line": "Shortcut in use", "mark": "error", "ask": {"id": "", "title": f"Another program already uses {self.shortcut}", "text": "Stop SOVA, choose another shortcut in its settings, then run it again."}})
                     self.told(line)
                 elif line == "no speech":
-                    raise self._deaf
+                    self._no_speech()
                 elif line == "ready":
                     look(self.window, settings(self.home))
                     self.told(line)
                     if self.view:  # an interrupted task may have asked before the window was there
                         self._draw(self.view)
+                    elif self._deaf:
+                        self._say(self._cannot_hear(), "error")
                     else:
                         self._say(f"Hold {self.shortcut} to talk, tap it to type")
             print("The window closed.")

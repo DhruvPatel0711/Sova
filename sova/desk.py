@@ -282,7 +282,8 @@ class Desk:
     def told(self, news):
         if news == "ended":  # the page asks for the history again if it shows it
             return self.window.page(ended=True)
-        problem = "Another program already uses this shortcut. Stop SOVA, choose another one, then run it again." if news == "shortcut taken" else None if ollama() else NO_OLLAMA
+        problem = {"shortcut taken": "Another program already uses this shortcut. Stop SOVA, choose another one, then run it again.",
+                   "no speech": "SOVA cannot hear you, because its speech model is missing or could not be loaded. Typing works: tap the shortcut."}.get(news) or (None if ollama() else NO_OLLAMA)
         with self.lock:
             self.problem = problem or self.problem
             if news == "ready" and self.status == "starting":

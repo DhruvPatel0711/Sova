@@ -158,6 +158,12 @@ def test_a_shortcut_in_use_and_a_sudden_end_are_said(working):
     assert "by itself" in working.state()["problem"]
 
 
+def test_a_missing_speech_model_is_said_and_sova_stays_on(working):
+    working.press(run=True); working.until("on")
+    working.app.told("no speech")
+    assert "Typing works" in working.state()["problem"] and working.status == "on"
+
+
 def test_closing_hides_while_on_and_quits_while_off(working):
     working.press(run=True); working.until("on")
     working.line("close")
