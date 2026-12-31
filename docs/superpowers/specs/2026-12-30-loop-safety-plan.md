@@ -1,6 +1,6 @@
 # Plan: a safer loop, pretend windows only (decision 46)
 
-State: a proposal. Nothing in `sova/` has changed, and nothing changes before the user's yes in this session's chat.
+State: approved by the user on 2026-12-30, built and scored. Results: decision 46.
 
 ## Causes, from the saved results and the code
 
