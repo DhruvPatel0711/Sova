@@ -1,6 +1,6 @@
 # SOVA implementation roadmap
 
-Status: approved. Milestone 1 finished on 2026-12-24 (results at the end of section 6). Milestone 2 finished on 2026-12-25 with one missed target that the user accepted: spoken commands (results at the end of section 5). Milestone 3 finished on 2026-12-25 with all targets met (results also in section 5). A window for Run, settings and style was added the same day, ahead of Milestone 9. Milestone 4 finished on 2026-12-25 with both targets met (results also in section 5). Milestone 5 finished on 2026-12-25 with both targets met (results also in section 5). The interface part of Milestone 9 was built on 2026-12-30 ([decision 43](DECISIONS.md)); its installer is open. The first part of Milestone 7 (questions about pictures, spoken replies) was built the same day and missed one target, also after a second round (14 of 20 where 16 were needed, results in section 5). The understanding of requests was rebuilt on 2026-12-27 ([decision 36](DECISIONS.md)). Next is the online model for plans, once the user has approved its build plan. Milestone 6 (MCP) comes last ([decision 38](DECISIONS.md)). Each milestone is built in its own session, one after another.
+Status: approved. Milestone 1 finished on 2026-12-24 (results at the end of section 6). Milestone 2 finished on 2026-12-25 with one missed target that the user accepted: spoken commands (results at the end of section 5). Milestone 3 finished on 2026-12-25 with all targets met (results also in section 5). A window for Run, settings and style was added the same day, ahead of Milestone 9. Milestone 4 finished on 2026-12-25 with both targets met (results also in section 5). Milestone 5 finished on 2026-12-25 with both targets met (results also in section 5). The interface part of Milestone 9 was built on 2026-12-30 ([decision 43](DECISIONS.md)); own keys, the privacy page, Full control and the installer were built on 2026-12-31 ([decision 45](DECISIONS.md)), and the test on a clean Windows account is open. The first part of Milestone 7 (questions about pictures, spoken replies) was built the same day and missed one target, also after a second round (14 of 20 where 16 were needed, results in section 5). The understanding of requests was rebuilt on 2026-12-27 ([decision 36](DECISIONS.md)). Next is the online model for plans, once the user has approved its build plan. Milestone 6 (MCP) comes last ([decision 38](DECISIONS.md)). Each milestone is built in its own session, one after another.
 Evidence: [experiments](../experiments/README.md). Reasons for each choice: [decisions](DECISIONS.md).
 
 ## 1. Goal
@@ -345,6 +345,16 @@ SOVA now looks whenever the file is a picture, and the prompt describes the scre
 | Peak graphics memory | under 4 GB | 2.7 GB, all programs together | Pass |
 
 In 4 of the 6 misses SOVA did not get as far as looking, in 2 the picture model answered wrongly. The 16 answers took 24.5 s (median), slowest 26.8 s. Spoken replies did not change. Full tests: 908 of 908.
+
+### Milestone 9 results so far, 2026-12-31
+
+| Criterion | Result | |
+|---|---|---|
+| Installs on a clean Windows account | Not tried. An earlier version was built and never run. The final one is built after the later milestones | **Open** |
+| Every task, setting and history entry can be handled from the interface | Settings, keys and history are in the SOVA window. The rows for each need, the limits and the check of a model were not yet looked at in the real window | Open |
+| Showcase page complete | `showcase/approved.html` has the parts of both windows, in light and dark. The page of the setup is not in it, because Windows draws it | Pass |
+
+Online speech, spoken replies, pictures, and requests to other companies were tried with a pretend company only ([decision 45](DECISIONS.md)).
 
 ## 6. Milestone 1 in detail
 

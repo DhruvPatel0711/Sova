@@ -144,6 +144,8 @@ Blocks describe the shape of data, never a task. Use the fewest that do the job:
 
 **The menu** (`showcase/app/src/sova/menu.tsx`) is SOVA's own list, a card above the page with a tick at the chosen entry and a short note under it where one helps.
 
+**The setup** (`installer/sova.iss`) uses the parts Windows draws for every setup, not SOVA's own, so it needs nothing from the showcase. One question for each page, "Decide later" chosen, no download ticked.
+
 ## Do's and Don'ts
 
 - Don't use the list that Windows draws for a `<select>`. Use `Menu`. Reason: the user finds the default basic and wants SOVA's own (2026-12-31).

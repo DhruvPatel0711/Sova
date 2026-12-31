@@ -2,7 +2,7 @@
 
 Status: fourth version, approved by the user on 2026-12-31, with the suggestions for the open points: "Yes, on key plan is good. You should do it." Part of Milestone 9, decision 45.
 
-Built so far: SOVA without a speech model (379700a), the key store with the agreement, Full control, the picked parts in the SOVA window (9486888), and the buttons to delete the count of calls and the browser's data (8647954). Since 2026-12-31 in the evening each need goes to the company chosen for it, with a limit for each key and a check of a model (`sova/needs.py`, `Gate.call` in `sova/online.py`), and requests, forms and steps work without a model on this computer. All of it was tried with a pretend company only. Not built yet: the installer page, removing the keys with SOVA, and links to the companies' own rules on the privacy page.
+Built so far: SOVA without a speech model (379700a), the key store with the agreement, Full control, the picked parts in the SOVA window (9486888), and the buttons to delete the count of calls and the browser's data (8647954). Since 2026-12-31 in the evening each need goes to the company chosen for it, with a limit for each key and a check of a model (`sova/needs.py`, `Gate.call` in `sova/online.py`), and requests, forms and steps work without a model on this computer. All of it was tried with a pretend company only. The links to the companies' own rules, the installer page and the question about saved keys on removal came last (a07af76 and after). The setup file itself is built once the later milestones are in.
 
 The user, 2026-12-31:
 
@@ -196,14 +196,14 @@ Kept in **Windows Credential Manager**, through `pywin32`, which is packed alrea
 - An own address on this computer still counts as online for passwords, because SOVA cannot know whether that program passes them on.
 - The key is never shown again: "Saved" or "From your .env file". An existing `.env` keeps working for Gemini. A key saved in Settings comes first.
 - Never in logs, errors, history or the database. Tests look for a made-up key in all of them.
-- Removing SOVA removes its saved keys and says so. A `.env` in `.sova` stays and is named.
+- Removing SOVA asks whether its saved keys should go too, with Yes first, and says what became of them. Without anybody to ask, it removes them. A `.env` in `.sova` stays and is named.
 - Tests never touch the real store.
 
 **For a job:** secrets belong in the store of the system: Credential Manager here, Keychain on a Mac, a vault such as Azure Key Vault or HashiCorp Vault on servers. An interviewer will ask what it protects from. Answer: from copied files and backups, not from malware in the same account. "OpenAI-compatible" is the usual way to support many providers, and its weak spot is that each supports a different part of it. That is why SOVA checks each model.
 
 ## 8. Installer and first start
 
-- The installer has three download ticks, none set in advance: requests (4.6 GB with Ollama), speech (0.7 GB), pictures (3.3 GB, and Ollama if it is missing). All three may stay empty.
+- The installer first asks how SOVA should understand requests: online with an own key, on this computer (4.6 GB with Ollama), both, or decide later, which is chosen at first. Then two download ticks, none set in advance: speech (0.7 GB), pictures (3.3 GB, and Ollama if it is missing). Changed on 2026-12-31 from three ticks, because the question also tells the user that a key is enough.
 - **No key is typed into the installer.** Setup programs can write what they are given into a log.
 - At first start comes the privacy page (section 4). Then SOVA shows the three needs and what each still lacks. Each can be set, downloaded or left for later. The same page is in Settings.
 - Clear sentences for: no key, key refused, limit reached, no internet, no model here. They stand on the pill and in the window. When the local model takes over because of a refused key, SOVA says that once.

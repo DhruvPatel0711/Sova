@@ -1,6 +1,6 @@
 # Milestone 9, the installer
 
-Status: waiting for the user's yes. Nothing is built, installed or downloaded. It will be decision 45.
+Status: built, [decision 45](../../DECISIONS.md). Where the [own-keys plan](2026-12-31-own-keys-plan.md) differs, that one is newer: no model has to be downloaded, and no tick is set in advance.
 
 Target from the roadmap: installs on a clean Windows account.
 
