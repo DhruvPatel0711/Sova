@@ -13,7 +13,7 @@ export const PRIVACY: Part[] = [
   { title: "What stays here", short: "Your files, your history and your keys.", lines: [
     { what: "Files and the text in them", more: "Except a picture you ask about, and a value SOVA reads aloud, while those two are online." },
     { what: "Typed or spoken words in which SOVA finds a password, a code or a card number", more: "They are not sent as text. SOVA can miss one that nothing points to." },
-    { what: "Pasted text", more: "It goes out only if you press “Yes, do this”." },
+    { what: "Pasted text", more: "It goes out only if you press “Yes, do this”, or while Full control is on." },
     { what: "Your history, the log and your keys", more: "A key goes only to the company it belongs to. SOVA sends nothing to its maker." },
   ] },
   { title: "What SOVA keeps", short: "On this PC only. You can delete it.", lines: [

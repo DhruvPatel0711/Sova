@@ -72,3 +72,5 @@ html.sova-window, html.sova-window body { background: transparent; overflow: hid
 
 /* the browser's blue is the only colour that could get in */
 .sova ::selection { background: rgb(128 128 128 / .55); color: inherit; }
+/* Full control is on. Always in words, because it is a warning and has no colour. */
+.sova-full { flex: none; padding: 2px 8px; border-radius: 7px; box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; font-weight: 600; white-space: nowrap; }

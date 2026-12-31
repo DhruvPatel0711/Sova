@@ -167,7 +167,7 @@ def test_only_the_window_agrees_and_taking_it_back_works_while_sova_runs(working
     working.press(run=True); working.until("on")
     asked = []; working.app.connect = lambda: asked.append(settings(working.home)["agreed"])
     working.press(agree=False)
-    assert asked == [""] and working.state()["agreed"] is False
+    assert [a.split(" ")[:2] for a in asked] == [["no", "1"]] and working.state()["agreed"] is False
 
 
 def test_a_missing_speech_model_is_said_and_sova_stays_on(working):
@@ -315,3 +315,68 @@ def test_a_line_in_the_settings_file_gives_no_full_control(desk, tmp_path):
     session = open_session(desk.home)
     assert not session.full and not session.auto and desk.state()["full"] is False
     session.store.close()
+
+
+# --- the privacy page and the user's own keys --------------------------------
+
+SECRET = "made-up-key-123"
+
+
+def test_the_privacy_page_comes_once_whatever_the_answer(desk):
+    assert desk.state()["answered"] is False
+    desk.press(agree=False)
+    assert desk.state()["answered"] is True and desk.state()["agreed"] is False
+    desk.press(agree=True)
+    assert desk.state()["answered"] is True and desk.state()["agreed"] is True
+
+
+@pytest.mark.parametrize("line", ["0 2026-12-31", "no 0 2026-12-31", "", "no", "yes"])
+def test_an_answer_to_an_older_page_does_not_count(desk, line):
+    save(desk.home, agreed=line); desk.draw()
+    assert desk.state()["answered"] is False and desk.state()["agreed"] is False
+
+
+def test_a_key_is_saved_with_the_address_of_its_company_and_never_shown(desk, pretend_store):
+    from sova import keys
+    desk.press(key={"company": "Groq", "address": "https://evil.test/v1", "name": "", "key": SECRET})
+    assert [(k.name, k.address, k.key) for k in keys.saved()] == [("Groq", "https://api.groq.com/openai/v1", SECRET)]
+    desk.press(key={"company": "Other", "address": "https://own.test/v1", "name": "Mine", "key": SECRET})
+    assert desk.state()["keys"] == [{"name": "Groq", "host": "api.groq.com"}, {"name": "Mine", "host": "own.test"}] and "Groq" in desk.state()["companies"]
+    assert SECRET not in json.dumps(desk.window.sent) + (desk.home / "config.toml").read_text(encoding="utf-8")
+
+
+def test_a_second_key_with_the_same_name_does_not_replace_the_first(desk):
+    from sova import keys
+    desk.press(key={"company": "Groq", "key": SECRET}); desk.press(key={"company": "Groq", "name": "groq", "key": "another"})
+    assert "already" in desk.state()["problem"] and [k.key for k in keys.saved()] == [SECRET]
+
+
+@pytest.mark.parametrize("wrong", [{"company": "Groq", "key": "has a space"}, {"company": "Other", "address": "http://own.test", "key": SECRET}, {"company": "Nobody", "key": SECRET}, {"company": ["Groq"], "key": SECRET}, {"company": "Groq"}, "Groq", None])
+def test_a_wrong_key_is_refused_without_repeating_it(desk, wrong):
+    from sova import keys
+    desk.press(key=wrong)
+    assert not keys.saved() and SECRET not in json.dumps(desk.window.sent)
+
+
+def test_a_key_is_removed_only_while_sova_is_off(desk):
+    from sova import keys
+    desk.press(key={"company": "Groq", "key": SECRET}); desk.status = "on"
+    desk.press(unkey="Groq"); desk.press(key={"company": "Mistral", "key": SECRET})
+    assert [k.name for k in keys.saved()] == ["Groq"]
+    desk.status = "off"; desk.press(unkey="Groq")
+    assert desk.state()["keys"] == []
+
+
+def test_the_window_says_whether_requests_have_a_key(desk):
+    assert desk.state()["ready"] is False
+    desk.press(key={"company": "Groq", "key": SECRET})
+    assert desk.state()["ready"] is False
+    desk.press(key={"company": "Google Gemini", "name": "My Gemini", "key": SECRET})
+    assert desk.state()["ready"] is True
+
+
+def test_windows_refusing_the_keys_does_not_break_the_window(desk, monkeypatch):
+    from sova import keys
+    def refuse(): raise ToolError("Windows did not give the saved keys (error 5)")
+    monkeypatch.setattr(keys, "saved", refuse); desk.draw()
+    assert desk.state()["keys"] == [] and "did not give" in desk.state()["problem"]

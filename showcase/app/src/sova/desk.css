@@ -4,7 +4,7 @@
   height: 100%; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: var(--c-edge) transparent; scroll-padding: 110px 0 20px; overscroll-behavior: contain;
   background: var(--c-page); color: var(--c-ink); font: 15px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; container-type: inline-size;
 }
-.desk :is(h1, h2, h3, p, ul, fieldset) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.desk :is(h1, h2, h3, h4, p, ul, fieldset) { margin: 0; padding: 0; border: 0; min-width: 0; }
 .desk ul { list-style: none; }
 .desk-icon { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .desk-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -51,8 +51,6 @@
 .desk-folders li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .desk-folders button { margin-right: -8px; }
 .desk-row > button { justify-self: start; }
-.desk select { max-width: 100%; width: 280px; min-height: 36px; padding: 0 10px; border: 1px solid var(--c-edge); border-radius: 10px; background: var(--c-card); color: inherit; font: inherit; text-overflow: ellipsis; touch-action: manipulation; }
-.desk select:disabled { opacity: 0.45; }
 .desk-keys { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .desk kbd { padding: 2px 7px; border-radius: 6px; background: var(--c-card); box-shadow: 0 0 0 1px var(--c-line); font: 600 13px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
 .desk button.desk-press { box-shadow: 0 0 0 2px var(--c-accent); background: var(--c-tint); }
@@ -73,19 +71,66 @@
 .desk-colours i { flex: none; width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 0 0 1px var(--c-edge); }
 .desk-colours .desk-icon { width: 16px; height: 16px; margin-left: auto; color: var(--c-accent); stroke-width: 2.2; }
 
+/* The one filled button of a form or a question. */
+.desk button.desk-main-button { background: var(--c-fill); color: var(--c-on-fill); font-weight: 600; }
+.desk-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.desk-more { flex: 1 1 100%; }
+
+/* Are you sure? In the place of the setting itself. */
+.desk-warn { flex: 1 1 100%; display: grid; gap: 10px; margin-top: 4px; padding: 14px 16px; border-radius: 12px; background: var(--c-tint); animation: desk-in 160ms var(--out); }
+.desk .desk-warn button:not(.desk-main-button) { background: var(--c-card); }
+.desk h4 { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
+.desk-hold { position: relative; overflow: hidden; touch-action: none; min-width: 150px; }
+.desk-hold > i { position: absolute; inset: 0; background: color-mix(in srgb, var(--c-on-fill) 34%, transparent); transform-origin: left; pointer-events: none; }
+
+/* Keys */
+.desk-keylist li { position: relative; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 8px 8px 16px; }
+.desk-keylist li + li::before, .desk-keylist + .desk-add::before { content: ''; position: absolute; inset: 0 0 auto 16px; height: 1px; background: var(--c-line); }
+.desk-keylist li > .desk-icon { color: var(--c-quiet); }
+.desk-keylist li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 500; }
+.desk-keylist small { font-weight: 400; }
+.desk-ask { flex: 1; min-width: 0; display: grid; gap: 10px; padding: 4px 8px 4px 0; overflow-wrap: anywhere; animation: desk-in 160ms var(--out); }
+.desk-add { position: relative; padding: 12px 16px; }
+.desk-form { display: grid; gap: 14px; padding-block: 4px; animation: desk-in 160ms var(--out); }
+.desk-field { display: grid; gap: 4px; min-width: 0; }
+.desk-field > span { font-weight: 600; }
+.desk-field input { width: 100%; min-width: 0; min-height: 40px; padding: 0 12px; border: 1px solid var(--c-edge); border-radius: 10px; background: var(--c-card); color: inherit; font: inherit; font-size: 16px; }
+.desk-field input::placeholder { color: var(--c-quiet); opacity: 1; }
+.desk .desk-field button.menu-button { width: 100%; min-height: 40px; }
+.desk-wrong { display: flex; align-items: flex-start; gap: 8px; font-weight: 600; overflow-wrap: anywhere; }
+.desk-wrong > span { min-width: 0; }
+.desk .desk-wrong:empty { display: none; }
+
+/* The privacy page. Its buttons stay in sight, as the bar does. */
+.desk-sheet { min-height: 100%; display: flex; flex-direction: column; }
+.desk-sheet > .desk-main { flex: 1; align-content: start; gap: 16px; }
+.desk-sheet h1:focus-visible { outline: none; }
+.desk-folds { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.desk-folds summary { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 12px 16px; border-radius: 14px; cursor: pointer; list-style: none; user-select: none; }
+.desk-folds h2 { margin: 0; }
+.desk-folds summary > .desk-icon { color: var(--c-quiet); transition: transform 180ms var(--out); }
+.desk-folds [open] > summary > .desk-icon { transform: rotate(180deg); }
+.desk-folds summary + .desk-row::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 1px; background: var(--c-line); }
+.desk-folds h3 > .desk-icon { display: inline-block; width: 18px; height: 18px; margin: -3px 6px 0 0; vertical-align: middle; }
+.desk small[data-strong] { color: var(--c-ink); font-weight: 600; }
+.desk-foot { position: sticky; bottom: 0; z-index: 2; background: color-mix(in srgb, var(--c-card) 80%, transparent); backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 -1px 0 var(--c-line); }
+.desk-foot > div { max-width: 640px; margin-inline: auto; padding: 14px 24px; }
+
 @media (hover: hover) and (pointer: fine) {
+  .desk button.desk-main-button:hover:not(:disabled) { background: color-mix(in srgb, var(--c-fill) 90%, var(--c-on-fill)); }
+  .desk-folds summary:hover { background: color-mix(in srgb, var(--c-soft) 50%, transparent); }
   .desk button:hover:not(:disabled, [aria-disabled=true]) { background: color-mix(in srgb, var(--c-soft) 88%, var(--c-ink)); }
   .desk button.desk-remove:hover:not(:disabled) { background: var(--c-soft); }
   .desk button.desk-run:hover:not([aria-disabled=true], [data-on]) { background: color-mix(in srgb, var(--c-fill) 90%, var(--c-on-fill)); }
   .desk-colours label:hover:not(:has(:checked)) { background: var(--c-soft); }
 }
 @container (max-width: 480px) {
-  .desk-bar > div, .desk-main { padding-inline: 14px; }
+  .desk-bar > div, .desk-main, .desk-foot > div { padding-inline: 14px; }
   .desk-logo { display: none; }
   .desk-colours { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { .desk *, .desk ::before { animation: none !important; transition-property: background-color, color !important; } .desk button:active { transform: none !important; } }
-@media (prefers-reduced-transparency: reduce) { .desk-bar { background: var(--c-card); backdrop-filter: none; } }
-@media (prefers-contrast: more) { .desk { --c-quiet: var(--c-ink); --c-line: var(--c-edge); } .desk-bar { background: var(--c-card); } }
+@media (prefers-reduced-transparency: reduce) { .desk-bar, .desk-foot { background: var(--c-card); backdrop-filter: none; } }
+@media (prefers-contrast: more) { .desk { --c-quiet: var(--c-ink); --c-line: var(--c-edge); } .desk-bar, .desk-foot { background: var(--c-card); } }
 /* In the app the page is the whole window */
 html.desk-window :is(body, #root), html.desk-window { height: 100%; margin: 0; overflow: hidden; background: var(--c-page); }

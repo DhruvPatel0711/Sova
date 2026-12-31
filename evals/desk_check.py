@@ -62,7 +62,8 @@ def shot(name, wait=.7):
 press = lambda **m: desks[0].line("page " + json.dumps(m))
 until(lambda d: (home / "desk").exists() and d.window._program.poll() is None, "the window program runs")
 time.sleep(3); h = handle()
-shot("empty")
+shot("privacy"); press(agree=False)
+print("PASS" if settings(home)["agreed"].startswith("no ") else "FAIL", "the answer to the privacy page is kept"); shot("empty")
 desks[0].line("folder " + str(tmp / "Invoices")); shot("off")
 for theme, colour in (("light", "grey"), ("dark", "titan"), ("light", "sierra")):
     press(theme=theme); press(colour=colour); shot(f"{theme}_{colour}")

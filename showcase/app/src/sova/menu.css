@@ -1,0 +1,22 @@
+/* SOVA's own menu. The button looks like the other fields, the list like a card that lies above the page. */
+.desk button.menu-button { width: 280px; max-width: 100%; justify-content: space-between; gap: 8px; padding: 0 8px 0 12px; border: 1px solid var(--c-edge); background: var(--c-card); font-weight: 400; text-align: left; }
+.menu-button > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu-button > span:last-child { display: flex; color: var(--c-quiet); }
+.menu-button .desk-icon { width: 18px; height: 18px; }
+.desk button.menu-button[data-state=open] { box-shadow: 0 0 0 1px var(--c-accent); border-color: var(--c-accent); }
+.menu-list { --out: cubic-bezier(0.16, 1, 0.3, 1); z-index: 50; width: max-content; min-width: var(--radix-select-trigger-width); max-width: min(440px, var(--radix-select-content-available-width)); max-height: min(340px, var(--radix-select-content-available-height)); display: flex; overflow: hidden;
+  border-radius: 14px; background: var(--c-card); color: var(--c-ink); box-shadow: 0 0 0 1px var(--c-edge), 0 14px 36px rgb(0 0 0 / 0.24); font: 15px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; transform-origin: var(--radix-select-content-transform-origin); animation: menu-in 140ms var(--out); }
+@keyframes menu-in { from { opacity: 0; transform: scale(0.97); } }
+/* Radix hides the scroll bar. A long list needs one. */
+.menu-list .menu-view[data-radix-select-viewport] { padding: 6px; overscroll-behavior: contain; scrollbar-width: thin !important; scrollbar-color: var(--c-edge) transparent; }
+.menu-item { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 7px 10px; border-radius: 9px; cursor: pointer; user-select: none; outline: none; }
+.menu-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.menu-text small { display: block; font-size: 13px; color: var(--c-quiet); }
+.menu-item[data-state=checked] { font-weight: 600; }
+.menu-item[data-state=checked] small { font-weight: 400; }
+.menu-item[data-highlighted] { background: var(--c-soft); }
+.menu-tick { display: flex; color: var(--c-accent); }
+.menu-tick .desk-icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.menu-none { margin: 0; padding: 10px; color: var(--c-quiet); }
+@media (prefers-reduced-motion: reduce) { .menu-list { animation: none; } }
+@media (forced-colors: active) { .menu-item[data-highlighted] { outline: 2px solid Highlight; } }

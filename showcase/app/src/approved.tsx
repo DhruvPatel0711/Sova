@@ -128,15 +128,16 @@ function Together() {
 }
 
 const FOLDERS = ["D:\\Documents\\Invoices", "D:\\Photos"].map((path) => ({ path, missing: false }))
-const START: DeskState = { status: "off", folders: FOLDERS, shortcut: "ctrl+shift+space", microphone: "", microphones: ["Microphone Array", "USB headset"], model: "", models: ["qwen3:4b-instruct", "qwen2.5-coder:7b"], theme: "auto", colour: "grey", pill: "glass", cursor: "on", spoken: "off", mode: "ask", online: "on", apps: ["Notepad", "Calculator", "Clock"].map((name) => ({ id: name, name })), more: ["Paint", "Snipping Tool"].map((name) => ({ id: name, name })) }
+const START: DeskState = { status: "off", folders: FOLDERS, shortcut: "ctrl+shift+space", microphone: "", microphones: ["Microphone Array", "USB headset"], model: "", models: ["qwen3:4b-instruct", "qwen2.5-coder:7b"], theme: "auto", colour: "grey", pill: "glass", cursor: "on", spoken: "off", mode: "ask", online: "on", full: false, agreed: true, answered: true, ready: true, keys: [{ name: "Google Gemini", host: "generativelanguage.googleapis.com" }], companies: ["Google Gemini", "OpenAI", "Groq", "Mistral", "OpenRouter", "Claude"], apps: ["Notepad", "Calculator", "Clock"].map((name) => ({ id: name, name })), more: ["Paint", "Snipping Tool"].map((name) => ({ id: name, name })) }
 const SITUATIONS: Record<string, Partial<DeskState>> = {
-  "Ready to run": {}, "First start, no folders": { folders: [] },
+  "Ready to run": {}, "First start, privacy page": { folders: [], answered: false, agreed: false, keys: [], ready: false }, "First start, no folders": { folders: [] },
+  "This PC only": { agreed: false }, "No key yet": { keys: [], ready: false }, "Full control is on": { status: "on", full: true },
   "Shortcut in use": { status: "on", problem: "Another program already uses this shortcut. Stop SOVA, choose another one, then run it again." },
   "Ollama is off": { status: "on", problem: "Ollama is not running, so SOVA cannot understand a request. Start Ollama from the Start menu." },
   "Folder is gone": { folders: [...FOLDERS, { path: "E:\\Backup", missing: true }], problem: "Allowed folder does not exist: E:\\Backup" },
   "Settings file is broken": { folders: [], problem: "Cannot read D:\\Home\\.sova\\config.toml: Invalid value (at line 2, column 11)" },
   "SOVA is on": { status: "on" }, "Model is gone": { model: "old-model:7b" },
-  "Very long names": { folders: Array.from({ length: 6 }, (_, i) => ({ path: `D:\\Work\\${i ? `Folder ${i}` : LONG.repeat(2)}`, missing: false })), shortcut: "ctrl+alt+shift+win+space", microphone: "Microphone that was unplugged a long time ago (High Definition Audio)" },
+  "Very long names": { folders: Array.from({ length: 6 }, (_, i) => ({ path: `D:\\Work\\${i ? `Folder ${i}` : LONG.repeat(2)}`, missing: false })), shortcut: "ctrl+alt+shift+win+space", microphone: "Microphone that was unplugged a long time ago (High Definition Audio)", more: Array.from({ length: 140 }, (_, i) => ({ id: `a${i}`, name: i ? `App number ${i}` : LONG })), keys: [{ name: "My second key for voice (work, 2026-27)", host: `${"very-long-company-name".repeat(3)}.example.com` }, { name: "K", host: "localhost" }] },
 }
 
 /** The app window. Python is simulated here: Run takes a moment, and Add a folder adds an example. */
@@ -157,11 +158,18 @@ function Window({ dark, setDark, colour, setColour }: { dark: boolean; setDark: 
       memory.send(m)
     }
     else if ("run" in m) { change({ status: "starting", problem: null }); soon({ status: "on" }) }
-    else if ("stop" in m) { change({ status: "stopping" }); soon({ status: "off", problem: null }) }
+    else if ("stop" in m) { change({ status: "stopping" }); soon({ status: "off", problem: null, full: false }) }
     else if ("add" in m) setState((s) => ({ ...s, folders: [...s.folders, { path: `D:\\Example ${s.folders.length + 1}`, missing: false }] }))
     else if ("remove" in m) setState((s) => ({ ...s, problem: null, folders: s.folders.filter((f) => f.path !== m.remove) }))
     else if ("allow" in m) setState((s) => ({ ...s, apps: [...s.apps, ...s.more.filter((a) => a.id === m.allow)], more: s.more.filter((a) => a.id !== m.allow) }))
     else if ("disallow" in m) setState((s) => ({ ...s, more: [...s.more, ...s.apps.filter((a) => a.id === m.disallow)], apps: s.apps.filter((a) => a.id !== m.disallow) }))
+    else if ("agree" in m) change({ agreed: m.agree, answered: true })
+    else if ("key" in m) setState((s) => {
+      const name = m.key.name.trim() || m.key.company
+      return s.keys.some((k) => k.name.toLowerCase() === name.toLowerCase()) ? { ...s, problem: `There is already a key named ${name}. Give this one another name, or remove the other one first` } : { ...s, problem: null, ready: s.ready || m.key.company === "Google Gemini", keys: [...s.keys, { name, host: `api.${m.key.company.toLowerCase().replace(/ /g, "-")}.example` }] }
+    })
+    else if ("unkey" in m) setState((s) => ({ ...s, problem: null, keys: s.keys.filter((k) => k.name !== m.unkey) }))
+    else if ("mode" in m) change({ mode: m.mode as DeskState["mode"], full: false })
     else if ("colour" in m) setColour(m.colour as DeskState["colour"])
     else {
       if ("theme" in m) setDark(m.theme === "dark" || m.theme === "auto" && matchMedia("(prefers-color-scheme: dark)").matches)

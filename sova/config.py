@@ -42,6 +42,12 @@ def agreed(config):
     return isinstance(said, str) and said.split(" ")[0] == str(PAGE)
 
 
+def answered(config):
+    """Did the user answer this version of the page at all? A no counts too, so that SOVA does not ask at every start."""
+    said = config.get("agreed")
+    return agreed(config) or isinstance(said, str) and said.split(" ")[:2] == ["no", str(PAGE)]
+
+
 def save(home, **changes):
     """Change single settings. Comments and settings this does not know stay as they are, and a file that cannot be read is never replaced."""
     wanted, config = settings(home) | changes, home / "config.toml"

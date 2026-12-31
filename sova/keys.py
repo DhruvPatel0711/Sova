@@ -13,6 +13,9 @@ ENTRY = "SOVA key: "  # what the user sees in Windows, with the name behind it
 LONGEST = 1280  # characters: Windows keeps 2560 bytes and uses two for each
 HERE = ("localhost", "127.0.0.1", "::1")
 NOT_FOUND = 1168
+# Where the key of a company goes, without "/chat/completions". The user types the address only for another one
+COMPANIES = {"Google Gemini": "https://generativelanguage.googleapis.com/v1beta/openai", "OpenAI": "https://api.openai.com/v1", "Groq": "https://api.groq.com/openai/v1",
+             "Mistral": "https://api.mistral.ai/v1", "OpenRouter": "https://openrouter.ai/api/v1", "Claude": "https://api.anthropic.com/v1"}
 
 
 @dataclass(frozen=True)

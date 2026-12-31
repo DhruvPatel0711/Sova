@@ -1,6 +1,10 @@
 // The SOVA window: Run, Settings and Style on one page. The app and the showcase both draw this. It decides nothing: Python sends the state and gets what was pressed.
 import { Eyes } from "./eyes"
-import { type CSSProperties, type KeyboardEvent, useState } from "react"
+import { type CSSProperties, type KeyboardEvent, useEffect, useRef, useState } from "react"
+import { HoldButton } from "./hold"
+import { OwnKeys } from "./keys"
+import { Privacy } from "./consent"
+import { Menu } from "./menu"
 import { History, type HistoryMessage, type HistoryState } from "./memory"
 import "./palettes.css"
 import "./desk.css"
@@ -11,7 +15,9 @@ const PILLS = { glass: "Glass", solid: "Solid" }
 const CURSORS = { on: "On", off: "Off" }
 const SWITCH = CURSORS
 const TESTED = "qwen3:4b-instruct"
-const MODES = { ask: "Ask", auto: "Auto" }
+const MODES = { ask: "Ask", auto: "Auto", full: "Full control" }
+const REQUESTS = { off: "This PC", on: "Online" }
+const VOICES = { on: "Windows", off: "Off" }
 
 type App = { id: string; name: string }
 export type DeskState = {
@@ -29,18 +35,26 @@ export type DeskState = {
   model: string
   models: string[]
   theme: keyof typeof THEMES; colour: keyof typeof COLOURS; pill: keyof typeof PILLS; cursor: keyof typeof CURSORS; spoken: keyof typeof SWITCH
-  mode: keyof typeof MODES; online: keyof typeof SWITCH
+  mode: "ask" | "auto"; online: keyof typeof SWITCH
+  /** Full control, until SOVA stops. It stands beside `mode`, which comes back afterwards. */
+  full: boolean
+  /** The answer to the privacy page as it is now, and whether there is one. */
+  agreed: boolean; answered: boolean
+  /** Saved keys, without the keys themselves. `ready`: one of them, or the file of before, serves requests. */
+  keys: { name: string; host: string }[]; companies: string[]; ready: boolean
 }
 /** `add` opens Windows' folder window. The page cannot name a folder itself. */
-export type DeskMessage = { run: true } | { stop: true } | { add: true } | { remove: string } | { allow: string } | { disallow: string } | { browser: true } | { shortcut: string } | { microphone: string } | { model: string } | { theme: string } | { colour: string } | { pill: string } | { cursor: string } | { spoken: string } | { mode: string } | { online: string }
-type Send = (m: DeskMessage | HistoryMessage) => void
+export type DeskMessage = { run: true } | { stop: true } | { add: true } | { remove: string } | { allow: string } | { disallow: string } | { browser: true } | { shortcut: string } | { microphone: string } | { model: string } | { theme: string } | { colour: string } | { pill: string } | { cursor: string } | { spoken: string } | { mode: string } | { online: string } | { full: boolean } | { agree: boolean } | { unkey: string }
+  | { key: { company: string; address: string; name: string; key: string } }
+export type Send = (m: DeskMessage | HistoryMessage) => void
 const PAGES = { settings: "Settings", history: "History" }
 
 const PATHS = {
   play: "M8 5.5v13l10.5-6.5z", folder: "M3.5 6.5a1 1 0 0 1 1-1h4.6l2 2.2h8.4a1 1 0 0 1 1 1v8.8a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z", plus: "M12 5v14M5 12h14", close: "M6 6l12 12M18 6L6 18",
-  tick: "M5 12.5l4.5 4.5L19 7", alert: "M12 7v6M12 16.6v.1M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z",
+  tick: "M5 12.5l4.5 4.5L19 7", alert: "M12 7v6M12 16.6v.1M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z", down: "M7 10l5 5 5-5",
+  key: "M12 12a4 4 0 1 0-8 0 4 4 0 0 0 8 0zM12 12h9M17 12v3.5M20.5 12v2.5",
 }
-const Icon = ({ name }: { name: keyof typeof PATHS }) => <svg className="desk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={PATHS[name]} /></svg>
+export const Icon = ({ name }: { name: keyof typeof PATHS }) => <svg className="desk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={PATHS[name]} /></svg>
 /** The logo on a dark tile. The same drawing as sova.ico, which icon.py makes. */
 export const Logo = () => <span className="desk-logo"><Eyes size={32} line={4} /></span>
 
@@ -83,18 +97,60 @@ function Segments<T extends string>({ name, options, value, disabled, onChange }
   )
 }
 
+/** What SOVA may do without asking. Full control asks back each time, and only holding the button turns it on. */
+function Before({ state: s, send }: { state: DeskState; send: Send }) {
+  const [ask, setAsk] = useState(false), keep = useRef<HTMLButtonElement>(null)
+  const off = s.status === "off", mode = s.full ? "full" : s.mode
+  useEffect(() => { if (ask) keep.current?.focus() }, [ask])
+  useEffect(() => { if (!off) setAsk(false) }, [off])
+  const no = () => { setAsk(false); requestAnimationFrame(() => document.querySelector<HTMLInputElement>('input[name="Before a change"]:checked')?.focus()) }
+  return (
+    <div className="desk-row"><div className="desk-name"><h3>Before a change</h3><small>{mode === "full" ? "SOVA does everything at once, also deleting and sending. This ends when SOVA stops." : mode === "auto" ? "SOVA does it at once. It still asks before it deletes, overwrites or sends something, or changes files after a paste." : "SOVA shows what it will do and waits for your click."}</small></div>
+      <Segments name="Before a change" options={MODES} value={mode} disabled={!off} onChange={(m) => { if (m === "full") return setAsk(true); setAsk(false); send({ mode: m }) }} />
+      {ask && <div className="desk-warn" role="alertdialog" aria-labelledby="desk-sure" aria-describedby="desk-risk" onKeyDown={(e) => { if (e.key === "Escape") no() }}>
+        <h4 id="desk-sure"><Icon name="alert" />Are you sure?</h4>
+        <p id="desk-risk">SOVA will delete, overwrite and send without asking you. A text in a document, a web page or a window could mislead it into doing that. Some of it cannot be undone.</p>
+        <div className="desk-buttons"><button type="button" ref={keep} onClick={no}>Cancel</button><HoldButton className="desk-main-button desk-hold" label="Hold to turn on" onDone={() => { setAsk(false); send({ full: true }) }} /></div></div>}
+    </div>
+  )
+}
+
+/** What answers each need. A need stands here only if there is something to choose. */
+function Answers({ state: s, send }: { state: DeskState; send: Send }) {
+  const off = s.status === "off", online = s.online === "on"
+  const local = [{ value: "", text: TESTED, note: "Tested with SOVA" }, ...(s.model && !s.models.includes(s.model) ? [{ value: s.model, text: s.model, note: s.models.length ? "Not found" : undefined }] : []), ...s.models.filter((m) => m !== TESTED).map((m) => ({ value: m, text: m, note: "Not tested with SOVA" }))]
+  return (
+    <section aria-labelledby="desk-answers">
+      <h2 id="desk-answers">What answers</h2><p>{off ? "For each need: this PC, or a company you choose." : "Stop SOVA to change these."}</p>
+      <div className="desk-group">
+        <div className="desk-row"><div className="desk-name"><h3>Requests</h3><small>Understanding what you want.</small></div>
+          <Segments name="Requests" options={REQUESTS} value={s.online} disabled={!off} onChange={(v) => send({ online: v })} />
+          <small className="desk-more" role="status">{!online ? "Only the model on this computer answers. It is slower and makes more mistakes."
+            : !s.agreed ? "Nothing goes online until you agree under Privacy. Until then the model on this computer answers."
+            : !s.ready ? "There is no key for Google Gemini yet. Add one below. Until then the model on this computer answers."
+            : "Google Gemini answers. Without an answer, SOVA uses the model on this computer."}</small></div>
+        <div className="desk-row"><div className="desk-name"><h3>Model on this computer</h3><small>It answers when requests stay on this PC, or when there is no answer from online.</small></div>
+          <Menu name="Model on this computer" disabled={!off} value={s.model} options={local} onChange={(model) => send({ model })} /></div>
+        <div className="desk-row"><div className="desk-name"><h3>Spoken replies</h3><small>SOVA reads its answers aloud. Press the shortcut to end it.</small></div>
+          <Segments name="Spoken replies" options={VOICES} value={s.spoken} onChange={(spoken) => send({ spoken })} /></div>
+      </div>
+    </section>
+  )
+}
+
 const TITLE = { off: "SOVA is off", starting: "SOVA is starting", on: "SOVA is on", stopping: "SOVA is stopping" }
 
 export function Desk({ state: s, history, send }: { state: DeskState; history: HistoryState | null; send: Send }) {
-  const [page, setPage] = useState<keyof typeof PAGES>("settings")
+  const [page, setPage] = useState<keyof typeof PAGES>("settings"), [reading, setReading] = useState(false)
   const off = s.status === "off", busy = s.status === "starting" || s.status === "stopping", empty = off && !s.folders.length
   const words = s.shortcut.split("+").map(nameOf).join(" + ")
   const about = empty ? "Add a folder below, then press Run." : off ? "Press Run to use it." : s.status === "on" ? `Hold ${words} to talk, tap it to type.` : s.status === "starting" ? "This takes a few seconds." : "It finishes the file in hand first."
+  if (!s.answered || reading) return <Privacy first={!s.answered} agreed={s.agreed} onAnswer={(agree) => { setReading(false); if (agree !== undefined) send({ agree }) }} />
   return (
     <div className="desk">
       <header className="desk-bar"><div>
         <Logo />
-        <div className="desk-status" role="status"><h1>{TITLE[s.status]}</h1><p>{about}</p></div>
+        <div className="desk-status" role="status"><h1>{TITLE[s.status]}{s.full && ", Full control"}</h1><p>{about}</p></div>
         {/* One button that changes its name, so it keeps the keyboard focus. */}
         <button type="button" className="desk-run" data-on={s.status === "on" || undefined} aria-disabled={busy || empty} onClick={() => { if (!busy && !empty) send(off ? { run: true } : { stop: true }) }}>
           {busy ? <i className="desk-wait" /> : off ? <Icon name="play" /> : <i />}{busy ? "Wait" : off ? "Run" : "Stop"}
@@ -120,31 +176,23 @@ export function Desk({ state: s, history, send }: { state: DeskState; history: H
               {s.apps.length > 0 && <ul className="desk-folders">{s.apps.map((a) => (
                 <li key={a.id}><span>{a.name}</span>
                   <button type="button" className="desk-remove" disabled={!off} title="Remove from the list" aria-label={`Remove ${a.name} from the list`} onClick={() => send({ disallow: a.id })}><Icon name="close" /></button></li>))}</ul>}
-              <select disabled={!off} aria-labelledby="desk-apps" value="" onChange={(e) => send({ allow: e.target.value })}>
-                <option value="">Add an app</option>
-                {s.more.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
-              </select>
+              <Menu name="Add an app" empty="Add an app" disabled={!off} value="" options={s.more.map((a) => ({ value: a.id, text: a.name }))} onChange={(allow) => send({ allow })} />
             </div>
-            <div className="desk-row"><div className="desk-name"><h3>Before a change</h3><small>{s.mode === "auto" ? "SOVA does it at once. It still asks before it deletes, overwrites or sends something, or changes files after a paste." : "SOVA shows what it will do and waits for your click."}</small></div>
-              <Segments name="Before a change" options={MODES} value={s.mode} disabled={!off} onChange={(mode) => send({ mode })} /></div>
-            <div className="desk-row"><div className="desk-name"><h3>Gemini</h3><small>{s.online === "on" ? "Your requests and folder names go to Google, which may use them. Without an answer, SOVA uses the model on this computer." : "Only the model on this computer answers. It is slower and makes more mistakes."}</small></div>
-              <Segments name="Gemini" options={SWITCH} value={s.online} disabled={!off} onChange={(online) => send({ online })} /></div>
-            <label className="desk-row"><span className="desk-name"><h3>Model on this computer</h3><small>It answers when Gemini is off or gives no answer. The list shows what Ollama has here. SOVA was tested only with {TESTED}.</small></span>
-              <select disabled={!off} value={s.model} onChange={(e) => send({ model: e.target.value })}>
-                <option value="">{TESTED} (tested)</option>
-                {s.model && !s.models.includes(s.model) && <option value={s.model}>{s.model}{s.models.length > 0 && " (not found)"}</option>}
-                {s.models.filter((m) => m !== TESTED).map((m) => <option key={m} value={m}>{m}</option>)}
-              </select></label>
+            <Before state={s} send={send} />
             <div className="desk-row"><div className="desk-name"><h3>Browser</h3><small>SOVA has its own browser window. Open it here to sign in to a site yourself. Close it before you press Run.</small></div>
               <button type="button" disabled={!off} onClick={() => send({ browser: true })}>Open browser</button></div>
             <div className="desk-row"><Shortcut value={s.shortcut} disabled={!off} onChange={(shortcut) => send({ shortcut })} /></div>
-            <label className="desk-row"><span className="desk-name"><h3>Microphone</h3><small>It is on only while you hold the shortcut.</small></span>
-              <select disabled={!off} value={s.microphone} onChange={(e) => send({ microphone: e.target.value })}>
-                <option value="">The one Windows uses</option>
-                {s.microphone && !s.microphones.includes(s.microphone) && <option value={s.microphone}>{s.microphone} (not connected)</option>}
-                {[...new Set(s.microphones)].map((m) => <option key={m} value={m}>{m}</option>)}
-              </select></label>
+            <div className="desk-row"><div className="desk-name"><h3>Microphone</h3><small>It is on only while you hold the shortcut.</small></div>
+              <Menu name="Microphone" disabled={!off} value={s.microphone} onChange={(microphone) => send({ microphone })}
+                options={[{ value: "", text: "The one Windows uses" }, ...(s.microphone && !s.microphones.includes(s.microphone) ? [{ value: s.microphone, text: s.microphone, note: "Not connected" }] : []), ...[...new Set(s.microphones)].map((m) => ({ value: m, text: m }))]} /></div>
           </div>
+        </section>
+        <Answers state={s} send={send} />
+        <OwnKeys state={s} send={send} />
+        <section aria-labelledby="desk-privacy">
+          <h2 id="desk-privacy">Privacy</h2>
+          <div className="desk-group"><div className="desk-row"><div className="desk-name"><h3>{s.agreed ? "You agreed" : "SOVA works on this PC only"}</h3><small>{s.agreed ? "SOVA may use the companies you chose above." : "Nothing goes to an online model until you agree."}</small></div>
+            <button type="button" onClick={() => setReading(true)}>{s.agreed ? "Read it again" : "Read and agree"}</button></div></div>
         </section>
         <section aria-labelledby="desk-style">
           <h2 id="desk-style">Style</h2>
@@ -155,7 +203,6 @@ export function Desk({ state: s, history, send }: { state: DeskState; history: H
                 <label key={c}><input type="radio" name="Colour" checked={c === s.colour} onChange={() => send({ colour: c })} /><i style={{ background: COLOURS[c][0] }} />{COLOURS[c][1]}{c === s.colour && <Icon name="tick" />}</label>))}</div></div>
             <div className="desk-row"><div className="desk-name"><h3>Pill</h3><small>Glass lets the desktop shine through.</small></div><Segments name="Pill" options={PILLS} value={s.pill} onChange={(pill) => send({ pill })} /></div>
             <div className="desk-row"><div className="desk-name"><h3>Cursor</h3><small>SOVA's own cursor stays beside your mouse and shows what SOVA uses.</small></div><Segments name="Cursor" options={CURSORS} value={s.cursor} onChange={(cursor) => send({ cursor })} /></div>
-            <div className="desk-row"><div className="desk-name"><h3>Spoken replies</h3><small>SOVA reads its answers aloud. Press the shortcut to end it.</small></div><Segments name="Spoken replies" options={SWITCH} value={s.spoken} onChange={(spoken) => send({ spoken })} /></div>
           </div>
         </section></>}
       </main>

@@ -18,8 +18,10 @@ import traceback
 from contextlib import closing, contextmanager, suppress
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
-from .config import ALLOWED, HOME, PAGE, agreed, save, settings
+from . import keys, online
+from .config import ALLOWED, HOME, PAGE, agreed, answered, save, settings
 from .safety import Folders, ToolError, plain
 from .store import Store
 from .window.program import COLOURS, Program, look, parse_shortcut
@@ -99,7 +101,11 @@ class Desk:
             config, problem = settings(self.home), self.problem
         except (ToolError, OSError, UnicodeDecodeError) as e:
             config, problem = {}, plain(e)
-        folders = [str(f) for f in config.get("folders", [])]
+        folders, own = [str(f) for f in config.get("folders", [])], []
+        try:
+            own = [{"name": k.name, "host": urlsplit(k.address).hostname} for k in keys.saved()]  # never the key itself
+        except ToolError as e:
+            problem = problem or plain(e)
         mine = str(config.get("microphone", ""))
         self.window.page(state={
             "status": self.status, "problem": problem,
@@ -108,8 +114,17 @@ class Desk:
             "more": [{"id": a, "name": n} for a, n in sorted(self.start_menu.items(), key=lambda x: x[1].casefold()) if a not in self.apps(config)],
             "shortcut": str(config.get("shortcut", SHORTCUT)),
             "microphone": mine and next((m for m in self.microphones if mine.casefold() in m.casefold()), mine), "microphones": self.microphones,
-            "model": str(config.get("model", "")), "models": self.models, "agreed": agreed(config),
+            "model": str(config.get("model", "")), "models": self.models, "agreed": agreed(config), "answered": answered(config),
+            "keys": own, "companies": list(keys.COMPANIES), "ready": self.ready(),
             **{key: config[key] if config.get(key) in allowed else allowed[0] for key, allowed in (STYLE | WORK).items()}, "full": self.full})
+
+    @staticmethod
+    def ready():
+        """Is there a key for the online model that answers requests?"""
+        try:
+            return bool(online.key(online.MODELS[online.MODEL][0]))
+        except online.Stop:
+            return False
 
     @staticmethod
     def apps(config):
@@ -217,10 +232,14 @@ class Desk:
         if m.get("spoken") == "off" and self.app:
             self.app.speaker.hush()
         if isinstance(m.get("agree"), bool):  # only this window can agree. Taking it back works at once
-            save(self.home, agreed=f"{PAGE} {date.today()}" if m["agree"] else "")
+            save(self.home, agreed=f"{'' if m['agree'] else 'no '}{PAGE} {date.today()}")
             self.app and self.app.connect()
         if self.status != "off":  # SOVA reads the rest only when it starts
             return
+        if isinstance(m.get("key"), dict):
+            self.keep(**{k: m["key"].get(k) for k in ("company", "address", "name", "key")})
+        if isinstance(m.get("unkey"), str):
+            keys.remove(m["unkey"])
         if "mode" in m:
             self.full = False
         if isinstance(m.get("full"), bool):  # the page sends true only from the button under "Are you sure?"
@@ -247,6 +266,15 @@ class Desk:
             save(self.home, microphone=m["microphone"])
         if m.get("model") in ("", *self.models):
             save(self.home, model=m["model"])
+
+    def keep(self, company, address, name, key):
+        """Save a key. The address of a known company is the one here, whatever the page says."""
+        if company != "Other" and company not in [*keys.COMPANIES]:
+            raise ToolError("Choose a company from the list")
+        name = name.strip() if isinstance(name, str) and name.strip() else company
+        if name.casefold() in [k.name.casefold() for k in keys.saved()]:
+            raise ToolError(f"There is already a key named {plain(name)}. Give this one another name, or remove the other one first")
+        keys.put(name, keys.COMPANIES.get(company, address), key)
 
     def add(self, path):
         """`path` comes from Windows' folder window."""

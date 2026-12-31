@@ -368,3 +368,12 @@ def test_the_picture_of_the_screen_leaves_out_sova(app, monkeypatch):
     monkeypatch.setattr(M.time, "sleep", lambda s: None)
     assert app.screen() == "picture"
     assert app.window.sent == ["unseen on", "grab", "unseen off"]
+
+
+def test_the_pill_says_that_full_control_is_on(app):
+    app.show({"line": "Hello", "mark": "idle"})
+    assert "full" not in app.window.sent[-1]["view"]
+    app.full = True; app.show({"line": "Hello", "mark": "idle"})
+    assert app.window.sent[-1]["view"]["full"] is True
+    app.show(None)
+    assert app.window.sent[-1]["view"] is None

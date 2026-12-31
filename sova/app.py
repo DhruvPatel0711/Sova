@@ -116,7 +116,7 @@ class App:
         if working != self._working:
             self._working = working
             self.window.do(f"cursor work {'on' if working else 'off'}")
-        self.window.page(view=view)
+        self.window.page(view=view | {"full": True} if view and self.full else view)
 
     def _line(self, line):
         """From the window, on its reader thread."""
