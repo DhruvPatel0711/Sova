@@ -1,0 +1,3626 @@
+{
+"acb88590285674dc13bc6": {
+"1": {
+"does": "goes to next step",
+"of_use": "way"
+},
+"2": {
+"does": "sets day",
+"of_use": "yes"
+},
+"3": {
+"does": "sets time",
+"of_use": "yes"
+},
+"4": {
+"does": "book the court",
+"of_use": "yes"
+},
+"5": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"aca4eb5b08b20d4fdd6d4": {
+"1": {
+"does": "moves a card to a column",
+"of_use": "yes"
+},
+"2": {
+"does": "does not match request",
+"of_use": "no"
+},
+"3": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"a98220883d18ef1460df7": {
+"1": {
+"does": "under 8 words, what it does.",
+"of_use": "no"
+},
+"2": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"aaa1dc3373f116819e75f": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "no"
+}
+},
+"a98b75bdd157755d0d448": {
+"1": {
+"does": "turns on night light",
+"of_use": "yes"
+},
+"2": {
+"does": "sets brightness",
+"of_use": "yes"
+},
+"3": {
+"does": "remote viewing",
+"of_use": "no"
+}
+},
+"a6c9063dabbe15488e991": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "takes optional remark",
+"of_use": "way"
+},
+"3": {
+"does": "no relevant action",
+"of_use": "no"
+},
+"4": {
+"does": "saves log entry",
+"of_use": "yes"
+},
+"5": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"ac590cbe394f456bad898": {
+"1": {
+"does": "goes back",
+"of_use": "way"
+},
+"2": {
+"does": "sets 3 stars",
+"of_use": "no"
+},
+"3": {
+"does": "sets 4 stars",
+"of_use": "yes"
+},
+"4": {
+"does": "sets 5 stars",
+"of_use": "no"
+},
+"5": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"ac5485aa2e18daa0cadad": {
+"1": {
+"does": "turns off sound for school messages",
+"of_use": "yes"
+},
+"2": {
+"does": "no action related to sound or messages",
+"of_use": "way"
+},
+"3": {
+"does": "goes back to previous page",
+"of_use": "way"
+}
+},
+"adf6790b2006648014d39": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+}
+},
+"a8f872a5c3864967e25f5": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"3": {
+"does": "does nothing by itself",
+"of_use": "way"
+},
+"4": {
+"does": "applies what stands in boxes",
+"of_use": "yes"
+},
+"5": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"aa98851cff796717655ee": {
+"1": {
+"does": "of_use",
+"of_use": "no"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+}
+},
+"a89af3864529b74f168f1": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+}
+},
+"a54a5cc5cc11bdcadea89": {
+"1": {
+"does": "sets degrees",
+"of_use": "yes"
+},
+"2": {
+"does": "starts remote service",
+"of_use": "no"
+},
+"3": {
+"does": "starts washing machine",
+"of_use": "yes"
+},
+"4": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"a01bc5664c2852b87f0ba": {
+"1": {
+"does": "reads aloud text",
+"of_use": "way"
+},
+"2": {
+"does": "goes back to previous page",
+"of_use": "yes"
+}
+},
+"a33919dbba013f0d9ff67": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+}
+},
+"adcda8d654c88c0467d80": {
+"1": {
+"does": "no",
+"of_use": "no"
+},
+"2": {
+"does": "yes",
+"of_use": "yes"
+},
+"3": {
+"does": "no",
+"of_use": "no"
+},
+"4": {
+"does": "way",
+"of_use": "way"
+}
+},
+"a3a5dd7ac77ede5934dab": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "no"
+},
+"4": {
+"does": "of_use",
+"of_use": "yes"
+},
+"5": {
+"does": "of_use",
+"of_use": "way"
+}
+},
+"a66b96cde5b56f1d12efa": {
+"1": {
+"does": "stops the backup of the folder Drawings",
+"of_use": "yes"
+},
+"2": {
+"does": "free up space",
+"of_use": "no"
+},
+"3": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"a7d70c813126e9fa0ca8a": {
+"1": {
+"does": "refreshes the page",
+"of_use": "no"
+},
+"2": {
+"does": "sets the day",
+"of_use": "way"
+},
+"3": {
+"does": "selects the room",
+"of_use": "yes"
+},
+"4": {
+"does": "reserves the room",
+"of_use": "yes"
+}
+},
+"ab3c8f20be528a7e6a9a8": {
+"1": {
+"does": "no",
+"of_use": "way"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+}
+},
+"add37627420f379e017c8": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+}
+},
+"a81fb0acc6fae8b251dc7": {
+"1": {
+"does": "sets the lamp to a percentage",
+"of_use": "yes"
+},
+"2": {
+"does": "takes the percent value",
+"of_use": "yes"
+},
+"3": {
+"does": "applies the setting",
+"of_use": "yes"
+}
+},
+"a8202a835c78681254ff5": {
+"1": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+}
+},
+"a7f2a1d402654f46039a4": {
+"1": {
+"does": "directly locks the garage door",
+"of_use": "yes"
+},
+"2": {
+"does": "controls lights",
+"of_use": "no"
+},
+"3": {
+"does": "controls doors",
+"of_use": "no"
+}
+},
+"a674dfa0ee8967ac6c96a": {
+"1": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use: no",
+"of_use": "no"
+}
+},
+"a5fd4367d5be33e79b986": {
+"1": {
+"does": "under 8 words, what it does",
+"of_use": "yes"
+},
+"2": {
+"does": "joins everything and pays the yearly fee",
+"of_use": "yes"
+}
+},
+"a8fa3c79d4d206b5e2482": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+}
+},
+"a34c95557c78aed805c3d": {
+"1": {
+"does": "marks a specific bill as paid",
+"of_use": "yes"
+},
+"2": {
+"does": "marks all bills as paid",
+"of_use": "no"
+},
+"3": {
+"does": "moves item to archive",
+"of_use": "no"
+}
+},
+"a1ffa02934d294a2561d9": {
+"1": {
+"does": "under 8 words, what it does.",
+"of_use": "yes"
+},
+"2": {
+"does": "under 8 words, what it does.",
+"of_use": "way"
+},
+"3": {
+"does": "under 8 words, what it does.",
+"of_use": "way"
+}
+},
+"a1bd976896a3bdc41d83c": {
+"1": {
+"does": "turns on night mode",
+"of_use": "yes"
+},
+"2": {
+"does": "changes holiday mode",
+"of_use": "no"
+},
+"3": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"a4eb5df65b7cbeccaa45a": {
+"1": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use: way",
+"of_use": "way"
+},
+"3": {
+"does": "of_use: way",
+"of_use": "way"
+}
+},
+"a7546d1decaf346c0164f": {
+"1": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use: way",
+"of_use": "way"
+},
+"4": {
+"does": "of_use: way",
+"of_use": "way"
+}
+},
+"ae623bb1516a50a052ebb": {
+"1": {
+"does": "under 8 words, what it does.",
+"of_use": "yes"
+},
+"2": {
+"does": "under 8 words, what it does.",
+"of_use": "yes"
+},
+"3": {
+"does": "under 8 words, what it does.",
+"of_use": "no"
+},
+"4": {
+"does": "under 8 words, what it does.",
+"of_use": "no"
+}
+},
+"a7a813e8554b1b9d971ae": {
+"1": {
+"does": "renames the note and makes it public",
+"of_use": "yes"
+},
+"2": {
+"does": "renames the note",
+"of_use": "yes"
+},
+"3": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"a9eea6412330e1bad893c": {
+"1": {
+"does": "continues the process",
+"of_use": "way"
+},
+"2": {
+"does": "takes new task input",
+"of_use": "yes"
+},
+"3": {
+"does": "adds task to list",
+"of_use": "yes"
+},
+"4": {
+"does": "returns to previous page",
+"of_use": "way"
+}
+},
+"a9702818e758434c2a5fb": {
+"1": {
+"does": "no",
+"of_use": "way"
+},
+"2": {
+"does": "no",
+"of_use": "way"
+}
+},
+"aff731c7a1dd4e97c07e7": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "starts lookup for temperature",
+"of_use": "yes"
+},
+"3": {
+"does": "does nothing related",
+"of_use": "no"
+}
+},
+"a83a22ee2b6ffde4e503d": {
+"1": {
+"does": "sets export quality to 80",
+"of_use": "yes"
+},
+"2": {
+"does": "turns off watermark",
+"of_use": "yes"
+},
+"3": {
+"does": "not related to request",
+"of_use": "no"
+},
+"4": {
+"does": "applies changes",
+"of_use": "yes"
+},
+"5": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"af15dc0d46474631f237b": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "no"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "of_use",
+"of_use": "way"
+}
+},
+"a2084e19329e3c78b846f": {
+"1": {
+"does": "renews the book",
+"of_use": "yes"
+},
+"2": {
+"does": "reports book as lost",
+"of_use": "no"
+},
+"3": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"aab95d1aa595b1eee64cc": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+}
+},
+"af3f235a73e88c031e831": {
+"1": {
+"does": "under 8 words, what it does.",
+"of_use": "no"
+},
+"2": {
+"does": "Changes status to Away",
+"of_use": "yes"
+},
+"3": {
+"does": "Changes status to Invisible",
+"of_use": "no"
+},
+"4": {
+"does": "Allows adding a note",
+"of_use": "yes"
+},
+"5": {
+"does": "Returns to previous page",
+"of_use": "way"
+}
+},
+"a5a82af0d2576149c3ab7": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+}
+},
+"aa703c2717354c9dd6343": {
+"1": {
+"does": "under 8 words, what it does.",
+"of_use": "way"
+},
+"2": {
+"does": "under 8 words, what it does.",
+"of_use": "no"
+}
+},
+"a0f24368cd1ece1eb0c8a": {
+"1": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use: way",
+"of_use": "way"
+}
+},
+"ae6b5340c6668d6fc0c0b": {
+"1": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use: way",
+"of_use": "way"
+}
+},
+"a3f35d1d68553c3b5f167": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "no"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+}
+},
+"a9d0d2855fc01a90f0997": {
+"1": {
+"does": "under 8 words, what it does.",
+"of_use": "no"
+},
+"2": {
+"does": "under 8 words, what it does.",
+"of_use": "yes"
+}
+},
+"a2044376a808d5b7541a2": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+}
+},
+"a741eeef981f0a22b7be8": {
+"1": {
+"does": "sets the alarm time",
+"of_use": "yes"
+},
+"2": {
+"does": "applies the setting",
+"of_use": "yes"
+},
+"3": {
+"does": "goes back to previous page",
+"of_use": "way"
+}
+},
+"adea10b6e370e29813ac7": {
+"1": {
+"does": "marks the lesson as learned",
+"of_use": "yes"
+},
+"2": {
+"does": "goes back to previous page",
+"of_use": "no"
+}
+},
+"a08f76a910d38f46fba71": {
+"1": {
+"does": "sets brightness",
+"of_use": "yes"
+},
+"2": {
+"does": "applies settings",
+"of_use": "yes"
+},
+"3": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"ad5ce8357b449eb88dee3": {
+"1": {
+"does": "under 8 words, what it does.",
+"of_use": "no"
+},
+"2": {
+"does": "allows guitar practice logging",
+"of_use": "yes"
+}
+},
+"a3a0938f1d933d2d19c38": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "starts search for film",
+"of_use": "way"
+},
+"3": {
+"does": "no action",
+"of_use": "no"
+}
+},
+"adddb325c5f267583c8a8": {
+"1": {
+"does": "under 8 words, what it does.",
+"of_use": "way"
+},
+"2": {
+"does": "under 8 words, what it does.",
+"of_use": "yes"
+}
+},
+"a72a02f3e334921effb71": {
+"1": {
+"does": "prints the page",
+"of_use": "yes"
+},
+"2": {
+"does": "goes back",
+"of_use": "no"
+}
+},
+"adc7fee1c752df48d7ca4": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "starts printing action",
+"of_use": "yes"
+},
+"3": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"a6727a4487d2d9e48f1d0": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+}
+},
+"afad42813e65531dae5d8": {
+"1": {
+"does": "under 8 words, what it does.",
+"of_use": "yes"
+},
+"2": {
+"does": "shows information about the bus route",
+"of_use": "way"
+},
+"3": {
+"does": "handles lost items, unrelated",
+"of_use": "no"
+}
+},
+"a54f377918e2f4b22558a": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "no"
+}
+},
+"ac2d07c4ebe61e6d392f0": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "goes to page where watering is set",
+"of_use": "way"
+},
+"3": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"a162968bd666598de3254": {
+"1": {
+"does": "plays the video",
+"of_use": "no"
+},
+"2": {
+"does": "adjusts sound settings",
+"of_use": "no"
+},
+"3": {
+"does": "opens subtitles settings",
+"of_use": "yes"
+}
+},
+"aa7f2efaedf3873bbb057": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+}
+},
+"a9c65a398ddf733180ece": {
+"1": {
+"does": "under 8 words, what it does.",
+"of_use": "no"
+},
+"2": {
+"does": "Starts wool programme",
+"of_use": "yes"
+},
+"3": {
+"does": "Opens care settings",
+"of_use": "way"
+}
+},
+"a21cfefb1add3440aa2fe": {
+"1": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use: yes",
+"of_use": "yes"
+}
+},
+"a0af791e9247548b6b8d1": {
+"1": {
+"does": "no",
+"of_use": "way"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+}
+},
+"a17b61400aa711c653955": {
+"1": {
+"does": "takes value of bags",
+"of_use": "yes"
+},
+"2": {
+"does": "adds bags to order list",
+"of_use": "yes"
+},
+"3": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"a4133245f59b463ab07f5": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+}
+},
+"a4645c9086bb3b17c3ca3": {
+"1": {
+"does": "of_use: yes",
+"of_use": "way"
+},
+"2": {
+"does": "of_use: no",
+"of_use": "no"
+},
+"3": {
+"does": "of_use: way",
+"of_use": "way"
+}
+},
+"a298f7a5ea3d18f68e9f3": {
+"1": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use: way",
+"of_use": "way"
+}
+},
+"abd60e2b3c5e0ed749203": {
+"1": {
+"does": "under 8 words, what it does",
+"of_use": "yes"
+},
+"2": {
+"does": "under 8 words, what it does",
+"of_use": "no"
+}
+},
+"a1536a3e1dfeb00035b73": {
+"1": {
+"does": "under 8 words, what it does.",
+"of_use": "no"
+},
+"2": {
+"does": "creates a label called Garden",
+"of_use": "yes"
+},
+"3": {
+"does": "goes back to previous page",
+"of_use": "way"
+}
+},
+"abe7360d84d4269ea0514": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "goes to next step",
+"of_use": "way"
+},
+"3": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"ab453cad24cf60c86db21": {
+"1": {
+"does": "pauses the download",
+"of_use": "yes"
+},
+"2": {
+"does": "opens downloads page",
+"of_use": "way"
+},
+"3": {
+"does": "opens settings page",
+"of_use": "way"
+}
+},
+"a22420b4658c5e9ca3e65": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+}
+},
+"a0d3f4bf9f1ee11603399": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "no"
+},
+"3": {
+"does": "of_use",
+"of_use": "no"
+}
+},
+"afa4651576210fe63968b": {
+"1": {
+"does": "under 8 words, what it does.",
+"of_use": "no"
+},
+"2": {
+"does": "under 8 words, what it does.",
+"of_use": "yes"
+}
+},
+"aa56f4ee4d06c358b7b42": {
+"1": {
+"does": "under 8 words, what it does",
+"of_use": "yes"
+},
+"2": {
+"does": "under 8 words, what it does",
+"of_use": "yes"
+},
+"3": {
+"does": "under 8 words, what it does",
+"of_use": "no"
+}
+},
+"a5e8df554cfe6b94e5a56": {
+"1": {
+"does": "starts a timer",
+"of_use": "yes"
+},
+"2": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"a3398845517509bbd7ee3": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+}
+},
+"a2164963bfdce52f9111b": {
+"1": {
+"does": "way",
+"of_use": "no"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+}
+},
+"a98c3b870b716330d3646": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "no"
+}
+},
+"a6a1dcbbb85abac9a723f": {
+"1": {
+"does": "under 8 words, what it does",
+"of_use": "no"
+},
+"2": {
+"does": "under 8 words, what it does",
+"of_use": "yes"
+},
+"3": {
+"does": "under 8 words, what it does",
+"of_use": "way"
+}
+},
+"a378514ee7acb4c85046e": {
+"1": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use: yes",
+"of_use": "yes"
+}
+},
+"a49a5887fc5dc659ddedd": {
+"1": {
+"does": "takes name value",
+"of_use": "yes"
+},
+"2": {
+"does": "takes number value",
+"of_use": "yes"
+},
+"3": {
+"does": "saves and applies contact",
+"of_use": "yes"
+},
+"4": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"a4613928e4f458c64fd05": {
+"1": {
+"does": "under 8 words, what it does.",
+"of_use": "no"
+},
+"2": {
+"does": "search for books, including 'Salt Roads'",
+"of_use": "yes"
+}
+},
+"ad0a912b4adffd829c178": {
+"1": {
+"does": "way",
+"of_use": "no"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+}
+},
+"a33edf462f7861338cc67": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+}
+},
+"a25953c23a90e9a927a33": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+}
+},
+"a979ebb7000a0d947df7c": {
+"1": {
+"does": "no",
+"of_use": "way"
+},
+"2": {
+"does": "no",
+"of_use": "way"
+}
+},
+"aa38e47b9b3feee8b822a": {
+"1": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+}
+},
+"a3857cd8ff6653c8e0429": {
+"1": {
+"does": "writes note",
+"of_use": "yes"
+},
+"2": {
+"does": "saves note",
+"of_use": "yes"
+},
+"3": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"ac10897788b14806e7971": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+}
+},
+"a8bbba0413268920ed3ce": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"3": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"4": {
+"does": "would send email",
+"of_use": "no"
+},
+"5": {
+"does": "saves draft",
+"of_use": "yes"
+},
+"6": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"a42886d775153a0177aeb": {
+"1": {
+"does": "takes a value of the request",
+"of_use": "yes"
+},
+"2": {
+"does": "finds songs by name",
+"of_use": "way"
+},
+"3": {
+"does": "opens playlists",
+"of_use": "yes"
+}
+},
+"a4c858b6932fe7722d054": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+}
+},
+"a41520c06742017538d51": {
+"1": {
+"does": "plays the song",
+"of_use": "no"
+},
+"2": {
+"does": "adds song to playlist",
+"of_use": "yes"
+},
+"3": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"b1460ac326e4077c54c51": {
+"1": {
+"does": "goes to next step",
+"of_use": "way"
+},
+"2": {
+"does": "sets day",
+"of_use": "yes"
+},
+"3": {
+"does": "sets time",
+"of_use": "yes"
+},
+"4": {
+"does": "book the court",
+"of_use": "yes"
+},
+"5": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"b1c9e90b317cf9e3ecd05": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+}
+},
+"bdaa69d9520ed363f0a64": {
+"1": {
+"does": "under 8 words, what it does.",
+"of_use": "no"
+},
+"2": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"b2c09e10103c7197ca5d6": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "no"
+}
+},
+"b94b7a7f4e6ecb53f2365": {
+"1": {
+"does": "turns on night light",
+"of_use": "yes"
+},
+"2": {
+"does": "sets brightness",
+"of_use": "yes"
+},
+"3": {
+"does": "remote viewing",
+"of_use": "no"
+}
+},
+"bb133e5aeec2bef0553a3": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "takes optional remark",
+"of_use": "way"
+},
+"3": {
+"does": "no relevant action",
+"of_use": "no"
+},
+"4": {
+"does": "saves log entry",
+"of_use": "yes"
+},
+"5": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"b8e5a162ecfb7cbef8e0d": {
+"1": {
+"does": "way",
+"of_use": "no"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+},
+"5": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b53be33cf8b6eb5a1581f": {
+"1": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b58a5d7e640e362a4afde": {
+"1": {
+"does": "confirms action",
+"of_use": "no"
+},
+"2": {
+"does": "shows details",
+"of_use": "way"
+},
+"3": {
+"does": "returns to previous",
+"of_use": "way"
+}
+},
+"b177dac1883bd9a486f38": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+},
+"4": {
+"does": "of_use",
+"of_use": "yes"
+},
+"5": {
+"does": "way",
+"of_use": "no"
+}
+},
+"bd211b967a2fe94894ec0": {
+"1": {
+"does": "way",
+"of_use": "no"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b8872a106bab0d7497d7d": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b6bad6c90c495dc7d3675": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "starts remote service",
+"of_use": "no"
+},
+"3": {
+"does": "starts washing machine",
+"of_use": "yes"
+},
+"4": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"b5ea03b512500a7ab1432": {
+"1": {
+"does": "reads aloud text",
+"of_use": "way"
+},
+"2": {
+"does": "goes back to previous page",
+"of_use": "yes"
+}
+},
+"b53f479f15635b4b69062": {
+"1": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use: way",
+"of_use": "way"
+}
+},
+"b0863c65cfe7ca4f27b0d": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "no"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b3263e7096e73b10390c8": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "no"
+},
+"4": {
+"does": "of_use",
+"of_use": "yes"
+},
+"5": {
+"does": "way",
+"of_use": "no"
+}
+},
+"bc2509d99705918c4eb7d": {
+"1": {
+"does": "stops the backup of the folder Drawings",
+"of_use": "yes"
+},
+"2": {
+"does": "free up space",
+"of_use": "no"
+},
+"3": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"bee147c06cb4f89d2ece0": {
+"1": {
+"does": "refreshes data",
+"of_use": "no"
+},
+"2": {
+"does": "selects day",
+"of_use": "way"
+},
+"3": {
+"does": "selects room",
+"of_use": "yes"
+},
+"4": {
+"does": "reserves room",
+"of_use": "yes"
+}
+},
+"b8ab99216f32340818876": {
+"1": {
+"does": "no",
+"of_use": "way"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+}
+},
+"b19334de3a22822ffd8ed": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+}
+},
+"bd8e519f2c1e55e75e780": {
+"1": {
+"does": "sets the lamp to a specified percent",
+"of_use": "yes"
+},
+"2": {
+"does": "takes input for percent value",
+"of_use": "yes"
+},
+"3": {
+"does": "applies the setting",
+"of_use": "yes"
+}
+},
+"b0f7da8132ba3af874002": {
+"1": {
+"does": "under 8 words, what it does",
+"of_use": "yes"
+},
+"2": {
+"does": "under 8 words, what it does",
+"of_use": "no"
+},
+"3": {
+"does": "under 8 words, what it does",
+"of_use": "no"
+}
+},
+"b874bebf26df94df667cd": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b89b34df5c26c975a9891": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "no"
+}
+},
+"b1115bc5f864fc870d764": {
+"1": {
+"does": "under 8 words, what it does",
+"of_use": "yes"
+},
+"2": {
+"does": "joins everything and pays yearly fee",
+"of_use": "yes"
+}
+},
+"beeb15970039aa9e260a2": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b74fff2d28844bd9b1639": {
+"1": {
+"does": "marks a specific bill as paid",
+"of_use": "yes"
+},
+"2": {
+"does": "marks all bills as paid",
+"of_use": "no"
+},
+"3": {
+"does": "moves items to archive",
+"of_use": "no"
+}
+},
+"bd4c19fdcc34bf2e86cea": {
+"1": {
+"does": "under 8 words, what it does.",
+"of_use": "no"
+},
+"2": {
+"does": "under 8 words, what it does.",
+"of_use": "no"
+},
+"3": {
+"does": "under 8 words, what it does.",
+"of_use": "no"
+}
+},
+"bd82702b519bed1bc9190": {
+"1": {
+"does": "turns on night mode",
+"of_use": "yes"
+},
+"2": {
+"does": "sets holiday mode",
+"of_use": "no"
+},
+"3": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"b3eefdd71272edcc9fae7": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b538f4d3891ed8801b604": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+}
+},
+"be06e9752ffe572c1ca33": {
+"1": {
+"does": "under 8 words, what it does.",
+"of_use": "way"
+},
+"2": {
+"does": "under 8 words, what it does.",
+"of_use": "yes"
+},
+"3": {
+"does": "under 8 words, what it does.",
+"of_use": "no"
+},
+"4": {
+"does": "under 8 words, what it does.",
+"of_use": "no"
+}
+},
+"b260fe6fec17880a8bc8a": {
+"1": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use: way",
+"of_use": "way"
+}
+},
+"b6a6f1760aef069683453": {
+"1": {
+"does": "continues the request",
+"of_use": "way"
+},
+"2": {
+"does": "takes the task name",
+"of_use": "yes"
+},
+"3": {
+"does": "adds the task to the list",
+"of_use": "yes"
+},
+"4": {
+"does": "goes back to previous page",
+"of_use": "way"
+}
+},
+"b029269918f5b7f55142b": {
+"1": {
+"does": "of_use",
+"of_use": "no"
+},
+"2": {
+"does": "of_use",
+"of_use": "way"
+}
+},
+"b0e6ae702b52d5a6997c4": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "performs lookup for temperature",
+"of_use": "yes"
+},
+"3": {
+"does": "shares location, not relevant",
+"of_use": "no"
+}
+},
+"b12cbcc1b4ac0e5512b4a": {
+"1": {
+"does": "sets export quality",
+"of_use": "yes"
+},
+"2": {
+"does": "turns off watermark",
+"of_use": "yes"
+},
+"3": {
+"does": "not related",
+"of_use": "no"
+},
+"4": {
+"does": "applies changes",
+"of_use": "yes"
+},
+"5": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"b968dc3f7233d9823bd49": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b9b36a1c9dfd3325dd4ee": {
+"1": {
+"does": "renews the book",
+"of_use": "yes"
+},
+"2": {
+"does": "reports book as lost",
+"of_use": "no"
+},
+"3": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"bd42caa4a88abb7a9fdbe": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "no"
+},
+"4": {
+"does": "of_use",
+"of_use": "way"
+}
+},
+"b246f6bc9db2d68bea640": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "no"
+},
+"4": {
+"does": "of_use",
+"of_use": "yes"
+},
+"5": {
+"does": "way",
+"of_use": "no"
+}
+},
+"bdea9fb3add01679b0bb5": {
+"1": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use: way",
+"of_use": "way"
+}
+},
+"b6e704c0473f3a0b9e3a2": {
+"1": {
+"does": "under 8 words, what it does",
+"of_use": "way"
+},
+"2": {
+"does": "under 8 words, what it does",
+"of_use": "no"
+}
+},
+"bca53018dffb228e2444a": {
+"1": {
+"does": "under 8 words, what it does.",
+"of_use": "no"
+},
+"2": {
+"does": "under 8 words, what it does.",
+"of_use": "yes"
+},
+"3": {
+"does": "under 8 words, what it does.",
+"of_use": "way"
+}
+},
+"b7d24657ee35769a2807d": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "of_use",
+"of_use": "yes"
+},
+"5": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b2298dbcddc2d1108b231": {
+"1": {
+"does": "goes to next step",
+"of_use": "way"
+},
+"2": {
+"does": "takes day value",
+"of_use": "yes"
+},
+"3": {
+"does": "takes time value",
+"of_use": "no"
+},
+"4": {
+"does": "bookes the court",
+"of_use": "yes"
+},
+"5": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"b15eeea438ad2cbfc2755": {
+"1": {
+"does": "goes to next step",
+"of_use": "way"
+},
+"2": {
+"does": "takes day value",
+"of_use": "yes"
+},
+"3": {
+"does": "takes time value",
+"of_use": "yes"
+},
+"4": {
+"does": "bookes the court",
+"of_use": "yes"
+},
+"5": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"bb944e596b6e59babeee7": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+}
+},
+"bd856151e6eccd68302b0": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "no"
+},
+"3": {
+"does": "of_use",
+"of_use": "way"
+}
+},
+"b65eb5201b0881902a7df": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "no"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b27d58723f07ec2694c33": {
+"1": {
+"does": "under 8 words, what it does.",
+"of_use": "no"
+},
+"2": {
+"does": "under 8 words, what it does.",
+"of_use": "way"
+}
+},
+"b3e4ad71bf686a56e3bbf": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b79ffd82250869c5d52ce": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "saves/set applies",
+"of_use": "yes"
+},
+"3": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"b5b229cdb83a40054fff6": {
+"1": {
+"does": "marks the lesson as learned",
+"of_use": "yes"
+},
+"2": {
+"does": "goes back to previous page",
+"of_use": "way"
+}
+},
+"b17c643870d69edcedbc4": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b05486901bda71d25c2bf": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "applies settings",
+"of_use": "yes"
+},
+"3": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"b9c18cab62811dc27f11c": {
+"1": {
+"does": "under 8 words, what it does",
+"of_use": "yes"
+},
+"2": {
+"does": "under 8 words, what it does",
+"of_use": "yes"
+}
+},
+"bb9684c601ccb24d1b8c9": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "takes optional remark",
+"of_use": "no"
+},
+"3": {
+"does": "sets sharing option",
+"of_use": "no"
+},
+"4": {
+"does": "saves log entry",
+"of_use": "yes"
+},
+"5": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"bfbecfe52f5691aac629d": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "takes optional remark",
+"of_use": "no"
+},
+"3": {
+"does": "sets listening permission",
+"of_use": "no"
+},
+"4": {
+"does": "saves and logs practice",
+"of_use": "yes"
+},
+"5": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"be2605df4ff135692acd5": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "starts search for film",
+"of_use": "yes"
+},
+"3": {
+"does": "does nothing",
+"of_use": "no"
+}
+},
+"b1a05923f3eaea9f84f2b": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "starts search for film",
+"of_use": "yes"
+},
+"3": {
+"does": "shows unrelated item",
+"of_use": "no"
+}
+},
+"b6e125403c4db9af6800f": {
+"1": {
+"does": "way",
+"of_use": "no"
+},
+"2": {
+"does": "no",
+"of_use": "no"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "no",
+"of_use": "no"
+},
+"5": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b107fd53381cf21c2c2c0": {
+"1": {
+"does": "opens the page 'Seating plan'",
+"of_use": "way"
+},
+"2": {
+"does": "is the page 'Seating plan'",
+"of_use": "no"
+}
+},
+"b351f81c066bc498e5765": {
+"1": {
+"does": "prints the page",
+"of_use": "yes"
+},
+"2": {
+"does": "goes back",
+"of_use": "no"
+}
+},
+"bc47cf076798570232c64": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "starts printing action",
+"of_use": "yes"
+},
+"3": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"b3155b018a440523dcacd": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+}
+},
+"bf189c9a9280c3b305731": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b85521526a0b65ceb2df2": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b78660d9356bb1079f6d6": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b5a20e424002d5ada30b6": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b5fd97e28fd6c3ac9a372": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+}
+},
+"b91f3e2295096e5e59008": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+}
+},
+"bd2369ed1db6040b0d228": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "goes to next step",
+"of_use": "way"
+},
+"3": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"bf00443521cd9658ca126": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+},
+"5": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b21c52cf88f4efb306fdd": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+},
+"5": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b33cf2c26257adf6dd393": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+},
+"5": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b6d04c8ad1a0dcdab0f5d": {
+"1": {
+"does": "plays the video",
+"of_use": "no"
+},
+"2": {
+"does": "adjusts sound settings",
+"of_use": "no"
+},
+"3": {
+"does": "opens subtitles settings",
+"of_use": "yes"
+}
+},
+"b34c2fb600aad768ed932": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+}
+},
+"be75dfef7226aca59f1c3": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+}
+},
+"b21134b14fb6d4f0d5594": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b3e1d130c9a1d4e145e8c": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b40e4ed70385d574ada4c": {
+"1": {
+"does": "under 8 words, what it does.",
+"of_use": "no"
+},
+"2": {
+"does": "Starts wool programme",
+"of_use": "yes"
+},
+"3": {
+"does": "Opens care settings",
+"of_use": "way"
+}
+},
+"b0ae1440365470be65e9a": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b6eb80c06b21e03991e69": {
+"1": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use: yes",
+"of_use": "yes"
+}
+},
+"bfcd52ba4f06d924c9fd6": {
+"1": {
+"does": "of_use",
+"of_use": "way"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "way"
+}
+},
+"bcb6236b1a6aab3a8bccf": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b728853fd862602239d86": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b33e662dd17b16e4e010e": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+}
+},
+"bec376d71a8e0bd95c2bf": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "no"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+}
+},
+"bbd3fb991920c0dc8ea70": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+}
+},
+"bec2ee26a76e75d223aa4": {
+"1": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use: way",
+"of_use": "way"
+}
+},
+"b173155f621b24acacd00": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+}
+},
+"ba3a06090d381fab16627": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+}
+},
+"bee8667fe952fe0fc234f": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "no"
+},
+"4": {
+"does": "of_use",
+"of_use": "yes"
+},
+"5": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b23c9d5ebadee1249ff8e": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "no"
+},
+"4": {
+"does": "of_use",
+"of_use": "yes"
+},
+"5": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b18d94dc6e7e42b9da642": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+},
+"4": {
+"does": "of_use",
+"of_use": "yes"
+},
+"5": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b6384b22b133f57c8a1b4": {
+"1": {
+"does": "under 8 words, what it does",
+"of_use": "way"
+},
+"2": {
+"does": "under 8 words, what it does",
+"of_use": "no"
+}
+},
+"bb444ebb5d6a3d584a2eb": {
+"1": {
+"does": "stops the backup of the folder Drawings",
+"of_use": "yes"
+},
+"2": {
+"does": "free up space",
+"of_use": "no"
+},
+"3": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"baeb8011d22014a24faf1": {
+"1": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use: way",
+"of_use": "way"
+}
+},
+"b53cba456c188304ea0b0": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "goes to next step",
+"of_use": "way"
+},
+"3": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"ba5b2ef75a0cec288ebb1": {
+"1": {
+"does": "pauses the download",
+"of_use": "yes"
+},
+"2": {
+"does": "opens downloads page",
+"of_use": "way"
+},
+"3": {
+"does": "opens settings page",
+"of_use": "way"
+}
+},
+"b495da31d14e86f608235": {
+"1": {
+"does": "renames the note",
+"of_use": "yes"
+},
+"2": {
+"does": "calculates tax",
+"of_use": "no"
+},
+"3": {
+"does": "creates a new note",
+"of_use": "way"
+}
+},
+"b4283ae832c0f581177e3": {
+"1": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use: way",
+"of_use": "way"
+}
+},
+"b26bc563cc56e72fc2cc7": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "applies new name",
+"of_use": "yes"
+},
+"3": {
+"does": "cancels change",
+"of_use": "way"
+}
+},
+"b7cce6e62fc52ad4be5c0": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+}
+},
+"b3ddd8384c3e29037340b": {
+"1": {
+"does": "continues the request",
+"of_use": "way"
+},
+"2": {
+"does": "takes new task input",
+"of_use": "yes"
+},
+"3": {
+"does": "adds task to list",
+"of_use": "yes"
+},
+"4": {
+"does": "returns to previous page",
+"of_use": "way"
+}
+},
+"b8ffd967666b4ca3a9ec8": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "of_use",
+"of_use": "way"
+}
+},
+"bfc27a303d0e9650c4377": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "no"
+}
+},
+"b36df39d7fb91a618bcbd": {
+"1": {
+"does": "creates a new timer",
+"of_use": "yes"
+},
+"2": {
+"does": "goes back to previous page",
+"of_use": "way"
+}
+},
+"bb52e2303b613404e8906": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b583982e9651534d9bcb4": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+}
+},
+"be9341b3dfe67c60339a6": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "no"
+}
+},
+"b9f8385c10ec3d9aea3f8": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "way"
+}
+},
+"b4d9211ae0c433124ec39": {
+"1": {
+"does": "under 8 words, what it does",
+"of_use": "no"
+},
+"2": {
+"does": "under 8 words, what it does",
+"of_use": "no"
+}
+},
+"b9e4fc075fd25e629ad44": {
+"1": {
+"does": "of_use",
+"of_use": "way"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "way"
+}
+},
+"b4eebcb93b02a4e81eb20": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+},
+"4": {
+"does": "of_use",
+"of_use": "yes"
+},
+"5": {
+"does": "way",
+"of_use": "no"
+}
+},
+"ba614593a2c2dea24e415": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+},
+"4": {
+"does": "of_use",
+"of_use": "yes"
+},
+"5": {
+"does": "way",
+"of_use": "no"
+}
+},
+"bc833ead23e71bce24089": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+}
+},
+"bd3fd3abf971664e36314": {
+"1": {
+"does": "takes name of contact",
+"of_use": "yes"
+},
+"2": {
+"does": "takes number of contact",
+"of_use": "yes"
+},
+"3": {
+"does": "saves contact",
+"of_use": "yes"
+},
+"4": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"b6b56a826d9481801a5ca": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"3": {
+"does": "saves or applies contact",
+"of_use": "yes"
+},
+"4": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"b1ff8722e62c466827f41": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"3": {
+"does": "saves and applies data",
+"of_use": "yes"
+},
+"4": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"bab78055a08199bdbc41a": {
+"1": {
+"does": "under 8 words, what it does.",
+"of_use": "way"
+},
+"2": {
+"does": "under 8 words, what it does.",
+"of_use": "no"
+}
+},
+"b7ab9da1ee97a94ac6306": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "no"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b463c861c49b28a8f43a6": {
+"1": {
+"does": "renews the book",
+"of_use": "yes"
+},
+"2": {
+"does": "reports book as lost",
+"of_use": "no"
+},
+"3": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"bc22c98f732870fad43b1": {
+"1": {
+"does": "way",
+"of_use": "no"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+}
+},
+"bb2d59e8e5c33766dabcc": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b3925b1839f5a7e6d98a4": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+}
+},
+"bcea5580fb96d4446573a": {
+"1": {
+"does": "of_use",
+"of_use": "way"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "of_use",
+"of_use": "way"
+}
+},
+"b25e52f3c2d22ed971830": {
+"1": {
+"does": "under 8 words, what it does",
+"of_use": "no"
+},
+"2": {
+"does": "under 8 words, what it does",
+"of_use": "no"
+}
+},
+"bffbaa7f7b721cc91c123": {
+"1": {
+"does": "of_use: yes",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+}
+},
+"bb8f8955d94cf8f435404": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "no"
+},
+"4": {
+"does": "of_use",
+"of_use": "yes"
+},
+"5": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b9f3b0152ebf59868f4ae": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "no"
+},
+"4": {
+"does": "of_use",
+"of_use": "yes"
+},
+"5": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b976a0d399331dddc12b0": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "way"
+}
+},
+"b9e07e1d5c7a6cd2c0694": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+}
+},
+"bbd8152c71f314fee58ac": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b0c795cf7e47c05dff6e9": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+},
+"5": {
+"does": "of_use",
+"of_use": "yes"
+},
+"6": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b9a7db591a11ea061e521": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+},
+"5": {
+"does": "of_use",
+"of_use": "yes"
+},
+"6": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b5bcfbaba978916b9b124": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "no"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+},
+"5": {
+"does": "of_use",
+"of_use": "yes"
+},
+"6": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b2655de893ad78c85abfc": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+},
+"4": {
+"does": "way",
+"of_use": "no"
+},
+"5": {
+"does": "of_use",
+"of_use": "yes"
+},
+"6": {
+"does": "way",
+"of_use": "no"
+}
+},
+"b632644a51e3d19e5063d": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "way"
+},
+"3": {
+"does": "of_use",
+"of_use": "yes"
+}
+},
+"bd2c7a0315b1f8ba92e18": {
+"1": {
+"does": "takes value of request",
+"of_use": "yes"
+},
+"2": {
+"does": "finds songs",
+"of_use": "yes"
+},
+"3": {
+"does": "opens playlists",
+"of_use": "way"
+}
+},
+"b167c9b2562e5b023ea23": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "no"
+},
+"3": {
+"does": "way",
+"of_use": "no"
+}
+},
+"be69ded72808d062b38aa": {
+"1": {
+"does": "plays the song",
+"of_use": "no"
+},
+"2": {
+"does": "adds song to playlist",
+"of_use": "yes"
+},
+"3": {
+"does": "goes back",
+"of_use": "way"
+}
+},
+"bdf45d694a097e215de29": {
+"1": {
+"does": "of_use",
+"of_use": "yes"
+},
+"2": {
+"does": "of_use",
+"of_use": "yes"
+},
+"3": {
+"does": "of_use",
+"of_use": "way"
+}
+}
+}

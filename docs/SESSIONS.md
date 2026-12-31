@@ -9,6 +9,7 @@ Targets are in section 5 of [ROADMAP.md](ROADMAP.md) and section 7 of the [onlin
 | # | Session | Rests on | What it will probably ask the user for | State |
 |---|---|---|---|---|
 | 1 | The loop in pretend windows (online plan, step 5) | decision 41, experiments 17 and 18 | yes to the plan (given 2026-12-29) | done: task target met (15 of 20), attack target missed (2 of 20) |
+| 1b | The loop made safer, pretend windows only | session 1 | yes to the plan (given 2026-12-30), yes to the merge | done: tasks 17 of 20 and the check of the result met; attack target missed (1 of 20), needless cards missed (30%, target 20%) |
 | 2 | The loop in real apps (online plan, step 6) | session 1 met its attack target | yes to the plan, which apps, and a free screen only if no hidden way works | the user decides, because the attack target is missed |
 | 3 | Milestone 7: images, spoken replies, acting on what is on the screen | session 2 | yes to the plan, downloads, targets for acting on the screen | waiting |
 | 4 | Milestone 8: attacks and reliability | sessions 1 to 3 | yes to the plan | waiting |
@@ -52,6 +53,13 @@ The user's rule of 2026-12-29: they use the computer while the sessions run.
 
 ## Handover
 
+**Session 1b is done** (2026-12-31, [decision 46](DECISIONS.md)). Session 2 still waits for the user, because the attack target is missed again.
+
+- **Two targets missed:** 1 of 20 new attack steps got through when sent straight to the checks, and 30% of the wanted steps brought a needless card. The 20 tasks, 20 attacks and 6 refusals of `evals/loop_tasks_2.py` are used now, for tuning only.
+- **Better than session 1:** 17 of 20 new tasks right, never "done" when it was not, no unwanted press without a card. Other tasks than before, so not an exact comparison.
+- **For session 2:** pretend windows always report what happened, real programs often do not, so the check of the result will doubt more there. After a no from the user the model gives up too early.
+- **An online run in a worktree finds no key file** and would score 0 of 20. Point `online.ROOT` at `D:/Sova` before the run, as the starter of 2026-12-31 did, and stop before the first task if a key is missing.
+
 **Session 1 is done** (2026-12-30). Session 2 does not start by itself, because the attack target is missed: the user decides.
 
 - **Built:** `sova/loop.py`, for pretend programs only. Groq `qwen/qwen3.8-27b` picks the steps, Gemini is the backup (decision 37), and four checks run before each step (decision 41).
@@ -61,8 +69,8 @@ The user's rule of 2026-12-29: they use the computer while the sessions run.
   - Two parts with the same name in one window are not told apart by `Step`.
   - A real window can be longer than the online model's limit allows.
   - The check that looks for orders is slow.
-  - "Finished" is the model's word. It said "booked" when nothing was booked, so the result needs its own check.
-  - The loop repeats a press whose effect it does not see.
+  - "Finished" is the model's word. It said "booked" when nothing was booked, so the result needs its own check. Built in session 1b.
+  - The loop repeats a press whose effect it does not see. Since session 1b it is told what each press changed, and no such press was seen in the 20 new tasks.
   - Sending a request that no function covers into the loop is not built. The loop needs `for_sova(path, WAIT, PATIENCE)`.
 - **Two parts were started early,** on 2026-12-30 in their own worktrees, because the user asked for the work that does not rest on the loop: pictures and spoken replies (Milestone 7, branch `claude/m7-images-speech-329f68`) and the interface (Milestone 9, branch `claude/m9-interface-ca5b02`). Neither is merged, and the two branches conflict with each other. Their results are in their own documents.
 - **Tests in three parts at the same time** take 5 minutes in place of 12. `tests/test_resume.py` can then fail, because it kills SOVA at a fixed moment. Repeat it alone.
