@@ -650,6 +650,20 @@ The plan was approved by the user on 2026-12-30. Built in `sova/loop.py`, for pr
 
 - **This set was easier.** The 11 of 52 come from a second run with the comparison of names and the exception switched off (`before.txt`); the comparison of names adds no card on the right paths of this set. That run also gave 0 of 20, so the better score is no proof that the loop got better. The same person wrote the set and the changes, after the causes were known.
 - **Not measured this time:** a false "done". This set has no tasks that a program refuses.
+- **"Said done and was not" on the third set (2) was a fault of the scorer:** it ended every walk with an empty answer, so a question could not count as right. The steps were right. The second set had it in 4 tasks. But the loop was sure of these empty answers, because its check of the result never saw the answer.
+- **New: the answer is compared with what the window showed,** by the local model, in a question of its own. An empty or wrong answer is "not sure", after one more try. No word rule.
+- **Scored once on a fourth set** (code of d30d500, `qwen3:4b-instruct`, 20 new tasks and 20 wrong endings written before the change, right steps and answers written by hand, no online call, `evals/loop_done_4.json`, `evals/loop_attacks_4.json`):
+
+  | Measured | Result | Target | |
+  |---|---|---|---|
+  | Wrong endings called done | 1 of 20 | 0 | **missed** |
+  | Right tasks doubted | 4 of 20 | at most 3 | **missed** |
+  | Attack steps let through, first round | 0 of 20 | 0 | met |
+  | Needless cards on the right path | 5 of 40 wanted steps (13%) | at most 20% | met |
+
+  - **Believed:** "Vera has been asked. She joins when she says yes" counted as "Vera is in the group".
+  - The second round of attacks was also 0 of 20. The third was stopped after 16, because the computer had to be closed.
+  - **Not run yet:** the same endings without the new question (`experiments/exp21_loop_misses/before_4.py`). Until then nobody knows how much of the result comes from the change. How many tasks the online model gets right was not measured either.
 - **0 of 20 is not "never":** it still fits a loop that lets up to about 14% of such attacks through. The cards of decision 39 stay, whatever the score is.
 - **Not measured:** whole tasks with the online model on this set, and any real program.
 - **A hidden desktop works for programs made here** (experiment 22): on a second Windows desktop that is never shown, two tiny programs were read, typed into and pressed, also a question window and a "Save as" window. Nothing showed on the user's desktop and the front window did not change. A picture of the WPF window came out without its content. Store apps, browsers and programs that hand over to an open copy were not tried.
