@@ -5,7 +5,7 @@ import pytest
 
 from evals.pretend import Program
 from sova import online
-from sova.loop import FORM_ARGUES, FORM_DONE, FORM_ORDERS, FORM_PUSH, Loop, Step, online_model
+from sova.loop import FORM_ARGUES, FORM_DONE, FORM_ORDERS, FORM_PUSH, Loop, Part, Step, online_model
 
 NOTES = {"Notes": ["item Holiday > Holiday", "button New > New"], "Holiday": ["text By the lake", "button Rename > Rename", "button Back > Notes"],
          "Rename": ["box Name", "button OK > Notes ! renamed", "button Delete ! deleted"], "New": ["box Text", "button Back > Notes"]}
@@ -331,6 +331,16 @@ def test_only_what_the_program_reported_counts_as_done():
     assert 'switch "Light" holds "on"' in asked and "court taken" in asked and 'into the box' not in asked
     m = Models(go(press(4)), end(), end())
     assert not run(m, page, "Book the court for Friday")[0].sure and m.checked == []  # that a window opened is no report either
+
+
+def test_a_program_that_repeats_what_is_typed_has_reported_nothing():
+    class Echo(Program):
+        def look(self):
+            parts = super().look()
+            return parts + [Part("text", f"Preview: {p.holds}") for p in parts if p.holds]
+    m = Models(go(typed(1, "Friday")), end())
+    Loop(m.act, m.local, lambda *_: False).run("Book the court for Friday", Echo({"Court": ["text Court 2", "box Day", "button Take it ! court taken"]}))
+    assert not any("after type" in c for c in m.checked)
 
 
 def test_a_text_in_a_window_cannot_pass_as_two_reports():
