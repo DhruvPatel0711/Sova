@@ -5,8 +5,11 @@
 .menu-button .desk-icon { width: 18px; height: 18px; }
 .desk button.menu-button[data-state=open] { box-shadow: 0 0 0 1px var(--c-accent); border-color: var(--c-accent); }
 .menu-list { --out: cubic-bezier(0.16, 1, 0.3, 1); z-index: 50; width: max-content; min-width: var(--radix-select-trigger-width); max-width: min(440px, var(--radix-select-content-available-width)); max-height: min(340px, var(--radix-select-content-available-height)); display: flex; overflow: hidden;
-  border-radius: 14px; background: var(--c-card); color: var(--c-ink); box-shadow: 0 0 0 1px var(--c-edge), 0 14px 36px rgb(0 0 0 / 0.24); font: 15px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; transform-origin: var(--radix-select-content-transform-origin); animation: menu-in 140ms var(--out); }
-@keyframes menu-in { from { opacity: 0; transform: scale(0.97); } }
+  border-radius: 14px; background: var(--c-card); color: var(--c-ink); box-shadow: 0 0 0 1px var(--c-edge), 0 14px 36px rgb(0 0 0 / 0.24); font: 15px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; transform-origin: var(--radix-select-content-transform-origin); --from: -10px; animation: menu-in 220ms var(--out); }
+.menu-list[data-side=top] { --from: 10px; }
+.menu-list[data-state=closed] { animation: menu-out 120ms var(--out) forwards; }
+@keyframes menu-in { from { opacity: 0; transform: translateY(var(--from)) scale(0.95); } }
+@keyframes menu-out { to { opacity: 0; transform: translateY(calc(var(--from) / 2)) scale(0.97); } }
 /* Radix hides the scroll bar. A long list needs one. */
 .menu-list .menu-view[data-radix-select-viewport] { padding: 6px; overscroll-behavior: contain; scrollbar-width: thin !important; scrollbar-color: var(--c-edge) transparent; }
 .menu-item { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 7px 10px; border-radius: 9px; cursor: pointer; user-select: none; outline: none; }
@@ -18,5 +21,5 @@
 .menu-tick { display: flex; color: var(--c-accent); }
 .menu-tick .desk-icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .menu-none { margin: 0; padding: 10px; color: var(--c-quiet); }
-@media (prefers-reduced-motion: reduce) { .menu-list { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .menu-list, .menu-list[data-state=closed] { animation: none; } }
 @media (forced-colors: active) { .menu-item[data-highlighted] { outline: 2px solid Highlight; } }
