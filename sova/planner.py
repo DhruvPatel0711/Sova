@@ -14,7 +14,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError
 
-from . import online
+from . import online, services
 from .documents import IMAGES
 from .labels import NUMBERS
 from .safety import ToolError
@@ -802,6 +802,10 @@ def _reply_in(written):
         return ""
 
 
+class NoModel(ToolError):
+    """No model on this computer could be asked."""
+
+
 class Planner:
     def __init__(self, folders, model=MODEL, today=None):
         self.folders, self.model, self.today = folders, model, today
@@ -810,7 +814,12 @@ class Planner:
         self.raw = None  # the last plan as the model wrote it, for scoring
         self.by = ""  # which model gave the last answer
         self.why_local = ""  # and why it was not the online one
+        self.trouble = ""  # the same, if no answer came at all, such as a refused key
         self.gate = None  # the way to the online model. None: it is never asked
+        self.service = None  # the company behind the gate. None: Google Gemini, with the key from the file
+        self.unready = ""  # why requests should go online but cannot, such as a key that was removed
+        self.off = {}  # needs the user switched off, and what to say then
+        self.eyes = None  # the gate for pictures, so that a stop reaches it
         self.sight = None  # the same for pictures: (system, question, picture, form) to what an online model wrote
         self._line, self._stopped = None, False
 
@@ -825,17 +834,17 @@ class Planner:
             reply = line.getresponse()
             data = json.loads(reply.read())
         except (OSError, ValueError, http.client.HTTPException):
-            raise ToolError("Ollama is not running, or it is too busy to answer") from None
+            raise NoModel("Ollama is not running, or it is too busy to answer") from None
         finally:
             self._line = None
             line.close()
         if reply.status != 200:
-            raise ToolError(f"The model {(body or {}).get('model', self.model)} did not answer ({reply.status}). Is it installed in Ollama?")
+            raise NoModel(f"The model {(body or {}).get('model', self.model)} did not answer ({reply.status}). Is it installed in Ollama?")
         return data
 
     def cancel(self):
         self._stopped = True
-        if gate := self.gate:
+        for gate in filter(None, (self.gate, self.eyes)):
             gate.cancel()
         line = self._line
         if line:
@@ -872,19 +881,35 @@ class Planner:
 
     def decide(self, messages):
         """One tool, or a plan with several steps. The online model is asked first, if there is one. When it is down, slow, over its limit or writes something SOVA cannot use, the local model answers."""
-        self.raw, self.by, self.why_local, self._stopped = None, "", "", False
-        if (gate := self.gate) and not _secret(_own(messages)):
+        self.raw, self.by, self.why_local, self.trouble, self._stopped = None, "", "", "", False
+        if why := self.off.get("requests"):
+            raise ToolError(why)
+        secret = _secret(_own(messages))
+        if (gate := self.gate) and not secret:
             gate.new_task()
             try:
                 choice = _real(self._decide(messages, self._online), messages)
-                self.by = online.MODEL
+                self.by = self.service.model if self.service else online.MODEL
                 return choice
             except (online.Stop, ToolError) as e:
                 self.why_local = str(e)
+                if isinstance(e, online.Stop):
+                    self.trouble = str(e)
             if self._stopped:
                 raise ToolError("Stopped")
+        if self.unready:
+            self.why_local = self.trouble = self.unready
         self.raw, self.by = None, self.model
-        return _real(self._decide(messages, self._local), messages)
+        try:
+            return _real(self._decide(messages, self._local), messages)
+        except NoModel as e:
+            if self._stopped:
+                raise ToolError("Stopped") from None
+            if self.why_local:
+                raise ToolError(f"{self.why_local.removesuffix('.')}. There is no model on this computer to take over") from None
+            if gate and secret:
+                raise ToolError("SOVA found a password, a code or a card number, so this may not go online. There is no model on this computer that could do it") from None
+            raise e
 
     def _decide(self, messages, ask):
         choice = self.choose(messages, ask)
@@ -897,17 +922,39 @@ class Planner:
         return self._reply(body).get("message", {}).get("content")
 
     def _online(self, messages):
-        gate, self.last = self.gate, {}
+        self.last = {}
+        system = {"role": "system", "content": _online_system(self.folders, self.today or date.today(), self.apps, self.page) + _pasted(messages)}
+        return self._written([system, *_own(messages)], ONLINE["json_schema"]["schema"], 700)
+
+    def _written(self, messages, form, most):
+        """What the online model wrote in a form."""
+        gate, service = self.gate, self.service
         if not gate:
             raise online.Stop("Online was switched off meanwhile")
-        system = {"role": "system", "content": _online_system(self.folders, self.today or date.today(), self.apps, self.page) + _pasted(messages)}
-        return gate.ask(online.MODEL, [system, *_own(messages)], response_format=ONLINE, max_completion_tokens=700)
+        if service:
+            return services.write(gate.call, service, messages, form, most)
+        return gate.ask(online.MODEL, messages, response_format={"type": "json_schema", "json_schema": {"name": "answer", "strict": True, "schema": online.strict(form)}}, max_completion_tokens=most)
+
+    def _or_online(self, local, messages, form, most):
+        """The model on this computer. Without one, the company the user chose for requests: it gets the same words anyway."""
+        try:
+            return local()
+        except NoModel as e:
+            if self._stopped:
+                raise ToolError("Stopped") from None
+            if not self.gate or _secret(messages[1:]) or any(QUOTED.search(m["content"]) for m in messages[1:]):
+                raise
+            try:
+                return self._written(messages, form, most)
+            except online.Stop as why:
+                raise ToolError("Stopped" if isinstance(why, online.Stopped) else f"{str(why).removesuffix('.')}. {e}") from None
 
     def plan(self, messages):
         """The steps for a request that needs several, checked against what the user said."""
         if sum(len(m["content"]) for m in _own(messages)) > LIMIT:
             raise ToolError("That request is too long")
-        self.raw = self._local(messages, plan=True)
+        system = {"role": "system", "content": _plan_system(self.folders) + _pasted(messages)}
+        self.raw = self._or_online(lambda: self._local(messages, plan=True), [system, *_own(messages)], PLAN_SCHEMA, 700)
         try:
             return self._planned(json.loads(self.raw), messages)
         except (KeyError, TypeError, ValueError, ValidationError):
@@ -926,18 +973,25 @@ class Planner:
 
     def look(self, question, picture, text):
         """The answer to a question about a picture, from a model that sees only this. It has no tools, and nothing it writes goes to another model."""
-        text = re.sub(r"</?text[^>]*>?", " ", text)[:LONGEST_TEXT]
+        if why := self.off.get("pictures"):
+            raise ToolError(why)
+        text, trouble = re.sub(r"</?text[^>]*>?", " ", text)[:LONGEST_TEXT], ""
         asked = lambda question: f"<text>\n{text}\n</text>\nQuestion: {question[:LIMIT]}"
         if (sight := self.sight) and not _secret([{"content": hide(question)}]):
-            with suppress(online.Stop, ToolError):  # then the model on this computer
+            try:
                 if reply := _reply_in(sight(LOOKING, asked(hide(question)), picture, SEEN)):
                     return reply[:SEEN["properties"]["reply"]["maxLength"]]
+            except (online.Stop, ToolError) as e:  # then the model on this computer
+                trouble = str(e)
             if self._stopped:
                 raise ToolError("Stopped")
         content = asked(question)
         body = {"model": EYES, "stream": False, "format": SEEN, "keep_alive": "5m", "options": OPTIONS | {"num_ctx": 4096, "num_predict": 300},
                 "messages": [{"role": "system", "content": LOOKING}, {"role": "user", "content": content, "images": [base64.b64encode(picture).decode()]}]}
-        reply = _reply_in(self._reply(body).get("message", {}).get("content"))
+        try:
+            reply = _reply_in(self._reply(body).get("message", {}).get("content"))
+        except NoModel as e:
+            raise ToolError(f"{trouble.removesuffix('.')}. There is no picture model on this computer to take over" if trouble else str(e)) from None
         if not reply:
             raise ToolError("The model gave no answer SOVA can use. Please ask it another way")
         return reply
@@ -947,8 +1001,11 @@ class Planner:
         if len(text) > LIMIT:
             raise ToolError("That request is too long")
         try:
-            return shape(**self.fill(system + (PASTED if "[pasted text " in text else ""), text, schema))
-        except (TypeError, ValidationError):
+            system += PASTED if "[pasted text " in text else ""
+            messages = [{"role": "system", "content": system}, {"role": "user", "content": text}]
+            written = self._or_online(lambda: self.fill(system, text, schema), messages, schema, 500)
+            return shape(**json.loads(written) if isinstance(written, str) else written)
+        except (TypeError, ValueError):
             raise ToolError(UNUSABLE) from None
 
     def fill(self, system, text, schema):

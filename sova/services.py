@@ -89,10 +89,30 @@ def _samples(headers, sound):
 
 def see(ask, service, system, question, picture, form):
     """What a model writes about a PNG picture, in the given form."""
-    body = {"model": service.model, "max_tokens" if service.address == COMPANIES["Mistral"] else "max_completion_tokens": 600,  # no temperature: newer models refuse it
-            "response_format": {"type": "json_schema", "json_schema": {"name": "answer", "strict": True, "schema": strict(form)}},
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": [
-                {"type": "text", "text": question}, {"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(picture).decode()}}]}]}
+    return _chat(ask, service, [{"role": "system", "content": system}, {"role": "user", "content": [
+        {"type": "text", "text": question}, {"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(picture).decode()}}]}], form, 600)
+
+
+def write(ask, service, messages, form, most):
+    """What a model writes for a request, in the given form. Gemini gets exactly what it was tested with."""
+    if service.address == COMPANIES["Google Gemini"]:
+        return _chat(ask, service, messages, form, most, temperature=0)
+    most += 1500  # some models count what they think as well
+    if "anyOf" not in form:
+        return _chat(ask, service, messages, form, most)
+    # some companies refuse a form that starts with a list of choices, so it stands one level deeper
+    deeper = {"type": "object", "additionalProperties": False, "required": ["answer"], "properties": {"answer": form}}
+    system = messages[0] | {"content": messages[0]["content"] + '\nPut this JSON into the field "answer" of an object.'}
+    written = _chat(ask, service, [system, *messages[1:]], deeper, most)
+    try:
+        return json.dumps(json.loads(written)["answer"])
+    except (KeyError, TypeError, ValueError):
+        raise ToolError("The online model gave an answer SOVA cannot read") from None
+
+
+def _chat(ask, service, messages, form, most, **more):
+    body = {"model": service.model, "max_tokens" if service.address == COMPANIES["Mistral"] else "max_completion_tokens": most, **more,  # no temperature for most: newer models refuse it
+            "response_format": {"type": "json_schema", "json_schema": {"name": "answer", "strict": True, "schema": strict(form)}}, "messages": messages}
     _, answer = ask(service, "/chat/completions", JSON, json.dumps(body).encode())
     try:
         first = _read(answer)["choices"][0]

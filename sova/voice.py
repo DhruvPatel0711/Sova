@@ -4,7 +4,7 @@ import threading
 import numpy as np
 import sounddevice as sd
 
-from .online import Stop
+from .online import Stop, Stopped
 from .safety import ToolError
 
 RATE = 16000
@@ -122,9 +122,11 @@ class OnlineRecognizer:
         if not (quick and self.local):
             try:
                 return self.hear(ready)
-            except (Stop, ToolError):
+            except Stopped:
+                raise
+            except (Stop, ToolError) as e:
                 if not self.local:
-                    raise ToolError("The online speech model did not reply. Try again, or tap the shortcut and type") from None
+                    raise ToolError(f"{str(e).removesuffix('.')}. Try again, or tap the shortcut and type") from None
         return self.local.text(audio)
 
 

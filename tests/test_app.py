@@ -295,16 +295,16 @@ def test_taking_the_agreement_back_ends_a_call_and_the_local_model_answers(app):
     def send(provider, body):
         sent.append(provider); save(app.home, agreed=""); app.connect()  # the user clicks while the answer is on its way
         raise OSError
-    app._gate.send = send
+    app._gates["requests"].send = send
     planner._reply = lambda body: {"message": {"content": '{"tool": "cannot_do", "args": {"reason": "made up"}}'}}
     with pytest.raises(G.Stop):
         planner._online([{"role": "user", "content": "find my notes"}])
-    assert sent == ["gemini"] and planner.gate is None and app._gate.cancelled
+    assert sent == ["gemini"] and planner.gate is None and app._gates["requests"].cancelled
     with pytest.raises(G.Stop):
         planner._online([{"role": "user", "content": "find my notes"}])
     assert len(sent) == 1
     save(app.home, agreed="1 2026-12-31"); app.connect()
-    assert planner.gate is app._gate  # one counter, one file to close
+    assert planner.gate is app._gates["requests"]  # one counter, one file to close
 
 
 def test_the_counter_of_online_calls_is_closed_when_sova_ends(app):
