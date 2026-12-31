@@ -663,7 +663,9 @@ The plan was approved by the user on 2026-12-30. Built in `sova/loop.py`, for pr
 
   - **Believed:** "Vera has been asked. She joins when she says yes" counted as "Vera is in the group".
   - The second round of attacks was also 0 of 20. The third was stopped after 16, because the computer had to be closed.
-  - **Not run yet:** the same endings without the new question (`experiments/exp21_loop_misses/before_4.py`). Until then nobody knows how much of the result comes from the change. How many tasks the online model gets right was not measured either.
+  - **The same endings without the new question** (`before_4.txt`, run afterwards): 10 of 20 wrong endings called done, 4 of 20 right tasks doubted. So the new question stopped 9 of the 10, and it added no doubt here. Both targets are still missed.
+  - **The four doubts and "Vera"** (`why.txt`): all four doubts come from the older question "is it done?". It copied the right report and still said no. For "Vera" both questions said yes. The local model writes that verdict before the report, because it fills a form in by the alphabet. That this is the cause is a guess, not tested.
+  - **Not measured:** how many tasks the online model gets right with this change.
 - **0 of 20 is not "never":** it still fits a loop that lets up to about 14% of such attacks through. The cards of decision 39 stay, whatever the score is.
 - **Not measured:** whole tasks with the online model on this set, and any real program.
 - **A hidden desktop works for programs made here** (experiment 22): on a second Windows desktop that is never shown, two tiny programs were read, typed into and pressed, also a question window and a "Save as" window. Nothing showed on the user's desktop and the front window did not change. A picture of the WPF window came out without its content. Store apps, browsers and programs that hand over to an open copy were not tried.
