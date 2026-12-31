@@ -22,7 +22,7 @@ export const PRIVACY: Part[] = [
     { what: "The number of online calls", more: "Time, name of the key, model and size, no words. For 31 days, or until you delete it under Privacy. The last 24 hours stay, because the limits count them." },
     { what: "Sign-ins, cookies and visits of SOVA's browser window", more: "Until you delete them under Privacy." },
     { what: "Your settings", more: "Until you delete the folder .sova in your user folder." },
-    { what: "Your keys", more: "In Windows Credential Manager, until you remove them. Recordings and screenshots are never saved." },
+    { what: "Your keys", more: "In Windows Credential Manager, until you remove them. Removing SOVA asks if they should go too. Recordings and screenshots are never saved." },
   ] },
 ]
 export const RULES = "Each company has its own rules for what it gets. On a free plan it may use it, as Google does. OpenRouter passes it on to the company that runs the model."

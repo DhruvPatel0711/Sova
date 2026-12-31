@@ -78,6 +78,27 @@ def test_a_store_that_fails_leaves_the_file_working(monkeypatch):
     assert G.key("gemini") == "made-up-file"
 
 
+# --- removing SOVA -------------------------------------------------------------
+# Only by calling the functions: a second process would reach the user's own keys
+
+def test_removing_sova_takes_every_key_of_sova_and_nothing_else(pretend_store):
+    assert K.main("any") == 0 and K.main("clear") == 0
+    pretend_store.kept["git:https://example.com"] = {"TargetName": "git:https://example.com"}
+    K.put("Voice", "https://api.example.com", KEY); K.put("Mine", "https://api.example.com", KEY)
+    assert K.main("any") == 3 and len(K.saved()) == 2  # asking removes nothing
+    assert K.main("clear") == 0 and list(pretend_store.kept) == ["git:https://example.com"]
+
+
+def test_a_key_that_stays_is_reported_and_does_not_keep_the_others(pretend_store, monkeypatch):
+    K.put("A", "https://api.example.com", KEY); K.put("B", "https://api.example.com", KEY)
+    delete = pretend_store.CredDelete
+    def refuse(name, *a):
+        if name.endswith("A"): raise K.pywintypes.error(5, "CredDelete", "Access is denied.")
+        delete(name, *a)
+    monkeypatch.setattr(pretend_store, "CredDelete", refuse)
+    assert K.main("clear") == 3 and [s.name for s in K.saved()] == ["A"]
+
+
 # --- the agreement -------------------------------------------------------------
 
 def test_only_the_present_page_counts_as_agreed(tmp_path):

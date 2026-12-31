@@ -1,4 +1,5 @@
-"""`python -m sova.fetch [--speech] [--pictures]`: what the installer does not pack, in a plain text window. It shows every size and asks before it fetches anything.
+"""`python -m sova.fetch [--requests] [--speech] [--pictures]`: what the installer does not pack, in a plain text window. It shows every size and asks before it fetches anything.
+None of it is needed by somebody who uses online models with a key of their own. Without a choice it asks for each part.
 A download that broke off goes on where it stopped when this is started again."""
 import errno
 import hashlib
@@ -135,16 +136,32 @@ def only_one():
         yield
 
 
+PROGRAM = f"Ollama, the program that runs the models. It takes {UNPACKED} GB once installed"
+PARTS = {"--requests": "Understand requests (2.5 GB)", "--speech": "Understand speech (0.7 GB)", "--pictures": "Answer questions about pictures and the screen (3.3 GB)"}
+KEY = "To understand requests, SOVA needs the model on this computer, or a key of your own for an online model: add it in SOVA's Settings."
+
+
+def choose():
+    print(f"What should run on this computer? Everything here is a choice. {KEY}\nRequests and pictures also need Ollama (2.1 GB), if it is not here yet.\n")
+    return [part for part, what in PARTS.items() if yes(f"{what}. Type yes, or press Enter to leave it out: ")]
+
+
+def yes(question):
+    return input(question).strip().casefold() == "yes"
+
+
 def missing(wanted):
     """[(what, GB, the function that fetches it)]"""
-    if APP.exists():
-        wake()
-    there, out = models(), []
-    if there is None:
-        out.append(("Ollama, the program that runs the models. It takes 3.8 GB once installed", OLLAMA[1] / 1e9, lambda: (install(), wake())))
-    elif not APP.exists():
-        print("Ollama already answers, but it is not installed in this Windows account. It belongs to another account or program, and SOVA will use that one.\n")
-    if MODEL not in (there or []):
+    there, out = [], []
+    if "--requests" in wanted or "--pictures" in wanted:  # speech does not need Ollama
+        if APP.exists():
+            wake()
+        there = models()
+        if there is None:
+            out.append((PROGRAM, OLLAMA[1] / 1e9, lambda: (install(), wake())))
+        elif not APP.exists():
+            print("Ollama already answers, but it is not installed in this Windows account. It belongs to another account or program, and SOVA will use that one.\n")
+    if "--requests" in wanted and MODEL not in (there or []):
         out.append((f"{MODEL}, understands requests", 2.5, lambda: pull(MODEL)))
     if "--speech" in wanted and not speech(False):
         out.append(("Parakeet by NVIDIA (CC-BY-4.0), understands speech", 0.7, lambda: speech(True)))
@@ -154,6 +171,10 @@ def missing(wanted):
 
 
 def work(wanted):
+    wanted = wanted or choose()
+    if not wanted:
+        print(f"\nNothing was chosen, so nothing was downloaded. {KEY}")
+        return
     parts = missing(wanted)
     if parts:
         print("SOVA still needs these downloads:\n")
@@ -161,14 +182,14 @@ def work(wanted):
             print(f"  {size:4.1f} GB  {what}")
         total, free = sum(size for _, size, _ in parts), shutil.disk_usage(Path.home()).free / 1e9
         print(f"\n  {total:4.1f} GB in all. Free on this disk: {free:.0f} GB.\n")
-        if free < (needed := total + (UNPACKED if models() is None else 0)):
+        if free < (needed := total + (UNPACKED if parts[0][0] == PROGRAM else 0)):
             print(f"That is probably too little: about {needed:.0f} GB are needed on the way. It is better to make room first.\n")
-        if input("Type yes to download them now: ").strip().casefold() != "yes":
+        if not yes("Type yes to download them now: "):
             raise ToolError("Nothing was downloaded")
         for what, _, fetch in parts:
             print(f"\n{what}")
             fetch()
-    print("\nSOVA is ready. Open it from its icon.")
+    print("\nWhat you chose is here. Open SOVA from its icon." + ("" if "--requests" in wanted else f" {KEY}"))
 
 
 def main(wanted):

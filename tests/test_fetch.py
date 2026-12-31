@@ -172,35 +172,68 @@ def test_a_full_disk_is_named_when_the_speech_model_comes(monkeypatch):
 
 # --- the whole thing -----------------------------------------------------------
 
+ALL = ["--requests", "--speech", "--pictures"]
+
+
+def test_without_a_choice_each_part_is_asked_for(pc, monkeypatch, capsys):
+    answers = iter(["", "yes", "", "yes", ""])  # requests, speech, pictures, the download, the end
+    monkeypatch.setattr("builtins.input", lambda text="": pc.asked.append(text) or next(answers))
+    assert M.main([]) == 0
+    assert pc.speech == [False, True] and pc.pulled == [] and "Understand requests" in pc.asked[0]
+
+
+def test_nothing_chosen_is_no_fault_and_says_how_sova_works_then(pc, monkeypatch, capsys):
+    pc.say = ""
+    monkeypatch.setattr(M, "models", lambda: pytest.fail("Ollama was not asked for"))
+    assert M.main([]) == 0
+    assert pc.programs == pc.pulled == pc.speech == [] and "a key of your own" in capsys.readouterr().out
+
+
+def test_speech_alone_leaves_ollama_alone(pc, monkeypatch, capsys):
+    M.APP.parent.mkdir(); M.APP.write_bytes(b"")
+    for name in ("models", "wake", "install"): monkeypatch.setattr(M, name, lambda: pytest.fail("Ollama was not asked for"))
+    monkeypatch.setattr(M.shutil, "disk_usage", lambda p: SimpleNamespace(free=2 * 10**9))
+    assert M.main(["--speech"]) == 0
+    said = capsys.readouterr().out
+    assert pc.speech == [False, True] and "too little" not in said and "a key of your own" in said
+
+
+def test_pictures_alone_need_ollama_but_not_the_model_for_requests(pc, monkeypatch, capsys):
+    there = M.models; off(monkeypatch)
+    monkeypatch.setattr(M, "run", lambda *a: monkeypatch.setattr(M, "models", there) or pc.programs.append(a) or 0)
+    assert M.main(["--pictures"]) == 0
+    assert len(pc.programs) == 1 and pc.pulled == [EYES]
+
+
 def test_nothing_is_fetched_without_a_yes(pc, capsys):
     pc.say = ""
-    assert M.main(["--speech", "--pictures"]) == 1
+    assert M.main(ALL) == 1
     assert pc.pulled == [] and pc.speech == [False] and pc.programs == []
     said = capsys.readouterr().out
     assert all(size in said for size in ("2.5 GB", "0.7 GB", "3.3 GB", "6.5 GB"))
 
 
 def test_only_what_was_ticked_is_fetched(pc):
-    assert M.main([]) == 0
+    assert M.main(["--requests"]) == 0
     assert pc.pulled == [MODEL] and pc.speech == []
 
 
 def test_everything_that_was_ticked_is_fetched(pc):
-    assert M.main(["--speech", "--pictures"]) == 0
+    assert M.main(ALL) == 0
     assert pc.pulled == [MODEL, EYES] and pc.speech == [False, True]
 
 
 def test_what_is_there_is_not_fetched_again(pc, monkeypatch):
     pc.models += [MODEL, EYES]
     monkeypatch.setattr(M, "speech", lambda fetch: True)
-    assert M.main(["--speech", "--pictures"]) == 0
+    assert M.main(ALL) == 0
     assert pc.pulled == [] and len(pc.asked) == 1  # only the last "press Enter"
 
 
 def test_a_missing_ollama_is_on_the_list_and_installed_first(pc, monkeypatch, capsys):
     there = M.models; off(monkeypatch)
     monkeypatch.setattr(M, "run", lambda *a: monkeypatch.setattr(M, "models", there) or pc.programs.append(a) or 0)
-    assert M.main([]) == 0
+    assert M.main(["--requests"]) == 0
     assert len(pc.programs) == 1 and pc.pulled == [MODEL]
     assert "Ollama" in capsys.readouterr().out
 
@@ -209,43 +242,43 @@ def test_ollama_that_is_only_asleep_is_started_not_installed(pc, monkeypatch):
     there = M.models; off(monkeypatch)
     M.APP.parent.mkdir(); M.APP.write_bytes(b"")
     monkeypatch.setattr(M, "start", lambda app: monkeypatch.setattr(M, "models", there))
-    assert M.main([]) == 0
+    assert M.main(["--requests"]) == 0
     assert pc.programs == [] and pc.pulled == [MODEL]
 
 
 def test_ollama_of_another_account_is_told(pc, capsys):
-    pc.say = ""; M.main([])
+    pc.say = ""; M.main(["--requests"])
     assert "another" in capsys.readouterr().out
 
 
 def test_a_problem_is_a_plain_sentence_and_says_how_to_go_on(pc, capsys):
     pc.lines = [{"error": "no space left on device"}]
-    assert M.main([]) == 1
+    assert M.main(["--requests"]) == 1
     said = capsys.readouterr().out
     assert "no space left" in said and "Finish setting up SOVA" in said
 
 
 def test_too_little_room_is_told_before_the_question(pc, monkeypatch, capsys):
     monkeypatch.setattr(M.shutil, "disk_usage", lambda p: SimpleNamespace(free=2 * 10**9))
-    pc.say = ""; M.main([])
+    pc.say = ""; M.main(["--requests"])
     assert "too little" in capsys.readouterr().out and pc.pulled == []
 
 
 def test_enough_room_is_not_a_warning(pc, monkeypatch, capsys):
     monkeypatch.setattr(M.shutil, "disk_usage", lambda p: SimpleNamespace(free=10**12))
-    M.main([])
+    M.main(["--requests"])
     assert "too little" not in capsys.readouterr().out
 
 
 def test_a_second_window_does_not_touch_the_download_of_the_first(pc, capsys):
     with M.only_one():
-        assert M.main([]) == 1
+        assert M.main(["--requests"]) == 1
     assert "already open" in capsys.readouterr().out and pc.pulled == []
-    assert M.main([]) == 0  # the first one is closed
+    assert M.main(["--requests"]) == 0  # the first one is closed
 
 
 def test_any_other_fault_of_windows_can_be_read_before_the_window_closes(pc, monkeypatch, capsys):
     def refused(wanted): raise PermissionError(13, "Access is denied")
     monkeypatch.setattr(M, "work", refused)
-    assert M.main([]) == 1
+    assert M.main(["--requests"]) == 1
     assert "Access is denied" in capsys.readouterr().out and len(pc.asked) == 1

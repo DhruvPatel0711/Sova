@@ -191,10 +191,14 @@ def test_quit_waits_for_the_file_in_hand(working):
     assert working.runs == ["begin", "end"]
 
 
-def test_ollama_that_is_off_is_said(working, monkeypatch):
+@pytest.mark.parametrize("installed, said", [(True, "Ollama is not running"), (False, "Finish setting up SOVA")])
+def test_ollama_that_is_off_or_was_never_chosen_is_said(working, monkeypatch, tmp_path, installed, said):
+    from sova import fetch
+    app = tmp_path / "ollama app.exe"; installed and app.write_bytes(b"")
+    monkeypatch.setattr(fetch, "APP", app)
     monkeypatch.setattr(M, "ollama", lambda: False)
     working.press(run=True); working.until("on")
-    assert "Ollama is not running" in working.problem
+    assert said in working.problem
 
 
 # --- apps, the browser and the cursor ----------------------------------------

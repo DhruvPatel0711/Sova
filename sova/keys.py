@@ -1,6 +1,8 @@
 """The user's own keys for online models, in Windows Credential Manager. Never shown, logged or put into an error.
 Design: docs/superpowers/specs/2026-12-31-own-keys-plan.md, section 7."""
 import re
+import sys
+from contextlib import suppress
 from dataclasses import dataclass, field
 from urllib.parse import urlsplit
 
@@ -82,3 +84,21 @@ def remove(name):
     except pywintypes.error as e:
         if e.winerror != NOT_FOUND:
             raise ToolError(f"Windows did not remove the key (error {e.winerror})") from None
+
+
+def clear():
+    """Remove every key SOVA saved. True only when Windows then lists none."""
+    for own in saved():
+        with suppress(ToolError):  # the others still go; what is left shows in the list
+            remove(own.name)
+    return not saved()
+
+
+def main(what):
+    """For the removal of SOVA (installer/sova.iss), which sees only a number. 0: no key is left, 3: there are keys. Python itself ends with 1 when it fails."""
+    left = not clear() if what == "clear" else bool(saved())
+    return 3 if left else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1]))

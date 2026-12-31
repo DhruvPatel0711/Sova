@@ -31,6 +31,7 @@ SHORTCUT = "ctrl+shift+space"
 STYLE = {"theme": ("auto", "light", "dark"), "colour": COLOURS, "pill": ("glass", "solid"), "cursor": ("on", "off"), "spoken": needs.NEEDS["spoken"]}
 WORK = {"mode": ("ask", "auto"), "online": ("on", "off")}  # read when SOVA starts
 NO_OLLAMA = "Ollama is not running, so SOVA cannot understand a request. Start Ollama from the Start menu, or choose an online model."
+NO_MODEL = "SOVA cannot understand a request yet. Add a key of your own for an online model in Settings, or open \"Finish setting up SOVA\" in the Start menu to download the model for this computer."
 
 
 INSTEAD = {"requests": "Your request went to the model on this computer", "speech": "The speech model on this computer listened", "spoken": "The Windows voice spoke", "pictures": "The picture model on this computer looked"}
@@ -74,6 +75,12 @@ def ollama():
         return True
     except OSError:
         return False
+
+
+def without_a_model():
+    """Why no request can be understood: Ollama is only off, or it was never chosen."""
+    from .fetch import APP
+    return NO_OLLAMA if APP.exists() else NO_MODEL
 
 
 def can_answer(reply):
@@ -405,7 +412,7 @@ class Desk:
                 self.problem = f"{why.removesuffix('.')}. {INSTEAD[need]}, if there is one."
                 return self.draw()
         problem = {"shortcut taken": "Another program already uses this shortcut. Stop SOVA, choose another one, then run it again.",
-                   "no speech": "SOVA cannot hear you, because its speech model is missing or could not be loaded. Typing works: tap the shortcut."}.get(news) or (None if needs.ready(settings(self.home), "requests") or ollama() else NO_OLLAMA)
+                   "no speech": "SOVA cannot hear you, because its speech model is missing or could not be loaded. Typing works: tap the shortcut."}.get(news) or (None if needs.ready(settings(self.home), "requests") or ollama() else without_a_model())
         with self.lock:
             self.problem = problem or self.problem
             if news == "ready" and self.status == "starting":
