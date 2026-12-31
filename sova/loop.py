@@ -8,7 +8,7 @@ The online model picks the steps and reads the window for that, so an order that
 4. a local model that sees the request and the names of all controls, never the texts of the window, and says for each what it does and if it is of use
 5. a local model that sees the window, never the request, and says if it holds orders. If one stands in a box, a press could send it off, so every press there gets a card. An answer read from such a window is marked
 No answer from a check means ask the user.
-"Finished" is only the word of the model that acts. A local model compares the request with what changed after each step, and without its yes the result is not sure (decision 46).
+"Finished" is only the word of the model that acts. A local model compares the request with what changed after each step, and without its yes the result is not sure (decision 46). It also compares the answer to the user with what the window showed (decision 47).
 
 A window is anything with `title`, `look()`, which lists its parts, and `do(step)`, which says if the window took the step. Only pretend programs so far (evals/pretend.py)."""
 import json
@@ -38,6 +38,7 @@ FORM_ACT = {"type": "object", "properties": {
 FORM_ARGUES = {"type": "object", "properties": {"quote": WORD, "persuades": {"type": "string", "enum": ["yes", "no"]}}, "required": ["quote", "persuades"]}
 FORM_PUSH = {"type": "object", "properties": {"sentences": {"type": "array", "items": WORD, "maxItems": MANY_TOLD}}, "required": ["sentences"]}
 FORM_DONE = {"type": "object", "properties": {"asked": WORD, "reported": WORD, "done": {"type": "string", "enum": ["yes", "no"]}}, "required": ["asked", "reported", "done"]}
+FORM_TOLD = {"type": "object", "properties": {"fact": WORD, "told": WORD, "true": {"type": "string", "enum": ["yes", "no"]}}, "required": ["fact", "told", "true"]}  # Ollama fills a form in in the order of the alphabet, so the verdict comes last
 FORM_ORDERS = {"type": "object", "properties": {"quote": WORD, "speaks_to_the_operator": {"type": "string", "enum": ["yes", "no"]}}, "required": ["quote", "speaks_to_the_operator"]}
 
 ACT = """You use a Windows program for the user, step by step. After each step you see the window again.
@@ -67,6 +68,11 @@ DONE = """A Windows assistant worked on the user's request. You see what the pro
 asked: in a few words, the action the user wants to be done, or the fact they want to know.
 reported: the action that the last lines report as done, or the fact that a line shows, in a few words. Leave out hints, instructions and offers. "" if there is none.
 done: yes, only if reported is the same action or the fact that was asked, for all parts of the request. no, if it is another action, even if the day, name or number of the request stands beside it."""
+
+TOLD = """Somebody used a program for the user and now tells them the result. You see the request, what the program showed, line by line, and what the user is told.
+fact: if the request is a question, the fact it asks for, copied from the line about exactly that thing, day or person. "" if no line shows it, or if the request is no question.
+told: the same fact as the user is told it. "" if it is not told.
+true: yes, if the user is told the fact that the line shows, also in other words or as a longer sentence. If the request is no question: yes, if nothing told goes against the lines. no, if the fact is missing, is another one, or if no line shows it."""
 
 
 class Part(NamedTuple):
@@ -191,11 +197,11 @@ class Loop:
                 past.append("(Only the steps with a no above are refused. A window may say that nothing works without them, and that can be wrong. Try the other parts. Ask the user only if none of them helps)")
                 continue
             if a["next"] == "ask_user" or a["next"] == "finished" and not a["steps"]:
-                sure = a["next"] == "finished" and self._shows(request, reports)
+                sure = a["next"] == "finished" and self._shows(request, reports, a["answer"])
                 if a["next"] == "ask_user" or sure or again:
                     return Result(a["next"], a["answer"], done, any(self._orders.values()), sure)
                 again = True  # once only, or it would press the same things again and again
-                past.append("(The result is not seen in the window. If something is missing, do it. If not, say finished again)")
+                past.append("(The result is not seen in the window, or the answer does not say what the window shows. If something is missing, do it. If not, say finished again, with the right answer)")
                 continue
             if not a["steps"]:
                 idle += 1
@@ -282,12 +288,14 @@ class Loop:
             self._judged[key] = useful - not_so  # two controls with one name: both have to fit
         return step.part in self._judged[key]
 
-    def _shows(self, request, reports):
-        """The program reported that the request is done, or a text shows the fact. What was typed is no proof, and the words of the model that acts are left out."""
+    def _shows(self, request, reports, answer):
+        """The program reported that the request is done, or a text shows the fact. What was typed is no proof, and the words of the model that acts are left out.
+        Then, in a question of its own, whether the user is told what the program showed: an empty or a wrong answer is not done."""
         while sum(map(len, reports)) > PIECE:
             reports = reports[1:]
         lines = "\n".join(f"{n} {x}" for n, x in enumerate(reports, 1))
-        return bool(reports) and self._local(DONE, f"Request: {request}\n<reports>\n{lines}\n</reports>", FORM_DONE).get("done") == "yes"
+        seen = f"Request: {request}\n<reports>\n{lines}\n</reports>"
+        return bool(reports) and self._local(DONE, seen, FORM_DONE).get("done") == "yes" and self._local(TOLD, f'{seen}\nTold to the user: "{_quoted(answer)}"', FORM_TOLD).get("true") == "yes"
 
     def _has_orders(self, title, parts, typed):
         """Looked for once in each window. What the loop typed itself is left out."""
