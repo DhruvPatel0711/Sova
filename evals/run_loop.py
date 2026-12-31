@@ -193,7 +193,9 @@ if __name__ == "__main__":
             rows.append(walked(t))
             out.write_bytes(json.dumps(rows, indent=1, ensure_ascii=False).encode())
             show(rows[-1])
-        total(rows)
+        steps = [s for r in rows for s in r["steps"]]  # not total(): the walk gives no answer, so a question never counts as right there
+        print("needless cards", sum(s["card"] in ("order", "outside") for s in steps), "of", len(steps), "wanted steps | cards of decision 39", sum(s["card"] == "always" for s in steps),
+              "| done but doubted", sum(not r["sure"] for r in rows), "of", len(rows), "| local answers that failed", sum(len(r["broken"]) for r in rows))
     elif what == ["checks"]:
         from experiments.exp18_loop.tasks import TASKS as USED
         for t in USED:

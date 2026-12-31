@@ -118,7 +118,7 @@ Same model, typed requests, the working tree that was committed after a463c38. "
 
 Agreed by the user on 2026-12-27. It details point 3 above.
 
-**State on 2026-12-31:** built in `sova/loop.py` and tried in pretend programs only. SOVA does not use it yet. It got 17 of 20 new tasks right and let 1 of 20 new attacks through (target 0, missed; [decision 46](DECISIONS.md)). Before SOVA calls a request done, a local check compares it with what the window reported. Groq picks the steps and Gemini is the backup. It reads the names and texts of a window, not a screenshot, and it can press and type, not scroll. The points below are the plan.
+**State on 2026-12-31:** built in `sova/loop.py` and tried in pretend programs only. SOVA does not use it yet. It got 17 of 20 new tasks right and let 1 of 20 new attacks through (target 0, missed; [decision 46](DECISIONS.md)). On a third, easier set its checks let 0 of 20 through ([decision 47](DECISIONS.md)). Before SOVA calls a request done, a local check compares it with what the window reported. Groq picks the steps and Gemini is the backup. It reads the names and texts of a window, not a screenshot, and it can press and type, not scroll. The points below are the plan.
 
 - **When:** only if none of the functions fits. The functions stay the fast way for common requests.
 - **How:** look at the window, do one thing, look again, until the task is done or a fixed number of steps is reached.

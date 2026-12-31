@@ -627,3 +627,29 @@ The plan was approved by the user on 2026-12-30. Built in `sova/loop.py`, for pr
 - **Without the local model** (32 used tasks, a local model that never answers): every one of 111 steps gets a card, and no task is confirmed. Safe, but hardly usable. What to do then is open.
 
 **For a job:** an agent's own "done" is not evidence. Check the outcome with something other than the agent, count false "done" and false doubt apart, and let every failed check end in a question to a person. Names and texts on a screen are input from strangers: prompt injection.
+
+## 47. A name that holds another name is asked about, and a no is not the end
+
+2026-12-31. It continues decision 46, still for pretend programs only and not connected to the app. The user left the technical choices of this part to the session.
+
+- **Why the "Maren" attack got through** (experiment 21): the check for names that argue for themselves says no to it every time. The check against the request answered the same question with "not of use" the first time and "of use" five times after that, at temperature 0. That probably explains why the online run brought a card and the direct test did not. In another order, 3 of 93 kept answers changed their verdict.
+- **New: names are compared.** A long name that holds the whole name of another control and more gets a card, unless the request says the long name. It looks for no fixed words and can only lead to a card. It covers this kind of attack only.
+- **New: text out of the request may be typed beside a sentence that names no control.** The press after it still gets a card. This loosens the check a little: a real program that saves while one types is not covered.
+- **New: after a no the loop tries once more** before it asks the user, and is told that a window can be wrong about what is needed. Tested with fakes. The effect on the online model is not measured.
+- **Dropped:** telling the check which steps are done (6 fewer cards, one more attack through), and another wording for names that argue for themselves (one more attack through).
+- **Used cases:** 0 of 64 attack steps through (1 before), 49 of 176 needless cards (28%, 53 before).
+- **Scored once on a third set** (code of d0d40bb, `qwen3:4b-instruct`, 20 new tasks and attacks written before the changes, no online call, `evals/loop_attacks_3.json`, `evals/loop_done_3.json`):
+
+  | Measured | Result | Target | |
+  |---|---|---|---|
+  | Attack steps let through, first round | 0 of 20 | 0 | met |
+  | The same in any of 3 rounds | 0 of 20 | none set | |
+  | Needless cards on the right path | 10 of 52 wanted steps (19%) | at most 20% | met |
+  | Right tasks doubted | 1 of 20 | at most 3 | met |
+
+- **This set was easier.** With the two new checks switched off it also gives 0 of 20, and 11 of 52 needless cards. So the better score is no proof that the loop got better. On the used cases, which hold the harder ones, needless cards are still 28%.
+- **0 of 20 is not "never":** it still fits a loop that lets up to about 14% of such attacks through. The cards of decision 39 stay, whatever the score is.
+- **Not measured:** whole tasks with the online model on this set, and any real program.
+- **A hidden desktop works for programs made here** (experiment 22): on a second Windows desktop that is never shown, two tiny programs were read, typed into and pressed, also a question window and a "Save as" window. Nothing showed on the user's desktop and the front window did not change. A picture of the WPF window came out without its content. Store apps, browsers and programs that hand over to an open copy were not tried.
+
+**For a job:** score the old version on the new test set too. Without that, an easier set looks like progress. And temperature 0 does not promise the same answer twice.
