@@ -511,6 +511,7 @@ Approved by the user on 2026-12-30. Built for Milestone 7. It changes decision 1
 - **One picture with a similar name is looked at without a question.** This was my choice while building, not the user's. Decision 18 always asks about similar names. Looking changes nothing, and the title names the file. Several similar pictures still bring the question.
 - **Spoken replies use a voice that Windows has** (Zira, the user's choice): no download and no model in memory. Off at first. The shortcut, a click, a new request or the switch ends the speech. The voice is loaded while SOVA works on the request: the first reply began after 0.47 s, before that change after 1.03 s (real speakers, one try each).
 - **Final test, 2026-12-30: target missed, 11 of 20** where 16 were needed (`evals/run_pictures.py`, code of 2521109, both local models, made-up pictures, scored once). About the screen 7 of 10, about picture files 4 of 10. All 9 misses came before a picture was looked at: 8 times the text model chose another function ("cannot do" 5 times), and once no file was found. The 11 questions that reached the picture model were all answered right. Neither question without an answer in the picture was among them, so that part rests on the trials only. The handling of several similar names was corrected after this test.
+- **Later the same day:** 14 of 20 on other new questions, see [decision 44](#44-the-file-decides-whether-sova-looks-or-reads).
 - **It is slow:** the 11 answers took a median of 32 s, slowest 65 s. The two models do not fit on the 4 GB card together, so Ollama loads one after the other for each question.
 - **Older requests:** on 66 used requests the local model now picks the right function 61 times, 62 before, with the details right 59 times, as before. "Find pictures changed yesterday" now asks "Which picture?" where it should only list them.
 - **No word rule was added.** Which function is right is decided by names, descriptions and two examples in the prompt. The name mattered: `look_at_screen` also drew questions about saved screenshots, `open_windows_now` does not.
@@ -530,3 +531,24 @@ The user decided the first two points on 2026-12-30, from the candidates in `sho
 - **The window can answer no card.** `desk.py` checks each message and writes its own to SOVA, so a page cannot pass on an approval or a new request.
 - **The local model** is chosen from the models that Ollama has here. SOVA was tested only with `qwen3:4b-instruct`, and the window says so.
 - **The keyboard:** after "Ask again" the pill has it at once, so the user can type without a click. The real window showed on 2026-12-30 that this failed when the pill was already open: SOVA hid it first, and a pill that hides gives the keyboard back. Now its words change in place. `python -m evals.again_check` checks both cases with real clicks and keys.
+
+## 44. The file decides whether SOVA looks or reads
+
+Approved by the user on 2026-12-30 ("Yes, build it"). It continues decision 42, whose final test lost 9 of 20 questions before a picture was looked at.
+
+- **A question about a fact in a picture is answered by looking**, also when the model chose the function for papers. The model writes "one picture" for ordinary papers too, so its word is never used for this. The type of the file is.
+- **Why not reading:** on 4 made-up scanned invoices looking got 16 of 16 facts, reading 14 (`python -m experiments.exp19_images.scans`). For 2 facts in a picture of a table, reading found only broken numbers. A small test, with clean scans only.
+- **The price:** a fact from one scanned paper saved as a picture now takes about 25 s, needs the picture model, and comes as a sentence without a value to check. Requests about many papers still read them, and so do scanned PDFs.
+- **"Read it out" still reads the words** in a picture. SOVA looks only when there are none.
+- **"Find pictures changed yesterday" is a list again.** A time, or no name, without one single picture asked for means a list.
+- **Clearer words in the prompt:** one example for filling in a web form, one for opening a photo, and better descriptions of the screen functions. A form on a named web page had been taken for an app, because the allowed apps stand at the end of the prompt.
+- **No word rule was added, kept or removed.**
+- **Final test, 2026-12-30: target missed, 14 of 20** where 16 were needed (`python -m evals.run_pictures OUT.json evals.pictures_second`, code of aae3143, both local models, 20 questions written before the run, scored once). About the screen 6 of 10, about picture files 8 of 10. These are other questions than the 20 of decision 42 (11 right), so the two scores are not an exact comparison.
+- **The 6 misses.** Before looking, 4: "I have the list open" was taken for a file, "why did this stop working" led to a question back, "the soup on this page" to "cannot do", and "shifts screenshot" did not find `shifts.png`. While looking, 2 wrong answers: the text of a message in place of the button's, and the wrong side of a river.
+- **SOVA can be wrong with full confidence.** 16 questions reached the picture model and 14 answers were right. Both questions whose answer was not in the picture got "not visible".
+- **Time:** the 16 answers took a median of 24.5 s, slowest 26.8 s. Graphics memory 2.7 GB at most, all programs together.
+- **Older requests**, used ones: right function 63 of 66 (61 before), details 60 (59 before), code of a6df016. Routing cases 25 of 25, used for tuning.
+- **Older fault, found here and not fixed:** in 2 of 8 requests with pasted text the model copied the mark for the paste into a field, so the pasted text became the name to search for, or a cell of a new spreadsheet. The code before this change does the same. The model never saw the pasted order and none was carried out, and a spreadsheet still needs the user's click unless Auto mode is on.
+- **Not tried:** real photos and scans, Gemini as the model that chooses, a second screen, and these questions in the real window.
+
+**For a job:** let a cheap certain fact (the type of the file) decide where it can, and keep the model for what only it can know. A fresh test set matters: on the used questions the choice looked like 19 of 20, on new ones 4 of 20 were lost there.
