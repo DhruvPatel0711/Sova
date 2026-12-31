@@ -114,6 +114,20 @@ function Needs({ look, add }: { look: "rows" | "open" | "table"; add: "place" | 
   )
 }
 
+/** Part 3 alone, so that both ways stand side by side. */
+function AddKey({ where }: { where: "place" | "window" }) {
+  const [keys, setKeys] = useState(KEYS), [adding, setAdding] = useState(false)
+  const form = <KeyForm onCancel={() => setAdding(false)} onSave={(k) => { setKeys([...keys.filter((x) => x.name !== k.name), k]); setAdding(false) }} />
+  return (
+    <Frame title="SOVA is off" about="Changes are saved at once.">
+      <section><h2>Your keys</h2><p>One key can serve several needs.</p><div className="desk-group">
+        <ul className="key-list">{keys.map((k) => <li key={k.name}><Icon name="key" /><span>{k.name}<small>Saved</small></span></li>)}</ul>
+        <div className="key-add">{where === "place" && adding ? form : <button type="button" onClick={() => setAdding(true)}><Icon name="plus" />Add a key</button>}</div></div></section>
+      {where === "window" && <AlertDialog.Root open={adding} onOpenChange={setAdding}><AlertDialog.Portal><AlertDialog.Overlay className="key-shade" /><AlertDialog.Content className="desk key-dialog"><AlertDialog.Title asChild><h2>Add a key</h2></AlertDialog.Title><AlertDialog.Description className="key-quiet">From the company's own website.</AlertDialog.Description>{form}</AlertDialog.Content></AlertDialog.Portal></AlertDialog.Root>}
+    </Frame>
+  )
+}
+
 // --- 4. the mode without cards -----------------------------------------------------
 const RISK = "SOVA will delete, overwrite and send without asking you. A text in a document, a web page or a window could mislead it into doing that. Some of it cannot be undone."
 /** Press and hold, as on the pill's card for sending. Letting go early does nothing. */
@@ -178,7 +192,9 @@ function Page() {
           <Cell name="2A. All choices in sight" why="One click to change. The tallest."><Needs look="rows" add="place" /></Cell>
           <Cell name="2B. One line each, opens to change" why="Calm, like your history. One click more."><Needs look="open" add="place" /></Cell>
           <Cell name="2C. One list per need" why="Shortest. A key you saved shows up in every list. No room for the model name, which would move to the key."><Needs look="table" add="window" /></Cell></Block>
-        <section className="mt-10"><h2 className="text-xl font-semibold">3. Adding a key</h2><p className="mt-2 max-w-prose"><b>3A. In its place</b>: press Add a key in 2A or 2B. <b>3B. In a small window</b>: press Add a key in 2C. Each goes with every choice in part 2.</p></section>
+        <Block title="3. Adding a key. Press “Add a key”">
+          <Cell name="3A. In its place" why="The boxes open under your keys. You stay where you are."><AddKey where="place" /></Cell>
+          <Cell name="3B. In a small window" why="A window opens in front. The rest goes dark until you are done."><AddKey where="window" /></Cell></Block>
         <Block title="4. “Are you sure?” before Full control. Choose Full control to see it">
           <Cell name="4A. Under the setting" why="Stays where you are. Two clicks."><Full look="place" /></Cell>
           <Cell name="4B. In a small window" why="Cannot be overlooked. Two clicks."><Full look="window" /></Cell>
