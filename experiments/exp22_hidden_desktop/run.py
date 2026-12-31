@@ -13,6 +13,11 @@ HERE, NAME = Path(__file__).parent, "SovaTry"
 TITLES = ("Address Book", "Wpf Book")
 
 
+def build_wpf(folder):
+    net = Path(os.environ["SystemRoot"]) / "Microsoft.NET/Framework64/v4.0.30319"
+    subprocess.run([net / "csc.exe", "/nologo", "/target:winexe", *(f"/r:{net / 'WPF' / d}.dll" for d in ("PresentationFramework", "PresentationCore", "WindowsBase")), "/r:System.Xaml.dll", f"/out:{folder / 'wpf.exe'}", HERE / "wpf_book.cs"], check=True, capture_output=True)
+
+
 def worker(folder):
     import pythoncom
     import pywinauto
@@ -65,7 +70,7 @@ def main():
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
         folder = Path(t)
         subprocess.run([net / "csc.exe", "/nologo", "/target:winexe", f"/out:{folder / 'forms.exe'}", HERE.parents[1] / "evals/address_book.cs"], check=True, capture_output=True)
-        subprocess.run([net / "csc.exe", "/nologo", "/target:winexe", *(f"/r:{net / 'WPF' / d}.dll" for d in ("PresentationFramework", "PresentationCore", "WindowsBase")), "/r:System.Xaml.dll", f"/out:{folder / 'wpf.exe'}", HERE / "wpf_book.cs"], check=True, capture_output=True)
+        build_wpf(folder)
         desktop = win32service.CreateDesktop(NAME, 0, win32con.GENERIC_ALL, None)
         start = win32process.STARTUPINFO()
         start.lpDesktop = NAME
