@@ -9,6 +9,7 @@ from contextlib import suppress
 
 from PIL import ImageGrab
 
+from . import traces
 from .assistant import Assistant, is_stop
 from .cli import open_session
 from .config import agreed, settings
@@ -67,6 +68,8 @@ class App:
         self._gate = None
         self.full = False  # Full control. The SOVA window sets it before SOVA runs
         self.assistant = Assistant(lambda: open_session(home, self.full), planner, self.reply, self.point, self.screen)
+        with suppress(ToolError):  # tried again at the next start
+            traces.tidy(home)
         self.connect()
         self.speaker = Speaker()
         self.assistant.ended = lambda: self.told("ended")

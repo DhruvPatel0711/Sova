@@ -128,7 +128,7 @@ function Together() {
 }
 
 const FOLDERS = ["D:\\Documents\\Invoices", "D:\\Photos"].map((path) => ({ path, missing: false }))
-const START: DeskState = { status: "off", folders: FOLDERS, shortcut: "ctrl+shift+space", microphone: "", microphones: ["Microphone Array", "USB headset"], model: "", models: ["qwen3:4b-instruct", "qwen2.5-coder:7b"], theme: "auto", colour: "grey", pill: "glass", cursor: "on", spoken: "off", mode: "ask", online: "on", full: false, agreed: true, answered: true, ready: true, keys: [{ name: "Google Gemini", host: "generativelanguage.googleapis.com" }], companies: ["Google Gemini", "OpenAI", "Groq", "Mistral", "OpenRouter", "Claude"], apps: ["Notepad", "Calculator", "Clock"].map((name) => ({ id: name, name })), more: ["Paint", "Snipping Tool"].map((name) => ({ id: name, name })) }
+const START: DeskState = { status: "off", folders: FOLDERS, shortcut: "ctrl+shift+space", microphone: "", microphones: ["Microphone Array", "USB headset"], model: "", models: ["qwen3:4b-instruct", "qwen2.5-coder:7b"], theme: "auto", colour: "grey", pill: "glass", cursor: "on", spoken: "off", mode: "ask", online: "on", full: false, agreed: true, answered: true, ready: true, calls: { all: 42, old: 30 }, browsed: true, keys: [{ name: "Google Gemini", host: "generativelanguage.googleapis.com" }], companies: ["Google Gemini", "OpenAI", "Groq", "Mistral", "OpenRouter", "Claude"], apps: ["Notepad", "Calculator", "Clock"].map((name) => ({ id: name, name })), more: ["Paint", "Snipping Tool"].map((name) => ({ id: name, name })) }
 const SITUATIONS: Record<string, Partial<DeskState>> = {
   "Ready to run": {}, "First start, privacy page": { folders: [], answered: false, agreed: false, keys: [], ready: false }, "First start, no folders": { folders: [] },
   "This PC only": { agreed: false }, "No key yet": { keys: [], ready: false }, "Full control is on": { status: "on", full: true },
@@ -168,6 +168,8 @@ function Window({ dark, setDark, colour, setColour }: { dark: boolean; setDark: 
       const name = m.key.name.trim() || m.key.company
       return s.keys.some((k) => k.name.toLowerCase() === name.toLowerCase()) ? { ...s, problem: `There is already a key named ${name}. Give this one another name, or remove the other one first` } : { ...s, problem: null, ready: s.ready || m.key.company === "Google Gemini", keys: [...s.keys, { name, host: `api.${m.key.company.toLowerCase().replace(/ /g, "-")}.example` }] }
     })
+    else if ("forgetCalls" in m) setState((s) => ({ ...s, calls: { all: s.calls.all - s.calls.old, old: 0 } }))
+    else if ("forgetBrowser" in m) change({ browsed: false })
     else if ("unkey" in m) setState((s) => ({ ...s, problem: null, keys: s.keys.filter((k) => k.name !== m.unkey) }))
     else if ("mode" in m) change({ mode: m.mode as DeskState["mode"], full: false })
     else if ("colour" in m) setColour(m.colour as DeskState["colour"])

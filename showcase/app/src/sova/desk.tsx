@@ -42,9 +42,11 @@ export type DeskState = {
   agreed: boolean; answered: boolean
   /** Saved keys, without the keys themselves. `ready`: one of them, or the file of before, serves requests. */
   keys: { name: string; host: string }[]; companies: string[]; ready: boolean
+  /** Kept on this PC: online calls, `old` of them more than a day ago, and whether SOVA's browser has data. */
+  calls: { all: number; old: number }; browsed: boolean
 }
 /** `add` opens Windows' folder window. The page cannot name a folder itself. */
-export type DeskMessage = { run: true } | { stop: true } | { add: true } | { remove: string } | { allow: string } | { disallow: string } | { browser: true } | { shortcut: string } | { microphone: string } | { model: string } | { theme: string } | { colour: string } | { pill: string } | { cursor: string } | { spoken: string } | { mode: string } | { online: string } | { full: boolean } | { agree: boolean } | { unkey: string }
+export type DeskMessage = { run: true } | { stop: true } | { add: true } | { remove: string } | { allow: string } | { disallow: string } | { browser: true } | { shortcut: string } | { microphone: string } | { model: string } | { theme: string } | { colour: string } | { pill: string } | { cursor: string } | { spoken: string } | { mode: string } | { online: string } | { full: boolean } | { agree: boolean } | { unkey: string } | { forgetCalls: true } | { forgetBrowser: true }
   | { key: { company: string; address: string; name: string; key: string } }
 export type Send = (m: DeskMessage | HistoryMessage) => void
 const PAGES = { settings: "Settings", history: "History" }
@@ -138,6 +140,20 @@ function Answers({ state: s, send }: { state: DeskState; send: Send }) {
   )
 }
 
+/** One thing SOVA keeps, with a button that asks in its place before it deletes. */
+function Kept({ name, more, ask, off, onDelete }: { name: string; more: string; ask: string; off: boolean; onDelete: () => void }) {
+  const [sure, setSure] = useState(false), button = useRef<HTMLButtonElement>(null)
+  useEffect(() => { if (off) setSure(false) }, [off])
+  const close = () => { setSure(false); requestAnimationFrame(() => button.current?.focus()) }
+  return (
+    <div className="desk-row"><div className="desk-name"><h3>{name}</h3><small>{more}</small></div>
+      {sure ? <div className="desk-ask desk-more" role="group" aria-label={ask} onKeyDown={(e) => { if (e.key === "Escape") close() }}><p>{ask}</p>
+          <div className="desk-buttons"><button type="button" autoFocus onClick={close}>Keep</button><button type="button" className="desk-main-button" onClick={() => { onDelete(); close() }}>Delete</button></div></div>
+        : <button type="button" ref={button} disabled={off} aria-label={`Delete: ${name}`} onClick={() => setSure(true)}>Delete</button>}
+    </div>
+  )
+}
+
 const TITLE = { off: "SOVA is off", starting: "SOVA is starting", on: "SOVA is on", stopping: "SOVA is stopping" }
 
 export function Desk({ state: s, history, send }: { state: DeskState; history: HistoryState | null; send: Send }) {
@@ -192,7 +208,11 @@ export function Desk({ state: s, history, send }: { state: DeskState; history: H
         <section aria-labelledby="desk-privacy">
           <h2 id="desk-privacy">Privacy</h2>
           <div className="desk-group"><div className="desk-row"><div className="desk-name"><h3>{s.agreed ? "You agreed" : "SOVA works on this PC only"}</h3><small>{s.agreed ? "SOVA may use the companies you chose above." : "Nothing goes to an online model until you agree."}</small></div>
-            <button type="button" onClick={() => setReading(true)}>{s.agreed ? "Read it again" : "Read and agree"}</button></div></div>
+            <button type="button" onClick={() => setReading(true)}>{s.agreed ? "Read it again" : "Read and agree"}</button></div>
+            <Kept name="Count of online calls" off={!s.calls.old} onDelete={() => send({ forgetCalls: true })} ask="Delete the count? The last 24 hours stay, because the limits need them."
+              more={!s.calls.all ? "No calls in the last 31 days." : `${s.calls.all === 1 ? "1 call" : `${s.calls.all} calls`} in the last 31 days, without any words. ${s.calls.old ? "" : "The last 24 hours stay, because the limits need them."}`} />
+            <Kept name="Data of SOVA's browser" off={!off || !s.browsed} onDelete={() => send({ forgetBrowser: true })} ask="Delete all sign-ins, cookies and visits of SOVA's browser? This cannot be undone. You will have to sign in again."
+              more={!s.browsed ? "There is none." : off ? "Sign-ins, cookies and visits. Close its window first." : "Sign-ins, cookies and visits. Stop SOVA to delete them."} /></div>
         </section>
         <section aria-labelledby="desk-style">
           <h2 id="desk-style">Style</h2>

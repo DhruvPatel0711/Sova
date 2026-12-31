@@ -380,3 +380,32 @@ def test_windows_refusing_the_keys_does_not_break_the_window(desk, monkeypatch):
     def refuse(): raise ToolError("Windows did not give the saved keys (error 5)")
     monkeypatch.setattr(keys, "saved", refuse); desk.draw()
     assert desk.state()["keys"] == [] and "did not give" in desk.state()["problem"]
+
+
+# --- deleting the call count and the browser's data ----------------------------
+
+def _counted(home, *days):
+    from sova import online
+    gate = online.Gate(home / "online.db")
+    gate.db.executemany("insert into calls (time, model, tokens, status) values (?, 'm', 5, 200)", [(time.time() - d * 86400,) for d in days])
+    gate.db.close()
+
+
+def _browsed(home):
+    (home / "browser").mkdir(); (home / "browser" / "Cookies").write_text("made up")
+
+
+def test_the_window_deletes_both(desk):
+    _counted(desk.home, 0, 3); _browsed(desk.home); desk.draw()
+    assert desk.state()["calls"] == {"all": 2, "old": 1} and desk.state()["browsed"] is True
+    desk.press(forgetCalls="yes", forgetBrowser="yes")
+    assert desk.state()["calls"]["old"] == 1 and desk.state()["browsed"] is True
+    desk.press(forgetCalls=True); desk.press(forgetBrowser=True)
+    assert desk.state()["calls"] == {"all": 1, "old": 0} and desk.state()["browsed"] is False
+    assert "Cookies" not in json.dumps(desk.window.sent)
+
+
+def test_the_browsers_data_waits_until_sova_is_off(desk):
+    _browsed(desk.home); desk.status = "on"
+    desk.press(forgetBrowser=True)
+    assert desk.state()["browsed"] is True

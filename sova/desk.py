@@ -20,7 +20,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from . import keys, online
+from . import keys, online, traces
 from .config import ALLOWED, HOME, PAGE, agreed, answered, save, settings
 from .safety import Folders, ToolError, plain
 from .store import Store
@@ -106,6 +106,10 @@ class Desk:
             own = [{"name": k.name, "host": urlsplit(k.address).hostname} for k in keys.saved()]  # never the key itself
         except ToolError as e:
             problem = problem or plain(e)
+        try:
+            calls = traces.calls(self.home)
+        except ToolError as e:
+            calls, problem = {"all": 0, "old": 0}, problem or plain(e)
         mine = str(config.get("microphone", ""))
         self.window.page(state={
             "status": self.status, "problem": problem,
@@ -115,7 +119,7 @@ class Desk:
             "shortcut": str(config.get("shortcut", SHORTCUT)),
             "microphone": mine and next((m for m in self.microphones if mine.casefold() in m.casefold()), mine), "microphones": self.microphones,
             "model": str(config.get("model", "")), "models": self.models, "agreed": agreed(config), "answered": answered(config),
-            "keys": own, "companies": list(keys.COMPANIES), "ready": self.ready(),
+            "keys": own, "companies": list(keys.COMPANIES), "ready": self.ready(), "calls": calls, "browsed": traces.browsed(self.home),
             **{key: config[key] if config.get(key) in allowed else allowed[0] for key, allowed in (STYLE | WORK).items()}, "full": self.full})
 
     @staticmethod
@@ -234,8 +238,12 @@ class Desk:
         if isinstance(m.get("agree"), bool):  # only this window can agree. Taking it back works at once
             save(self.home, agreed=f"{'' if m['agree'] else 'no '}{PAGE} {date.today()}")
             self.app and self.app.connect()
+        if m.get("forgetCalls") is True:
+            traces.forget_calls(self.home)
         if self.status != "off":  # SOVA reads the rest only when it starts
             return
+        if m.get("forgetBrowser") is True:
+            traces.forget_browser(self.home)
         if isinstance(m.get("key"), dict):
             self.keep(**{k: m["key"].get(k) for k in ("company", "address", "name", "key")})
         if isinstance(m.get("unkey"), str):
@@ -335,6 +343,8 @@ class Desk:
                 self.draw()
 
     def work(self):
+        with suppress(ToolError):  # tried again at the next start
+            traces.tidy(self.home)
         try:
             found = microphones()
         except Exception:  # Windows' sound service is off: everything else still works
