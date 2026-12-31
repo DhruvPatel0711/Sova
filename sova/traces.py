@@ -41,6 +41,11 @@ def forget_calls(home):
     _calls(home, "delete from calls where time <= ?", time.time() - DAY)
 
 
+def end_pause(home, name, gemini):
+    """A new key was saved under this name, so what the old one was refused for no longer counts. `gemini`: also for SOVA's own Gemini models, which take any key for that address."""
+    _calls(home, "delete from blocked where substr(model, 1, length(?1)) = ?1 or ?2 and model like 'gemini%'", f"{name} | ", gemini)
+
+
 def browsed(home):
     return (home / "browser").exists() or (home / GOING).exists()
 

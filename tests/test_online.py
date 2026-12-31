@@ -234,3 +234,116 @@ def test_the_loop_gives_an_answer_more_time(tmp_path, monkeypatch):
     monkeypatch.setattr(G, "send", lambda provider, body, seconds, opened: times.append(seconds) or (200, {}, '{"choices": [{"message": {"content": "hi"}}]}'))
     ask(G.for_sova(tmp_path / "a.db"), 1); ask(G.for_sova(tmp_path / "a.db", wait=60, seconds=30), 1)
     assert times == [10, 30]
+
+
+# --- a company the user chose ------------------------------------------------
+
+from sova import keys
+from sova.keys import COMPANIES
+from sova.online import Service
+
+GROQ = Service(COMPANIES["Groq"], "some-model", key="My Groq")
+
+
+class Company:
+    """Answers in place of the internet. Keeps where each call went and with which key."""
+    def __init__(self, *replies): self.got, self.replies = [], list(replies)
+
+    def __call__(self, address, secret, path, headers, body):
+        self.got.append((address, secret, path, headers, body))
+        r = self.replies.pop(0) if self.replies else 200
+        if isinstance(r, Exception): raise r
+        status, headers, answer = r if isinstance(r, tuple) else (r, {}, b'{"usage": {"total_tokens": 50}}')
+        return status, headers, answer
+
+
+@pytest.fixture
+def company(tmp_path):
+    keys.put("My Groq", COMPANIES["Groq"], "made-up")
+    def opened(*replies, what="requests", clock=lambda: 1000.0):
+        gate = G.Gate(tmp_path / "calls.db", clock=clock, wait=0, what=what)
+        gate.post = Company(*replies)
+        return gate
+    return opened
+
+
+def call(gate, service=GROQ, body=b"{}"):
+    return gate.call(service, "/chat/completions", {}, body)
+
+
+def test_a_call_goes_to_the_address_saved_with_the_key_and_sound_stays_whole(company):
+    gate = company((200, {"content-type": "audio/wav"}, b"RIFF\xff\x00"))
+    assert call(gate) == ({"content-type": "audio/wav"}, b"RIFF\xff\x00")
+    assert gate.post.got[0][:3] == (COMPANIES["Groq"], "made-up", "/chat/completions")
+
+
+@pytest.mark.parametrize("service", [Service("https://evil.example/v1", "m", key="My Groq"), Service(COMPANIES["Groq"], "m", key="gone")])
+def test_a_key_never_goes_to_another_address(company, service):
+    gate = company()
+    with pytest.raises(G.Stop, match="key"): call(gate, service)
+    assert not gate.post.got and gate.used("My Groq | ", 60)[0] == 0
+
+
+def test_the_limit_belongs_to_the_key_whatever_the_model_or_the_need(company):
+    first, second = company(), company(what="speech")
+    small = lambda model: Service(COMPANIES["Groq"], model, key="My Groq", limits=(None, 3, None, None))
+    call(first, small("a")); call(second, small("b")); call(first, small("c"))
+    with pytest.raises(G.Stop, match="today"): call(second, small("a"))
+    keys.put("My Groq 2", COMPANIES["Groq"], "other")  # another name that begins the same way counts for itself
+    call(first, Service(COMPANIES["Groq"], "a", key="My Groq 2", limits=(None, 3, None, None)))
+
+
+def test_no_limit_is_possible_but_a_task_still_has_one(company):
+    gate = company(); free = Service(COMPANIES["Groq"], "m", key="My Groq", limits=(None,) * 4)
+    for _ in range(3):
+        gate.new_task()
+        for _ in range(G.TASK): call(gate, free, b"x" * 500_000)
+        with pytest.raises(G.Stop, match="all its calls"): call(gate, free)
+    assert gate.used("My Groq | ", 60)[0] == 3 * G.TASK
+
+
+@pytest.mark.parametrize("status,said", [(401, "key"), (403, "key"), (404, "some-model"), (400, "400"), (413, "413"), (302, "302")])
+def test_a_refused_call_says_why_and_pauses_only_its_own_need(company, status, said):
+    gate, other = company((status, {}, b"made-up")), company(what="pictures")
+    with pytest.raises(G.Stop, match=said) as e: call(gate)
+    assert "made-up" not in str(e.value)
+    if status != 302:
+        with pytest.raises(G.Stop, match=said): call(gate)
+        assert len(gate.post.got) == 1
+    call(other)
+
+
+def test_a_new_key_ends_the_pause(company, tmp_path):
+    from sova import traces
+    gate = company(401)
+    with pytest.raises(G.Stop): call(gate)
+    with pytest.raises(G.Stop): call(gate)
+    traces.end_pause(tmp_path, "My Groq", False)  # no file yet is no crash
+    (tmp_path / "home").mkdir(); there = G.Gate(tmp_path / "home" / "online.db", clock=lambda: 1000.0, wait=0); there.post = Company(401)
+    with pytest.raises(G.Stop): call(there)
+    traces.end_pause(tmp_path / "home", "My Groq", False)
+    call(there)
+    with pytest.raises(G.Stop): there._block(G.MODEL, 600, "refused")
+    traces.end_pause(tmp_path / "home", "Google", True)
+    assert not there.db.execute("select * from blocked").fetchall()
+
+
+def test_stop_ends_only_the_task_it_was_said_in(company):
+    gate = company(); gate.new_task(); gate.cancel()
+    with pytest.raises(G.Stopped): call(gate)
+    assert not gate.post.got
+    gate.new_task(); call(gate)
+
+
+def test_an_address_on_this_computer_works_without_https():
+    import http.server
+    class Here(http.server.BaseHTTPRequestHandler):
+        def do_POST(self):
+            sent = self.rfile.read(int(self.headers["Content-Length"])); self.send_response(200); self.end_headers()
+            self.wfile.write(self.path.encode() + b"|" + self.headers["Authorization"].encode() + b"|" + sent)
+        def log_message(self, *a): pass
+    server = http.server.HTTPServer(("127.0.0.1", 0), Here); threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        assert G.post(f"http://127.0.0.1:{server.server_port}/v1", "k", "/x", {}, b"\xff\x00")[2] == b"/v1/x|Bearer k|\xff\x00"
+    finally:
+        server.shutdown(); server.server_close()

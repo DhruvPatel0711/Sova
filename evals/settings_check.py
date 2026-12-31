@@ -26,7 +26,7 @@ tmp = temp_folder(); home, begin = tmp / "home", time.time()
 (home / "browser").mkdir(); (home / "browser" / "Cookies").write_text("made up")
 gate = online.Gate(home / "online.db"); gate.db.executemany("insert into calls (time, model, tokens, status) values (?, 'm', 5, 200)", [(time.time() - d * 86400,) for d in (0, 3, 40)]); gate.db.close()
 keys.win32cred, sent = PretendStore(), []
-online.send = lambda *a, **k: (sent.append(1), (_ for _ in ()).throw(OSError("blocked by this check")))[1]
+online.post = online.send = lambda *a, **k: (sent.append(1), (_ for _ in ()).throw(OSError("blocked by this check")))[1]
 desks, real, bad = [], M.Desk.__init__, 0
 M.Desk.__init__ = lambda self, home: (desks.append(self), real(self, home))[1]
 main = threading.Thread(target=lambda: M.Desk(home).work(), daemon=True); main.start()

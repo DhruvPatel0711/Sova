@@ -7,25 +7,17 @@ import json
 import secrets
 import textwrap
 import wave
-from dataclasses import dataclass
 from email.message import Message
 
 import numpy as np
 
 from .keys import COMPANIES
-from .online import strict
+from .online import Service, strict  # noqa: F401 (the Service is used through this module)
 from .safety import ToolError
 
 PART = {COMPANIES["Groq"]: 200}  # characters a company takes at once for speech. SOVA's replies have up to 400
 ORDERS = str.maketrans("[]<>{}", "      ")  # some voices obey words in brackets, and a file name may hold them
 JSON = {"Content-Type": "application/json"}
-
-
-@dataclass(frozen=True)
-class Service:
-    address: str
-    model: str
-    voice: str = ""
 
 
 def _read(answer):
