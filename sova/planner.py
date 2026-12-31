@@ -794,6 +794,14 @@ def _secret(messages):
     return not keepable(" ".join(m["content"] for m in messages))
 
 
+def _reply_in(written):
+    """The answer in a filled-in SEEN, or "" if it is not one."""
+    try:
+        return json.loads(written)["reply"].strip()
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return ""
+
+
 class Planner:
     def __init__(self, folders, model=MODEL, today=None):
         self.folders, self.model, self.today = folders, model, today
@@ -803,6 +811,7 @@ class Planner:
         self.by = ""  # which model gave the last answer
         self.why_local = ""  # and why it was not the online one
         self.gate = None  # the way to the online model. None: it is never asked
+        self.sight = None  # the same for pictures: (system, question, picture, form) to what an online model wrote
         self._line, self._stopped = None, False
 
     def _ask(self, method, path, body=None, timeout=120, keep=False):
@@ -916,15 +925,19 @@ class Planner:
         return Choice(tool="several_steps", args={"steps": whole})
 
     def look(self, question, picture, text):
-        """The answer to a question about a picture, from a local model that sees only this. It has no tools, and nothing it writes goes to another model."""
+        """The answer to a question about a picture, from a model that sees only this. It has no tools, and nothing it writes goes to another model."""
         text = re.sub(r"</?text[^>]*>?", " ", text)[:LONGEST_TEXT]
-        content = f"<text>\n{text}\n</text>\nQuestion: {question[:LIMIT]}"
+        asked = lambda question: f"<text>\n{text}\n</text>\nQuestion: {question[:LIMIT]}"
+        if (sight := self.sight) and not _secret([{"content": hide(question)}]):
+            with suppress(online.Stop, ToolError):  # then the model on this computer
+                if reply := _reply_in(sight(LOOKING, asked(hide(question)), picture, SEEN)):
+                    return reply[:SEEN["properties"]["reply"]["maxLength"]]
+            if self._stopped:
+                raise ToolError("Stopped")
+        content = asked(question)
         body = {"model": EYES, "stream": False, "format": SEEN, "keep_alive": "5m", "options": OPTIONS | {"num_ctx": 4096, "num_predict": 300},
                 "messages": [{"role": "system", "content": LOOKING}, {"role": "user", "content": content, "images": [base64.b64encode(picture).decode()]}]}
-        try:
-            reply = json.loads(self._reply(body)["message"]["content"])["reply"].strip()
-        except (KeyError, TypeError, ValueError, AttributeError):
-            reply = ""
+        reply = _reply_in(self._reply(body).get("message", {}).get("content"))
         if not reply:
             raise ToolError("The model gave no answer SOVA can use. Please ask it another way")
         return reply
