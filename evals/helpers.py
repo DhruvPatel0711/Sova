@@ -57,4 +57,4 @@ def loaded():
 def share_counter():
     """For a check that starts SOVA with temporary settings: its Gemini calls count with all others, or it would have a daily limit of its own."""
     from sova import app, online
-    app.for_sova = lambda path: online.for_sova(online.COUNTS)
+    app.for_sova = lambda path, *more, **what: online.for_sova(online.COUNTS, *more, **what)

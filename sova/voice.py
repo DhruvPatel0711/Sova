@@ -1,9 +1,10 @@
-"""Hold to talk: the microphone runs only between start() and stop(). Speech becomes text on the CPU, on this computer."""
+"""Hold to talk: the microphone runs only between start() and stop(). Speech becomes text on the CPU, on this computer, or online if the user chose that."""
 import threading
 
 import numpy as np
 import sounddevice as sd
 
+from .online import Stop, Stopped
 from .safety import ToolError
 
 RATE = 16000
@@ -99,6 +100,36 @@ def dead(audio):
     return len(audio) and np.abs(audio).max() < 0.0002
 
 
+def loud(audio):
+    """The recording as a speech model wants it, or None for silence."""
+    if len(audio) < SHORTEST * RATE:
+        return None
+    peak = float(np.abs(audio).max())
+    return None if peak < 0.003 else audio * min(0.5 / peak, 20)
+
+
+class OnlineRecognizer:
+    """`hear` sends a recording and gives the text. `local`, the model on this computer, takes over if there is one. The other way round never happens."""
+
+    def __init__(self, hear, local=None):
+        self.hear, self.local = hear, local
+
+    def text(self, audio, quick=False):
+        """`quick`: the user may be saying stop, which must not wait for the internet if this computer can hear it."""
+        ready = loud(audio)
+        if ready is None:
+            return ""
+        if not (quick and self.local):
+            try:
+                return self.hear(ready)
+            except Stopped:
+                raise
+            except (Stop, ToolError) as e:
+                if not self.local:
+                    raise ToolError(f"{str(e).removesuffix('.')}. Try again, or tap the shortcut and type") from None
+        return self.local.text(audio)
+
+
 class Recognizer:
     def __init__(self):
         import onnx_asr  # takes a second to import
@@ -115,9 +146,5 @@ class Recognizer:
 
     def text(self, audio):
         """What was said, or "" for silence."""
-        if len(audio) < SHORTEST * RATE:
-            return ""
-        peak = float(np.abs(audio).max())
-        if peak < 0.003:
-            return ""
-        return self._model.recognize(audio * min(0.5 / peak, 20), sample_rate=RATE).strip()
+        ready = loud(audio)
+        return "" if ready is None else self._model.recognize(ready, sample_rate=RATE).strip()

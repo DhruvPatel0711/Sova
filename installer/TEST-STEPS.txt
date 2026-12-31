@@ -1,0 +1,35 @@
+TESTING SOVA IN A NEW WINDOWS ACCOUNT
+
+Wait until your SOVA chat says that you can start. There are two rounds: first with a key and no model on the computer, then with everything on the computer.
+
+In your own account
+1. Settings, Accounts, Other users, Add account. A local account without an email address is enough.
+2. Right-click the Ollama icon near the clock and choose Quit. Otherwise the new account uses your Ollama, and the test proves nothing.
+3. Switch to the new account. Do not sign out of your own.
+
+In the new account
+4. Open C:\Users\Public and double-click SOVA-Setup.exe.
+   If Windows warns you: "More info", then "Run anyway". The file is not signed, so this is expected.
+5. FIRST ROUND. Choose "Online, with a key of my own". Tick nothing on the next page. At the end nothing should be downloaded, and SOVA should open.
+   a. Read the privacy page and press "I agree". Add your key in Settings. Never send the key to a chat.
+   b. Press "Check it" beside Requests. This makes one online call.
+   c. Add a folder with files that do not matter, press Run, tap Ctrl+Shift+Space and type: which files are in my folder
+   d. Remove SOVA as in step 13. It should ask about your saved keys. Choose Yes. The last window should say that they are removed.
+   e. Open Credential Manager in Windows, Windows Credentials. No name should start with "SOVA key".
+   SECOND ROUND. Start SOVA-Setup.exe again, choose "On this computer", and tick speech and pictures.
+6. At the end, let it download what you chose. A black window lists every size. Type yes.
+   It is about 8.6 GB, and about 13 GB must be free.
+   If it stops, open "Finish setting up SOVA" in the Start menu: it goes on where it stopped.
+7. Make a folder with two or three files that do not matter, and one photo or picture. Do not use private ones.
+8. Open SOVA from its icon. Add that folder, then press Run.
+9. Hold Ctrl+Shift+Space to speak, or tap it to type.
+10. Type a request, for example: which files are in my folder
+11. Type a question about the picture. If it is called beach.jpg: what can you see in beach.jpg
+12. Say a request, for example: open the calculator
+13. Leave SOVA open and remove it: Settings, Apps, Installed apps, SOVA, Uninstall.
+    It should refuse and ask you to quit SOVA first. Right-click SOVA's icon near the clock, choose "Quit SOVA", then Retry.
+14. The SOVA icons should be gone.
+
+Back in your own account
+15. Start Ollama again from the Start menu.
+16. Tell the SOVA chat what happened, step by step. If something failed: the number of the step and the exact text on the screen.

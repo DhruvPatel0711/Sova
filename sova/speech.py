@@ -1,4 +1,4 @@
-"""Spoken replies, with a voice that Windows already has. The text and the sound stay on this computer."""
+"""Spoken replies, with a voice that Windows already has. The text and the sound stay on this computer, unless the user chose an online voice."""
 import queue
 import threading
 import traceback
@@ -21,9 +21,23 @@ def windows_voice():
     return voice
 
 
+class Player:
+    """Sound from an online voice."""
+
+    def play(self, samples, rate):
+        import sounddevice
+        sounddevice.play(samples, rate)  # does not wait
+
+    def stop(self):
+        import sounddevice
+        sounddevice.stop()
+
+
 class Speaker:
-    def __init__(self, opened=windows_voice):
+    def __init__(self, opened=windows_voice, online=None, player=None):
+        """`online` makes (samples, rate) from a text. It may be changed at any time. Without it, or when it fails, the Windows voice speaks."""
         self._opened, self._lines, self._thread = opened, queue.Queue(), None
+        self.online, self._player = online, player or Player()
 
     def say(self, text):
         """Speak this in place of whatever is being said."""
@@ -49,7 +63,40 @@ class Speaker:
             voice = self._opened()
         except Exception:  # the reply is on screen as well
             traceback.print_exc()
-            return
+            if not self.online:
+                return
+            voice = None
+        turn, played = 0, False
         while (line := self._lines.get()) is not None:
+            if isinstance(line, tuple):  # an online voice is done
+                made_for, line, sound = line
+                if made_for != turn:  # something newer was said, or the user wants silence
+                    continue
+                with suppress(Exception):
+                    if sound:
+                        self._player.play(*sound)
+                        played = True
+                        continue
+            else:
+                turn += 1
+                if played:
+                    with suppress(Exception):
+                        self._player.stop()
+                    played = False
+                online = self.online
+                if line and online and _may_leave(line):
+                    threading.Thread(target=self._fetch, args=(online, turn, line), daemon=True).start()  # so that silence never waits for the internet
+                    line = ""
             with suppress(Exception):  # no speakers right now
-                voice.Speak(line, ASYNC | PURGE | PLAIN)
+                voice and voice.Speak(line, ASYNC | PURGE | PLAIN)
+
+    def _fetch(self, online, turn, line):
+        sound = None
+        with suppress(Exception):  # the Windows voice speaks instead
+            sound = online(line)
+        self._lines.put((turn, line, sound))
+
+
+def _may_leave(text):
+    from .acting import keepable  # it needs the planner, which is large
+    return keepable(text)

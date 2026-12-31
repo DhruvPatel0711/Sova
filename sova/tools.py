@@ -486,17 +486,18 @@ def needs_card(tool, a):
 
 
 class Session:
-    def __init__(self, folders, store, desktop=None, web=None, auto=False):
-        self.folders, self.store, self.desktop, self.web, self.auto = folders, store, desktop or apps.Desktop(), web, auto
+    def __init__(self, folders, store, desktop=None, web=None, auto=False, full=False):
+        self.folders, self.store, self.desktop, self.web, self.auto, self.full = folders, store, desktop or apps.Desktop(), web, auto or full, full
         self.screen = None  # a way to take a picture of the screen. Only the running app gives one
 
     def approve(self, actions, ask, sure=True):
         """Show the user an exact list of (tool, arguments). Returns an Approval, or None if they say no.
         On a card with boxes to correct, `ask` returns the list with the values as the user left them. The approval is for that list, and only for it.
-        In Auto mode nobody is asked, unless one of the actions needs a card or SOVA is not `sure` of the values."""
-        if self.auto and sure and actions and not any(needs_card(tool, a) for tool, a in actions):
+        In Auto mode nobody is asked, unless one of the actions needs a card or SOVA is not `sure` of the values.
+        With Full control no action needs a card. The allowed folders and every other limit in `call` stay."""
+        if sure and actions and (self.full or self.auto and not any(needs_card(tool, a) for tool, a in actions)):
             approval = Approval(actions)
-            self.store.log("approval", {"actions": len(actions)}, approval.id, "approved by Auto mode", "")
+            self.store.log("approval", {"actions": len(actions)}, approval.id, f"approved by {'Full control' if self.full else 'Auto mode'}", "")
             return approval
         said = ask(actions)
         if isinstance(said, list):

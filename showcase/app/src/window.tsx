@@ -10,6 +10,8 @@ type View = {
   edit?: boolean
   /** Files were moved and can be put back. */
   undo?: boolean
+  /** Full control is on. */
+  full?: boolean
   /** Show a box to type in, holding this text. */
   typing?: string
   /** The same text in parts: typed, pasted, typed and so on. */
@@ -61,7 +63,7 @@ function App() {
         {view && (view.typing !== undefined
           ? <div className="sova-pill"><WriteBox key={turn} focus label="What should SOVA do?" start={view.typing} parts={view.parts} onDone={(_, parts) => send({ parts })} />
               <button type="button" className="sova-button stop" aria-label="Close" onClick={() => send({ stop: true })} /></div>
-          : <Pill mark={view.mark} level={() => level} line={view.line} said={said.current} onLine={view.edit ? () => send({ edit: view.line }) : undefined} onUndo={view.undo ? () => send({ text: "Undo" }) : undefined} onStop={view.stop ? () => send({ stop: true }) : undefined} />)}
+          : <Pill mark={view.mark} level={() => level} line={view.line} said={said.current} full={view.full} onLine={view.edit ? () => send({ edit: view.line }) : undefined} onUndo={view.undo ? () => send({ text: "Undo" }) : undefined} onStop={view.stop ? () => send({ stop: true }) : undefined} />)}
         {ask && <div className="sova-enter" key={ask.id || ask.title}><Card ask={ask} onAnswer={answer} /></div>}
       </div>
     </div>

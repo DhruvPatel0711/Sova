@@ -140,7 +140,16 @@ Blocks describe the shape of data, never a task. Use the fewest that do the job:
 
 **The history** (`showcase/app/src/sova/memory.tsx`) is one line for each request, which opens to show the time, the end, the files and what can be done with it: Ask again, Put files back and Delete. The user chose buttons inside the opened entry on 2026-12-30, over a menu or icons on each line. The user chose it over a list with everything in sight and over groups by day, because it is the calmest.
 
+**Own keys, privacy and Full control** were picked by the user on 2026-12-31 from `showcase/milestone-9-keys.html`: a privacy page of three parts that open (1B), all choices for a need in sight (2A), adding a key in its place (3A), and press and hold under the setting before Full control (4C). While Full control is on, the window's title and the pill say so in words.
+
+**The menu** (`showcase/app/src/sova/menu.tsx`) is SOVA's own list, a card above the page with a tick at the chosen entry and a short note under it where one helps.
+
+**The setup** (`installer/sova.iss`) uses the parts Windows draws for every setup, not SOVA's own, so it needs nothing from the showcase. One question for each page, "Decide later" chosen, no download ticked.
+
 ## Do's and Don'ts
+
+- Don't use the list that Windows draws for a `<select>`. Use `Menu`. Reason: the user finds the default basic and wants SOVA's own (2026-12-31).
+- Do open the privacy page with the focus on its title, never on a button. Reason: a stray Enter must agree to nothing.
 
 - Do let a box for typing grow with its text, line by line, up to 240 pixels, then scroll. Reason: the user wants to keep track of a long request.
 - Don't add a second place to type a request. Reason: the pill and its shortcut are that place, and the shortcut can be changed in the SOVA window (the user, 2026-12-30).

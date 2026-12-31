@@ -18,7 +18,9 @@ shortcut = 'ctrl+shift+space'
 
 # Part of a microphone's name, for example 'Microphone Array'. Leave it empty for the one Windows uses.
 microphone = ''
-"""  # The SOVA window adds the rest when it is changed there: apps, mode, online, theme, colour, pill and cursor
+"""  # The SOVA window adds the rest when it is changed there: apps, mode, online, agreed, theme, colour, pill and cursor
+
+PAGE = 1  # the version of the privacy page. It goes up only when a new kind of data would leave this computer, and then SOVA asks again
 
 ALLOWED = ("Microsoft.WindowsNotepad_8wekyb3d8bbwe!App", "Microsoft.WindowsCalculator_8wekyb3d8bbwe!App", "Microsoft.WindowsAlarms_8wekyb3d8bbwe!App")  # Notepad, Calculator and Clock: the apps SOVA may press and type in at first
 
@@ -32,6 +34,18 @@ def settings(home):
         return tomllib.loads(config.read_text(encoding="utf-8-sig"))
     except tomllib.TOMLDecodeError as e:
         raise ToolError(f"Cannot read {config}: {e}") from None
+
+
+def agreed(config):
+    """Did the user agree to the privacy page as it is now? The setting holds its version and the day. Without it nothing goes to an online model."""
+    said = config.get("agreed")
+    return isinstance(said, str) and said.split(" ")[0] == str(PAGE)
+
+
+def answered(config):
+    """Did the user answer this version of the page at all? A no counts too, so that SOVA does not ask at every start."""
+    said = config.get("agreed")
+    return agreed(config) or isinstance(said, str) and said.split(" ")[:2] == ["no", str(PAGE)]
 
 
 def save(home, **changes):

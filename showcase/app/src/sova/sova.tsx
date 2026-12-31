@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { type FormEvent, type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from "react"
 import type { VoiceOrbProps } from "@/raw/voice-orb"
 import { Eyes } from "./eyes"
+import { HoldButton } from "./hold"
 import { addPlace, changed, movedPlaces, partsOf, type Place, placesOf } from "./pasted"
 import { Thinking } from "./thinking"
 import "./palettes.css"
@@ -52,46 +53,6 @@ export function Surface({ children }: { children: ReactNode }) {
       <div ref={inner} style={{ width: "max-content", maxWidth: "min(420px, 100cqw)", flex: "none" }}>{children}</div>
     </motion.div>
     </div>
-  )
-}
-
-/** For actions that reach other people or are hard to undo. A click without a pointer (screen readers) asks twice instead. */
-export function HoldButton({ label, onDone, ms = 1200 }: { label: string; onDone: () => void; ms?: number }) {
-  const [phase, setPhase] = useState<"idle" | "holding" | "armed">("idle")
-  const fill = useRef<HTMLElement>(null)
-  const frame = useRef(0)
-  const timer = useRef(0)
-  const key = useRef("")
-  const keyUp = useRef(-Infinity)
-  const clear = () => { cancelAnimationFrame(frame.current); clearTimeout(timer.current); if (fill.current) fill.current.style.transform = "scaleX(0)" }
-  const cancel = () => { if (phase === "holding") { clear(); setPhase("idle") } }
-  useEffect(() => clear, [])
-  const begin = () => {
-    clear(); setPhase("holding")
-    const start = performance.now()
-    const tick = (now: number) => {
-      const done = Math.min((now - start) / ms, 1)
-      if (fill.current) fill.current.style.transform = `scaleX(${done})`
-      if (done < 1) frame.current = requestAnimationFrame(tick)
-      else { setPhase("idle"); onDone() }
-    }
-    frame.current = requestAnimationFrame(tick)
-  }
-  return (
-    <button type="button" className="sova-button main sova-hold"
-      onPointerDown={(e) => { if (e.button === 0) { e.currentTarget.setPointerCapture(e.pointerId); begin() } }}
-      onPointerUp={cancel} onPointerCancel={cancel} onLostPointerCapture={cancel} onContextMenu={(e) => e.preventDefault()}
-      onBlur={() => { key.current = ""; cancel() }}
-      onKeyDown={(e) => { if (e.key !== "Enter" && e.key !== " ") return; e.preventDefault(); if (!e.repeat && !key.current) { key.current = e.key; begin() } }}
-      onKeyUp={(e) => { if (e.key !== key.current) return; e.preventDefault(); key.current = ""; keyUp.current = performance.now(); cancel() }}
-      onClick={(e) => {
-        if (e.detail !== 0 || key.current || performance.now() - keyUp.current < 400) return
-        if (phase === "armed") { clear(); onDone() }
-        else { setPhase("armed"); timer.current = window.setTimeout(() => setPhase("idle"), 5000) }
-      }}>
-      <i ref={fill} aria-hidden="true" style={{ transform: "scaleX(0)" }} />
-      {phase === "armed" ? "Press again to confirm" : phase === "holding" ? "Keep holding" : label}
-    </button>
   )
 }
 
@@ -172,17 +133,18 @@ export function Mark(props: Pick<VoiceOrbProps, "state" | "level" | "simulate">)
   return <Eyes {...props} />
 }
 
-type PillProps = { mark: VoiceOrbProps["state"]; level?: VoiceOrbProps["level"]; line: ReactNode; said?: string; onLine?: () => void; onUndo?: () => void; onStop?: () => void }
+type PillProps = { mark: VoiceOrbProps["state"]; level?: VoiceOrbProps["level"]; line: ReactNode; said?: string; full?: boolean; onLine?: () => void; onUndo?: () => void; onStop?: () => void }
 
 /** The one line that is always there. With `onLine` the line can be pressed, to correct what was heard.
     While SOVA works on what the user `said`, those words stay, and a frame around them says what is happening. */
-export function Pill({ mark, level, line, said, onLine, onUndo, onStop }: PillProps) {
+export function Pill({ mark, level, line, said, full, onLine, onUndo, onStop }: PillProps) {
   const works = mark === "thinking" && !!said, words = works ? said : line
   return (
     <Thinking line={works ? (line === said ? "Thinking" : line) : null}>
       <div className="sova-pill">
         {!works && <Mark state={mark} level={level} simulate={level === undefined} />}
         {onLine ? <button type="button" className="sova-line" title="Correct this" onClick={onLine}><span role={works ? undefined : "status"}>{words}</span></button> : <span role={works ? undefined : "status"}>{words}</span>}
+        {full && <small className="sova-full">Full control</small>}
         {onUndo && <button type="button" className="sova-button" onClick={onUndo}>Undo</button>}
         {onStop && <button type="button" className="sova-button stop" aria-label="Stop" onClick={onStop} />}
       </div>

@@ -17,6 +17,7 @@ class FakePlanner:
     """Answers with prepared choices, like the model would."""
     folders = ()
     today = None
+    off = {}
 
     def __init__(self):
         self.next, self.asked = [], []

@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 from docx import Document
 from sova.app import App
+from sova.config import PAGE
 from pywinauto import Desktop
 from .helpers import share_counter, temp_folder
 ctypes.windll.shcore.SetProcessDpiAwareness(2)
@@ -14,7 +15,7 @@ clips, out = Path(sys.argv[1]), Path(sys.argv[2]); out.mkdir(parents=True, exist
 tmp = temp_folder(); docs = tmp / "Documents"; (docs / "Archive").mkdir(parents=True); (tmp / "home").mkdir()
 for n in ("notes.txt", "scan1.txt", "budget.txt"): (docs / n).write_text("Page one of " + n)
 guide = Document(); guide.add_paragraph("Page one of user guide"); guide.save(docs / "user guide.docx")
-(tmp / "home" / "config.toml").write_text(f"folders = ['{docs}']\nshortcut = 'ctrl+shift+f9'\n" + ''.join(f"{k} = '{v}'\n" for k, v in zip(("model",), sys.argv[3:])))
+(tmp / "home" / "config.toml").write_text(f"folders = ['{docs}']\nshortcut = 'ctrl+shift+f9'\nagreed = '{PAGE} made-up'\n" + ''.join(f"{k} = '{v}'\n" for k, v in zip(("model",), sys.argv[3:])))
 
 class Clip:
     on, level, name = False, 0.3, None

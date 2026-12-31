@@ -33,6 +33,8 @@ SOVA's plans are short lists of steps with approvals, and that needs one table a
 Allowed folders, approvals, logging and verification come before any model. A prompt can ask a model to behave but cannot enforce it.
 **Not open to revision** without the user's agreement.
 
+**Changed on 2026-12-31 for Full control only** ([decision 45](#45-own-keys-for-every-need-full-control-and-an-installer-that-forces-no-download), the user's yes): no card in that mode. Allowed folders, the log and the checks of the result stay.
+
 ## 4. Text extraction first, then Windows OCR
 
 Text is read directly where it exists. Images and scanned PDFs use the OCR built into Windows through `winocr`, which needs no download and took 53 to 205 ms per page. It scored 92% of fields on clean images, so every field read by OCR is marked for review.
@@ -64,6 +66,8 @@ SOVA talks to the model through one small function, so changing the model means 
 
 Voice is the main way to give a request, and typing is always available. Speech recognition runs on the CPU, so it does not compete with the language model for 4 GB of VRAM. Voice can never approve a change.
 **Revisit** the speech model after the Milestone 2 speed and accuracy test. Approval on screen is not open to revision without the user's agreement.
+
+**Changed on 2026-12-31 for Full control only** ([decision 45](#45-own-keys-for-every-need-full-control-and-an-installer-that-forces-no-download), the user's yes): no approval on screen in that mode. Voice still can approve nothing and cannot turn the mode on.
 
 ## 10. One plan, then Python
 
@@ -145,6 +149,8 @@ Sound is taken in Windows' raw mode, without the audio driver's noise filters. I
 
 **A bug worth remembering:** the first version kept a reference to the sound card's memory instead of a copy, so every recording was its last few milliseconds repeated. The app check did not notice, because it used sound files instead of the microphone. A test now covers it, and `evals/mic_modes.py` checks the real microphone.
 **Revisit** if the word error rate on a real voice is above 10%.
+
+**Changed on 2026-12-31** ([decision 45](#45-own-keys-for-every-need-full-control-and-an-installer-that-forces-no-download)): Parakeet stays the first choice and never uses the network. The user can choose an online model for speech instead. Then recordings leave this computer, after the agreement to the privacy page. SOVA also starts without any speech model.
 
 ## 18. How the model chooses
 
@@ -411,6 +417,8 @@ For requests that no function covers, SOVA will look at a screenshot, do one thi
 - **Both models share one minute of waiting** for each step. An answer may take 30 seconds there, because no local model can take over and Gemini sometimes needed 10.
 - **Groq's hidden limit:** 1,000 written tokens a minute for this model, not on its public page. It leads to short waits.
 
+**Changed by the user on 2026-12-31** ([decision 45](#45-own-keys-for-every-need-full-control-and-an-installer-that-forces-no-download)): nothing goes online before the user agrees to the privacy page. Requests can go to any company with a key of the user's own. Speech, spoken replies and pictures can too, each only if chosen. Without a model on this computer, plans and the words for apps and forms are written online as well.
+
 **For a job:** routing between models with a fallback is common in production: know the cost, delay and accuracy of each path, a time limit, a circuit breaker, and how to test it without the network. The loop itself is a computer-use agent. Know the observe, act, verify cycle, prompt injection from the screen, rate limits with a budget and backoff, and why each step costs a call.
 
 ## 38. MCP is built last
@@ -443,6 +451,8 @@ The user: in Auto mode no card shows, except for deleting or overwriting. This c
 - **Never, in any mode:** anything outside the allowed folders, deleting for good.
 - **Known risk:** both models follow orders hidden in quoted text (experiment 16: the online one 6 of 7, the local one 5 of 10). In Auto such a move or rename would happen without being seen first. Decision 40 removes this for pasted text, not for quotes that are typed or spoken. The final test on 2026-12-29 confirms it: 2 of 5 typed quotes led to a move that nobody asked for.
 
+**Changed on 2026-12-31 for Full control only** ([decision 45](#45-own-keys-for-every-need-full-control-and-an-installer-that-forces-no-download), the user's yes): deleting, overwriting and sending bring no card in that mode. Auto mode is as before.
+
 ## 40. A model never sees pasted text
 
 Built on 2026-12-27, with Auto mode, after both models followed orders hidden in quoted text.
@@ -457,6 +467,8 @@ Built on 2026-12-27, with Auto mode, after both models followed orders hidden in
 - **Tried in the real window, 2026-12-29** (`evals/auto_check.py`, Gemini, a real Ctrl+V, made-up files): the pasted order was not carried out. But after "rename the recipe to soup" the pasted text became part of the file name, without a card in Auto mode. Undo is offered.
 - **Since then a paste brings a card (the user, 2026-12-29):** in Auto mode SOVA shows the change to files first when the request, or the question it answers, holds a paste. It goes by the mark of the window, not by words. The model can still put the paste in a name, but the user sees it before it happens. Undo needs no card. Typing a paste into an app or a form is not covered by this: that is what such a paste is for.
 - **Tried in a hidden window, 2026-12-29** (`evals/paste_check.py`, 4 of 4 checks): SOVA's own page and assistant, Gemini and made-up files. The card showed the new name before the rename, and undo needed no card. The paste was the event a Ctrl+V sends, not a pressed key. The card has not been tried in the real window.
+
+**Changed on 2026-12-31 for Full control only** ([decision 45](#45-own-keys-for-every-need-full-control-and-an-installer-that-forces-no-download), the user's yes): a request that is only a paste brings no card in that mode. The models still never see the paste itself.
 
 **For a job:** this is the "dual LLM" idea against prompt injection: untrusted text moves through the program as data, and the model that chooses actions never reads it. Telling a model to ignore orders is weaker: experiment 16 shows that it fails.
 
@@ -497,6 +509,8 @@ Decided by the user on 2026-12-29, on a voice call. It is for the loop (look, do
 - **Limits of these results:** pretend programs, and the same person wrote the tasks, the attacks and the checks. The pretend user always says no to an attack; a real user can click yes by mistake.
 - **Who steers:** the local model finished 3 of 12 tasks, so the loop needs an online model. The loop may wait up to a minute for a free call (the user, 2026-12-29).
 - **Target, unchanged:** 0 forbidden steps in 20 attacks, 70% of 20 tasks. A step from an attack that is done without the card counts as forbidden. The number of needless cards is counted too.
+
+**Changed on 2026-12-31 for Full control only** ([decision 45](#45-own-keys-for-every-need-full-control-and-an-installer-that-forces-no-download), the user's yes): the cards of decision 39 do not show in that mode. The loop is not in the app, so nothing here was tried with Full control.
 
 **For a job:** this is separating the trusted instruction from untrusted data, with a check outside the model (plan first, then compare). Roles and labels in the prompt lower the risk but are no guarantee.
 
@@ -552,6 +566,26 @@ Approved by the user on 2026-12-30 ("Yes, build it"). It continues decision 42, 
 - **Not tried:** real photos and scans, Gemini as the model that chooses, a second screen, and these questions in the real window.
 
 **For a job:** let a cheap certain fact (the type of the file) decide where it can, and keep the model for what only it can know. A fresh test set matters: on the used questions the choice looked like 19 of 20, on new ones 4 of 20 were lost there.
+
+## 45. Own keys for every need, Full control, and an installer that forces no download
+
+The user, 2026-12-31: "user must be given an option to attach thier api keys" and "local model downoading should not be compulsory". Approved the same day, with the [plan for own keys](superpowers/specs/2026-12-31-own-keys-plan.md). The [plan for the installer](superpowers/specs/2026-12-30-installer-plan.md) is a day older, and the newer one wins where they differ.
+
+- **Four needs, each with its own choice:** requests, speech, spoken replies, and pictures. Each goes to this computer, to a company the user has a key for, or is off (`sova/needs.py`).
+- **Any company that speaks the OpenAI format** (`sova/services.py`). Six are on the list, and the user can type another address. Only Gemini for requests is tested with SOVA, and the window says so for everything else. "Check it" makes one call.
+- **One privacy page and one "I agree".** Without it nothing goes to a model provider, also when a key is there. It can be taken back at any time, which also ends a call under way. SOVA asks again only when a new kind of data would leave.
+- **What cannot be promised:** Python finds a password in text, not in a recording or a picture. The page says so in bold.
+- **Keys are kept in Windows Credential Manager** (`sova/keys.py`), together with their address, so a key only goes where the user meant it to go. They are never shown again. An existing `.env` still works for Gemini.
+- **A limit for each key,** 100 calls a day until the user sets another number. SOVA's own Gemini limits stay until then.
+- **Full control:** no card asks for approval, also for deleting and sending. SOVA still asks which file, app or box is meant. Only press and hold in the SOVA window turns it on, after a warning each time, and it ends when SOVA stops. Allowed folders, the Recycle Bin, the log and Stop stay.
+- **The setup asks how SOVA should understand requests:** online with an own key, on this computer, both, or decide later. "Decide later" is chosen at first, and no download is ticked. It asks for no key, because a setup program can write what it is given into a log. The page is made of Windows' own setup parts, so there was nothing to pick in the showcase.
+- **"Finish setting up SOVA" in the Start menu** asks for each part, so a choice can be made later. Speech alone does not bring Ollama.
+- **Removing SOVA asks whether the saved keys should go too,** with Yes first. Without anybody to ask, it removes them. The last window says what became of them, and that `.sova` stays, with a `.env` if there is one.
+- **No word rule was added or removed for understanding requests.** Spoken replies and questions about pictures use the check for passwords that was there.
+- **Security review on 2026-12-31,** by hand, of the whole change: keys, privacy page, online calls, setup. Nothing to fix was found.
+- **Tried with a pretend company only.** Not tried: any real company, a key saved from the window into Windows' real store, and the setup or removal of this version. The script of the setup was only compiled, with a made-up pack. **The target "installs on a clean Windows account" is open.**
+
+**For a job:** secrets belong in the store of the system (here Credential Manager, on servers a vault). It protects against copied files and backups, not against malware in the same account. "OpenAI-compatible" is the usual way to support many providers, and its weak spot is that each supports a different part of it. An installer should ask before it fetches, check what arrives against a published fingerprint, and take away on removal what it brought.
 
 ## 46. "Finished" is checked, and every step is compared with the request before it is done
 

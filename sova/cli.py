@@ -14,12 +14,13 @@ from .store import Store
 from .tools import Session
 
 
-def open_session(home):
+def open_session(home, full=False):
+    """`full` is Full control. It comes only from a click in the SOVA window, never from the settings file."""
     config = settings(home)
     folders = config.get("folders", [])
     if not folders:
         raise ToolError(f"No folders are allowed yet. Add one to {home / 'config.toml'}")
-    return Session(Folders(folders, protected=[home]), Store(home / "log.db"), Desktop(config.get("apps", ALLOWED)), Browser(home), auto=config.get("mode") == "auto")
+    return Session(Folders(folders, protected=[home]), Store(home / "log.db"), Desktop(config.get("apps", ALLOWED)), Browser(home), auto=config.get("mode") == "auto", full=full)
 
 
 def answer(prompt):

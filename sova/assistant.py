@@ -379,7 +379,7 @@ class Assistant:
     def _request(self, text):
         self._text, self.marked = unmarked(text), text
         if QUOTED.search(text) and not QUOTED.sub("", text).strip() and not self._asked:  # only the user can say that a pasted order is their own
-            if self._wait({"title": "You pasted this. Should SOVA do it?", "rows": [{"name": plain(self._text)}], "yes": "Yes, do this", "no": "No"}) != "yes":
+            if not self.session.full and self._wait({"title": "You pasted this. Should SOVA do it?", "rows": [{"name": plain(self._text)}], "yes": "Yes, do this", "no": "No"}) != "yes":
                 return self._declined("Nothing was done")
             text = self.marked = self._text
         messages, self._asked = [*self._asked, {"role": "user", "content": text}], []
@@ -614,10 +614,16 @@ class Assistant:
     def _look(self, path):
         if path.suffix.lower() not in IMAGES:
             return self._read(path)
+        self._may_look()
         self._view(f"Looking at {path.name}")
         return self._answer(self._call("look_at_picture", path=str(path)), f"From {plain(path.name)}")
 
+    def _may_look(self):
+        if why := self.planner.off.get("pictures"):  # before a picture is taken or read
+            raise ToolError(why)
+
     def _open_windows_now(self):
+        self._may_look()
         self._view("Looking at your screen")
         return self._answer(self._call("look_at_screen"), "From your screen")
 
@@ -1036,7 +1042,7 @@ class Assistant:
                 if None not in good:
                     return listed(good)
         ready = [fitting(b, plain(v).strip()[:2000]) for b, v in chosen]
-        sure = None not in ready and not warning and not filled
+        sure = None not in ready and (self.session.full or not warning and not filled)
         return self._act(listed(ready if sure else [v for _, v in chosen]), site, ask, sure)
 
     def _send(self, said):
@@ -1168,7 +1174,7 @@ class Assistant:
 
     def _change(self, actions, card=None, left=(), table=None):
         """The only way to change anything: show the exact list, wait for a click, then do that list and nothing else."""
-        approval = self.session.approve(actions, lambda a: self._approve(a, card or {}, left), sure=not QUOTED.search(self._whole))  # safety: a paste can end up in a name or a place, so the user sees the change first
+        approval = self.session.approve(actions, lambda a: self._approve(a, card or {}, left), sure=self.session.full or not QUOTED.search(self._whole))  # safety: a paste can end up in a name or a place, so the user sees the change first
         self._did["approved"] = approval is not None
         if approval is None:
             self._done("Nothing was changed")

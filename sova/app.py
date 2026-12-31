@@ -4,18 +4,20 @@ import msvcrt
 import queue
 import threading
 import time
+import traceback
 from contextlib import suppress
 
 from PIL import ImageGrab
 
+from . import needs, online, services, traces
 from .assistant import Assistant, is_stop
 from .cli import open_session
 from .config import settings
-from .online import for_sova
+from .online import PATIENCE, for_sova
 from .planner import MODEL, QUOTED, Planner, mark, unmarked
 from .safety import ToolError, plain
 from .speech import Speaker
-from .voice import Microphone, Recognizer, dead
+from .voice import Microphone, OnlineRecognizer, Recognizer, dead
 from .window.program import Program, look, parse_shortcut
 
 TAP = 0.25  # seconds; a shorter press opens the box to type in
@@ -55,7 +57,7 @@ class Window(Program):
 
 class App:
     def __init__(self, home):
-        self.home, self.told = home, lambda news: None  # whoever started SOVA can listen for "ready", "shortcut taken" and "ended"
+        self.home, self.told = home, lambda news: None  # whoever started SOVA can listen for "ready", "shortcut taken", "no speech", "ended" and "trouble ..."
         config = settings(home)
         self.shortcut = config.get("shortcut", "ctrl+shift+space")
         self.lines, self.view, self._down, self._warm = queue.Queue(), None, 0.0, 0.0
@@ -63,14 +65,92 @@ class App:
         self.window = Window(home, self.shortcut, self._line)
         self.microphone = Microphone(config.get("microphone", ""))
         planner = Planner([], config.get("model") or MODEL)
-        if config.get("online", "on") == "on":
-            planner.gate = for_sova(home / "online.db")
-        self._gate = planner.gate
-        self.assistant = Assistant(lambda: open_session(home), planner, self.reply, self.point, self.screen)
+        self._gates, self._services, self._speech = {}, {}, "local"  # for each need that goes online
+        self._reply_no = 0  # goes up with each spoken reply and each silence
+        self._hearing = False  # a recording is on its way to an online model
+        self.full = False  # Full control. The SOVA window sets it before SOVA runs
+        self.assistant = Assistant(lambda: open_session(home, self.full), planner, self.reply, self.point, self.screen)
+        with suppress(ToolError):  # tried again at the next start
+            traces.tidy(home)
         self.speaker = Speaker()
-        self.assistant.ended = lambda: self.told("ended")
+        self.connect()
+        self.assistant.ended, self._said = self._ended, set()
         self.recognizer = self._deaf = None  # the speech model, or why it could not be loaded
         self._ears = threading.Thread(target=self._load_speech, daemon=True)
+
+    def connect(self):
+        """Each need goes online only while the switch is on, the user agrees to the privacy page and chose it. Taking that back also ends a call under way."""
+        config, planner, gates, there, wrong = settings(self.home), self.assistant.planner, {}, {}, {}
+        for need in needs.NEEDS:
+            if needs.goes(config, need):
+                try:
+                    there[need] = needs.service(config, need)  # None: Google Gemini, with the key from the file
+                except ToolError as e:
+                    wrong[need] = str(e)
+                    continue
+                gates[need] = self._gates.get(need) or for_sova(self.home / "online.db", 0, 20 if need == "pictures" else PATIENCE, what=need)
+        self._gates |= gates
+        self._services = there  # first, so that nothing that starts now can go out
+        planner.gate, planner.service, planner.eyes = gates.get("requests"), there.get("requests"), gates.get("pictures")
+        planner.sight = "pictures" in gates and (lambda *asked: self._over("pictures", services.see, *asked)) or None
+        planner.unready = wrong.get("requests", "")
+        planner.off = {need: f"{what} switched off in SOVA's settings" for need, what in (("requests", "Requests are"), ("pictures", "Questions about pictures are")) if needs.chosen(config, need) == "off"}
+        self.speaker.online = self._speak if "spoken" in gates else None
+        self._speech = "off" if needs.chosen(config, "speech") == "off" else "online" if "speech" in gates else "local"
+        for need, gate in self._gates.items():
+            if need not in gates:
+                gate.cancel()
+
+    def _over(self, need, do, *asked):
+        """One call, or a few that belong together, for speech, spoken replies or a picture."""
+        gate = self._gates[need]
+        gate.new_task()
+        service = self._services.get(need)  # after new_task: a switch-off from here on ends the call
+        if not service:
+            raise online.Stop("Online was switched off meanwhile")
+        if need == "pictures" and self.assistant.planner._stopped:  # new_task forgot it
+            raise online.Stopped("Stopped")
+        try:
+            return do(gate.call, service, *asked)
+        except online.Stop as e:
+            self._trouble(need, e)
+            raise
+
+    def _speak(self, text):
+        """The sound of a reply. A long one takes several calls, and none goes out once the user wants silence or something newer is said."""
+        self._reply_no += 1
+        mine = self._reply_no
+
+        def do(call, service, text):
+            def ask(*what):
+                if mine != self._reply_no:
+                    raise online.Stopped("Stopped")
+                return call(*what)
+            return services.speak(ask, service, text)
+        return self._over("spoken", do, text)
+
+    def _hush(self):
+        self._reply_no += 1
+        self.speaker.hush()
+
+    def _trouble(self, need, why):
+        """Something else takes over, so the user hears about it: once, not after every request."""
+        if not isinstance(why, online.Stopped) and str(why) not in ("", "Stopped") and (need, str(why)) not in self._said:
+            self._said.add((need, str(why)))
+            self.told(f"trouble {need} {why}")
+
+    def _ended(self):
+        self.told("ended")
+        self._trouble("requests", self.assistant.planner.trouble)
+
+    def end(self):
+        """From the SOVA window. A recording under way is not waited for."""
+        self._stop_hearing()
+        self.lines.put("closed")
+
+    def _stop_hearing(self):
+        if self._hearing and (gate := self._gates.get("speech")):
+            gate.cancel()
 
     # --- what is on screen ---------------------------------------------------
 
@@ -85,7 +165,7 @@ class App:
         self.show(view)
         with suppress(ToolError, OSError, UnicodeDecodeError):
             words = aloud(view)
-            if (words or view and view.get("mark") == "thinking") and settings(self.home).get("spoken") == "on":
+            if (words or view and view.get("mark") == "thinking") and settings(self.home).get("spoken") in ("on", "online"):
                 self.speaker.say(words or "")  # saying nothing loads the voice, so that the answer does not wait for it
 
     def screen(self):
@@ -105,13 +185,15 @@ class App:
         if working != self._working:
             self._working = working
             self.window.do(f"cursor work {'on' if working else 'off'}")
-        self.window.page(view=view)
+        self.window.page(view=view | {"full": True} if view and self.full else view)
 
     def _line(self, line):
         """From the window, on its reader thread."""
         if line == "cursor there":
             self._there.set()
         else:
+            if self._hearing and (line == "closed" or line.startswith("page ") and json.loads(line[5:]).get("stop")):
+                self._stop_hearing()  # the main loop waits for the words, so it could not hear this
             self.lines.put(line)
 
     def point(self, box, press=False, button=False):
@@ -132,8 +214,10 @@ class App:
     # --- the shortcut --------------------------------------------------------
 
     def press(self):
-        self.speaker.hush()  # or the microphone would hear it
+        self._hush()  # or the microphone would hear it
         self._down = time.perf_counter()
+        if self._speech == "off":
+            return
         try:
             self.microphone.start()
         except ToolError as e:
@@ -156,9 +240,10 @@ class App:
 
     def release(self, held):
         """`held` comes from the window program, which times the keys even while Python is busy."""
-        if not self.microphone.on:
-            return
-        audio = self.microphone.stop()
+        if self._speech != "off":
+            if not self.microphone.on:
+                return
+            audio = self.microphone.stop()
         if held < TAP:
             if self.assistant.changing:  # the progress stays on screen; holding and saying "stop" still works
                 return
@@ -167,16 +252,30 @@ class App:
             else:
                 self.type("")
             return
+        if self._speech == "off":
+            return self._unheard()
         if dead(audio) and not self.assistant.deciding:
             return self._say(f"No sound from {self.microphone.device}")
         begin = time.perf_counter()
         if not self.assistant.deciding:
             self._draw({"line": "One moment", "mark": "thinking", "stop": True})
-        if self._ears.ident:
-            self._ears.join()
-        if self._deaf:  # the main loop is about to end SOVA for it
-            return
-        text = self.recognizer.text(audio)
+        try:
+            if self._speech == "online":
+                self._hearing = True
+                quick = self.assistant.deciding or self.assistant.changing or self.assistant.hands.locked()  # it may be "stop"
+                text = OnlineRecognizer(lambda sound: self._over("speech", services.hear, sound), self.recognizer).text(audio, quick)
+            else:
+                if self._ears.ident:
+                    self._ears.join()
+                if self._deaf:
+                    return self._unheard()
+                text = self.recognizer.text(audio)
+        except online.Stopped:
+            return self._draw(self.view)  # as it was before. If it was a click on stop, that comes next
+        except ToolError as e:
+            return self._unheard(str(e))
+        finally:
+            self._hearing = False
         heard = time.perf_counter() - begin
         if self.assistant.deciding and not is_stop(text, spoken=True):
             view = self.view
@@ -189,19 +288,38 @@ class App:
         self.show({"line": "", "mark": "idle", "typing": unmarked(text), "parts": in_parts(text)})
         self.window.do("focus")
 
+    def _unheard(self, why=""):
+        why = why or self._cannot_hear()
+        if self.assistant.deciding:
+            return self.view and self._draw(self.view | {"line": why, "edit": False})
+        self._say(why, "error")
+
     def _load_speech(self):
-        """Takes seconds, so typing does not wait for it."""
+        """Takes seconds, so typing does not wait for it. For online speech this model is only the one that takes over."""
+        if self._speech == "off":
+            return
         try:
             self.recognizer = Recognizer()
         except BaseException as e:
+            traceback.print_exc()
             self._deaf = e
-            self.lines.put("no speech")
+            if self._speech == "local":
+                self.lines.put("no speech")
+
+    def _cannot_hear(self):
+        return f"Speech is switched off in SOVA's settings. Tap {self.shortcut} to type" if self._speech == "off" else f"SOVA cannot hear you: no speech model. Tap {self.shortcut} to type"
+
+    def _no_speech(self):
+        """Typing still works. A card, the box or a running request stays on screen, and a press says it again."""
+        if not self.view or self.view.get("gone"):
+            self._say(self._cannot_hear(), "error")
+        self.told("no speech")
 
     # --- the main loop -------------------------------------------------------
 
     def _message(self, m):
         """One click, key or typed line from the page."""
-        self.speaker.hush()
+        self._hush()
         if "id" in m:
             self.window.do("unfocus")
             self.assistant.answer(m["id"], m.get("answer"))
@@ -226,7 +344,7 @@ class App:
         what, _, value = line.partition(" ")
         if self.assistant.hands.locked():  # a request began meanwhile
             return
-        self.speaker.hush()
+        self._hush()
         if what == "back":
             return self.assistant.put_back(int(value))
         self.assistant.stop(False)  # also a question that is still open, or the words would become its answer. The pill stays: hiding it would give the keyboard back after `type` took it
@@ -260,12 +378,16 @@ class App:
                     self.show({"line": "Shortcut in use", "mark": "error", "ask": {"id": "", "title": f"Another program already uses {self.shortcut}", "text": "Stop SOVA, choose another shortcut in its settings, then run it again."}})
                     self.told(line)
                 elif line == "no speech":
-                    raise self._deaf
+                    self._no_speech()
                 elif line == "ready":
                     look(self.window, settings(self.home))
                     self.told(line)
                     if self.view:  # an interrupted task may have asked before the window was there
                         self._draw(self.view)
+                    elif self._deaf and self._speech == "local":
+                        self._say(self._cannot_hear(), "error")
+                    elif self._speech == "off":
+                        self._say(f"Tap {self.shortcut} to type")
                     else:
                         self._say(f"Hold {self.shortcut} to talk, tap it to type")
             print("The window closed.")
@@ -274,11 +396,13 @@ class App:
             return 0
         finally:
             self.assistant.quit()
+            self._reply_no += 1
             self.speaker.close()
             self.microphone.close()
             self.window.close()
             self.assistant.wait()
-            self._gate and self._gate.db.close()
+            for gate in self._gates.values():
+                gate.db.close()
             self._ears.ident and self._ears.join()  # so that the next SOVA in this program does not load beside it
 
 
