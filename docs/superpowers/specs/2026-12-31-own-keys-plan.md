@@ -1,6 +1,8 @@
 # Own API keys for any need, optional local models, and a mode without cards
 
-Status: fourth version, waiting for the user's yes. Nothing is built. Part of Milestone 9, decision 45.
+Status: fourth version, approved by the user on 2026-12-31, with the suggestions for the open points: "Yes, on key plan is good. You should do it." Part of Milestone 9, decision 45.
+
+Built so far: SOVA without a speech model (379700a), and the key store with the agreement. Not usable yet: there is no page to add a key or to press "I agree", so nothing goes online on this branch. Do not merge it before that page is built. The user picks the new parts in `showcase/milestone-9-keys.html`.
 
 The user, 2026-12-31:
 

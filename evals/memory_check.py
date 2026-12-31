@@ -12,7 +12,7 @@ os.environ["WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS"] = "--remote-debugging-port=9
 from playwright.sync_api import sync_playwright
 
 from sova import desk as M
-from sova.config import save
+from sova.config import PAGE, save
 
 from .helpers import share_counter, temp_folder
 
@@ -20,7 +20,7 @@ out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
 tmp = temp_folder(); home, docs = tmp / "home", tmp / "Papers"
 for name in ("Lease agreement.txt", "A/budget.txt", "B/budget.txt", "Old/keep.txt"):
     (docs / name).parent.mkdir(parents=True, exist_ok=True); (docs / name).write_text(name)
-home.mkdir(); save(home, folders=[str(docs)], shortcut="ctrl+shift+f9", theme="light")
+home.mkdir(); save(home, folders=[str(docs)], shortcut="ctrl+shift+f9", theme="light", agreed=f"{PAGE} made-up")
 share_counter()
 desks, real = [], M.Desk.__init__
 M.Desk.__init__ = lambda self, home: (desks.append(self), real(self, home))[1]

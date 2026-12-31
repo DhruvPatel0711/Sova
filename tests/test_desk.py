@@ -158,6 +158,18 @@ def test_a_shortcut_in_use_and_a_sudden_end_are_said(working):
     assert "by itself" in working.state()["problem"]
 
 
+def test_only_the_window_agrees_and_taking_it_back_works_while_sova_runs(working):
+    assert working.state()["agreed"] is False
+    for wrong in ("yes", 1, None): working.press(agree=wrong)
+    assert working.state()["agreed"] is False
+    working.press(agree=True)
+    assert working.state()["agreed"] and settings(working.home)["agreed"].startswith("1 20")
+    working.press(run=True); working.until("on")
+    asked = []; working.app.connect = lambda: asked.append(settings(working.home)["agreed"])
+    working.press(agree=False)
+    assert asked == [""] and working.state()["agreed"] is False
+
+
 def test_a_missing_speech_model_is_said_and_sova_stays_on(working):
     working.press(run=True); working.until("on")
     working.app.told("no speech")

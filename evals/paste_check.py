@@ -11,7 +11,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 from sova import app as A
-from sova.config import save
+from sova.config import PAGE, save
 
 from .helpers import share_counter, temp_folder
 
@@ -20,7 +20,7 @@ tmp = temp_folder(); home, docs = tmp / "home", tmp / "Papers"
 (docs / "Archive").mkdir(parents=True); home.mkdir()
 for name in ("trip plan.txt", "recipe.txt"):
     (docs / name).write_text(f"Made-up text of {name}")
-save(home, folders=[str(docs)], theme="light", mode="auto", online="on")
+save(home, folders=[str(docs)], theme="light", mode="auto", online="on", agreed=f"{PAGE} made-up")
 to_page, failed = queue.Queue(), []
 
 

@@ -826,8 +826,8 @@ class Planner:
 
     def cancel(self):
         self._stopped = True
-        if self.gate:
-            self.gate.cancel()
+        if gate := self.gate:
+            gate.cancel()
         line = self._line
         if line:
             with suppress(OSError):
@@ -864,8 +864,8 @@ class Planner:
     def decide(self, messages):
         """One tool, or a plan with several steps. The online model is asked first, if there is one. When it is down, slow, over its limit or writes something SOVA cannot use, the local model answers."""
         self.raw, self.by, self.why_local, self._stopped = None, "", "", False
-        if self.gate and not _secret(_own(messages)):
-            self.gate.new_task()
+        if (gate := self.gate) and not _secret(_own(messages)):
+            gate.new_task()
             try:
                 choice = _real(self._decide(messages, self._online), messages)
                 self.by = online.MODEL
@@ -888,9 +888,11 @@ class Planner:
         return self._reply(body).get("message", {}).get("content")
 
     def _online(self, messages):
-        self.last = {}
+        gate, self.last = self.gate, {}
+        if not gate:
+            raise online.Stop("Online was switched off meanwhile")
         system = {"role": "system", "content": _online_system(self.folders, self.today or date.today(), self.apps, self.page) + _pasted(messages)}
-        return self.gate.ask(online.MODEL, [system, *_own(messages)], response_format=ONLINE, max_completion_tokens=700)
+        return gate.ask(online.MODEL, [system, *_own(messages)], response_format=ONLINE, max_completion_tokens=700)
 
     def plan(self, messages):
         """The steps for a request that needs several, checked against what the user said."""

@@ -275,14 +275,40 @@ def test_the_local_model_can_be_chosen(tmp_path, app):
         assert M.App(tmp_path / "home").assistant.planner.model == want
 
 
-def test_gemini_is_on_unless_it_was_switched_off(tmp_path, app):
-    assert app.assistant.planner.gate
-    config = tmp_path / "home" / "config.toml"
-    config.write_text(config.read_text() + "\nonline = 'off'\n")
-    assert M.App(tmp_path / "home").assistant.planner.gate is None
+def test_nothing_goes_online_before_the_user_agrees_nor_after_it_was_switched_off(tmp_path, app):
+    """Until 2026-12-31 online was on without a question. The user asked for one privacy page with one click."""
+    from sova import keys
+    keys.put("Google", "https://generativelanguage.googleapis.com/v1beta/openai", "made-up-key")
+    gate = lambda: M.App(tmp_path / "home").assistant.planner.gate
+    assert gate() is None  # a key alone is no yes
+    save(app.home, agreed="1 2026-12-31")
+    assert gate()
+    save(app.home, online="off")
+    assert gate() is None
+
+
+def test_taking_the_agreement_back_ends_a_call_and_the_local_model_answers(app):
+    import sova.online as G
+    sent, planner = [], app.assistant.planner
+    save(app.home, agreed="1 2026-12-31"); app.connect()
+
+    def send(provider, body):
+        sent.append(provider); save(app.home, agreed=""); app.connect()  # the user clicks while the answer is on its way
+        raise OSError
+    app._gate.send = send
+    planner._reply = lambda body: {"message": {"content": '{"tool": "cannot_do", "args": {"reason": "made up"}}'}}
+    with pytest.raises(G.Stop):
+        planner._online([{"role": "user", "content": "find my notes"}])
+    assert sent == ["gemini"] and planner.gate is None and app._gate.cancelled
+    with pytest.raises(G.Stop):
+        planner._online([{"role": "user", "content": "find my notes"}])
+    assert len(sent) == 1
+    save(app.home, agreed="1 2026-12-31"); app.connect()
+    assert planner.gate is app._gate  # one counter, one file to close
 
 
 def test_the_counter_of_online_calls_is_closed_when_sova_ends(app):
+    save(app.home, agreed="1 2026-12-31"); app.connect()
     app._ears = threading.Thread(target=lambda: None)  # without the speech model
     app.lines.put("closed")
     app.run()

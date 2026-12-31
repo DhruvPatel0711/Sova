@@ -16,9 +16,10 @@ import sys
 import threading
 import traceback
 from contextlib import closing, contextmanager, suppress
+from datetime import date
 from pathlib import Path
 
-from .config import ALLOWED, HOME, save, settings
+from .config import ALLOWED, HOME, PAGE, agreed, save, settings
 from .safety import Folders, ToolError, plain
 from .store import Store
 from .window.program import COLOURS, Program, look, parse_shortcut
@@ -106,7 +107,7 @@ class Desk:
             "more": [{"id": a, "name": n} for a, n in sorted(self.start_menu.items(), key=lambda x: x[1].casefold()) if a not in self.apps(config)],
             "shortcut": str(config.get("shortcut", SHORTCUT)),
             "microphone": mine and next((m for m in self.microphones if mine.casefold() in m.casefold()), mine), "microphones": self.microphones,
-            "model": str(config.get("model", "")), "models": self.models,
+            "model": str(config.get("model", "")), "models": self.models, "agreed": agreed(config),
             **{key: config[key] if config.get(key) in allowed else allowed[0] for key, allowed in (STYLE | WORK).items()}})
 
     @staticmethod
@@ -214,6 +215,9 @@ class Desk:
                     look(window, settings(self.home))
         if m.get("spoken") == "off" and self.app:
             self.app.speaker.hush()
+        if isinstance(m.get("agree"), bool):  # only this window can agree. Taking it back works at once
+            save(self.home, agreed=f"{PAGE} {date.today()}" if m["agree"] else "")
+            self.app and self.app.connect()
         if self.status != "off":  # SOVA reads the rest only when it starts
             return
         for key, allowed in WORK.items():

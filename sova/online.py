@@ -10,7 +10,9 @@ import time
 from contextlib import suppress
 from pathlib import Path
 
+from . import keys
 from .config import HOME
+from .safety import ToolError
 
 ROOT = Path(__file__).parents[1]
 COUNTS = HOME / "online.db"  # one counter for SOVA, the evals and the experiments, or each would have the whole limit to itself
@@ -36,7 +38,11 @@ class Busy(Stop):
 
 
 def key(provider):
-    """The key from the project's settings file, or from the user's own SOVA folder: an update replaces the program's folder. Never shown, logged or put into an error."""
+    """The key saved in Windows for this provider's address. Then the one from the project's settings file, or from the user's own SOVA folder: an update replaces the program's folder. Never shown, logged or put into an error."""
+    with suppress(ToolError):  # the file still works
+        for own in keys.saved():
+            if own.address + "/chat/completions" == "https://" + "".join(HOSTS[provider]):  # a key for another address never goes here
+                return own.key
     found = False
     for folder in (ROOT, HOME):
         try:

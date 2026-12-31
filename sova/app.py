@@ -11,7 +11,7 @@ from PIL import ImageGrab
 
 from .assistant import Assistant, is_stop
 from .cli import open_session
-from .config import settings
+from .config import agreed, settings
 from .online import for_sova
 from .planner import MODEL, QUOTED, Planner, mark, unmarked
 from .safety import ToolError, plain
@@ -64,14 +64,23 @@ class App:
         self.window = Window(home, self.shortcut, self._line)
         self.microphone = Microphone(config.get("microphone", ""))
         planner = Planner([], config.get("model") or MODEL)
-        if config.get("online", "on") == "on":
-            planner.gate = for_sova(home / "online.db")
-        self._gate = planner.gate
+        self._gate = None
         self.assistant = Assistant(lambda: open_session(home), planner, self.reply, self.point, self.screen)
+        self.connect()
         self.speaker = Speaker()
         self.assistant.ended = lambda: self.told("ended")
         self.recognizer = self._deaf = None  # the speech model, or why it could not be loaded
         self._ears = threading.Thread(target=self._load_speech, daemon=True)
+
+    def connect(self):
+        """Online only while the switch is on and the user agrees to the privacy page. Taking the agreement back also ends a call under way."""
+        config, planner = settings(self.home), self.assistant.planner
+        if config.get("online", "on") == "on" and agreed(config):
+            self._gate = self._gate or for_sova(self.home / "online.db")
+            planner.gate = self._gate
+        else:
+            planner.gate = None  # first, so that a request that starts now cannot go out
+            self._gate and self._gate.cancel()
 
     # --- what is on screen ---------------------------------------------------
 
