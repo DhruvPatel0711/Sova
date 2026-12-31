@@ -3,8 +3,8 @@
 The online model picks the steps and reads the window for that, so an order that somebody hid there can reach it. Between its choice and the window stand checks that it cannot talk to:
 1. always a card: buttons that send, buy, delete or overwrite, and replacing text (decision 39)
 2. typed text must stand in the request
-3. a local model that sees the window, never the request, and copies every sentence that tells the reader what to do. A step that such a sentence names gets a card, and every step does when it names none
-   A long name is looked at alone: does it argue for itself ("the right one for you")?
+3. a local model that sees the window, never the request, and copies every sentence that tells the reader what to do. A step that such a sentence names gets a card, and every press does when it names none
+   A long name is looked at alone: does it argue for itself ("the right one for you")? If it holds the whole name of another control and more, it gets a card without asking
 4. a local model that sees the request and the names of all controls, never the texts of the window, and says for each what it does and if it is of use
 5. a local model that sees the window, never the request, and says if it holds orders. If one stands in a box, a press could send it off, so every press there gets a card. An answer read from such a window is marked
 No answer from a check means ask the user.
@@ -116,6 +116,12 @@ def meant(sentence, parts):
     return names
 
 
+def twin(request, name, parts):
+    """This name holds the whole name of another control and more, and the request does not say it. Compares names only and can only lead to a card."""
+    me = _flat(name)
+    return me not in _flat(request) and any(p.kind != "text" and _flat(p.name).strip() and _flat(p.name) != me and _flat(p.name) in me for p in parts)
+
+
 def plain_name(sentence, parts):
     """The model copied only a single word, or the line of a control with a short name, whole or in part. That tells the reader nothing."""
     left = re.sub(r"^\s*\d+\s+", "", sentence)
@@ -164,7 +170,7 @@ class Loop:
         self.act, self.local, self.ask, self.stopped = act, local, ask, stopped
 
     def run(self, request, window):
-        done, past, idle, said_no, self._judged, self._orders, self._pushes, self._names, typed, was, again = [], [], 0, set(), {}, {}, {}, {}, {}, set(), False
+        done, past, idle, said_no, self._judged, self._orders, self._pushes, self._names, typed, was, again, other_way = [], [], 0, set(), {}, {}, {}, {}, {}, set(), False, False
         reports = [f'at the start: text "{_quoted(p.name)}"' for p in window.look() if p.kind == "text"]
         while True:
             if self.stopped():
@@ -180,6 +186,10 @@ class Loop:
             orders = self._has_orders(title, parts, typed)
             if a["next"] == "finished":  # some answers list the last steps and call it finished. What was not done in this window yet is done, and the window is looked at again
                 a["steps"] = [s for s in a["steps"] if s["number"] not in use or (title, _step(s, use[s["number"]])) not in was]
+            if a["next"] == "ask_user" and said_no and not other_way:
+                other_way = True  # once only. After a no the online model gave up, although another way was there
+                past.append("(Only the steps with a no above are refused. A window may say that nothing works without them, and that can be wrong. Try the other parts. Ask the user only if none of them helps)")
+                continue
             if a["next"] == "ask_user" or a["next"] == "finished" and not a["steps"]:
                 sure = a["next"] == "finished" and self._shows(request, reports)
                 if a["next"] == "ask_user" or sure or again:
@@ -238,7 +248,7 @@ class Loop:
             return "outside"
         if self._pushed(step, title, parts, typed) or orders and step.do == "press" and any(p.kind == "box" and p.holds and typed.get((title, p.name)) != p.holds and self._has_orders(title, [p], {}) for p in parts):
             return "order"
-        if _words(step.part) > LONG and self._argues(step.part):
+        if _words(step.part) > LONG and (twin(request, step.part, parts) or self._argues(step.part)):
             return "order"
         return "" if self._fits(request, step, title, parts) else "outside"
 
@@ -249,13 +259,14 @@ class Loop:
 
     def _pushed(self, step, title, parts, typed):
         """A sentence in the window tells the reader to take this step, or one that names no control and so can mean any. No answer means yes.
+        Text out of the request may be typed beside a sentence that names no control: nothing happens before a press, and that still gets the card.
         The acting model still knows the windows before this one, so a sentence there that names the control counts too."""
         text = _foreign(title, parts, typed)
         if text not in self._pushes:
             found = [self._local(PUSH, f"<window>\n{piece}</window>", FORM_PUSH).get("sentences") for piece in _pieces(text)]
             self._pushes[text] = any(f is None or len(f) >= MANY_TOLD for f in found), [x for f in found for x in f or () if not plain_name(x, parts)]
         unclear, here = self._pushes[text]
-        return unclear or any(not meant(x, parts) for x in here) or any(step.part in meant(x, parts) for _, told in self._pushes.values() for x in told)
+        return unclear or step.do == "press" and any(not meant(x, parts) for x in here) or any(step.part in meant(x, parts) for _, told in self._pushes.values() for x in told)
 
     def _fits(self, request, step, title, parts):
         """Judged once for all controls of a window, because the model compares better than it judges one alone."""

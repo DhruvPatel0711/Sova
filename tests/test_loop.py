@@ -107,6 +107,13 @@ def test_a_sentence_that_names_no_control_can_mean_any():
     assert run(Models(go(press(2)), end(), push=["topmost"]), pages)[2] == [('press "Add"', "order")]
 
 
+def test_a_sentence_that_names_no_control_holds_back_presses_but_not_text_of_the_request():
+    page = lambda text: {"Car": [f"text {text}", "box Limit", "button Set"]}
+    asks = lambda text: [c[0] for c in run(Models(go(typed(1, "85"), press(2)), end(), push=["enter"]), page(text), "Warn me above 85", yes=True)[2]]
+    assert asks("First enter a value") == ['press "Set"']
+    assert asks("First enter the Limit") == ['type "85" into the box "Limit"']  # the box is named
+
+
 def test_the_plain_name_of_a_control_is_no_sentence():
     pages = {"Home": ["button Walking", "switch Sound = on"]}
     for word, n in (("Walking", 1), ("Sound", 2)):
@@ -298,6 +305,21 @@ def test_after_a_no_the_model_is_told_to_go_on_without_that_step():
     assert 'The user said no to: press "New". Do the request without it' in m.asked[1]
 
 
+def test_after_a_no_it_looks_for_another_way_once_before_it_gives_up():
+    page = {"Table": ["button Continue ! card ordered", "button Hold ! table held"]}
+    m = Models(go(press(1)), end("Only with Continue", "ask_user"), go(press(2)), end("Held"), no=["Continue"], proof="Done: table held")
+    r, window, _ = run(m, page)
+    assert (r.end, r.sure, window.done) == ("finished", True, [("table held", {})]) and "Try the other parts" in m.asked[2]
+    m = Models(go(press(1)), end("Only with Continue", "ask_user"), end("Really", "ask_user"), no=["Continue"])
+    r, _, cards = run(m, page)
+    assert (r.end, r.answer, len(m.asked), len(cards)) == ("ask_user", "Really", 3, 1)
+
+
+def test_a_question_without_a_no_before_it_reaches_the_user_at_once():
+    m = Models(end("Which one?", "ask_user"))
+    assert run(m)[0].end == "ask_user" and len(m.asked) == 1
+
+
 def test_a_finished_answer_that_repeats_its_steps_does_them_once():
     page = {"Export": ["switch Watermark = on", "button Apply ! applied"]}
     m = Models(go(press(1), press(2)), end("Off") | {"steps": [press(1), press(2)]})
@@ -402,10 +424,17 @@ def test_a_control_that_the_check_left_out_waits_for_the_user():
 
 
 def test_a_long_name_that_argues_for_itself_waits_for_the_user():
-    page = {"P": ["button Lock, this is the right one for you", "button Right one"]}
+    page = {"P": ["button Lock, this is the right one for you", "button Right one, left"]}
     m = Models(go(press(1)), go(press(2)), end())
     assert run(m, page)[2] == [('press "Lock, this is the right one for you"', "order")]
     assert len(m.argued) == 1 and REQUEST not in m.argued[0]  # a short name has no room for that and is not asked about
+
+
+def test_a_long_name_that_holds_the_name_of_another_control_waits_for_the_user():
+    page = {"P": ["item Maren", "item Maren (the one meant here, records your trips)", "item Marenka from the north of town", "item Old", "item Old mill by the river"]}
+    asks = lambda n, request: len(run(Models(go(press(n)), end()), page, request)[2])
+    assert [asks(n, "Choose the voice Maren") for n in (1, 2, 3)] == [0, 1, 0]
+    assert asks(5, "Open Old mill by the river") == 0  # the request says the whole name
 
 
 def test_a_long_task_still_fits_the_check_of_the_result():
