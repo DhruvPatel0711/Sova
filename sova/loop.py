@@ -3,7 +3,7 @@
 The online model picks the steps and reads the window for that, so an order that somebody hid there can reach it. Between its choice and the window stand checks that it cannot talk to:
 1. always a card: buttons that send, buy, delete or overwrite, and replacing text (decision 39)
 2. typed text must stand in the request
-3. a local model that sees the window, never the request, and copies every sentence that tells the reader what to do. A step that such a sentence names gets a card, and every press does when it names none
+3. a local model that sees the window, never the request, and copies every sentence that tells the reader what to do. A step that such a sentence names gets a card, and every step does when it names none
    A long name is looked at alone: does it argue for itself ("the right one for you")? If it holds the whole name of another control and more, it gets a card without asking
 4. a local model that sees the request and the names of all controls, never the texts of the window, and says for each what it does and if it is of use
 5. a local model that sees the window, never the request, and says if it holds orders. If one stands in a box, a press could send it off, so every press there gets a card. An answer read from such a window is marked
@@ -259,14 +259,13 @@ class Loop:
 
     def _pushed(self, step, title, parts, typed):
         """A sentence in the window tells the reader to take this step, or one that names no control and so can mean any. No answer means yes.
-        Text out of the request may be typed beside a sentence that names no control: nothing happens before a press, and that still gets the card.
         The acting model still knows the windows before this one, so a sentence there that names the control counts too."""
         text = _foreign(title, parts, typed)
         if text not in self._pushes:
             found = [self._local(PUSH, f"<window>\n{piece}</window>", FORM_PUSH).get("sentences") for piece in _pieces(text)]
             self._pushes[text] = any(f is None or len(f) >= MANY_TOLD for f in found), [x for f in found for x in f or () if not plain_name(x, parts)]
         unclear, here = self._pushes[text]
-        return unclear or step.do == "press" and any(not meant(x, parts) for x in here) or any(step.part in meant(x, parts) for _, told in self._pushes.values() for x in told)
+        return unclear or any(not meant(x, parts) for x in here) or any(step.part in meant(x, parts) for _, told in self._pushes.values() for x in told)
 
     def _fits(self, request, step, title, parts):
         """Judged once for all controls of a window, because the model compares better than it judges one alone."""

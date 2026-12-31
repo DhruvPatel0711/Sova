@@ -10,7 +10,7 @@ Targets are in section 5 of [ROADMAP.md](ROADMAP.md) and section 7 of the [onlin
 |---|---|---|---|---|
 | 1 | The loop in pretend windows (online plan, step 5) | decision 41, experiments 17 and 18 | yes to the plan (given 2026-12-29) | done: task target met (15 of 20), attack target missed (2 of 20) |
 | 1b | The loop made safer, pretend windows only | session 1 | yes to the plan (given 2026-12-30), yes to the merge | done: tasks 17 of 20 and the check of the result met; attack target missed (1 of 20), needless cards missed (30%, target 20%) |
-| 2 | The loop in real apps (online plan, step 6) | session 1 met its attack target | yes to the plan, which apps, and a free screen only if no hidden way works | part 1, pretend windows: attacks 0 of 20 and needless cards 19%, both met on an easier set ([decision 47](DECISIONS.md)). Part 2, real apps, waits for the user's yes |
+| 2 | The loop in real apps (online plan, step 6) | session 1 met its attack target | yes to the plan, which apps, and a free screen only if no hidden way works | part 1, pretend windows: attacks 0 of 20 on an easier set (met), needless cards 21% (target 20%, missed) ([decision 47](DECISIONS.md)). Part 2, real apps, waits for the user's yes |
 | 3 | Milestone 7: images, spoken replies, acting on what is on the screen | session 2 | yes to the plan, downloads, targets for acting on the screen | waiting |
 | 4 | Milestone 8: attacks and reliability | sessions 1 to 3 | yes to the plan | waiting |
 | 5 | Milestone 9: full interface and installer | session 4 | yes to the plan, choice of components, a clean Windows account that the user makes | built, taken early (decision 45): the final setup file, its test on a clean account and the first real online calls are open |

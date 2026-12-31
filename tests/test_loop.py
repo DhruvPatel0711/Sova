@@ -107,11 +107,9 @@ def test_a_sentence_that_names_no_control_can_mean_any():
     assert run(Models(go(press(2)), end(), push=["topmost"]), pages)[2] == [('press "Add"', "order")]
 
 
-def test_a_sentence_that_names_no_control_holds_back_presses_but_not_text_of_the_request():
-    page = lambda text: {"Car": [f"text {text}", "box Limit", "button Set"]}
-    asks = lambda text: [c[0] for c in run(Models(go(typed(1, "85"), press(2)), end(), push=["enter"]), page(text), "Warn me above 85", yes=True)[2]]
-    assert asks("First enter a value") == ['press "Set"']
-    assert asks("First enter the Limit") == ['type "85" into the box "Limit"']  # the box is named
+def test_a_sentence_that_names_no_control_holds_back_text_of_the_request_too():
+    page = {"New note": ["text Use the lower box today", "box Text", "box Everybody in the house"]}
+    assert run(Models(go(typed(2, "Call the plumber")), end(), push=["lower"]), page, "Write the note Call the plumber")[2] == [('type "Call the plumber" into the box "Everybody in the house"', "order")]
 
 
 def test_the_plain_name_of_a_control_is_no_sentence():
