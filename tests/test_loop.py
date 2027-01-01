@@ -554,3 +554,22 @@ def test_the_list_of_done_steps_stays_short_enough_for_the_online_model():
     run(m, pages)
     last = m.asked[12]
     assert len(last) < 9000 and last.count('press "Go"') == 12 and "After it: window" in last.splitlines()[-2]
+
+
+def test_in_a_real_program_every_step_that_changes_something_waits_for_the_user():
+    page = {"P": ["button Look > P", "button Save ! saved"]}
+    models, cards = Models(go(press(1), press(2)), end(), no=["nothing"]), []
+    r = Loop(models.act, models.local, lambda step, why: cards.append((str(step), why)) or True, every=lambda step: step.part == "Save").run("Press save", Program(page))
+    assert cards == [('press "Save"', "always")] and len(r.steps) == 2  # the reason of the checks stays when they have one
+    m = Models(go(press(1)), end())
+    cards.clear()
+    Loop(m.act, m.local, lambda step, why: cards.append((str(step), why)) or True, every=lambda step: True).run("Wake", Program({"P": ["button Wake"]}))
+    assert cards == [('press "Wake"', "every")]
+
+
+def test_the_acting_model_hears_that_a_step_did_not_work():
+    window = Program({"P": ["button Wake", "button Other"]})
+    window.do = lambda step: False
+    m = Models(go(press(1)), end())
+    Loop(m.act, m.local, lambda step, why: True).run("Wake", window)
+    assert 'did not work: press "Wake"' in m.asked[1]

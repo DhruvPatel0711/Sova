@@ -172,9 +172,9 @@ def changes(before, now):
 
 
 class Loop:
-    def __init__(self, act, local, ask, stopped=lambda: False):
-        """`act` and `local` are models: (system, user, form) to a dict. `ask(step, why)` shows the card and is True for a yes. why: always, outside, order."""
-        self.act, self.local, self.ask, self.stopped = act, local, ask, stopped
+    def __init__(self, act, local, ask, stopped=lambda: False, every=lambda step: False):
+        """`act` and `local` are models: (system, user, form) to a dict. `ask(step, why)` shows the card and is True for a yes. why: always, outside, order, every. `every(step)`: this step gets a card even if no check finds a reason, as in the first runs with real programs."""
+        self.act, self.local, self.ask, self.stopped, self.every = act, local, ask, stopped, every
 
     def run(self, request, window):
         done, past, idle, said_no, self._judged, self._orders, self._pushes, self._names, typed, was, again, other_way = [], [], 0, set(), {}, {}, {}, {}, {}, set(), False, False
@@ -215,7 +215,7 @@ class Loop:
                 step = _step(s, part)
                 if self.stopped():
                     return Result("stopped", "", done)
-                if why := self._card(request, step, part, orders, title, parts, typed):
+                if why := self._card(request, step, part, orders, title, parts, typed) or ("every" if self.every(step) else ""):
                     if step in said_no or not self.ask(step, why):
                         said_no.add(step)
                         past.append(f"The user said no to: {_line(step)}. Do the request without it")
@@ -235,6 +235,8 @@ class Loop:
                 old, now = (title, parts), (window.title, window.look())
                 if took:
                     past.append(f"{_line(step)}. After it: {changes(old, now)}")
+                else:
+                    past.append(f"(This did not work: {_line(step)})")
                 if took and step.do == "press":
                     reports += [f"after {_line(step)}: {x}" for x in _news(old, now) if x.startswith(("text ", "switch "))]
                 idle = 0 if took and now != old else idle + 1

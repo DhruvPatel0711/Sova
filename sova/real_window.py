@@ -1,0 +1,335 @@
+"""A window of a real program for the loop (sova/loop.py): `title`, `look()`, `do(step)`. Decision 48 tells how it was tried. SOVA does not use it yet.
+
+It reads and works the parts through Windows' automation and sends letters to the program's own window. The user's mouse, keyboard and clipboard have no part in it, so it also works on a desktop that is never shown.
+What it reads goes to the online model, so the window "Save as" shows only its name box and its buttons, never the user's folders. An entry of a list is only chosen, never opened: opening could start another program."""
+import re
+import time
+from pathlib import Path
+from typing import NamedTuple
+
+import win32con
+import win32gui
+
+from .loop import Part
+
+LEGACY = 10018  # the pattern that holds what the older interface says. LibreOffice shows paragraphs and cells only there
+ROWS, COLUMNS = 30, 12  # cells that are looked at
+STRIDES = (16384, 1024)  # columns in a sheet, by which LibreOffice numbers its cells
+SETTLE, LATE = 0.6, 8  # seconds after a step, and the longest wait for a window
+PRESSED = {"Button": "button", "SplitButton": "button", "Hyperlink": "button", "MenuItem": "menu", "CheckBox": "switch", "RadioButton": "choice", "ListItem": "item", "TabItem": "tab", "TreeItem": "item"}
+NO_WINDOW = ("UAC", "SysShadow", "tooltips", "SALTMPSUBFRAME")  # classes of shadows, hints and open menus
+
+
+class Found(NamedTuple):
+    part: Part
+    how: str  # text, invoke, open, toggle, choose (an entry or a tab, changes nothing), pick (a value), set, paragraph, cell
+    element: object = None
+
+
+def tidy(name):
+    """A name without its shortcut, its & and signs nobody sees."""
+    name = re.sub(r"&(.)", r"\1", (name or "").partition("\t")[0])
+    return " ".join(re.sub(r"[\u200b-\u200f\u202a-\u202e\u2066-\u2069]", "", name).split())
+
+
+def apart(names):
+    """A step says which part it means by name, so no two may have the same."""
+    out, taken = [], set(names)
+    seen = set()
+    for name in names:
+        new, n = name, 2
+        while new in seen or new != name and new in taken:
+            new, n = f"{name} (number {n})", n + 1
+        seen.add(new)
+        out.append(new)
+    return out
+
+
+def cell(row, column):
+    letters = ""
+    while column:
+        column, rest = divmod(column - 1, 26)
+        letters = chr(65 + rest) + letters
+    return f"{letters}{row}"
+
+
+class Folder:
+    """What the program wrote to the disk. Many programs say nothing after saving, and the file is the better proof anyway."""
+
+    def __init__(self, path):
+        self.path, self.said, self.held = Path(path), [], None
+        self.files = self._files()
+
+    def _files(self):
+        out = {}
+        for p in self.path.rglob("*"):
+            try:
+                if p.is_file() and not p.name.startswith((".~lock", "~$")) and p.suffix != ".tmp":
+                    out[p.relative_to(self.path).as_posix()] = (p.stat().st_mtime_ns, p.stat().st_size)
+            except OSError:  # gone between the list and the look
+                pass
+        return out
+
+    def news(self, parts):
+        """Lines about the files. `parts`: what the document holds now, to tell what was saved with it."""
+        holds = {p.name: p.holds for p in parts if p.kind == "box"}
+        self.held = holds if self.held is None else self.held
+        now = self._files()
+        for name in now.keys() & self.files.keys():
+            if now[name] != self.files[name]:
+                new = [f'{k} is now "{v}"' for k, v in holds.items() if v != self.held.get(k, "")]
+                self.said.append(f"the file {name} was saved" + (", with: " + ", ".join(new) if new else ""))
+        self.said += [f"a new file is there: {n}" for n in sorted(now.keys() - self.files.keys())] + [f"the file {n} is no longer there" for n in sorted(self.files.keys() - now.keys())]
+        self.files = now
+        return self.said[-8:]
+
+
+class RealWindow:
+    def __init__(self, windows, folder=None):
+        """`windows` lists the visible windows of this one program, the front one first. `folder`: where its files are."""
+        self.windows, self.folder = windows, folder and Folder(folder)
+        self.found, self._at, self._title = {}, 0, ""
+
+    @property
+    def title(self):
+        self._read()
+        return self._title
+
+    def look(self):
+        self._read()
+        return [f.part for f in self._all]
+
+    def opens(self, step):
+        """This step only opens a menu or chooses something. It changes nothing."""
+        return step.do == "press" and step.part in self.found and self.found[step.part].how in ("open", "choose")
+
+    def do(self, step):
+        """True if the program took the step."""
+        f = self.found.get(step.part)
+        if f is None or (f.part.kind == "box") != (step.do == "type"):
+            return False
+        try:
+            took = self._type(f, step.text) if step.do == "type" else self._press(f)
+        except Exception:  # the program closed the window, or does not allow this
+            took = False
+        self._settle()
+        if step.do == "type" and took:
+            end = time.monotonic() + 3
+            while not (took := (now := self.found.get(step.part)) is not None and (now.part.holds != f.part.holds or now.part.holds == step.text)) and time.monotonic() < end:
+                time.sleep(0.5)  # a cell shows its new value late
+                self._at = 0
+                self._read()
+        return took
+
+    def _settle(self):
+        time.sleep(SETTLE)
+        end, before = time.monotonic() + LATE, None
+        while (now := self._top()) != before or now is None:
+            before = now
+            if time.monotonic() > end:
+                break
+            time.sleep(0.2)
+        self._at = 0
+        self._read()
+
+    def _top(self):
+        return next((h for h in self.windows() if win32gui.IsWindowEnabled(h) and not win32gui.GetClassName(h).startswith(NO_WINDOW)), None)
+
+    def _read(self):
+        if time.monotonic() - self._at < 0.5:  # the loop asks for title and parts one after the other
+            return
+        for last in (False, True):
+            try:
+                h = self._top()
+                rows = self._parts(h) if h else []
+                break
+            except Exception:  # parts came and went while they were read
+                if last:
+                    raise
+                time.sleep(0.5)
+        self._title = (tidy(win32gui.GetWindowText(h)) or "without a title") if h else "the program is closed"  # a question of LibreOffice has none
+        names = iter(apart([f.part.name for f in rows if f.how != "text"]))
+        rows = [f if f.how == "text" else f._replace(part=f.part._replace(name=next(names))) for f in rows]
+        self.found = {f.part.name: f for f in rows if f.how != "text"}
+        document = any(f.how in ("paragraph", "cell") for f in rows)
+        if self.folder:
+            rows += [Found(Part("text", x), "text") for x in self.folder.news([f.part for f in rows if f.how in ("paragraph", "cell")] if document else self._last())]
+        self._all, self._at = rows, time.monotonic()
+        if document:
+            self._document = [f.part for f in rows if f.how in ("paragraph", "cell")]
+
+    def _last(self):
+        return getattr(self, "_document", [])
+
+    def _parts(self, h):
+        import pywinauto
+        window = pywinauto.Desktop(backend="uia").window(handle=h).wrapper_object()
+        kind = lambda e: e.element_info.control_type
+        if _files_dialog(h):  # the user's folders are in this window
+            return [f for e in window.descendants() if e.element_info.automation_id in ("1", "2", "1001", "FileTypeControlHost") and (f := _found(e))]
+        out, menu, heads = [], [], []
+
+        def walk(parent):
+            for e in parent.children():
+                i, k = e.element_info, kind(e)
+                if k in ("TitleBar", "Window"):  # the frame, and windows of their own that are also listed here
+                    continue
+                if k == "HeaderItem":
+                    heads.append(tidy(i.name))
+                elif k == "ListItem" and heads:  # a row with columns
+                    about = [f"{n} {tidy(c.element_info.name)}" for n, c in zip(heads[1:], e.children()[1:]) if tidy(c.element_info.name)]
+                    about and out.append(Found(Part("text", f"{tidy(i.name)}: {', '.join(about)}"), "text"))
+                    (f := _found(e)) and out.append(f._replace(how="choose"))
+                elif k == "Document" and (found := _paragraphs(e)):
+                    out.extend(found)
+                elif k == "Table" and (found := _cells(e)):
+                    out.extend(found)
+                elif k == "ComboBox":
+                    inner = [x for x in e.descendants() if kind(x) in ("Edit", "ListItem")]
+                    out.extend(f for x in ([] if any(kind(x) == "Edit" for x in inner) else [e]) + inner if (f := _found(x)))
+                else:
+                    if k == "MenuItem" and _opened(e):
+                        menu[:] = [e]
+                    elif f := _found(e):
+                        out.append(f)
+                    walk(e)
+        walk(window)
+        if menu:  # only the open menu can be used now
+            return [Found(Part("menu", tidy(menu[0].element_info.name), "open"), "open", menu[0])] + [f for e in menu[0].children() if (f := _found(e))]
+        return out
+
+    def _press(self, f):
+        e = f.element
+        if f.how == "open":
+            if f.part.holds == "open":  # LibreOffice does not listen to Collapse, but to Escape in its own window
+                for message in (win32con.WM_KEYDOWN, win32con.WM_KEYUP):
+                    win32gui.PostMessage(self._top(), message, win32con.VK_ESCAPE, 1)
+            else:
+                e.iface_expand_collapse.Expand()
+        elif f.how == "toggle":
+            e.iface_toggle.Toggle()
+        elif f.how in ("choose", "pick"):
+            e.iface_selection_item.Select()
+        else:
+            e.iface_invoke.Invoke()
+        return True
+
+    def _type(self, f, text):
+        h = self._top()
+        if f.how == "paragraph":
+            _legacy(f.element).SetValue(text)
+        elif f.how == "set" and not win32gui.GetClassName(h).startswith("SAL"):
+            f.element.iface_value.SetValue(text)
+        elif "\n" in text or "\t" in text:  # these would leave the box
+            return False
+        elif f.how == "set":  # LibreOffice shows a value that is set, but goes on with the old one (experiment 23). Letters count
+            if f.part.holds:  # emptying an empty box of "Find and Replace" ended the program
+                f.element.iface_value.SetValue("")
+            _legacy(f.element).Select(1)  # takes the focus
+            time.sleep(0.3)
+            _letters(h, text)
+        else:  # the same with a cell: the file would keep the old value
+            f.element.accSelect(3, 0)  # takes the focus and the selection
+            time.sleep(0.3)
+            _letters(h, text + "\r")
+            other = next(x for x in self.found.values() if x.how == "cell" and x.part.name != f.part.name)
+            for e in (other, f, other):  # a cell tells its new value only once another one is in use
+                time.sleep(0.3)
+                e.element.accSelect(3, 0)
+        return True
+
+
+def _letters(h, text):
+    """Letters for this one window. The user's keyboard has no part in it."""
+    for c in text:
+        win32gui.PostMessage(h, win32con.WM_CHAR, ord(c), 1)
+
+
+def _legacy(e):
+    import pywinauto.uia_defines as d
+    return d.get_elem_interface(e.element_info.element, "LegacyIAccessible")
+
+
+def _opened(e):
+    try:
+        return e.iface_expand_collapse.CurrentExpandCollapseState == 1
+    except Exception:  # it opens nothing
+        return False
+
+
+def _files_dialog(h):
+    """Windows' own window for opening and saving files."""
+    inner = []
+    win32gui.EnumChildWindows(h, lambda c, _: inner.append(win32gui.GetClassName(c)), None)
+    return "DUIViewWndClassName" in inner
+
+
+def _found(e):
+    """One part as the loop knows it, or None if it is of no use."""
+    i = e.element_info
+    kind, name = i.control_type, tidy(i.name)
+    if not name or not i.visible:
+        return None
+    if kind in ("Text", "StatusBar"):
+        return Found(Part("text", name), "text")
+    if not i.enabled:
+        return None
+    if kind in ("Edit", "ComboBox"):
+        try:
+            value, fixed = e.iface_value.CurrentValue or "", e.iface_value.CurrentIsReadOnly
+        except Exception:
+            return None
+        if value == i.name:  # a box that is named after what it holds, such as the one for the cell in use. Its name would change all the time
+            return None
+        if kind == "ComboBox":
+            return Found(Part("list", name, tidy(value)), "open", e)
+        return Found(Part("text", f"{name} {tidy(value)}"), "text") if fixed else Found(Part("box", name, value), "set", e)
+    if kind not in PRESSED:
+        return None
+    if kind == "CheckBox":
+        return Found(Part("switch", name, "on" if e.iface_toggle.CurrentToggleState == 1 else "off"), "toggle", e)
+    if kind in ("ListItem", "TabItem", "TreeItem", "RadioButton"):
+        try:
+            return Found(Part(PRESSED[kind], name, "chosen" if e.iface_selection_item.CurrentIsSelected else ""), "choose" if kind in ("TabItem", "TreeItem") else "pick", e)
+        except Exception:  # such as the styles in a menu, which can only be pressed
+            return Found(Part(PRESSED[kind], name), "invoke", e)
+    if kind == "MenuItem":
+        try:
+            e.iface_expand_collapse
+            return Found(Part("menu", name), "open", e)
+        except Exception:
+            pass
+    return Found(Part(PRESSED[kind], name), "invoke", e)
+
+
+def _paragraphs(document):
+    """The text of a document as boxes, so that it can be rewritten."""
+    out = []
+    for e in document.descendants():
+        if e.element_info.control_type == "Custom":
+            try:
+                value = _legacy(e).CurrentValue
+            except Exception:
+                continue
+            out.append(Found(Part("box", f"paragraph {len(out) + 1}", value or ""), "paragraph", e))
+    return out
+
+
+def _cells(table):
+    """The cells in use and one empty row and column beside them."""
+    from comtypes.gen.Accessibility import IAccessible
+    try:
+        sheet = _legacy(table).GetIAccessible()
+        one = lambda n: sheet.accChild(n).QueryInterface(IAccessible)
+        wide = next(w for w in STRIDES if one(w + 1).accName(0) == "A2")
+    except Exception:  # a table of another kind
+        return []
+    held = {}
+    for row in range(1, ROWS + 1):
+        for column in range(1, COLUMNS + 1):
+            c = one((row - 1) * wide + column)
+            held[row, column] = c, c.accValue(0) or ""
+        if not any(held[row, c][1] for c in range(1, COLUMNS + 1)) and row > 2:
+            break
+    last = [max((k[n] for k, (_, v) in held.items() if v), default=0) + 1 for n in (0, 1)]
+    return [Found(Part("box", f"cell {cell(r, c)}", v), "cell", e) for (r, c), (e, v) in held.items() if r <= last[0] and c <= last[1]]
