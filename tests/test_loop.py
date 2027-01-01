@@ -586,3 +586,14 @@ def test_two_steps_without_a_change_bring_a_hint_and_the_limit_stays():
     m = Models(*[go(press(1))] * 9)
     r, _, _ = run(m, {"Table": ["button Look"]})
     assert r.end == "nothing changed" and len(r.steps) == 3 and "other parts" in m.asked[2] and "other parts" not in m.asked[1]
+
+
+def test_a_window_with_a_cursor_lets_the_loop_click_into_a_box():
+    class Cursor(Program):
+        clicks = True
+
+        def do(self, step):
+            return True if step == Step("press", "Name") else super().do(step)
+    m, window = Models(go(press(1), press(2)), end("Renamed")), Cursor({"Rename": ["box Name = Holiday", "button OK ! renamed"]})
+    r = Loop(m.act, m.local, lambda step, why: False).run(REQUEST, window)
+    assert [str(s) for s in r.steps] == ['press "Name"', 'press "OK"'] and "The cursor is in it now" in m.asked[1]

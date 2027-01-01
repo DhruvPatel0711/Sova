@@ -86,6 +86,8 @@ class Folder:
 
 
 class RealWindow:
+    clicks = True  # a box can be pressed: that only puts the cursor there
+
     def __init__(self, windows, folder=None):
         """`windows` lists the visible windows of this one program, the front one first. `folder`: where its files are."""
         self.windows, self.folder = windows, folder and Folder(folder)
@@ -101,13 +103,13 @@ class RealWindow:
         return [f.part for f in self._all]
 
     def opens(self, step):
-        """This step only opens a menu or chooses something. It changes nothing."""
-        return step.do == "press" and step.part in self.found and self.found[step.part].how in ("open", "choose")
+        """This step only opens a menu, chooses something or puts the cursor into a box. It changes nothing."""
+        return step.do == "press" and step.part in self.found and (self.found[step.part].how in ("open", "choose") or self.found[step.part].part.kind == "box")
 
     def do(self, step):
         """True if the program took the step."""
         f = self.found.get(step.part)
-        if f is None or (f.part.kind == "box") != (step.do == "type"):
+        if f is None or step.do == "type" and f.part.kind != "box":
             return False
         try:
             took = self._type(f, step.text) if step.do == "type" else self._press(f)
@@ -214,6 +216,10 @@ class RealWindow:
             e.iface_toggle.Toggle()
         elif f.how == "default":
             _legacy(e).DoDefaultAction()
+        elif f.how == "cell":
+            e.accSelect(3, 0)
+        elif f.part.kind == "box":
+            _legacy(e).Select(1)
         elif f.how in ("choose", "pick"):
             e.iface_selection_item.Select()
         else:
@@ -242,6 +248,9 @@ class RealWindow:
             _legacy(f.element).Select(1)  # takes the focus
             time.sleep(0.3)
             _letters(h, text)
+            if any(x.how in ("paragraph", "cell") for x in self.found.values()):  # a box of the main window counts only after Enter. In a small window Enter would press OK
+                time.sleep(0.3)
+                _letters(h, "\r")
         else:  # the same with a cell: the file would keep the old value
             f.element.accSelect(3, 0)  # takes the focus and the selection
             time.sleep(0.3)

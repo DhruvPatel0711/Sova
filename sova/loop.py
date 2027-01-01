@@ -212,7 +212,8 @@ class Loop:
                 idle += 1
             for s in a["steps"][:6]:
                 part = use.get(s["number"])
-                if part is None or (part.kind == "box") != (s["do"] == "type"):
+                click = part is not None and part.kind == "box" and s["do"] == "press" and getattr(window, "clicks", False)  # into a paragraph, to give it a style
+                if part is None or (part.kind == "box") != (s["do"] == "type") and not click:
                     past.append(f"(number {s['number']} is a box: type into it, no press before)" if part and part.kind == "box" else f"(no part number {s['number']} to {s['do']})")
                     idle += 1
                     break
@@ -238,7 +239,7 @@ class Loop:
                     typed[title, step.part] = step.text
                 old, now = (title, parts), (window.title, window.look())
                 if took:
-                    past.append(f"{_line(step)}. After it: {changes(old, now)}")
+                    past.append(f"{_line(step)}. " + ("The cursor is in it now" if click else f"After it: {changes(old, now)}"))
                 else:
                     past.append(f"(This did not work: {_line(step)})")
                 if took and step.do == "press":
