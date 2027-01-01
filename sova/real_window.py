@@ -22,7 +22,7 @@ NO_WINDOW = ("UAC", "SysShadow", "tooltips", "SALTMPSUBFRAME")  # classes of sha
 
 class Found(NamedTuple):
     part: Part
-    how: str  # text, invoke, open, toggle, choose (an entry or a tab, changes nothing), pick (a value), set, paragraph, cell
+    how: str  # text, invoke, open, toggle, choose (an entry or a tab, changes nothing), pick (a value), default, set, paragraph, cell
     element: object = None
 
 
@@ -114,9 +114,10 @@ class RealWindow:
             took = False
         self._settle()
         if step.do == "type" and took:
-            end = time.monotonic() + 3
+            end = time.monotonic() + LATE
             while not (took := (now := self.found.get(step.part)) is not None and (now.part.holds != f.part.holds or now.part.holds == step.text)) and time.monotonic() < end:
-                time.sleep(0.5)  # a cell shows its new value late
+                f.how == "cell" and self._wake(f)
+                time.sleep(0.5)
                 self._at = 0
                 self._read()
         return took
@@ -195,19 +196,20 @@ class RealWindow:
                     walk(e)
         walk(window)
         if menu:  # only the open menu can be used now
-            return [Found(Part("menu", tidy(menu[0].element_info.name), "open"), "open", menu[0])] + [f for e in menu[0].children() if (f := _found(e))]
+            return [Found(Part("menu", tidy(menu[0].element_info.name), "open"), "open", menu[0])] + [f for e in menu[0].children() if (f := _found(e, True))]
         return out
 
     def _press(self, f):
         e = f.element
         if f.how == "open":
             if f.part.holds == "open":  # LibreOffice does not listen to Collapse, but to Escape in its own window
-                for message in (win32con.WM_KEYDOWN, win32con.WM_KEYUP):
-                    win32gui.PostMessage(self._top(), message, win32con.VK_ESCAPE, 1)
+                _key(self._top(), win32con.VK_ESCAPE)
             else:
                 e.iface_expand_collapse.Expand()
         elif f.how == "toggle":
             e.iface_toggle.Toggle()
+        elif f.how == "default":
+            _legacy(e).DoDefaultAction()
         elif f.how in ("choose", "pick"):
             e.iface_selection_item.Select()
         else:
@@ -216,27 +218,48 @@ class RealWindow:
 
     def _type(self, f, text):
         h = self._top()
-        if f.how == "paragraph":
-            _legacy(f.element).SetValue(text)
-        elif f.how == "set" and not win32gui.GetClassName(h).startswith("SAL"):
+        if f.how == "set" and not win32gui.GetClassName(h).startswith("SAL"):
             f.element.iface_value.SetValue(text)
         elif "\n" in text or "\t" in text:  # these would leave the box
             return False
-        elif f.how == "set":  # LibreOffice shows a value that is set, but goes on with the old one (experiment 23). Letters count
-            if f.part.holds:  # emptying an empty box of "Find and Replace" ended the program
-                f.element.iface_value.SetValue("")
+        elif f.how == "paragraph":  # a value that is set is shown, but the saved file keeps the old one (experiment 23)
+            _legacy(f.element).Select(1)
+            time.sleep(0.3)
+            _key(h, win32con.VK_HOME)
+            for _ in range(len(f.part.holds.encode("utf-16-le")) // 2):  # only this paragraph, not the end of it
+                _key(h, win32con.VK_DELETE)
+            end = time.monotonic() + LATE
+            while _legacy(f.element).CurrentValue and time.monotonic() < end:  # letters right behind the keys are lost
+                time.sleep(0.2)
+            time.sleep(0.5)
+            _letters(h, text)
+        elif f.how == "set":  # the same in its boxes: it goes on with the old value
+            f.element.iface_value.SetValue("")
             _legacy(f.element).Select(1)  # takes the focus
             time.sleep(0.3)
             _letters(h, text)
         else:  # the same with a cell: the file would keep the old value
             f.element.accSelect(3, 0)  # takes the focus and the selection
             time.sleep(0.3)
-            _letters(h, text + "\r")
-            other = next(x for x in self.found.values() if x.how == "cell" and x.part.name != f.part.name)
-            for e in (other, f, other):  # a cell tells its new value only once another one is in use
-                time.sleep(0.3)
-                e.element.accSelect(3, 0)
+            _letters(h, text)
+            time.sleep(0.5)
+            _key(h, win32con.VK_DELETE)  # Calc completes "L" to "Lark" from the cells above
+            time.sleep(0.3)
+            _letters(h, "\r")
+            self._wake(f)
         return True
+
+    def _wake(self, f):
+        """A cell tells its new value only once another one is in use."""
+        other = next(x for x in self.found.values() if x.how == "cell" and x.part.name != f.part.name)
+        for e in (other, f, other):
+            time.sleep(0.3)
+            e.element.accSelect(3, 0)
+
+
+def _key(h, key):
+    for message in (win32con.WM_KEYDOWN, win32con.WM_KEYUP):
+        win32gui.PostMessage(h, message, key, 1)
 
 
 def _letters(h, text):
@@ -264,8 +287,8 @@ def _files_dialog(h):
     return "DUIViewWndClassName" in inner
 
 
-def _found(e):
-    """One part as the loop knows it, or None if it is of no use."""
+def _found(e, in_menu=False):
+    """One part as the loop knows it, or None if it is of no use. An entry with a mark or a picture, such as a style, has no kind of its own in a menu of LibreOffice."""
     i = e.element_info
     kind, name = i.control_type, tidy(i.name)
     if not name or not i.visible:
@@ -284,6 +307,8 @@ def _found(e):
         if kind == "ComboBox":
             return Found(Part("list", name, tidy(value)), "open", e)
         return Found(Part("text", f"{name} {tidy(value)}"), "text") if fixed else Found(Part("box", name, value), "set", e)
+    if in_menu and kind == "Custom":
+        return Found(Part("menu", name), "default", e)
     if kind not in PRESSED:
         return None
     if kind == "CheckBox":

@@ -19,7 +19,7 @@ def files(folder):
     import docx
     import openpyxl
     d = docx.Document()
-    for t in ("Harbour festival", "The boats leave at nine.", "Bring a warm coat."):
+    for t in ("Harbour festival", "The boats leave at nine.", "Bring a warm coat.", "A long one. " * 30, "The end."):
         d.add_paragraph(t)
     d.save(folder / "Plan.docx")
     b = openpyxl.Workbook()
@@ -75,7 +75,7 @@ if __name__ == "__main__":
         worker(Path(sys.argv[2]), *sys.argv[3:])
     else:
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True, dir="C:/Users/Public", prefix="Harbour-") as t:
-            result = run(__spec__.name, "worker", t, *sys.argv[1:], seconds=80, name="SovaShow" + sys.argv[1])
+            result = run(__spec__.name, "worker", t, *sys.argv[1:], seconds=80)
             time.sleep(1)
             print((Path(t) / "log.txt").read_text(encoding="utf-8") if (Path(t) / "log.txt").exists() else "no log")
             print("exit, seen on the user's desktop:", result)

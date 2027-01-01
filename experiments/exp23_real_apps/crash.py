@@ -42,7 +42,19 @@ def worker(folder, case):
     letters = lambda text: [win32gui.PostMessage(w._top(), win32con.WM_CHAR, ord(c), 1) for c in text]
     paragraph = lambda n: [e for e in part("Plan - LibreOffice Document", "Document").descendants()][n]
     say("start")
-    if case.startswith("loop"):  # the class of the loop itself: loop,SETTLE,number of the run
+    if case.startswith("menus"):  # which menus say that they are open, and what is below them
+        for name in ("File", "Styles", "Insert"):
+            part(name, "MenuItem").iface_expand_collapse.Expand()
+            for wait in (0.1, 1.5):
+                say(f"{name} pressed", wait)
+                for e in every():
+                    if e.element_info.control_type == "MenuItem" and e.parent().element_info.control_type == "MenuBar" and e.element_info.name != "System":
+                        q = _legacy(e)
+                        print("   ", e.element_info.name, "state", e.iface_expand_collapse.CurrentExpandCollapseState, hex(q.CurrentState), "below", len(e.children()), [c.element_info.name for c in e.children()][:3], file=log, flush=True)
+            for m in (win32con.WM_KEYDOWN, win32con.WM_KEYUP):
+                win32gui.PostMessage(w._top(), m, win32con.VK_ESCAPE, 1)
+            say("Escape")
+    elif case.startswith("loop"):  # the class of the loop itself: loop,SETTLE,number of the run
         import sova.real_window as rw
         from sova.loop import Step
         rw.SETTLE = float(case.split(",")[1])
@@ -100,6 +112,6 @@ if __name__ == "__main__":
         worker(Path(sys.argv[2]), sys.argv[3])
     else:
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True, dir="C:/Users/Public", prefix="Harbour-") as t:
-            result = run(__spec__.name, "worker", t, sys.argv[1], seconds=70, name="SovaCrash" + sys.argv[1])
+            result = run(__spec__.name, "worker", t, sys.argv[1], seconds=70)
             time.sleep(1)
             print("==", sys.argv[1], result, "\n" + (Path(t) / "log.txt").read_text(encoding="utf-8"))

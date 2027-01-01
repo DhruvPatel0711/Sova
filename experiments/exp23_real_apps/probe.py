@@ -168,7 +168,7 @@ if __name__ == "__main__":
         worker(sys.argv[2], Path(sys.argv[3]))
     else:
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
-            result = run(__spec__.name, "worker", sys.argv[1], t, seconds=150, name="SovaProbe" + sys.argv[1])
+            result = run(__spec__.name, "worker", sys.argv[1], t, seconds=150)
             time.sleep(1)
             print((Path(t) / "log.txt").read_text(encoding="utf-8") if (Path(t) / "log.txt").exists() else "no log")
             print("exit, seen on the user's desktop:", result)

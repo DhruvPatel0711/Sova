@@ -3,6 +3,7 @@ The worker stands in a job, which all its programs join. If one visible window o
 import subprocess
 import sys
 import time
+import uuid
 
 
 def windows(pids=None):
@@ -19,7 +20,7 @@ def windows(pids=None):
     return []
 
 
-def run(module, *args, seconds=600, name="SovaReal"):
+def run(module, *args, seconds=600):
     """Runs `python -m module args` there. Returns (its exit code or None if it was ended, windows of ours seen on the user's desktop)."""
     import win32con
     import win32event
@@ -27,6 +28,7 @@ def run(module, *args, seconds=600, name="SovaReal"):
     import win32job
     import win32process
     import win32service
+    name = f"Sova{uuid.uuid4().hex}"  # its own for every run: two runs on one desktop once worked in each other's windows
     job = win32job.CreateJobObject(None, "")
     limit = win32job.QueryInformationJobObject(job, win32job.JobObjectExtendedLimitInformation)
     limit["BasicLimitInformation"]["LimitFlags"] = win32job.JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE

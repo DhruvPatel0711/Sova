@@ -109,6 +109,6 @@ if __name__ == "__main__":
         worker(Path(sys.argv[2]))
     else:
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
-            result = run(__spec__.name, "worker", t, seconds=75, name="SovaCells")
+            result = run(__spec__.name, "worker", t, seconds=75)
             time.sleep(1)
             print((Path(t) / "log.txt").read_text(encoding="utf-8"), "\nexit, seen on the user's desktop:", result)
