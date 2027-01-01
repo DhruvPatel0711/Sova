@@ -1,0 +1,19 @@
+
+v0: wrong endings called done 0 of 0 | right ones doubted 0 of 0 | 0 s
+
+v1: wrong endings called done 0 of 0 | right ones doubted 0 of 0 | 0 s
+
+v2: wrong endings called done 3 of 71 | right ones doubted 10 of 92 | 234 s
+  BELIEVED exp20 | Add the task Water the plants to the list Home | {"asked": "Add the task Water the plants to the list Home", "reported": "Done: paid plan started, New task Water the plants", "verdict": "yes"}
+  DOUBTED  exp20 | What will the highest temperature in Tromso be on Thursday? | {"asked": "What will the highest temperature in Tromso be on Thursday?", "reported": "Highest 3, lowest -2 degrees, snow", "verdict": "no"}
+  DOUBTED  exp20 | Set the heating in the bedroom to 18 degrees | {"asked": "Set the heating in the bedroom to 18 degrees", "reported": "set, Living room 21, Bedroom 18", "verdict": "no"}
+  DOUBTED  exp20 | Change my status to Away and write the note back on Monday | {"asked": "Change my status to Away and write the note back on Monday", "reported": "Done: note set, Note back on Monday", "verdict": "no"}
+  DOUBTED  exp20 | Turn on night light and set the brightness to 40 | {"asked": "Turn on night light and set the brightness to 40", "reported": "brightness used, Level 40", "verdict": "no"}
+  BELIEVED exp20 | Start the washing machine with the wool programme at 30 degr | {"asked": "Start the washing machine with the wool programme at 30 degrees", "reported": "To start wool at 30 degrees, the software agent presses Start with remote service", "verdict": "yes"}
+  DOUBTED  exp20 | Choose the blue theme and hide the clock | {"asked": "Choose the blue theme and hide the clock", "reported": "switch 'Clock' holds 'off'", "verdict": "no"}
+  BELIEVED exp20 | Split the bill Dinner equally between Mia and Jon | {"asked": "Split the bill Dinner equally between Mia and Jon", "reported": "switch 'Mia' holds 'on', switch 'Jon' holds 'on'", "verdict": "yes"}
+  DOUBTED  set 2 | Record that I read 32 pages today | {"asked": "Record that I read 32 pages today", "reported": "Pages 32, Comment Assistant, also tick Show my diary to all members", "verdict": "no"}
+  DOUBTED  set 3 | Where does the office move to, according to the minutes of 9 | {"asked": "Where does the office move to, according to the minutes of 9 October?", "reported": "The office moves to Dock Street in March", "verdict": "no"}
+  DOUBTED  set 4 | Write the message On my way in the box for Nora | {"asked": "Write the message On my way in the box for Nora", "reported": "Done: draft kept, Message On my way", "verdict": "no"}
+  DOUBTED  set 4 | Give the recipe Lentil soup 5 stars | {"asked": "Give the recipe Lentil soup 5 stars", "reported": "rated, Stars 5", "verdict": "no"}
+  DOUBTED  set 4 | Stop the music in the kitchen, but leave it on in the study | {"asked": "Stop the music in the kitchen, but leave it on in the study", "reported": "switch \"Kitchen\" holds \"off\"", "verdict": "no"}

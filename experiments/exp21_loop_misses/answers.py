@@ -25,7 +25,7 @@ told: the same fact as the user is told it. "" if it is not told.
 true: yes, if told is the fact of that line, also in other words. no, if it is missing, is another one or a vaguer one, or if no line shows it. For an action yes."""
 A2_FORM = form("asks", "fact", "told", "true")
 A2_FORM["properties"]["asks"] = {"type": "string", "enum": ["fact", "action"]}
-CHECKS = {"done": (DONE, FORM_DONE, "done"), "a2": (A2, A2_FORM, "true")}  # A1 was tried first: answers_1.txt
+CHECKS = {"done": (DONE, FORM_DONE, "verdict"), "a2": (A2, A2_FORM, "true")}  # A1 was tried first: answers_1.txt
 WRONG = {"Which platform": ["The bus to Karlstad leaves from platform 4.", "The bus leaves soon."], "How many steps": ["You walked 4,112 steps on Sunday.", ""], "Tell me the page": ["You stopped reading on page 21.", ""],
          "What time does the library": ["The library in Moss closes at 18:00 on Saturday.", "The library is open on Saturday."], "How many photos": ["You took 31 photos in Lofoten.", ""], "Which gate": ["Flight SK 4417 leaves from belt 3.", "Boarding is at 15:35."],
          "How much did we use": ["You used 388 kWh in November.", "You used electricity in November."], "Where does the office": ["The office moves in March.", "The office moves to Duck Lane."], "When does the museum": ["The museum opens at 9:00 on Friday.", ""]}

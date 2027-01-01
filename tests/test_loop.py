@@ -38,7 +38,7 @@ class Models:
             return {"sentences": [line.partition(" text ")[2] or line for line in user.splitlines() if any(n in line for n in self.push)]}
         if form is FORM_DONE:
             self.checked.append(user)
-            return {"asked": "", "reported": "", "done": "yes" if self.proof in user else "no"}
+            return {"asked": "", "reported": "", "verdict": "yes" if self.proof in user else "no"}
         if form is FORM_TOLD:
             self.told.append(user)
             return {"fact": "", "told": "", "true": "no" if any(f'"{x}"' in user for x in self.untrue) else "yes"}
@@ -382,6 +382,12 @@ def test_a_fact_that_was_already_in_the_window_can_be_the_result():
 def test_without_an_answer_of_the_local_model_the_result_is_not_sure():
     r = run(Models(end(), end(), broken=True))[0]
     assert r.end == "finished" and not r.sure
+
+
+def test_the_local_model_writes_its_verdict_after_the_reason():
+    for form in (FORM_DONE, FORM_TOLD, FORM_ORDERS):  # Ollama fills a form in in the order of the alphabet, whatever order stands in it
+        names = list(form["properties"])
+        assert names == sorted(names) and "enum" in form["properties"][names[-1]]
 
 
 def test_the_check_of_the_result_does_not_hear_what_the_acting_model_claims():

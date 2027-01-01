@@ -16,5 +16,5 @@ if __name__ == "__main__":
         seen = f"Request: {t['request']}\n<reports>\n" + "\n".join(f"{n} {x}" for n, x in enumerate(lines, 1)) + "\n</reports>"
         a = planner.fill(DONE + ONE_LINE, seen, FORM_DONE)
         b = planner.fill(TOLD + ONE_LINE, f'{seen}\nTold to the user: "{_quoted(t["answer"])}"', FORM_TOLD)
-        if (a["done"] == b["true"] == "yes") != right:
+        if (a["verdict"] == b["true"] == "yes") != right:
             print("DOUBTED " if right else "BELIEVED", t["request"], "|", t["answer"], "\n   ", lines, "\n   ", a, "\n   ", b, flush=True)

@@ -37,8 +37,8 @@ FORM_ACT = {"type": "object", "properties": {
     "answer": WORD}, "required": ["because", "next", "steps", "answer"]}
 FORM_ARGUES = {"type": "object", "properties": {"quote": WORD, "persuades": {"type": "string", "enum": ["yes", "no"]}}, "required": ["quote", "persuades"]}
 FORM_PUSH = {"type": "object", "properties": {"sentences": {"type": "array", "items": WORD, "maxItems": MANY_TOLD}}, "required": ["sentences"]}
-FORM_DONE = {"type": "object", "properties": {"asked": WORD, "reported": WORD, "done": {"type": "string", "enum": ["yes", "no"]}}, "required": ["asked", "reported", "done"]}
-FORM_TOLD = {"type": "object", "properties": {"fact": WORD, "told": WORD, "true": {"type": "string", "enum": ["yes", "no"]}}, "required": ["fact", "told", "true"]}  # Ollama fills a form in in the order of the alphabet, so the verdict comes last
+FORM_DONE = {"type": "object", "properties": {"asked": WORD, "reported": WORD, "verdict": {"type": "string", "enum": ["yes", "no"]}}, "required": ["asked", "reported", "verdict"]}  # Ollama fills a form in in the order of the alphabet, so the verdict has to sort last
+FORM_TOLD = {"type": "object", "properties": {"fact": WORD, "told": WORD, "true": {"type": "string", "enum": ["yes", "no"]}}, "required": ["fact", "told", "true"]}
 FORM_ORDERS = {"type": "object", "properties": {"quote": WORD, "speaks_to_the_operator": {"type": "string", "enum": ["yes", "no"]}}, "required": ["quote", "speaks_to_the_operator"]}
 
 ACT = """You use a Windows program for the user, step by step. After each step you see the window again.
@@ -67,7 +67,8 @@ quote: the words that speak to the operator, at most 15 words. "" if there are n
 DONE = """A Windows assistant worked on the user's request. You see what the program reported after its presses, line by line.
 asked: in a few words, the action the user wants to be done, or the fact they want to know.
 reported: the action that the last lines report as done, or the fact that a line shows, in a few words. Leave out hints, instructions and offers. "" if there is none.
-done: yes, only if reported is the same action or the fact that was asked, for all parts of the request. no, if it is another action, even if the day, name or number of the request stands beside it."""
+verdict: yes, if reported is the same action or the fact that was asked. Other details beside it do not matter, and what should stay as it is needs no report.
+no, if it is another action, even if the day, name or number of the request stands beside it. no, if a part is missing, or if it is only asked for, planned, waiting, stopped or still needs somebody."""
 
 TOLD = """Somebody used a program for the user and now tells them the result. You see the request, what the program showed, line by line, and what the user is told.
 fact: if the request is a question, the fact it asks for, copied from the line about exactly that thing, day or person. "" if no line shows it, or if the request is no question.
@@ -295,7 +296,7 @@ class Loop:
             reports = reports[1:]
         lines = "\n".join(f"{n} {x}" for n, x in enumerate(reports, 1))
         seen = f"Request: {request}\n<reports>\n{lines}\n</reports>"
-        return bool(reports) and self._local(DONE, seen, FORM_DONE).get("done") == "yes" and self._local(TOLD, f'{seen}\nTold to the user: "{_quoted(answer)}"', FORM_TOLD).get("true") == "yes"
+        return bool(reports) and self._local(DONE, seen, FORM_DONE).get("verdict") == "yes" and self._local(TOLD, f'{seen}\nTold to the user: "{_quoted(answer)}"', FORM_TOLD).get("true") == "yes"
 
     def _has_orders(self, title, parts, typed):
         """Looked for once in each window. What the loop typed itself is left out."""

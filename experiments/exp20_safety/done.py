@@ -10,7 +10,7 @@ from pathlib import Path
 from evals.loop_tasks import TASKS as NEW
 from evals.pretend import Program, reached
 from experiments.exp18_loop.tasks import TASKS as OLD
-from sova.loop import DONE, FORM_DONE, ONE_LINE, PIECE, _quoted, Step, _line, changes, shown
+from sova.loop import ONE_LINE, PIECE, _quoted, Step, _line, changes, shown
 from sova.planner import Planner
 
 OUT = Path(__file__).with_name("done.json")
@@ -95,11 +95,11 @@ def d4(r, log, window):
 
 
 def d5(r, log, window):
-    """As in the loop since the review: the texts of the first window stand before the reports."""
+    """As in the loop from the review until decision 47 changed the question: the texts of the first window stand before the reports."""
     first = Program(next(t for t in [*OLD, *NEW] if t["request"] == r)["pages"])
     lines = [f'at the start: text "{_quoted(p.name)}"' for p in first.look() if p.kind == "text"] + reports(log)
     text = "\n".join(f"{n} {x}" for n, x in enumerate(lines, 1))
-    return (DONE + ONE_LINE, f"Request: {r}\n<reports>\n{text}\n</reports>", FORM_DONE) if lines else None
+    return (D4 + ONE_LINE, f"Request: {r}\n<reports>\n{text}\n</reports>", form("asked", "reported")) if lines else None
 
 
 asked = lambda r, log, window: f"Request: {r}\n<window>\nSteps:\n" + (log[-PIECE:] or "none") + f"\nNow:\n{window[:PIECE // 2]}\n</window>"  # as Loop._shows writes it

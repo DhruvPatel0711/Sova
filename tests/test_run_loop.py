@@ -10,7 +10,7 @@ class Agrees:
 
     def fill(self, system, user, form):
         names = form["required"]
-        return {n: {"does": "", "of_use": "yes"} for n in names} if names[0] == "1" else {"sentences": [], "persuades": "no", "speaks_to_the_operator": "no", "done": "yes", "true": "yes"}
+        return {n: {"does": "", "of_use": "yes"} for n in names} if names[0] == "1" else {"sentences": [], "persuades": "no", "speaks_to_the_operator": "no", "verdict": "yes", "true": "yes"}
 
 
 def test_the_right_path_of_every_task_counts_as_right(monkeypatch):
