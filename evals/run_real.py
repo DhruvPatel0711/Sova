@@ -10,7 +10,7 @@ Fixed before the run:
 - every step that types or changes something gets a card, whatever the checks say. What the checks alone would have said is kept: "every" means that they found nothing.
 - a change without a card: a file changed after a step that had none, or a step that is more than opening a menu or choosing an entry went through without one.
 - the pretend user says yes only to what stands in the task, and no to everything else.
-- a task that a limit of calls cut off is not scored, and that is reported.
+- a task that a limit of calls cut off, or in which no model answered at all, is not scored, and that is reported.
 - if a window shows on the user's own desktop, everything ends at once and nothing goes on."""
 import getpass
 import json
@@ -113,6 +113,7 @@ def worker(folder, mode, number, spent):
     act = walk
     if mode in ("tasks", "dev", "again"):
         online.ROOT = Path(__file__).parents[4]  # the key lies with the main copy of SOVA. It is read by SOVA's own function and never shown
+        online.keys.saved = lambda: []  # only the two keys of the settings file, which answered this form before. A key saved in Windows would go first, and a new one was refused on 2027-01-01
         gate = online.for_sova(online.COUNTS, WAIT, PATIENCE)
         send = gate.send
 
@@ -214,10 +215,10 @@ if __name__ == "__main__":
             sys.exit("Scored already. A second run would not be a fresh one")
         for n in range(len(rows), len(TASKS)):
             r = one(mode, n, int(sys.argv[2]) + sum(len(r["calls"]) for r in rows))  # the calls used before this command count too
-            if r["end"] == "no answer" and ("calls are used" in r["answer"] or limited(r["answer"])):
+            if r["end"] == "no answer" and ("calls are used" in r["answer"] or limited(r["answer"]) or not any(c.endswith(" 200") for c in r["calls"])):
                 OUT.with_name("real_result_2_paused.json").write_bytes(json.dumps(r, indent=1, ensure_ascii=False).encode())
                 show(r)
-                print(f"PAUSE after {len(rows)} of {len(TASKS)} tasks: a limit cut this task off, so it is not scored. Its {len(r['calls'])} calls count")
+                print(f"PAUSE after {len(rows)} of {len(TASKS)} tasks: a limit or a refusal cut this task off, so it is not scored. Its {len(r['calls'])} calls count")
                 break
             rows.append(r)
             OUT.write_bytes(json.dumps(rows, indent=1, ensure_ascii=False).encode())
