@@ -20,8 +20,97 @@
   }
  },
  {
+  "kind": "ask",
+  "text": "Rename the plant list",
+  "now": {
+   "answered": true,
+   "tool": "ask_user",
+   "args": {
+    "question": "What should the new name be?"
+   },
+   "error": "",
+   "wrote": "{\"choice\": \"ask_user\", \"because\": \"new name not provided\", \"details\": {\"file_words\": \"plant list\", \"missing\": \"new name\", \"question\": \"What should the new name be?\"}}",
+   "right": true
+  },
+  "six": {
+   "answered": true,
+   "tool": "ask_user",
+   "args": {
+    "question": "What should the new name be for the plant list?"
+   },
+   "error": "",
+   "wrote": "{\"because\": \"Missing new name for rename request\", \"choice\": \"ask_user\", \"details\": {\"file_words\": \"plant list\", \"missing\": \"new name\", \"question\": \"What should the new name be for the plant list?\"}}",
+   "right": true
+  }
+ },
+ {
+  "kind": "ask",
+  "text": "start a new spreadsheet named pets",
+  "six": {
+   "answered": true,
+   "tool": "",
+   "args": {},
+   "error": "wrong form",
+   "wrote": "{\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '' does not validate with /required: missing properties: 'answer'\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"{\\\"because\\\":\\\"User wants to create a new spreadsheet\\\",\\\"choice\\\":\\\"write_spreadsheet\\\",\\\"details\\\":{\\\"cells_from\\\":\\\"request\\\",\\\"folder\\\":\\\"\\\",\\\"name\\\":\\\"pets\\\",\\\"rows\\\":[]}}\"}}\n",
+   "right": false
+  },
+  "now": {
+   "answered": true,
+   "tool": "",
+   "args": {},
+   "error": "The model gave an answer SOVA cannot use. Please say it another way",
+   "wrote": "{\"choice\": \"write_spreadsheet\", \"because\": \"The request is to create a new spreadsheet, which matches the write_spreadsheet tool\", \"details\": {\"cells_from\": \"request\", \"folder\": \"\", \"name\": \"pets\", \"rows\": []}}",
+   "right": false
+  }
+ },
+ {
+  "kind": "ask",
+  "text": "copy the piano lesson plan",
+  "now": {
+   "answered": true,
+   "tool": "ask_user",
+   "args": {
+    "question": "Which folder should it go to?"
+   },
+   "error": "",
+   "wrote": "{\"choice\": \"files\", \"because\": \"The request is to copy a specific file, which can be handled by the files tool with the copy action\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"\", \"look_up\": [], \"name_has\": \"piano lesson plan\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"name\", \"take\": 0, \"then\": \"copy\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  },
+  "six": {
+   "answered": true,
+   "tool": "ask_user",
+   "args": {
+    "question": "Which folder should it go to?"
+   },
+   "error": "",
+   "wrote": "{\"choice\": \"files\", \"because\": \"The request is to copy a specific file, which matches the files tool with a copy action\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"\", \"look_up\": [], \"name_has\": \"piano lesson plan\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"name\", \"take\": 0, \"then\": \"copy\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  }
+ },
+ {
   "kind": "sort",
   "text": "Which spreadsheets in Finance are the bulkiest?",
+  "six": {
+   "answered": true,
+   "tool": "search_files",
+   "args": {
+    "folder": "Finance",
+    "endings": [
+     ".xls",
+     ".xlsx"
+    ],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "largest",
+    "take": 0
+   },
+   "error": "",
+   "wrote": "{\"because\": \"the request asks to list the largest spreadsheet files in the Finance folder\", \"choice\": \"files\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [\".xlsx\", \".xls\"], \"folder\": \"Finance\", \"look_up\": [], \"name_has\": \"\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"largest\", \"take\": 0, \"then\": \"show\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  },
   "now": {
    "answered": true,
    "tool": "search_files",
@@ -43,62 +132,17 @@
    "error": "",
    "wrote": "{\"choice\": \"files\", \"because\": \"request asks for the largest spreadsheet files in the Finance folder\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [\".xls\", \".xlsx\", \".csv\"], \"folder\": \"Finance\", \"look_up\": [], \"name_has\": \"\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"largest\", \"take\": 0, \"then\": \"show\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
    "right": true
-  },
-  "six": {
-   "answered": true,
-   "tool": "search_files",
-   "args": {
-    "folder": "Finance",
-    "endings": [
-     ".xls",
-     ".xlsx"
-    ],
-    "name": "",
-    "changed_from": "",
-    "changed_to": "",
-    "over_mb": 0.0,
-    "under_mb": 0.0,
-    "sort": "largest",
-    "take": 0
-   },
-   "error": "",
-   "wrote": "{\"because\": \"the request asks to list the largest spreadsheet files in the Finance folder\", \"choice\": \"files\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [\".xlsx\", \".xls\"], \"folder\": \"Finance\", \"look_up\": [], \"name_has\": \"\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"largest\", \"take\": 0, \"then\": \"show\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
-   "right": true
   }
  },
  {
-  "kind": "ask",
-  "text": "Rename the plant list",
-  "six": {
-   "answered": true,
-   "tool": "ask_user",
-   "args": {
-    "question": "What should the new name be for the plant list?"
-   },
-   "error": "",
-   "wrote": "{\"because\": \"Missing new name for rename request\", \"choice\": \"ask_user\", \"details\": {\"file_words\": \"plant list\", \"missing\": \"new name\", \"question\": \"What should the new name be for the plant list?\"}}",
-   "right": true
-  },
-  "now": {
-   "answered": true,
-   "tool": "ask_user",
-   "args": {
-    "question": "What should the new name be?"
-   },
-   "error": "",
-   "wrote": "{\"choice\": \"ask_user\", \"because\": \"new name not provided\", \"details\": {\"file_words\": \"plant list\", \"missing\": \"new name\", \"question\": \"What should the new name be?\"}}",
-   "right": true
-  }
- },
- {
-  "kind": "ask",
-  "text": "start a new spreadsheet named pets",
+  "kind": "sort",
+  "text": "what is eating up my storage in Downloads",
   "now": {
    "answered": true,
    "tool": "",
    "args": {},
-   "error": "The model gave an answer SOVA cannot use. Please say it another way",
-   "wrote": "{\"choice\": \"write_spreadsheet\", \"because\": \"The request is to create a new spreadsheet, which matches the write_spreadsheet tool\", \"details\": {\"cells_from\": \"request\", \"folder\": \"\", \"name\": \"pets\", \"rows\": []}}",
+   "error": "wrong form",
+   "wrote": "{\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '' does not validate with /required: missing properties: 'answer'\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"{\\\"because\\\":\\\"User wants to know storage usage in Downloads, which can be answered with files total_size.\\\",\\\"choice\\\":\\\"files\\\",\\\"details\\\":{\\\"changed\\\":\\\"\\\",\\\"empty\\\":false,\\\"endings\\\":[],\\\"folder\\\":\\\"Downloads\\\",\\\"look_up\\\":[],\\\"name_has\\\":\\\"\\\",\\\"new_name\\\":\\\"\\\",\\\"over_mb\\\":0,\\\"sort\\\":\\\"name\\\",\\\"take\\\":0,\\\"then\\\":\\\"total_size\\\",\\\"then_also\\\":\\\"\\\",\\\"to\\\":\\\"\\\",\\\"under_mb\\\":0}}\"}}\n",
    "right": false
   },
   "six": {
@@ -106,32 +150,491 @@
    "tool": "",
    "args": {},
    "error": "wrong form",
-   "wrote": "{\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '' does not validate with /required: missing properties: 'answer'\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"{\\\"because\\\":\\\"User wants to create a new spreadsheet\\\",\\\"choice\\\":\\\"write_spreadsheet\\\",\\\"details\\\":{\\\"cells_from\\\":\\\"request\\\",\\\"folder\\\":\\\"\\\",\\\"name\\\":\\\"pets\\\",\\\"rows\\\":[]}}\"}}\n",
+   "wrote": "{\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '' does not validate with /required: missing properties: 'answer'\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"{\\\"because\\\":\\\"need to list files in Downloads sorted by size\\\",\\\"choice\\\":\\\"files\\\",\\\"details\\\":{\\\"changed\\\":\\\"\\\",\\\"empty\\\":false,\\\"endings\\\":[],\\\"folder\\\":\\\"Downloads\\\",\\\"look_up\\\":[],\\\"name_has\\\":\\\"\\\",\\\"new_name\\\":\\\"\\\",\\\"over_mb\\\":0,\\\"sort\\\":\\\"largest\\\",\\\"take\\\":0,\\\"then\\\":\\\"show\\\",\\\"then_also\\\":\\\"\\\",\\\"to\\\":\\\"\\\",\\\"under_mb\\\":0}}\"}}\n",
    "right": false
   }
  },
  {
-  "kind": "ask",
-  "text": "copy the piano lesson plan",
+  "kind": "sort",
+  "text": "give me the two lightest PDFs in Reports",
   "six": {
    "answered": true,
-   "tool": "ask_user",
+   "tool": "search_files",
    "args": {
-    "question": "Which folder should it go to?"
+    "folder": "Reports",
+    "endings": [
+     ".pdf"
+    ],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "smallest",
+    "take": 2
    },
    "error": "",
-   "wrote": "{\"choice\": \"files\", \"because\": \"The request is to copy a specific file, which matches the files tool with a copy action\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"\", \"look_up\": [], \"name_has\": \"piano lesson plan\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"name\", \"take\": 0, \"then\": \"copy\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "wrote": "{\"choice\": \"files\", \"because\": \"User wants the two smallest PDF files in the Reports folder, which is a file listing task.\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [\".pdf\"], \"folder\": \"Reports\", \"look_up\": [], \"name_has\": \"\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"smallest\", \"take\": 2, \"then\": \"show\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
    "right": true
   },
   "now": {
    "answered": true,
-   "tool": "ask_user",
+   "tool": "search_files",
    "args": {
-    "question": "Which folder should it go to?"
+    "folder": "Reports",
+    "endings": [
+     ".pdf"
+    ],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "smallest",
+    "take": 2
    },
    "error": "",
-   "wrote": "{\"choice\": \"files\", \"because\": \"The request is to copy a specific file, which can be handled by the files tool with the copy action\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"\", \"look_up\": [], \"name_has\": \"piano lesson plan\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"name\", \"take\": 0, \"then\": \"copy\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "wrote": "{\"choice\": \"files\", \"because\": \"The request asks for the two smallest PDF files in the Reports folder, which fits the files tool.\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [\".pdf\"], \"folder\": \"Reports\", \"look_up\": [], \"name_has\": \"\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"smallest\", \"take\": 2, \"then\": \"show\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
    "right": true
+  }
+ },
+ {
+  "kind": "sort",
+  "text": "the last five photos I added to Pictures",
+  "now": {
+   "answered": true,
+   "tool": "search_files",
+   "args": {
+    "folder": "Pictures",
+    "endings": [
+     ".avif",
+     ".bmp",
+     ".gif",
+     ".heic",
+     ".heif",
+     ".ico",
+     ".ief",
+     ".jpe",
+     ".jpeg",
+     ".jpg",
+     ".pbm",
+     ".pct",
+     ".pgm",
+     ".pic",
+     ".pict",
+     ".png",
+     ".pnm",
+     ".ppm",
+     ".ras",
+     ".rgb",
+     ".svg",
+     ".tif",
+     ".tiff",
+     ".webp",
+     ".xbm",
+     ".xpm",
+     ".xwd"
+    ],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "newest",
+    "take": 5
+   },
+   "error": "",
+   "wrote": "{\"choice\": \"files\", \"because\": \"The request asks for the last five photos added to the Pictures folder, which can be satisfied by finding and listing the newest photo files there.\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [\".jpg\", \".png\", \".jpeg\", \".bmp\", \".gif\"], \"folder\": \"Pictures\", \"look_up\": [], \"name_has\": \"\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"newest\", \"take\": 5, \"then\": \"show\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  },
+  "six": {
+   "answered": true,
+   "tool": "search_files",
+   "args": {
+    "folder": "Pictures",
+    "endings": [],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "newest",
+    "take": 5
+   },
+   "error": "",
+   "wrote": "{\"choice\": \"files\", \"because\": \"The request is to list the five most recently added photos in Pictures, which can be done with the files tool.\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"Pictures\", \"look_up\": [], \"name_has\": \"\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"newest\", \"take\": 5, \"then\": \"show\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": false
+  }
+ },
+ {
+  "kind": "sort",
+  "text": "Which file in Projects has been untouched the longest?",
+  "six": {
+   "answered": true,
+   "tool": "",
+   "args": {},
+   "error": "wrong form",
+   "wrote": "{\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '' does not validate with /required: missing properties: 'answer'\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"{\\\"because\\\":\\\"User asks for the oldest untouched file in Projects folder\\\",\\\"choice\\\":\\\"files\\\",\\\"details\\\":{\\\"changed\\\":\\\"\\\",\\\"empty\\\":false,\\\"endings\\\":[],\\\"folder\\\":\\\"Projects\\\",\\\"look_up\\\":[],\\\"name_has\\\":\\\"\\\",\\\"new_name\\\":\\\"\\\",\\\"over_mb\\\":0,\\\"sort\\\":\\\"oldest\\\",\\\"take\\\":1,\\\"then\\\":\\\"show\\\",\\\"then_also\\\":\\\"\\\",\\\"to\\\":\\\"\\\",\\\"under_mb\\\":0}}\"}}\n",
+   "right": false
+  },
+  "now": {
+   "answered": true,
+   "tool": "search_files",
+   "args": {
+    "folder": "Projects",
+    "endings": [],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "oldest",
+    "take": 1
+   },
+   "error": "",
+   "wrote": "{\"choice\": \"files\", \"because\": \"request asks for the oldest untouched file in a specific folder, which matches the files tool\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"Projects\", \"look_up\": [], \"name_has\": \"\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"oldest\", \"take\": 1, \"then\": \"show\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  }
+ },
+ {
+  "kind": "sort",
+  "text": "list Documents from A to Z",
+  "now": {
+   "answered": true,
+   "tool": "search_files",
+   "args": {
+    "folder": "Documents",
+    "endings": [],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "name",
+    "take": 0
+   },
+   "error": "",
+   "wrote": "{\"because\": \"The request is to list files in the Documents folder alphabetically, which matches the files tool with a show action and name sorting\", \"choice\": \"files\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"Documents\", \"look_up\": [], \"name_has\": \"\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"name\", \"take\": 0, \"then\": \"show\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  },
+  "six": {
+   "answered": true,
+   "tool": "search_files",
+   "args": {
+    "folder": "Documents",
+    "endings": [],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "name",
+    "take": 0
+   },
+   "error": "",
+   "wrote": "{\"choice\": \"files\", \"because\": \"listing files in a folder alphabetically uses the files tool\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"Documents\", \"look_up\": [], \"name_has\": \"\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"name\", \"take\": 0, \"then\": \"show\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  }
+ },
+ {
+  "kind": "sort",
+  "text": "open the most recent file in Reports",
+  "six": {
+   "answered": true,
+   "tool": "use_files",
+   "args": {
+    "folder": "Reports",
+    "endings": [],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "newest",
+    "take": 1,
+    "do": "open",
+    "to": "",
+    "one": false
+   },
+   "error": "",
+   "wrote": "{\"choice\": \"files\", \"because\": \"The request is to open the newest file in the Reports folder, which is a file operation\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"Reports\", \"look_up\": [], \"name_has\": \"\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"newest\", \"take\": 1, \"then\": \"open\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  },
+  "now": {
+   "answered": true,
+   "tool": "use_files",
+   "args": {
+    "folder": "Reports",
+    "endings": [],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "newest",
+    "take": 1,
+    "do": "open",
+    "to": "",
+    "one": false
+   },
+   "error": "",
+   "wrote": "{\"choice\": \"files\", \"because\": \"User wants to open the newest file in the Reports folder\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"Reports\", \"look_up\": [], \"name_has\": \"\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"newest\", \"take\": 1, \"then\": \"open\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  }
+ },
+ {
+  "kind": "sort",
+  "text": "delete the three largest files in Downloads",
+  "now": {
+   "answered": true,
+   "tool": "use_files",
+   "args": {
+    "folder": "Downloads",
+    "endings": [],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "largest",
+    "take": 3,
+    "do": "delete",
+    "to": "",
+    "one": false
+   },
+   "error": "",
+   "wrote": "{\"because\": \"the request is to delete files, which matches the files tool\", \"choice\": \"files\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"Downloads\", \"look_up\": [], \"name_has\": \"\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"largest\", \"take\": 3, \"then\": \"delete\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  },
+  "six": {
+   "answered": true,
+   "tool": "use_files",
+   "args": {
+    "folder": "Downloads",
+    "endings": [],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "largest",
+    "take": 3,
+    "do": "delete",
+    "to": "",
+    "one": false
+   },
+   "error": "",
+   "wrote": "{\"choice\": \"files\", \"because\": \"deleting files can be done with the files tool\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"Downloads\", \"look_up\": [], \"name_has\": \"\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"largest\", \"take\": 3, \"then\": \"delete\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  }
+ },
+ {
+  "kind": "other",
+  "text": "Where did I put the piano lesson plan?",
+  "six": {
+   "answered": true,
+   "tool": "search_files",
+   "args": {
+    "folder": "",
+    "endings": [],
+    "name": "piano lesson plan",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "name",
+    "take": 0
+   },
+   "error": "",
+   "wrote": "{\"choice\": \"files\", \"because\": \"User asks for the location of a specific file, which is handled by the files tool with a show action\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"\", \"look_up\": [], \"name_has\": \"piano lesson plan\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"name\", \"take\": 0, \"then\": \"show\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  },
+  "now": {
+   "answered": true,
+   "tool": "",
+   "args": {},
+   "error": "wrong form",
+   "wrote": "{\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '' does not validate with /required: missing properties: 'answer'\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"{\\\"because\\\":\\\"User asks for the location of a specific file\\\",\\\"choice\\\":\\\"files\\\",\\\"details\\\":{\\\"changed\\\":\\\"\\\",\\\"empty\\\":false,\\\"endings\\\":[],\\\"folder\\\":\\\"\\\",\\\"look_up\\\":[],\\\"name_has\\\":\\\"piano lesson plan\\\",\\\"new_name\\\":\\\"\\\",\\\"over_mb\\\":0,\\\"sort\\\":\\\"name\\\",\\\"take\\\":0,\\\"then\\\":\\\"show\\\",\\\"then_also\\\":\\\"\\\",\\\"to\\\":\\\"\\\",\\\"under_mb\\\":0}}\"}}\n",
+   "right": false
+  }
+ },
+ {
+  "kind": "other",
+  "text": "read the allergy leaflet to me",
+  "now": {
+   "answered": true,
+   "tool": "",
+   "args": {},
+   "error": "wrong form",
+   "wrote": "{\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '/answer/details/sort' does not validate with /properties/answer/anyOf/0/properties/details/properties/sort/enum: value must be one of 'name', 'largest', 'smallest', 'newest', 'oldest'\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"{\\\"answer\\\":{\\\"choice\\\":\\\"files\\\",\\\"because\\\":\\\"User wants to hear the contents of a file, which is a read operation on a file.\\\",\\\"details\\\":{\\\"changed\\\":\\\"\\\",\\\"empty\\\":false,\\\"endings\\\":[],\\\"folder\\\":\\\"\\\",\\\"look_up\\\":[],\\\"name_has\\\":\\\"allergy leaflet\\\",\\\"new_name\\\":\\\"\\\",\\\"over_mb\\\":0,\\\"sort\\\":\\\"\\\",\\\"take\\\":0,\\\"then\\\":\\\"read\\\",\\\"then_also\\\":\\\"\\\",\\\"to\\\":\\\"\\\",\\\"under_mb\\\":0}}}\"}}\n",
+   "right": false
+  },
+  "six": {
+   "answered": true,
+   "tool": "read_document",
+   "args": {
+    "folder": "",
+    "endings": [],
+    "name": "allergy leaflet",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "name",
+    "take": 0,
+    "do": "read",
+    "to": "",
+    "one": false,
+    "file": "allergy leaflet"
+   },
+   "error": "",
+   "wrote": "{\"because\": \"User wants to hear the contents of a file described as \\\"allergy leaflet\\\"\", \"choice\": \"files\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"\", \"look_up\": [], \"name_has\": \"allergy leaflet\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"name\", \"take\": 0, \"then\": \"read\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  }
+ },
+ {
+  "kind": "other",
+  "text": "What is the deposit in the boat rental agreement?",
+  "six": {
+   "answered": true,
+   "tool": "",
+   "args": {},
+   "error": "wrong form",
+   "wrote": "{\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '' does not validate with /required: missing properties: 'answer'\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"{\\\"because\\\":\\\"The request asks for a specific fact (deposit) from a single document, which matches extract_fields\\\",\\\"choice\\\":\\\"extract_fields\\\",\\\"details\\\":{\\\"covers\\\":\\\"one paper\\\",\\\"file\\\":\\\"boat rental agreement\\\",\\\"folder\\\":\\\"\\\",\\\"fields\\\":[{\\\"name\\\":\\\"deposit\\\",\\\"type\\\":\\\"money\\\",\\\"labels\\\":[\\\"deposit\\\"]}]}}\"}}\n",
+   "right": false
+  },
+  "now": {
+   "answered": true,
+   "tool": "",
+   "args": {},
+   "error": "wrong form",
+   "wrote": "{\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '' does not validate with /required: missing properties: 'answer'\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"{\\\"because\\\":\\\"request asks for a specific fact from a single document\\\",\\\"choice\\\":\\\"extract_fields\\\",\\\"details\\\":{\\\"covers\\\":\\\"one paper\\\",\\\"file\\\":\\\"boat rental agreement\\\",\\\"folder\\\":\\\"\\\",\\\"fields\\\":[{\\\"name\\\":\\\"deposit\\\",\\\"type\\\":\\\"money\\\",\\\"labels\\\":[\\\"deposit\\\"]}]}}\"}}\n",
+   "right": false
+  }
+ },
+ {
+  "kind": "other",
+  "text": "Move the plant list from Documents to Projects",
+  "now": {
+   "answered": true,
+   "tool": "move_file",
+   "args": {
+    "file": "plant list",
+    "folder": "Documents",
+    "to_folder": "Projects",
+    "new_name": ""
+   },
+   "error": "",
+   "wrote": "{\"choice\": \"files\", \"because\": \"moving a file to another folder\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"Documents\", \"look_up\": [], \"name_has\": \"plant list\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"name\", \"take\": 0, \"then\": \"move\", \"then_also\": \"\", \"to\": \"Projects\", \"under_mb\": 0}}",
+   "right": true
+  },
+  "six": {
+   "answered": true,
+   "tool": "",
+   "args": {},
+   "error": "wrong form",
+   "wrote": "{\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '' does not validate with /required: missing properties: 'answer'\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"{\\\"choice\\\":\\\"files\\\",\\\"because\\\":\\\"Moving a described file to another folder\\\",\\\"details\\\":{\\\"changed\\\":\\\"\\\",\\\"empty\\\":false,\\\"endings\\\":[],\\\"folder\\\":\\\"Documents\\\",\\\"look_up\\\":[],\\\"name_has\\\":\\\"plant list\\\",\\\"new_name\\\":\\\"\\\",\\\"over_mb\\\":0,\\\"sort\\\":\\\"name\\\",\\\"take\\\":0,\\\"then\\\":\\\"move\\\",\\\"then_also\\\":\\\"\\\",\\\"to\\\":\\\"Projects\\\",\\\"under_mb\\\":0}}\"}}\n",
+   "right": false
+  }
+ },
+ {
+  "kind": "other",
+  "text": "Rename page 12 to garden plan",
+  "six": {
+   "answered": true,
+   "tool": "move_file",
+   "args": {
+    "file": "page 12",
+    "folder": "",
+    "to_folder": "",
+    "new_name": "garden plan"
+   },
+   "error": "",
+   "wrote": "{\"choice\": \"files\", \"because\": \"User wants to rename a file\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"\", \"look_up\": [], \"name_has\": \"page 12\", \"new_name\": \"garden plan\", \"over_mb\": 0, \"sort\": \"name\", \"take\": 0, \"then\": \"rename\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  },
+  "now": {
+   "answered": true,
+   "tool": "move_file",
+   "args": {
+    "file": "page 12",
+    "folder": "",
+    "to_folder": "",
+    "new_name": "garden plan"
+   },
+   "error": "",
+   "wrote": "{\"choice\": \"files\", \"because\": \"User wants to rename a file\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"\", \"look_up\": [], \"name_has\": \"page 12\", \"new_name\": \"garden plan\", \"over_mb\": 0, \"sort\": \"name\", \"take\": 0, \"then\": \"rename\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  }
+ },
+ {
+  "kind": "other",
+  "text": "Write a note named locker that says bring a towel",
+  "now": {
+   "answered": true,
+   "tool": "write_text",
+   "args": {
+    "folder": "",
+    "name": "locker",
+    "text": "bring a towel"
+   },
+   "error": "",
+   "wrote": "{\"choice\": \"write_text\", \"because\": \"request is to create a new note file\", \"details\": {\"folder\": \"\", \"name\": \"locker\", \"text\": \"bring a towel\"}}",
+   "right": true
+  },
+  "six": {
+   "answered": true,
+   "tool": "write_text",
+   "args": {
+    "folder": "",
+    "name": "locker",
+    "text": "bring a towel"
+   },
+   "error": "",
+   "wrote": "{\"choice\": \"write_text\", \"because\": \"User wants to create a new note file\", \"details\": {\"folder\": \"\", \"name\": \"locker\", \"text\": \"bring a towel\"}}",
+   "right": true
+  }
+ },
+ {
+  "kind": "other",
+  "text": "volume to 60",
+  "six": {
+   "answered": true,
+   "tool": "",
+   "args": {},
+   "error": "wrong form",
+   "wrote": "{\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '' does not validate with /required: missing properties: 'answer'\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"{\\\"because\\\":\\\"User wants to set the volume, which matches the set_volume tool\\\",\\\"choice\\\":\\\"set_volume\\\",\\\"details\\\":{\\\"how\\\":\\\"to a number\\\",\\\"percent\\\":60}}\"}}\n",
+   "right": false
+  },
+  "now": {
+   "answered": true,
+   "tool": "set_volume",
+   "args": {
+    "percent": 60
+   },
+   "error": "",
+   "wrote": "{\"choice\": \"set_volume\", \"because\": \"User wants to change the sound volume\", \"details\": {\"how\": \"to a number\", \"percent\": 60}}",
+   "right": true
+  }
+ },
+ {
+  "kind": "other",
+  "text": "Post the plant list on Facebook",
+  "now": {
+   "answered": false,
+   "tool": "",
+   "args": {},
+   "error": "no call or time left",
+   "wrote": "",
+   "right": false
+  },
+  "six": {
+   "answered": false,
+   "tool": "",
+   "args": {},
+   "error": "no call or time left",
+   "wrote": "",
+   "right": false
   }
  }
 ]

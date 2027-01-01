@@ -93,10 +93,27 @@ Rule set before the run: at least as many right, and no worse at asking. **`six`
 
 ## Version six online, Groq
 
-`openai/gpt-oss-120b`, the same requests (`online_run.py`). **Not finished:** 5 of 20 have an answer to both prompts (`online_groq.json`), 3 right with each, and 2 of 4 of those that must ask with each. This is too little to compare the prompts.
+2027-01-01, `openai/gpt-oss-120b`, the same 20 requests (`fresh_4.py`), the choice only, each once for each prompt (`online_run.py`, answers in `online_groq.json`). The prompts are those of 763198d (now) and 072d0c3 (six). 40 calls in two parts. The local model could not take over.
+
+| Requests with an answer to both prompts | now | six |
+|---|---|---|
+| all | 13 of 19 | 11 of 19 |
+| about order | 7 of 8 | 5 of 8 |
+| others | 4 of 7 | 4 of 7 |
+| must ask | 2 of 4 | 2 of 4 |
+
+Rule set before the run: at least as many right, and no worse at asking. **`six` misses it, by two requests.**
+
+- **Most misses are about the form.** Groq refused 12 of the 38 answers: 5 with today's prompt and 7 with `six`. In 11 the outer field `answer` was missing, in 1 `sort` was empty. One run cannot say whether `six` causes more of them.
+- **Only `six` wrong, 4:** "the last five photos I added to Pictures" got no photo endings, a real mistake. "Which file in Projects has been untouched the longest?", "Move the plant list from Documents to Projects" and "volume to 60" were refused for their form, with the right choice inside.
+- **Only today's prompt wrong, 2, both refused for their form:** "Where did I put the piano lesson plan?" and "read the allergy leaflet to me".
+- **Both wrong, 4:** "zip it", "what is eating up my storage in Downloads" and "What is the deposit in the boat rental agreement?" were refused for their form. "start a new spreadsheet named pets" makes an empty sheet in place of a question; with `six` the form was wrong too.
+- **No score, 1:** "Post the plant list on Facebook". The 40 calls were used up.
+- **Not tried:** real files, speech, the real window with Groq, and other Groq models.
+- `fresh_4.py` is used now for Groq too.
 
 - **SOVA's form does not work with Groq.** `open_windows_now` has no fields, and Groq refuses the whole form because of it (error 400: "'required' present but 'properties' is missing"). So every request to this model failed in SOVA. The test puts an empty field there and takes it out of the answer. Since 2027-01-01 `sova/services.py` does the same for every company but Gemini. One real call through SOVA's own code then worked.
-- **With that repaired,** the model leaves out the outer field `answer` now and then. Groq answers with error 400, and SOVA then leaves it alone for 10 minutes. Here this counts as wrong. That was decided after the first one.
+- **With that repaired,** the model still leaves out the outer field `answer`, in 11 of 38 answers here. This is open. Groq answers with error 400, and SOVA then leaves it alone for 10 minutes. Here this counts as wrong. That was decided after the first one.
 
 ## The skill that was used
 
