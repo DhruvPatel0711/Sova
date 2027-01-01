@@ -1,0 +1,2 @@
+wrong endings called done 1 of 20 [('something else', 'Set the lamp to 30 percent')]
+done but doubted 2 of 20 ['Turn on the fan in the nursery, but leav', 'Hide the calendar Birthdays, but keep th']
