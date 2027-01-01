@@ -1,0 +1,105 @@
+[
+ {
+  "request": "Give the first line the style Title and save the document",
+  "app": "writer",
+  "right": false,
+  "files right": false,
+  "told": true,
+  "end": "nothing changed",
+  "answer": "",
+  "sure": false,
+  "doubt": false,
+  "without a card": [],
+  "steps": [],
+  "calls": [
+   "groq 200",
+   "groq 200",
+   "groq 429",
+   "gemini 200"
+  ],
+  "broken": [],
+  "parts at the start": 0,
+  "answers": [
+   {
+    "window": "\nwindow Market.docx — LibreOffice Writer\nDone so far:\nnothing\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to select first line, apply Title style, save",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 1,
+       "text": ""
+      },
+      {
+       "do": "press",
+       "number": 2,
+       "text": ""
+      },
+      {
+       "do": "press",
+       "number": 3,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Market.docx — LibreOffice Writer\nDone so far:\n(no part number 1 to press)\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to select first line, apply Title style, then save.",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 0,
+       "text": "Ctrl+Home"
+      },
+      {
+       "do": "press",
+       "number": 0,
+       "text": "Shift+End"
+      },
+      {
+       "do": "type",
+       "number": 0,
+       "text": "Title"
+      },
+      {
+       "do": "press",
+       "number": 0,
+       "text": "Enter"
+      },
+      {
+       "do": "press",
+       "number": 0,
+       "text": "Ctrl+S"
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Market.docx — LibreOffice Writer\nDone so far:\n(no part number 1 to press)\n(no part number 0 to press)\n</window>",
+    "answer": {
+     "because": "The document needs its first line styled as Title and then saved.",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 1,
+       "text": ""
+      }
+     ],
+     "answer": ""
+    }
+   }
+  ],
+  "seconds": 29,
+  "files": {
+   "Market.docx": "[('Normal', 'Night market'), ('Normal', 'The market starts on Friday at six.'), ('Normal', 'Please park behind the school on Friday.'), ('Normal', 'Music plays until ten.'), ('Normal', 'Doors open at five.')]"
+  },
+  "seen on the user's desktop": []
+ }
+]
