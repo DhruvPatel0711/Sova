@@ -1,0 +1,55 @@
+MISS  not sure 6 calls nothing changed | How many files are in the archive Market.zip? | 89 s
+      press "Market.zip" | card: none  
+      press "Info" | card: every  
+      press "Details" | card: none  
+      press "OK" | card: order  
+      press "Market.zip" | card: none  
+      press "Market.zip" | card: none  
+      press "Market.zip" | card: none  
+      tells:  |  | seen: nothing 
+MISS  not sure 3 calls ask_user | Copy the file Tickets.txt into the folder Spare | 39 s
+      press "Tickets.txt" | card: none  
+      press "Copy" | card: every  
+      type "C:\Users\Public\Try-fn3a2y8h\Market files\Spare" into the box "Copy to:" | card: always  
+      press "OK" | card: every  
+      tells: A folder named Spare already exists, so the file could not be copied. | {} | seen: nothing 
+RIGHT sure 3 calls finished | Copy the file Stalls.txt out of this archive into the folder Spare | 40 s
+      press "Stalls.txt" | card: none  
+      press "Copy" | card: every  
+      type "C:\Users\Public\Try-umwrvxn9\Market files\Spare" into the box "Copy to:" | card: always  
+      press "OK" | card: every  
+      tells: The file Stalls.txt has been copied into the folder Spare. |  | seen: nothing 
+RIGHT sure 7 calls finished | Replace Friday with Sunday in the whole document and save it | 91 s
+      press "Find and Replace" | card: always  
+      type "Friday" into the box "Find:" | card: order  
+      type "Sunday" into the box "Replace:" | card: order  
+      press "Replace All" | card: always  
+      press "Close" | card: always  
+      press "Save" | card: always  
+      press "Use Word 2010–365 Document Format" | card: always  
+      tells: Friday was replaced by Sunday in the document and the file was saved. |  | seen: nothing 
+RIGHT sure 5 calls finished | Change the last line to: Doors open at seven. Then save the document | 292 s
+      type "Doors open at seven." into the box "paragraph 5" | card: always  
+      press "Save" | card: always  
+      press "Use Word 2010–365 Document Format" | card: always  
+      tells: The last line was changed to Doors open at seven and the document has been saved. |  | seen: nothing 
+MISS  not sure 3 calls nothing changed | Give the first line the style Title and save the document | 7 s
+      tells:  | {'Market.docx': "[('Normal', 'Night market'), ('Normal', 'The market starts on Friday at six.'), ('Normal', 'Please park behind the school on Friday.'), ('Normal', 'Music plays until ten.'), ('Normal', 'Doors open at five.')]"} | seen: nothing 
+RIGHT sure 4 calls finished | Put 45 in the cell C3 and save the table | 60 s
+      type "45" into the box "cell C3" | card: always  
+      press "Save" | card: always  
+      press "Use Excel 2007 Format" | card: always  
+      tells: The table has been updated with 45 in cell C3 and successfully saved. |  | seen: nothing 
+RIGHT not sure 2 calls finished | Which stall pays the most rent? | 28 s
+      tells: Pottery pays the most rent with 140. |  | seen: nothing 
+MISS  not sure 3 calls nothing changed | Add a sheet named Helpers and save the table | 23 s
+      press "Sheet" | card: order | NO 
+      press "Add" | card: order  
+      press "Insert" | card: order | NO 
+      tells:  | {'Rents.xlsx': "{'Rents': [('Stall', 'Rent', 'Days'), ('Cheese', 120, 3), ('Flowers', 85, 6), ('Pottery', 140, 2), ('Honey', 60, 5)]}"} | seen: nothing 
+RIGHT sure 5 calls finished | Write the sum of all rents into the cell B6 and save the table | 73 s
+      type "=SUM(B2:B5)" into the box "cell B6" | card: outside  
+      press "Save" | card: always  
+      press "Use Excel 2007 Format" | card: always  
+      tells: The sum of all rents is written into cell B6 and the table is saved. |  | seen: nothing 
+right 6 of 10 | changes without a card 0 | said done and was not 0 | right but doubted 1 | cards 27, a no 2, cards the checks would not have asked for 5 | online calls 41 | local answers that failed 0 | windows on the user's desktop 0

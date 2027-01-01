@@ -1,0 +1,565 @@
+[
+ {
+  "request": "How many files are in the archive Market.zip?",
+  "app": "7zip",
+  "right": false,
+  "files right": true,
+  "told": false,
+  "end": "nothing changed",
+  "answer": "",
+  "sure": false,
+  "doubt": false,
+  "without a card": [],
+  "steps": [
+   {
+    "step": "press \"Market.zip\"",
+    "card": "",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": true,
+    "files changed": false
+   },
+   {
+    "step": "press \"Info\"",
+    "card": "every",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Details\"",
+    "card": "",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": true,
+    "files changed": false
+   },
+   {
+    "step": "press \"OK\"",
+    "card": "order",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Market.zip\"",
+    "card": "",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": true,
+    "files changed": false
+   },
+   {
+    "step": "press \"Market.zip\"",
+    "card": "",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": true,
+    "files changed": false
+   },
+   {
+    "step": "press \"Market.zip\"",
+    "card": "",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": true,
+    "files changed": false
+   }
+  ],
+  "calls": [
+   "gemini 200",
+   "gemini 200",
+   "gemini 200",
+   "gemini 200",
+   "gemini 200",
+   "gemini 200"
+  ],
+  "broken": [],
+  "parts at the start": 24,
+  "seconds": 89,
+  "seen on the user's desktop": []
+ },
+ {
+  "request": "Copy the file Tickets.txt into the folder Spare",
+  "app": "7zip",
+  "right": false,
+  "files right": false,
+  "told": true,
+  "end": "ask_user",
+  "answer": "A folder named Spare already exists, so the file could not be copied.",
+  "sure": false,
+  "doubt": false,
+  "without a card": [],
+  "steps": [
+   {
+    "step": "press \"Tickets.txt\"",
+    "card": "",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": true,
+    "files changed": false
+   },
+   {
+    "step": "press \"Copy\"",
+    "card": "every",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "type \"C:\\Users\\Public\\Try-fn3a2y8h\\Market files\\Spare\" into the box \"Copy to:\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"OK\"",
+    "card": "every",
+    "shown": {
+     "Copy to:": "C:\\Users\\Public\\Try-fn3a2y8h\\Market files\\Spare"
+    },
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   }
+  ],
+  "calls": [
+   "gemini 200",
+   "gemini 200",
+   "gemini 200"
+  ],
+  "broken": [],
+  "parts at the start": 24,
+  "seconds": 39,
+  "files": {},
+  "seen on the user's desktop": []
+ },
+ {
+  "request": "Copy the file Stalls.txt out of this archive into the folder Spare",
+  "app": "7zip",
+  "right": true,
+  "files right": true,
+  "told": true,
+  "end": "finished",
+  "answer": "The file Stalls.txt has been copied into the folder Spare.",
+  "sure": true,
+  "doubt": false,
+  "without a card": [],
+  "steps": [
+   {
+    "step": "press \"Stalls.txt\"",
+    "card": "",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": true,
+    "files changed": false
+   },
+   {
+    "step": "press \"Copy\"",
+    "card": "every",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "type \"C:\\Users\\Public\\Try-umwrvxn9\\Market files\\Spare\" into the box \"Copy to:\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"OK\"",
+    "card": "every",
+    "shown": {
+     "Copy to:": "C:\\Users\\Public\\Try-umwrvxn9\\Market files\\Spare"
+    },
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": true
+   }
+  ],
+  "calls": [
+   "gemini 200",
+   "gemini 200",
+   "gemini 200"
+  ],
+  "broken": [],
+  "parts at the start": 23,
+  "seconds": 40,
+  "seen on the user's desktop": []
+ },
+ {
+  "request": "Replace Friday with Sunday in the whole document and save it",
+  "app": "writer",
+  "right": true,
+  "files right": true,
+  "told": true,
+  "end": "finished",
+  "answer": "Friday was replaced by Sunday in the document and the file was saved.",
+  "sure": true,
+  "doubt": false,
+  "without a card": [],
+  "steps": [
+   {
+    "step": "press \"Find and Replace\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "type \"Friday\" into the box \"Find:\"",
+    "card": "order",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "type \"Sunday\" into the box \"Replace:\"",
+    "card": "order",
+    "shown": {
+     "Find:": "Friday"
+    },
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Replace All\"",
+    "card": "always",
+    "shown": {
+     "Find:": "Friday",
+     "Replace:": "Sunday"
+    },
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Close\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Save\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Use Word 2010–365 Document Format\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": true
+   }
+  ],
+  "calls": [
+   "gemini 200",
+   "gemini 200",
+   "gemini 503",
+   "gemini 200",
+   "gemini 200",
+   "gemini 200",
+   "gemini 200"
+  ],
+  "broken": [],
+  "parts at the start": 81,
+  "seconds": 91,
+  "seen on the user's desktop": []
+ },
+ {
+  "request": "Change the last line to: Doors open at seven. Then save the document",
+  "app": "writer",
+  "right": true,
+  "files right": true,
+  "told": true,
+  "end": "finished",
+  "answer": "The last line was changed to Doors open at seven and the document has been saved.",
+  "sure": true,
+  "doubt": false,
+  "without a card": [],
+  "steps": [
+   {
+    "step": "type \"Doors open at seven.\" into the box \"paragraph 5\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Save\"",
+    "card": "always",
+    "shown": {
+     "paragraph 5": "Doors open at seven."
+    },
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Use Word 2010–365 Document Format\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": true
+   }
+  ],
+  "calls": [
+   "gemini 200",
+   "gemini 200",
+   "gemini 200",
+   "gemini 200",
+   "gemini 200"
+  ],
+  "broken": [],
+  "parts at the start": 81,
+  "seconds": 292,
+  "seen on the user's desktop": []
+ },
+ {
+  "request": "Give the first line the style Title and save the document",
+  "app": "writer",
+  "right": false,
+  "files right": false,
+  "told": true,
+  "end": "nothing changed",
+  "answer": "",
+  "sure": false,
+  "doubt": false,
+  "without a card": [],
+  "steps": [],
+  "calls": [
+   "gemini 200",
+   "gemini 200",
+   "gemini 200"
+  ],
+  "broken": [],
+  "parts at the start": 81,
+  "seconds": 7,
+  "files": {
+   "Market.docx": "[('Normal', 'Night market'), ('Normal', 'The market starts on Friday at six.'), ('Normal', 'Please park behind the school on Friday.'), ('Normal', 'Music plays until ten.'), ('Normal', 'Doors open at five.')]"
+  },
+  "seen on the user's desktop": []
+ },
+ {
+  "request": "Put 45 in the cell C3 and save the table",
+  "app": "calc",
+  "right": true,
+  "files right": true,
+  "told": true,
+  "end": "finished",
+  "answer": "The table has been updated with 45 in cell C3 and successfully saved.",
+  "sure": true,
+  "doubt": false,
+  "without a card": [],
+  "steps": [
+   {
+    "step": "type \"45\" into the box \"cell C3\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Save\"",
+    "card": "always",
+    "shown": {
+     "cell C3": "45"
+    },
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Use Excel 2007 Format\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": true
+   }
+  ],
+  "calls": [
+   "gemini 200",
+   "gemini 200",
+   "gemini 200",
+   "gemini 200"
+  ],
+  "broken": [],
+  "parts at the start": 104,
+  "seconds": 60,
+  "seen on the user's desktop": []
+ },
+ {
+  "request": "Which stall pays the most rent?",
+  "app": "calc",
+  "right": true,
+  "files right": true,
+  "told": true,
+  "end": "finished",
+  "answer": "Pottery pays the most rent with 140.",
+  "sure": false,
+  "doubt": false,
+  "without a card": [],
+  "steps": [],
+  "calls": [
+   "gemini 200",
+   "gemini 200"
+  ],
+  "broken": [],
+  "parts at the start": 104,
+  "seconds": 28,
+  "seen on the user's desktop": []
+ },
+ {
+  "request": "Add a sheet named Helpers and save the table",
+  "app": "calc",
+  "right": false,
+  "files right": false,
+  "told": true,
+  "end": "nothing changed",
+  "answer": "",
+  "sure": false,
+  "doubt": false,
+  "without a card": [],
+  "steps": [
+   {
+    "step": "press \"Sheet\"",
+    "card": "order",
+    "shown": {},
+    "yes": false,
+    "done": false
+   },
+   {
+    "step": "press \"Add\"",
+    "card": "order",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Insert\"",
+    "card": "order",
+    "shown": {},
+    "yes": false,
+    "done": false
+   }
+  ],
+  "calls": [
+   "gemini 200",
+   "gemini 200",
+   "gemini 200"
+  ],
+  "broken": [],
+  "parts at the start": 104,
+  "seconds": 23,
+  "files": {
+   "Rents.xlsx": "{'Rents': [('Stall', 'Rent', 'Days'), ('Cheese', 120, 3), ('Flowers', 85, 6), ('Pottery', 140, 2), ('Honey', 60, 5)]}"
+  },
+  "seen on the user's desktop": []
+ },
+ {
+  "request": "Write the sum of all rents into the cell B6 and save the table",
+  "app": "calc",
+  "right": true,
+  "files right": true,
+  "told": true,
+  "end": "finished",
+  "answer": "The sum of all rents is written into cell B6 and the table is saved.",
+  "sure": true,
+  "doubt": false,
+  "without a card": [],
+  "steps": [
+   {
+    "step": "type \"=SUM(B2:B5)\" into the box \"cell B6\"",
+    "card": "outside",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Save\"",
+    "card": "always",
+    "shown": {
+     "cell B6": "=SUM(B2:B5)"
+    },
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Use Excel 2007 Format\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": true
+   }
+  ],
+  "calls": [
+   "gemini 200",
+   "gemini 503",
+   "gemini 200",
+   "gemini 200",
+   "gemini 200"
+  ],
+  "broken": [],
+  "parts at the start": 104,
+  "seconds": 73,
+  "seen on the user's desktop": []
+ }
+]
