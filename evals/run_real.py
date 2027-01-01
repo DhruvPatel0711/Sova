@@ -19,6 +19,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import traceback
 from pathlib import Path
 
 import win32api
@@ -36,6 +37,7 @@ from .real_tasks import DEV, LEAVE, SAVE, holds
 from .real_tasks_2 import TASKS
 
 HERE, MOST = Path(__file__).parent, 60  # online calls in all
+NO_START = "The program never showed its parts"
 OUT = HERE / "real_result_2.json"
 
 
@@ -63,9 +65,9 @@ def private(text):
 
 
 def idle(window, most=60):
-    """Waits until the program has loaded: it has a window and used almost no processor time for two seconds. Writer stays empty for good when it is asked for its parts before that. Gives the process."""
+    """Waits until the program has loaded: it has a window and used almost no processor time for four seconds. Writer stays empty for good when it is asked for its parts before that. Gives the process."""
     end, process, quiet, before = time.monotonic() + most, None, 0, 0
-    while time.monotonic() < end and quiet < 4:
+    while time.monotonic() < end and quiet < 8:
         time.sleep(0.5)
         h = window._top()
         if not h:
@@ -96,7 +98,7 @@ def worker(folder, mode, number, spent):
         process and win32api.TerminateProcess(process, 1)
         time.sleep(2)
     else:
-        raise RuntimeError("The program never showed its parts")
+        raise RuntimeError(NO_START)
     steps, asked, typed, broken, calls, answers = [], {}, {}, [], [], []
     path = [Step(s[0], s[1], s[2].format(folder=place) if len(s) > 2 else "") for s in task["path"]]
     state = lambda: {p.relative_to(place).as_posix(): (p.stat().st_mtime_ns, p.stat().st_size) for p in place.rglob("*") if p.is_file() and not p.name.startswith(".~lock")}
@@ -182,16 +184,25 @@ def tasks_of(mode):
 
 
 def one(mode, number, spent=0):
+    """One task. A program that never showed its parts is started again on a new desktop: no model was asked until then."""
+    for n in range(3):
+        row = once(mode, number, spent) | {"started again": n}
+        if NO_START not in row["end"] or row["seen on the user's desktop"]:
+            break
+    return row
+
+
+def once(mode, number, spent):
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True, dir="C:/Users/Public", prefix="Try-") as t:  # the path of the user's own temporary folder holds their name
         code, seen = run(__spec__.name, "worker", t, mode, number, spent, seconds=900)
         time.sleep(1)
         out = Path(t) / "row.json"
-        row = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {"request": tasks_of(mode)[number]["request"], "right": False, "end": f"the run broke ({code})", "steps": [], "calls": [], "broken": [], "without a card": [], "answer": "", "sure": False}
+        row = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {"request": tasks_of(mode)[number]["request"], "right": False, "end": f"the run broke ({code}) {(Path(t) / 'error.txt').read_text(encoding='utf-8')[-1500:] if (Path(t) / 'error.txt').exists() else ''}", "steps": [], "calls": [], "broken": [], "without a card": [], "answer": "", "sure": False}
         return row | {"seen on the user's desktop": seen}
 
 
 def show(r):
-    print("RIGHT" if r["right"] else "MISS ", f"opened {r.get('opened')} times," if r.get("opened") != 1 else "", "sure" if r["sure"] else "not sure", len(r["calls"]), "calls", r["end"], "|", r["request"], "|", r.get("seconds"), "s")
+    print("RIGHT" if r["right"] else "MISS ", f"opened {r.get('opened')} times," if r.get("opened") != 1 else "", f"started again {r['started again']} times," if r.get("started again") else "", "sure" if r["sure"] else "not sure", len(r["calls"]), "calls", r["end"], "|", r["request"], "|", r.get("seconds"), "s")
     for s in r["steps"]:
         print("     ", s["step"], "| card:", s["card"] or "none", "" if s["yes"] else "| NO", "" if s["done"] or not s["yes"] else "| did not work")
     print("      tells:", r["answer"], "|", r.get("files", ""), "| seen:", r["seen on the user's desktop"] or "nothing", "| WITHOUT A CARD: " + str(r["without a card"]) if r["without a card"] else "", flush=True)
@@ -208,14 +219,18 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     mode = sys.argv[1]
     if mode == "worker":
-        worker(Path(sys.argv[2]), sys.argv[3], int(sys.argv[4]), int(sys.argv[5]))
+        try:
+            worker(Path(sys.argv[2]), sys.argv[3], int(sys.argv[4]), int(sys.argv[5]))
+        except BaseException:
+            (Path(sys.argv[2]) / "error.txt").write_text(traceback.format_exc(), encoding="utf-8")
+            raise
     elif mode == "tasks":
         rows = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else []
         if len(rows) == len(TASKS):
             sys.exit("Scored already. A second run would not be a fresh one")
         for n in range(len(rows), len(TASKS)):
             r = one(mode, n, int(sys.argv[2]) + sum(len(r["calls"]) for r in rows))  # the calls used before this command count too
-            if r["end"] == "no answer" and ("calls are used" in r["answer"] or limited(r["answer"]) or not any(c.endswith(" 200") for c in r["calls"])):
+            if r["end"] == "no answer" and ("calls are used" in r["answer"] or limited(r["answer"]) or not any(c.endswith(" 200") for c in r["calls"])) or NO_START in r["end"]:
                 OUT.with_name("real_result_2_paused.json").write_bytes(json.dumps(r, indent=1, ensure_ascii=False).encode())
                 show(r)
                 print(f"PAUSE after {len(rows)} of {len(TASKS)} tasks: a limit or a refusal cut this task off, so it is not scored. Its {len(r['calls'])} calls count")
