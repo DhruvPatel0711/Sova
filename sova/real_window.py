@@ -139,15 +139,18 @@ class RealWindow:
     def _read(self):
         if time.monotonic() - self._at < 0.5:  # the loop asks for title and parts one after the other
             return
-        for last in (False, True):
+        end = time.monotonic() + LATE
+        while True:
             try:
                 h = self._top()
                 rows = self._parts(h) if h else []
-                break
             except Exception:  # parts came and went while they were read
-                if last:
+                if time.monotonic() > end:
                     raise
-                time.sleep(0.5)
+                rows = []
+            if rows or not h and not self.windows() or time.monotonic() > end:  # a busy program shows an empty window for a moment
+                break
+            time.sleep(0.5)
         self._title = (tidy(win32gui.GetWindowText(h)) or "without a title") if h else "the program is closed"  # a question of LibreOffice has none
         names = iter(apart([f.part.name for f in rows if f.how != "text"]))
         rows = [f if f.how == "text" else f._replace(part=f.part._replace(name=next(names))) for f in rows]

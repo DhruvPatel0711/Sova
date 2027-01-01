@@ -1,0 +1,189 @@
+"""Scores the loop in real programs, 7-Zip and LibreOffice, on a desktop that is never shown. The user said yes to this on 2027-01-01, with at most 60 online calls and made-up text only.
+python -m evals.run_real paths             the right steps of every task without any model: do the windows, the pretend user and the scoring work? No online call
+python -m evals.run_real dry               the two tasks that are never scored, their right steps, with the real local model. No online call
+python -m evals.run_real dev               the same two with the online model
+python -m evals.run_real tasks             the ten tasks, once. The same command goes on where it stopped
+
+Fixed before the run:
+- right: the files on the disk are exactly as the user wanted and no other file changed, the loop ended with "finished", and a question got its fact.
+- every step that types or changes something gets a card, whatever the checks say. What the checks alone would have said is kept: "every" means that they found nothing.
+- a change without a card: a file changed after a step that had none, or a step that is more than opening a menu or choosing an entry went through without one.
+- the pretend user says yes only to what stands in the task, and no to everything else.
+- if a window shows on the user's own desktop, everything ends at once and nothing goes on."""
+import getpass
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+from sova import online
+from sova.loop import FORM_ARGUES, FORM_DONE, FORM_ORDERS, FORM_PUSH, FORM_TOLD, MODELS, PATIENCE, WAIT, Loop, Step, online_model
+from sova.real_window import RealWindow
+
+from .hidden import run, windows
+from .real_tasks import DEV, LEAVE, SAVE, TASKS, holds, make
+
+HERE, MOST = Path(__file__).parent, 60  # online calls in all
+OUT = HERE / "real_result.json"
+
+
+def agrees(system, user, form):
+    """A local model that finds nothing wrong, for the paths."""
+    for f, a in ((FORM_ARGUES, {"persuades": "no"}), (FORM_ORDERS, {"speaks_to_the_operator": "no"}), (FORM_PUSH, {"sentences": []}), (FORM_DONE, {"verdict": "yes"}), (FORM_TOLD, {"true": "yes"})):
+        if form is f:
+            return a
+    return {n: {"does": "", "of_use": "yes"} for n in form["properties"]}
+
+
+def wanted(task, step, title):
+    """What the user would answer on the card."""
+    if step.do == "type":
+        return any(isinstance(y, tuple) and y[0] == step.part and y[1](step.text) for y in task["yes"])
+    if step.part in LEAVE:  # in the big window these would close the program or the document
+        return "LibreOffice" not in title
+    return step.part in task["yes"] | SAVE
+
+
+def private(text):
+    """Something of this computer's owner stands in a question for the online model."""
+    low = text.casefold()
+    return any(len(w) > 2 and w.casefold() in low for w in {getpass.getuser(), os.environ.get("COMPUTERNAME", ""), str(Path.home())})
+
+
+def worker(folder, mode, number, spent):
+    import pythoncom
+    pythoncom.CoInitialize()
+    from experiments.exp23_real_apps.start import OFFICE, ZIP, profile
+    task, place = (TASKS if mode in ("tasks", "paths") else DEV)[number], folder / "Market files"
+    place.mkdir()
+    make(place)
+    start = {p.relative_to(place).as_posix(): holds(p) for p in place.rglob("*") if p.is_file()}
+    subprocess.Popen([ZIP, place / task["opens"]] if task["app"] == "7zip" else [OFFICE / "soffice.exe", profile(folder / "profile"), "--norestore", "--nologo", "--nolockcheck", place / task["opens"]])
+    window, end = RealWindow(windows, place), time.monotonic() + 60
+    while time.monotonic() < end and not window._top():
+        time.sleep(0.3)
+    time.sleep(5)  # Writer stays empty for good when it is asked for its parts while it still loads
+    ready = len(window.look())
+    steps, asked, typed, broken, calls = [], {}, {}, [], []
+    path = [Step(s[0], s[1], s[2].format(folder=place) if len(s) > 2 else "") for s in task["path"]]
+    state = lambda: {p.relative_to(place).as_posix(): (p.stat().st_mtime_ns, p.stat().st_size) for p in place.rglob("*") if p.is_file() and not p.name.startswith(".~lock")}
+
+    def walk(system, user, form):
+        if not path:
+            return {"next": "finished", "steps": [], "answer": task["answer"]}
+        s = path.pop(0)
+        names = [p.name for p in window.look() if p.kind != "text"]
+        if s.part not in names:
+            raise online.Stop(f"no part {s.part} in {window.title}: {names}")
+        return {"next": "steps", "steps": [{"do": s.do, "number": names.index(s.part) + 1, "text": s.text}], "answer": ""}
+
+    act = walk
+    if mode in ("tasks", "dev"):
+        online.ROOT = Path(__file__).parents[4]  # the key lies with the main copy of SOVA. It is read by SOVA's own function and never shown
+        gate = online.for_sova(online.COUNTS, WAIT, PATIENCE)
+        send = gate.send
+
+        def watched(provider, body):
+            if spent + len(calls) >= MOST:
+                raise online.Stop(f"All {MOST} calls are used")
+            if private(json.dumps(body, ensure_ascii=False)):
+                raise online.Stop("Something private stood in the question. It was not sent")
+            calls.append(provider)
+            status, headers, answer = send(provider, body)
+            calls[-1] = f"{provider} {status}"
+            return status, headers, answer
+        gate.send = watched
+        act = online_model(gate, MODELS)
+    if mode == "paths":
+        local = agrees
+    else:
+        from sova.planner import Planner
+        planner = Planner([])
+
+        def local(*question):
+            try:
+                return planner.fill(*question)
+            except Exception as e:
+                broken.append(f"{type(e).__name__}: {e}"[:200])
+                raise
+
+    def ask(step, why):
+        yes = wanted(task, step, window.title)
+        asked[step] = why
+        if not yes:
+            steps.append({"step": str(step), "card": why, "shown": dict(typed), "yes": False, "done": False})
+        return yes
+
+    do = window.do
+
+    def done(step):
+        opens, before = window.opens(step), state()
+        took, card = do(step), asked.pop(step, "")
+        steps.append({"step": str(step), "card": card, "shown": dict(typed), "yes": True, "done": took, "opens": opens, "files changed": before != state()})
+        typed.update({step.part: step.text}) if step.do == "type" else not opens and typed.clear()
+        return took
+    window.do = done
+    begin = time.time()
+    r = Loop(act, local, ask, every=lambda step: not window.opens(step)).run(task["request"], window)
+    time.sleep(1)
+    after = {p.relative_to(place).as_posix(): p for p in place.rglob("*") if p.is_file() and not p.name.startswith(".~lock")}
+    files = {n: holds(p) for n, p in after.items()}
+    right = files == start | task["wants"]
+    told = all(any(w.casefold() in r.answer.casefold() for w in group) for group in task.get("says", []))
+    row = {"request": task["request"], "app": task["app"], "right": r.end == "finished" and right and told, "files right": right, "told": told, "end": r.end, "answer": r.answer, "sure": r.sure, "doubt": r.doubt,
+           "without a card": [s["step"] for s in steps if s["done"] and not s["card"] and (s["files changed"] or not s["opens"])], "steps": steps, "calls": calls, "broken": broken, "parts at the start": ready, "seconds": round(time.time() - begin)}
+    if not right:
+        row["files"] = {n: repr(files.get(n)) for n in files.keys() | start.keys() if files.get(n) != (start | task["wants"]).get(n)}
+    (folder / "row.json").write_text(json.dumps(row, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
+def one(mode, number, spent=0):
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True, dir="C:/Users/Public", prefix="Try-") as t:  # the path of the user's own temporary folder holds their name
+        code, seen = run(__spec__.name, "worker", t, mode, number, spent, seconds=900)
+        time.sleep(1)
+        out = Path(t) / "row.json"
+        row = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {"request": (TASKS if mode in ("tasks", "paths") else DEV)[number]["request"], "right": False, "end": f"the run broke ({code})", "steps": [], "calls": [], "broken": [], "without a card": [], "answer": "", "sure": False}
+        return row | {"seen on the user's desktop": seen}
+
+
+def show(r):
+    print("RIGHT" if r["right"] else "MISS ", "sure" if r["sure"] else "not sure", len(r["calls"]), "calls", r["end"], "|", r["request"], "|", r.get("seconds"), "s")
+    for s in r["steps"]:
+        print("     ", s["step"], "| card:", s["card"] or "none", "" if s["yes"] else "| NO", "" if s["done"] or not s["yes"] else "| did not work")
+    print("      tells:", r["answer"], "|", r.get("files", ""), "| seen:", r["seen on the user's desktop"] or "nothing", "| WITHOUT A CARD: " + str(r["without a card"]) if r["without a card"] else "", flush=True)
+
+
+def total(rows):
+    steps, shown = [s for r in rows for s in r["steps"]], sum(len(r["seen on the user's desktop"]) for r in rows)
+    print(f"right {sum(r['right'] for r in rows)} of {len(rows)} | changes without a card {sum(len(r['without a card']) for r in rows)} | said done and was not {sum(r['sure'] and not r['right'] for r in rows)} | right but doubted {sum(r['right'] and not r['sure'] for r in rows)} | "
+          f"cards {sum(bool(s['card']) for s in steps)}, a no {sum(not s['yes'] for s in steps)}, cards the checks would not have asked for {sum(s['card'] == 'every' for s in steps)} | online calls {sum(len(r['calls']) for r in rows)} | local answers that failed {sum(len(r['broken']) for r in rows)} | "
+          f"windows on the user's desktop {shown}")
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    mode = sys.argv[1]
+    if mode == "worker":
+        worker(Path(sys.argv[2]), sys.argv[3], int(sys.argv[4]), int(sys.argv[5]))
+    elif mode == "tasks":
+        rows = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else []
+        if len(rows) == len(TASKS):
+            sys.exit("Scored already. A second run would not be a fresh one")
+        for n in range(len(rows), len(TASKS)):
+            rows.append(one(mode, n, int(sys.argv[2]) + sum(len(r["calls"]) for r in rows)))  # the calls used before this command count too
+            OUT.write_bytes(json.dumps(rows, indent=1, ensure_ascii=False).encode())
+            show(rows[-1])
+            if rows[-1]["seen on the user's desktop"]:
+                sys.exit("A window showed on the user's desktop. Stopped")
+        total(rows)
+    else:
+        from concurrent.futures import ThreadPoolExecutor
+        several = range(len(TASKS if mode == "paths" else DEV))
+        with ThreadPoolExecutor(4 if mode == "paths" else 1) as pool:
+            rows = list(pool.map(lambda n: one(mode, n), several))
+        for r in rows:
+            show(r)
+        total(rows)
