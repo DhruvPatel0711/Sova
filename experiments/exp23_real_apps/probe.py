@@ -121,18 +121,43 @@ def worker(app, folder):
         act("Add", ["Button"], ("invoke", "Invoke"))
         show("after Add")
     else:
-        tree("Document" if app == "writer" else "Table")
-        act("File", ["MenuItem"], ("expand_collapse", "Expand"))
-        show("after File expand", ["MenuItem", "Menu"])
-        act("File", ["MenuItem"], ("expand_collapse", "Collapse"))
+        def old(why, only=("Custom", "Document", "Table", "DataItem")):
+            """What the older interface (MSAA) says about the parts that have no name or value."""
+            say("\n##", why)
+            for h in own()[-1:]:
+                for e in wrap(h).descendants():
+                    i = e.element_info
+                    if i.control_type not in only:
+                        continue
+                    try:
+                        q = e.iface_legacy_iaccessible if hasattr(e, "iface_legacy_iaccessible") else d.get_elem_interface(i.element, "LegacyIAccessible")
+                        if any((q.CurrentName, q.CurrentValue, q.CurrentDescription)) or i.control_type != "Custom" or q.CurrentRole not in (20, 9, 16, 10):
+                            say(f"  {i.control_type} role={q.CurrentRole} state={q.CurrentState:#x} name={q.CurrentName!r} value={q.CurrentValue!r} about={q.CurrentDescription!r} does={q.CurrentDefaultAction!r}")
+                    except Exception as x:
+                        say(f"  {i.control_type} {type(x).__name__} {x}"[:200])
+        import pywinauto.uia_defines as d
+        old("before")
         if app == "calc":
             put("A1", ["Edit"], "B3")
             act("A1", ["Edit"], ("invoke", "Invoke"))
-            show("after the name box", ["Edit", "ComboBox", "Text", "DataItem"])
-        chars("77\r")
-        tree("Document" if app == "writer" else "Table")
-        act("Find and Replace", ["Button"], ("invoke", "Invoke"))
-        show("after Find and Replace")
+            act("A1", ["ComboBox"], ("invoke", "Invoke"))
+        h = next(h for h in own() if win32gui.GetWindowText(h))
+        for how in ("PostMessage", "SendMessage"):
+            win32gui.PostMessage(h, win32con.WM_SETFOCUS, 0, 0)
+            for c in "77\r":
+                getattr(win32gui, how)(h, win32con.WM_CHAR, ord(c), 1)
+            time.sleep(1)
+            old("after letters by " + how)
+        if app == "writer":
+            paragraphs = [e for e in find(None, ["Document"]).descendants()]
+            for e in paragraphs[1:2]:
+                for what in ("SetValue", ):
+                    try:
+                        d.get_elem_interface(e.element_info.element, "LegacyIAccessible").SetValue("The boats leave at ten.")
+                        say("SetValue on a paragraph: ok")
+                    except Exception as x:
+                        say(f"SetValue on a paragraph: {type(x).__name__} {x}"[:200])
+            old("after SetValue")
     say("recent links:", [p.name for p in Path(os.environ["APPDATA"], "Microsoft/Windows/Recent").glob("*SovaTry*")])
     log.close()
 
