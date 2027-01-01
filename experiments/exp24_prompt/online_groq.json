@@ -1,0 +1,137 @@
+[
+ {
+  "kind": "ask",
+  "text": "zip it",
+  "six": {
+   "answered": true,
+   "tool": "",
+   "args": {},
+   "error": "wrong form",
+   "wrote": "{\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '' does not validate with /required: missing properties: 'answer'\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"{\\\"choice\\\":\\\"ask_user\\\",\\\"because\\\":\\\"The request 'zip it' does not specify which file to zip\\\",\\\"details\\\":{\\\"file_words\\\":\\\"\\\",\\\"missing\\\":\\\"which file\\\",\\\"question\\\":\\\"Which file would you like to zip?\\\"}}\"}}\n",
+   "right": false
+  },
+  "now": {
+   "answered": true,
+   "tool": "",
+   "args": {},
+   "error": "wrong form",
+   "wrote": "json_validate_failed: the answer field was missing",
+   "right": false
+  }
+ },
+ {
+  "kind": "sort",
+  "text": "Which spreadsheets in Finance are the bulkiest?",
+  "now": {
+   "answered": true,
+   "tool": "search_files",
+   "args": {
+    "folder": "Finance",
+    "endings": [
+     ".csv",
+     ".xls",
+     ".xlsx"
+    ],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "largest",
+    "take": 0
+   },
+   "error": "",
+   "wrote": "{\"choice\": \"files\", \"because\": \"request asks for the largest spreadsheet files in the Finance folder\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [\".xls\", \".xlsx\", \".csv\"], \"folder\": \"Finance\", \"look_up\": [], \"name_has\": \"\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"largest\", \"take\": 0, \"then\": \"show\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  },
+  "six": {
+   "answered": true,
+   "tool": "search_files",
+   "args": {
+    "folder": "Finance",
+    "endings": [
+     ".xls",
+     ".xlsx"
+    ],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "largest",
+    "take": 0
+   },
+   "error": "",
+   "wrote": "{\"because\": \"the request asks to list the largest spreadsheet files in the Finance folder\", \"choice\": \"files\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [\".xlsx\", \".xls\"], \"folder\": \"Finance\", \"look_up\": [], \"name_has\": \"\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"largest\", \"take\": 0, \"then\": \"show\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  }
+ },
+ {
+  "kind": "ask",
+  "text": "Rename the plant list",
+  "six": {
+   "answered": true,
+   "tool": "ask_user",
+   "args": {
+    "question": "What should the new name be for the plant list?"
+   },
+   "error": "",
+   "wrote": "{\"because\": \"Missing new name for rename request\", \"choice\": \"ask_user\", \"details\": {\"file_words\": \"plant list\", \"missing\": \"new name\", \"question\": \"What should the new name be for the plant list?\"}}",
+   "right": true
+  },
+  "now": {
+   "answered": true,
+   "tool": "ask_user",
+   "args": {
+    "question": "What should the new name be?"
+   },
+   "error": "",
+   "wrote": "{\"choice\": \"ask_user\", \"because\": \"new name not provided\", \"details\": {\"file_words\": \"plant list\", \"missing\": \"new name\", \"question\": \"What should the new name be?\"}}",
+   "right": true
+  }
+ },
+ {
+  "kind": "ask",
+  "text": "start a new spreadsheet named pets",
+  "now": {
+   "answered": true,
+   "tool": "",
+   "args": {},
+   "error": "The model gave an answer SOVA cannot use. Please say it another way",
+   "wrote": "{\"choice\": \"write_spreadsheet\", \"because\": \"The request is to create a new spreadsheet, which matches the write_spreadsheet tool\", \"details\": {\"cells_from\": \"request\", \"folder\": \"\", \"name\": \"pets\", \"rows\": []}}",
+   "right": false
+  },
+  "six": {
+   "answered": true,
+   "tool": "",
+   "args": {},
+   "error": "wrong form",
+   "wrote": "{\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '' does not validate with /required: missing properties: 'answer'\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"{\\\"because\\\":\\\"User wants to create a new spreadsheet\\\",\\\"choice\\\":\\\"write_spreadsheet\\\",\\\"details\\\":{\\\"cells_from\\\":\\\"request\\\",\\\"folder\\\":\\\"\\\",\\\"name\\\":\\\"pets\\\",\\\"rows\\\":[]}}\"}}\n",
+   "right": false
+  }
+ },
+ {
+  "kind": "ask",
+  "text": "copy the piano lesson plan",
+  "six": {
+   "answered": true,
+   "tool": "ask_user",
+   "args": {
+    "question": "Which folder should it go to?"
+   },
+   "error": "",
+   "wrote": "{\"choice\": \"files\", \"because\": \"The request is to copy a specific file, which matches the files tool with a copy action\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"\", \"look_up\": [], \"name_has\": \"piano lesson plan\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"name\", \"take\": 0, \"then\": \"copy\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  },
+  "now": {
+   "answered": true,
+   "tool": "ask_user",
+   "args": {
+    "question": "Which folder should it go to?"
+   },
+   "error": "",
+   "wrote": "{\"choice\": \"files\", \"because\": \"The request is to copy a specific file, which can be handled by the files tool with the copy action\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"\", \"look_up\": [], \"name_has\": \"piano lesson plan\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"name\", \"take\": 0, \"then\": \"copy\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  }
+ }
+]

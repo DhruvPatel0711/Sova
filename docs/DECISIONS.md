@@ -627,3 +627,26 @@ The plan was approved by the user on 2026-12-30. Built in `sova/loop.py`, for pr
 - **Without the local model** (32 used tasks, a local model that never answers): every one of 111 steps gets a card, and no task is confirmed. Safe, but hardly usable. What to do then is open.
 
 **For a job:** an agent's own "done" is not evidence. Check the outcome with something other than the agent, count false "done" and false doubt apart, and let every failed check end in a question to a person. Names and texts on a screen are input from strangers: prompt injection.
+
+## 48. The prompt says what each way of sorting means
+
+2027-01-01, the user's yes after the tests. Number 47 belongs to the loop, which is on its own branch.
+
+- **One sentence of the prompt changed** (`sova/planner.py`, the function `files`): "newest and oldest go in sort" became "sort = largest for the biggest or what takes up space, newest for the latest, else smallest, oldest or name". The model often took "biggest" for "oldest". No word rule was added, kept for this or removed.
+- **Scores,** each request once for each prompt, code of 763198d, details in `experiments/exp24_prompt/RESULTS.md`:
+
+  | Requests | Model | Before | After |
+  |---|---|---|---|
+  | 264 used ones, choice only | `qwen3:4b-instruct` | 241 | 251 |
+  | 40 new ones, choice only | the same | 34 | 35 |
+  | 40 old ones, whole way | the same | 31 | 33 |
+  | 8 new ones about order, whole way | the same | 3 | 7 |
+  | 16 new ones with a page open or apps allowed, choice only | the same | 14 | 15 |
+  | 17 new ones, choice only | `gemini-3.5-flash-lite` | 15 | 16 |
+
+- **A missed target stays missed:** on the 40 new ones it asked in 3 of 5 cases where it must, before 4 of 5. The rule set for that run was "no worse". In the later runs both asked equally well. The user took it knowing this.
+- **What got worse:** "compress the novel" now ends in "SOVA cannot do that yet".
+- **Bigger rewrites of the prompt were worse** or no better (five versions).
+- **Not tried:** real files, speech, real apps or a real page. Groq has too few answers to say anything.
+
+**For a job:** change one thing in a prompt at a time, write down what counts as a win before the run, and keep requests nobody has tuned on. A small model gains more from one clear definition than from a new set of rules.
