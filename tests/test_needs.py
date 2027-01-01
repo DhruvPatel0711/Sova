@@ -134,7 +134,9 @@ def test_gemini_gets_exactly_what_it_was_tested_with(sova, company, monkeypatch)
 def test_another_company_gets_the_form_inside_an_object_and_no_temperature(sova, company):
     sova.assistant.planner.decide(SAY)
     body = company.sent[0]; form = body["response_format"]["json_schema"]["schema"]
-    assert "temperature" not in body and "anyOf" not in form and form["properties"]["answer"] == P.ONLINE["json_schema"]["schema"]
+    assert "temperature" not in body and "anyOf" not in form
+    sent, ours = form["properties"]["answer"]["anyOf"], P.ONLINE["json_schema"]["schema"]["anyOf"]
+    assert len(sent) == len(ours) and [b["properties"]["choice"]["enum"] for a, b in zip(sent, ours) if a != b] == [["open_windows_now"]]  # the one tool without fields, see test_services.py
 
 
 # --- without a model on this computer ----------------------------------------

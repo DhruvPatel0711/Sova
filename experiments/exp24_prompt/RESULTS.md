@@ -95,7 +95,7 @@ Rule set before the run: at least as many right, and no worse at asking. **`six`
 
 `openai/gpt-oss-120b`, the same requests (`online_run.py`). **Not finished:** 5 of 20 have an answer to both prompts (`online_groq.json`), 3 right with each, and 2 of 4 of those that must ask with each. This is too little to compare the prompts.
 
-- **SOVA's form does not work with Groq.** `open_windows_now` has no fields, and Groq refuses the whole form because of it (error 400: "'required' present but 'properties' is missing"). So every request to this model fails in SOVA. The test puts an empty field there and takes it out of the answer. `sova/online.py` is not fixed.
+- **SOVA's form does not work with Groq.** `open_windows_now` has no fields, and Groq refuses the whole form because of it (error 400: "'required' present but 'properties' is missing"). So every request to this model failed in SOVA. The test puts an empty field there and takes it out of the answer. Since 2027-01-01 `sova/services.py` does the same for every company but Gemini. One real call through SOVA's own code then worked.
 - **With that repaired,** the model leaves out the outer field `answer` now and then. Groq answers with error 400, and SOVA then leaves it alone for 10 minutes. Here this counts as wrong. That was decided after the first one.
 
 ## The skill that was used

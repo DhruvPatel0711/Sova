@@ -101,13 +101,27 @@ def write(ask, service, messages, form, most):
     if "anyOf" not in form:
         return _chat(ask, service, messages, form, most)
     # some companies refuse a form that starts with a list of choices, so it stands one level deeper
-    deeper = {"type": "object", "additionalProperties": False, "required": ["answer"], "properties": {"answer": form}}
+    deeper = {"type": "object", "additionalProperties": False, "required": ["answer"], "properties": {"answer": _filled(form)}}
     system = messages[0] | {"content": messages[0]["content"] + '\nPut this JSON into the field "answer" of an object.'}
     written = _chat(ask, service, [system, *messages[1:]], deeper, most)
     try:
-        return json.dumps(json.loads(written)["answer"])
+        return json.dumps(json.loads(written, object_hook=lambda x: {} if x == NOTHING else x)["answer"])
     except (KeyError, TypeError, ValueError):
         raise ToolError("The online model gave an answer SOVA cannot read") from None
+
+
+NOTHING = {"nothing": ""}
+
+
+def _filled(form):
+    """Groq takes an object without fields for a mistake and refuses the whole form. So a tool without fields gets one that is always empty, and `write` takes it out again."""
+    if isinstance(form, list):
+        return [_filled(x) for x in form]
+    if not isinstance(form, dict):
+        return form
+    if form.get("properties") == {}:
+        return form | {"properties": {"nothing": {"type": "string", "enum": [""]}}, "required": ["nothing"]}
+    return {k: _filled(v) for k, v in form.items()}
 
 
 def _thinking(service):

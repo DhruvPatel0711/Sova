@@ -262,3 +262,16 @@ def test_after_a_stop_no_other_model_is_asked(looking):
 def test_a_long_answer_is_cut(looking):
     looking.with_company(seen("word " * 500))
     assert len(looking.look("What is this?", b"png", "")) <= 400
+
+
+def test_no_company_but_gemini_gets_a_tool_without_fields():
+    """Groq takes "properties": {} for missing and refuses the whole form, so no request worked with it (2027-01-01)."""
+    empty = lambda x: isinstance(x, dict) and x.get("properties") == {} or any(map(empty, x.values() if isinstance(x, dict) else x if isinstance(x, list) else ()))
+    form, said = P.ONLINE["json_schema"]["schema"], {"because": "the screen", "choice": "open_windows_now", "details": {"nothing": ""}}
+    for name in ("Groq", "Google Gemini"):
+        company = Company(as_json({"choices": [{"message": {"content": json.dumps(said | {"details": {}} if name == "Google Gemini" else {"answer": said})}}]}))
+        written = S.write(company, service(name), [{"role": "system", "content": "a"}, {"role": "user", "content": "what is on my screen"}], form, 700)
+        sent = json.loads(company.got[0][3])["response_format"]["json_schema"]["schema"]
+        assert empty(sent) == (name == "Google Gemini")  # Gemini keeps the form it was tested with
+        assert json.loads(written) == said | {"details": {}}  # SOVA's own check allows no other field
+    assert empty(form)  # the form itself is shared and stays as it is
