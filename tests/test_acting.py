@@ -304,7 +304,7 @@ def test_apps_that_are_refused_are_never_looked_at(sova, text, title):
     a.app(text.split(" in ")[1], text)
     ask = a.until()["ask"]
     assert title is None or ask["title"] == title
-    assert not a.planner.asked and ("Settings" in ask["text"]) is (title is None)
+    assert not a.planner.asked and ("under Access" in ask["text"]) is (title is None)
 
 
 def test_starting_something_inside_an_app_is_not_opening_an_app(sova):

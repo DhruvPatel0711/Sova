@@ -13,7 +13,7 @@ from sova.tools import Session
 
 @pytest.fixture(autouse=True)
 def only_this_computer(monkeypatch, tmp_path_factory):
-    """No test may reach the network, nor use the user's own counter of online calls or the keys in their SOVA folder."""
+    """No test may reach the network, nor use the user's own counter of online calls or the keys in their SOVA folder and in this project's .env."""
     connect, online = socket.socket.connect, sys.modules.get("sova.online")
 
     def checked(self, address):
@@ -22,6 +22,7 @@ def only_this_computer(monkeypatch, tmp_path_factory):
     monkeypatch.setattr(socket.socket, "connect", checked)
     if online:
         home = tmp_path_factory.mktemp("online")
+        monkeypatch.setattr(online, "ROOT", home)
         monkeypatch.setattr(online, "HOME", home)
         monkeypatch.setattr(online, "COUNTS", home / "online.db")
 

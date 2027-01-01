@@ -1,0 +1,36 @@
+/* Ways to divide the settings into tabs. Only what desk.css does not have yet. */
+.tab-ways { display: flex; gap: 28px; margin: 20px -20px 0; padding: 4px 20px 24px; overflow-x: auto; }
+.tab-one { flex: none; }
+.cell.tab-table > dl { padding: 8px 14px; }
+.tab-table dl > div { display: grid; grid-template-columns: 90px 1fr; gap: 12px; padding: 6px 0; }
+.tab-table dt { font-weight: 600; }
+
+[class^="tabs-"] .desk-main { gap: 16px; padding-block: 16px 20px; }
+.tab-panel:focus { outline: none; }
+.desk .tab-panel > p { margin-bottom: 10px; color: var(--c-quiet); font-size: 13px; }
+.desk button.desk-go { justify-self: start; }
+.desk .tab { min-height: 40px; padding: 0 12px; background: none; color: var(--c-quiet); white-space: nowrap; }
+.desk .tab[data-state=active] { color: var(--c-ink); font-weight: 600; }
+.desk .tab:active { transform: none; }
+.desk .tab:focus-visible { outline-offset: -3px; }
+.tab-list { display: flex; gap: 4px; }
+
+/* A: in the bar, with a line under the open one */
+.tabs-A .desk-bar > .tab-list { min-height: 0; padding-block: 0; max-width: 640px; margin: -6px auto 0; padding-inline: 12px; justify-content: space-between; gap: 0; overflow-x: auto; scrollbar-width: none; }
+.tabs-A .desk-bar > div:first-child { min-height: 80px; }
+.tabs-A .tab { position: relative; border-radius: 10px; }
+.tabs-A .tab::after, .tabs-B .tab::after { content: ''; position: absolute; inset: auto 12px 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--c-accent); opacity: 0; transition: opacity 120ms ease-out; }
+.tabs-A .tab[data-state=active]::after, .tabs-B .tab[data-state=active]::after { opacity: 1; }
+
+/* B: under the choice of the page */
+.tabs-B .tab-list { margin-top: -8px; margin-inline: -12px; overflow-x: auto; scrollbar-width: none; box-shadow: inset 0 -1px 0 var(--c-line); }
+.tabs-B .tab { position: relative; }
+
+@media (hover: hover) and (pointer: fine) { .desk .tab:hover:not([data-state=active]) { color: var(--c-ink); background: color-mix(in srgb, var(--c-soft) 60%, transparent); } }
+/* In the smallest window all names still fit, History too. */
+@container (max-width: 460px) {
+  .tabs-A .tab-list { padding-inline: 6px; }
+  .desk .tab { padding-inline: 7px; font-size: 14px; }
+  .tabs-A .tab::after, .tabs-B .tab::after { inset-inline: 7px; }
+  .tabs-B .tab-list { gap: 0; margin-inline: -7px; }
+}

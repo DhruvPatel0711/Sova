@@ -126,7 +126,7 @@ with sync_playwright() as p:
     page.screenshot(path=out / "auto_settings_light.png", full_page=True)
     pick = lambda row, name: page.get_by_role("radiogroup", name=row).get_by_text(name, exact=True).click()
     page.get_by_role("button", name="I agree").click()
-    pick("Before a change", "Auto"); pick("Online", "On")
+    pick("Before a change", "Auto"); page.get_by_role("tab", name="Models").click(); pick("Online", "On")
     check("a click in the window saves Auto and Gemini", until(lambda: settings(home).get("mode") == "auto" and settings(home).get("online") == "on", 5), json.dumps({k: settings(home).get(k) for k in ("mode", "online", "cursor")}))
     page.screenshot(path=out / "auto_settings_auto.png", full_page=True)
     page.get_by_role("button", name="Run").click()

@@ -650,3 +650,16 @@ The plan was approved by the user on 2026-12-30. Built in `sova/loop.py`, for pr
 - **Not tried:** real files, speech, real apps or a real page. Groq has too few answers to say anything.
 
 **For a job:** change one thing in a prompt at a time, write down what counts as a win before the run, and keep requests nobody has tuned on. A small model gains more from one clear definition than from a new set of rules.
+
+## 49. The settings are tabs in a list on the left
+
+*2027-01-01, by the user: "the app has now too much of scrolling divide them into tabs", then "the C one" from `showcase/settings-tabs.html`.*
+
+- **What was measured:** Settings was one page of 2778 pixels in a window that shows about 785 on the user's screen. With every need online it was 3310.
+- **The tabs:** Access, Voice, Models, Keys, Privacy, Style, and History below a line. `TABS` in `showcase/app/src/sova/desk.tsx` says which setting is where.
+- **Voice is apart from the models.** With all four needs in one tab, everything online still left about 650 pixels to scroll. Apart, the longest tab leaves about 90, and with normal settings none scrolls.
+- **Turned down:** a row of tabs in the bar, and a second row under Settings and History.
+- **The settings stay in the page when another tab opens,** so a half typed key is not lost. The history is asked for again each time.
+- **A problem stands above every tab,** and a sentence that names another tab has a button that opens it.
+
+**For a job:** tabs hide things, so check what the long page gave for free: every setting is still somewhere, words such as "below" still lead somewhere, and an error is seen whichever tab is open.

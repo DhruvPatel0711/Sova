@@ -773,7 +773,7 @@ class Assistant:
         if app not in self.session.desktop.allowed:
             why = apps.refusal(app)
             return self._refuse(f"SOVA does not control {name}", f"SOVA can open it, but never presses or types in it, because {why}." + (" A program that plays along could get you banned." if why == apps.GAME else "")
-                                if why else f"SOVA may not press or type in {name} yet. You can add it in the SOVA window, under Settings.")
+                                if why else f"SOVA may not press or type in {name} yet. You can add it in the SOVA window, under Access.")
         found = self._copy(text, acting.APP, acting.STEPS_SCHEMA, acting.Steps)
         plan = put_back(acting.steps(found, text), self._whole)
         plan = plan and [s for s in plan if s["do"] != "press" or key(s["what"]) not in (key(name), key("open " + name))]  # it is opened anyway
