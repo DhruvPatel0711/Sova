@@ -1,4 +1,4 @@
-"""A window of a real program for the loop (sova/loop.py): `title`, `look()`, `do(step)`. Decision 48 tells how it was tried. SOVA does not use it yet.
+"""A window of a real program for the loop (sova/loop.py): `title`, `look()`, `do(step)`. Decision 47 tells how it was tried. SOVA does not use it yet.
 
 It reads and works the parts through Windows' automation and sends letters to the program's own window. The user's mouse, keyboard and clipboard have no part in it, so it also works on a desktop that is never shown.
 What it reads goes to the online model, so the window "Save as" shows only its name box and its buttons, never the user's folders. An entry of a list is only chosen, never opened: opening could start another program."""
