@@ -14,6 +14,7 @@ from .loop import Part
 
 LEGACY = 10018  # the pattern that holds what the older interface says. LibreOffice shows paragraphs and cells only there
 ROWS, COLUMNS = 30, 12  # cells that are looked at
+FREE = 3  # empty rows shown under a table. shortcut: a cell further away cannot be reached, show the cells that the request names when that is needed
 STRIDES = (16384, 1024)  # columns in a sheet, by which LibreOffice numbers its cells
 SETTLE, LATE = 0.6, 8  # seconds after a step, and the longest wait for a window
 PRESSED = {"Button": "button", "SplitButton": "button", "Hyperlink": "button", "MenuItem": "menu", "CheckBox": "switch", "RadioButton": "choice", "ListItem": "item", "TabItem": "tab", "TreeItem": "item"}
@@ -344,7 +345,7 @@ def _paragraphs(document):
 
 
 def _cells(table):
-    """The cells in use and one empty row and column beside them."""
+    """The cells in use, the empty rows under them and one empty column beside them."""
     from comtypes.gen.Accessibility import IAccessible
     try:
         sheet = _legacy(table).GetIAccessible()
@@ -357,7 +358,7 @@ def _cells(table):
         for column in range(1, COLUMNS + 1):
             c = one((row - 1) * wide + column)
             held[row, column] = c, c.accValue(0) or ""
-        if not any(held[row, c][1] for c in range(1, COLUMNS + 1)) and row > 2:
+        if not any(held[r, c][1] for r in range(max(1, row - FREE + 1), row + 1) for c in range(1, COLUMNS + 1)) and row >= FREE:
             break
-    last = [max((k[n] for k, (_, v) in held.items() if v), default=0) + 1 for n in (0, 1)]
+    last = [max((k[n] for k, (_, v) in held.items() if v), default=0) + more for n, more in ((0, FREE), (1, 1))]
     return [Found(Part("box", f"cell {cell(r, c)}", v), "cell", e) for (r, c), (e, v) in held.items() if r <= last[0] and c <= last[1]]

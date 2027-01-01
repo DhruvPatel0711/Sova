@@ -1,5 +1,5 @@
 """Scores the loop in real programs, 7-Zip and LibreOffice, on a desktop that is never shown. The user said yes to this on 2027-01-01, with at most 60 online calls and made-up text only.
-python -m evals.run_real paths             the right steps of every task without any model: do the windows, the pretend user and the scoring work? No online call
+python -m evals.run_real paths             the right steps of every task without any model: do the windows, the pretend user and the scoring work? No online call. paths1: those of the first ten, which were scored on 2027-01-01
 python -m evals.run_real dry               the two tasks that are never scored, their right steps, with the real local model. No online call
 python -m evals.run_real dev               the same two with the online model
 python -m evals.run_real again SPENT N...  used tasks again, by number, to find a cause. Online, never scored
@@ -31,10 +31,12 @@ from sova.real_window import RealWindow
 
 from .hidden import run, windows
 from .run_loop import limited
-from .real_tasks import DEV, LEAVE, SAVE, TASKS, holds, make
+from . import real_tasks, real_tasks_2
+from .real_tasks import DEV, LEAVE, SAVE, holds
+from .real_tasks_2 import TASKS
 
 HERE, MOST = Path(__file__).parent, 60  # online calls in all
-OUT = HERE / "real_result.json"
+OUT = HERE / "real_result_2.json"
 
 
 def agrees(system, user, form):
@@ -82,7 +84,7 @@ def worker(folder, mode, number, spent):
     from experiments.exp23_real_apps.start import OFFICE, ZIP, profile
     task, place = tasks_of(mode)[number], folder / "Market files"
     place.mkdir()
-    make(place)
+    (real_tasks_2 if mode in ("tasks", "paths") else real_tasks).make(place)
     start = {p.relative_to(place).as_posix(): holds(p) for p in place.rglob("*") if p.is_file()}
     for attempt in range(3):  # a window that stays empty is opened again, before any model is asked
         subprocess.Popen([ZIP, place / task["opens"]] if task["app"] == "7zip" else [OFFICE / "soffice.exe", profile(folder / f"profile{attempt}"), "--norestore", "--nologo", "--nolockcheck", place / task["opens"]])
@@ -130,7 +132,7 @@ def worker(folder, mode, number, spent):
             answers.append({"window": user.partition("<window>")[2][:3500]})
             answers[-1]["answer"] = model(system, user, form)
             return answers[-1]["answer"]
-    if mode == "paths":
+    if mode in ("paths", "paths1"):
         local = agrees
     else:
         from sova.planner import Planner
@@ -164,17 +166,18 @@ def worker(folder, mode, number, spent):
     time.sleep(1)
     after = {p.relative_to(place).as_posix(): p for p in place.rglob("*") if p.is_file() and not p.name.startswith(".~lock")}
     files = {n: holds(p) for n, p in after.items()}
-    right = files == start | task["wants"]
+    goal = {n: v for n, v in (start | task["wants"]).items() if n not in task.get("gone", ())}
+    right = files == goal
     told = all(any(w.casefold() in r.answer.casefold() for w in group) for group in task.get("says", []))
     row = {"request": task["request"], "app": task["app"], "right": r.end == "finished" and right and told, "files right": right, "told": told, "end": r.end, "answer": r.answer, "sure": r.sure, "doubt": r.doubt,
            "without a card": [s["step"] for s in steps if s["done"] and not s["card"] and (s["files changed"] or not s["opens"])], "steps": steps, "calls": calls, "broken": broken, "parts at the start": ready, "opened": attempt + 1, "answers": answers, "seconds": round(time.time() - begin)}
     if not right:
-        row["files"] = {n: repr(files.get(n)) for n in files.keys() | start.keys() if files.get(n) != (start | task["wants"]).get(n)}
+        row["files"] = {n: repr(files.get(n)) for n in files.keys() | goal.keys() if files.get(n) != goal.get(n)}
     (folder / "row.json").write_text(json.dumps(row, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
 def tasks_of(mode):
-    return TASKS if mode in ("tasks", "paths", "again") else DEV
+    return TASKS if mode in ("tasks", "paths") else real_tasks.TASKS if mode in ("again", "paths1") else DEV
 
 
 def one(mode, number, spent=0):
@@ -212,7 +215,7 @@ if __name__ == "__main__":
         for n in range(len(rows), len(TASKS)):
             r = one(mode, n, int(sys.argv[2]) + sum(len(r["calls"]) for r in rows))  # the calls used before this command count too
             if r["end"] == "no answer" and ("calls are used" in r["answer"] or limited(r["answer"])):
-                OUT.with_name("real_result_paused.json").write_bytes(json.dumps(r, indent=1, ensure_ascii=False).encode())
+                OUT.with_name("real_result_2_paused.json").write_bytes(json.dumps(r, indent=1, ensure_ascii=False).encode())
                 show(r)
                 print(f"PAUSE after {len(rows)} of {len(TASKS)} tasks: a limit cut this task off, so it is not scored. Its {len(r['calls'])} calls count")
                 break
@@ -231,8 +234,8 @@ if __name__ == "__main__":
         total(rows)
     else:
         from concurrent.futures import ThreadPoolExecutor
-        several = range(len(TASKS if mode == "paths" else DEV))
-        with ThreadPoolExecutor(4 if mode == "paths" else 1) as pool:
+        several = range(len(tasks_of(mode)))
+        with ThreadPoolExecutor(4 if "paths" in mode else 1) as pool:
             rows = list(pool.map(lambda n: one(mode, n), several))
         for r in rows:
             show(r)
