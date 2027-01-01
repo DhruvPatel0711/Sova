@@ -105,8 +105,9 @@ def write(ask, service, messages, form, most):
     system = messages[0] | {"content": messages[0]["content"] + '\nPut this JSON into the field "answer" of an object.'}
     written = _chat(ask, service, [system, *messages[1:]], deeper, most)
     try:
-        return json.dumps(json.loads(written, object_hook=lambda x: {} if x == NOTHING else x)["answer"])
-    except (KeyError, TypeError, ValueError):
+        said = json.loads(written, object_hook=lambda x: {} if x == NOTHING else x)
+        return json.dumps(said.get("answer", said))  # some models leave out the outer field. The caller checks the rest
+    except (AttributeError, ValueError):
         raise ToolError("The online model gave an answer SOVA cannot read") from None
 
 

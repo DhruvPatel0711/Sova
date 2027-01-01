@@ -113,7 +113,8 @@ Rule set before the run: at least as many right, and no worse at asking. **`six`
 - `fresh_4.py` is used now for Groq too.
 
 - **SOVA's form does not work with Groq.** `open_windows_now` has no fields, and Groq refuses the whole form because of it (error 400: "'required' present but 'properties' is missing"). So every request to this model failed in SOVA. The test puts an empty field there and takes it out of the answer. Since 2027-01-01 `sova/services.py` does the same for every company but Gemini. One real call through SOVA's own code then worked.
-- **With that repaired,** the model still leaves out the outer field `answer`, in 11 of 38 answers here. This is open. Groq answers with error 400, and SOVA then leaves it alone for 10 minutes. Here this counts as wrong. That was decided after the first one.
+- **With that repaired,** the model still leaves out the outer field `answer`, in 11 of 38 answers here. Groq answers with error 400, and SOVA then left it alone for 10 minutes. Here this counts as wrong. That was decided after the first one.
+- **Repaired afterwards, 2027-01-01:** Groq sends what the model wrote along with the error. `sova/online.py` now takes that as an answer, SOVA's own check decides, and there is no pause. The 11 refused answers that were kept in full, replayed without a call: 8 are right, 1 is a wrong choice and 2 SOVA cannot use. The scores above stay as they are. Not seen yet with a real refused call: the limit for the day was reached.
 
 ## The skill that was used
 

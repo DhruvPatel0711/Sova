@@ -7,6 +7,7 @@ import time
 import pytest
 
 from sova import online as G
+from sova.safety import ToolError
 
 MODEL, SAY = "openai/gpt-oss-120b", [{"role": "user", "content": "hello"}]
 
@@ -311,6 +312,38 @@ def test_a_refused_call_says_why_and_pauses_only_its_own_need(company, status, s
         with pytest.raises(G.Stop, match=said): call(gate)
         assert len(gate.post.got) == 1
     call(other)
+
+
+def refused_form(**error):
+    return 400, {}, json.dumps({"error": {"message": "does not match", "code": "json_validate_failed"} | error}).encode()
+
+
+@pytest.mark.parametrize("outer", [False, True])
+def test_an_answer_groq_refuses_for_its_form_goes_to_sovas_own_check(company, outer):
+    """gpt-oss-120b left out the outer field in 11 of 38 answers, and each one paused Groq for 10 minutes (2027-01-01)."""
+    from sova import planner, services
+    said = {"because": "", "choice": "set_volume", "details": {"how": "to a number", "percent": 60}}
+    gate = company(refused_form(failed_generation=json.dumps({"answer": said} if outer else said)))
+    written = services.write(gate.call, GROQ, [{"role": "system", "content": "a"}, {"role": "user", "content": "b"}], planner.ONLINE["json_schema"]["schema"], 700)
+    assert json.loads(written) == said
+    call(gate)  # no pause
+    assert gate.used("My Groq | ", 60)[0] == 2  # both count
+
+
+@pytest.mark.parametrize("wrote", ["", '{"because": "cut o', "[]", "5"])
+def test_a_refused_answer_that_is_no_form_is_an_error_without_a_pause(company, wrote):
+    from sova import planner, services
+    gate = company(refused_form(failed_generation=wrote))
+    with pytest.raises(ToolError): services.write(gate.call, GROQ, [{"role": "system", "content": "a"}], planner.ONLINE["json_schema"]["schema"], 700)
+    call(gate)
+
+
+@pytest.mark.parametrize("reply", [refused_form(), refused_form(failed_generation=None), refused_form(failed_generation="{}", code="other"), (400, {}, b'{"error": "no"}'), (400, {}, b"[]"), (400, {}, b"\xff")])
+def test_any_other_error_400_still_pauses(company, reply):
+    gate = company(reply)
+    for _ in range(2):
+        with pytest.raises(G.Stop, match="400"): call(gate)
+    assert len(gate.post.got) == 1
 
 
 def test_a_new_key_ends_the_pause(company, tmp_path):
