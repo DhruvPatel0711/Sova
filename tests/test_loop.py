@@ -573,3 +573,16 @@ def test_the_acting_model_hears_that_a_step_did_not_work():
     m = Models(go(press(1)), end())
     Loop(m.act, m.local, lambda step, why: True).run("Wake", window)
     assert 'did not work: press "Wake"' in m.asked[1]
+
+
+def test_after_steps_that_led_to_an_error_it_reads_the_window_once_more_before_it_asks():
+    page = {"Copy": ["box Where", "button OK > Error"], "Error": ["text The folder needs a mark at its end", "button Close > Copy"]}
+    m = Models(go(typed(1, "Rename"), press(2)), end("It cannot be copied", "ask_user"), end("Really", "ask_user"))
+    r, _, _ = run(m, page)
+    assert (r.end, r.answer, len(m.asked)) == ("ask_user", "Really", 3) and "what the program says" in m.asked[2]
+
+
+def test_two_steps_without_a_change_bring_a_hint_and_the_limit_stays():
+    m = Models(*[go(press(1))] * 9)
+    r, _, _ = run(m, {"Table": ["button Look"]})
+    assert r.end == "nothing changed" and len(r.steps) == 3 and "other parts" in m.asked[2] and "other parts" not in m.asked[1]

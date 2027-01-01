@@ -1,4 +1,4 @@
-"""The parts of sova/real_window.py that need no real program. The rest is tried on the hidden desktop by experiments/exp23_real_apps/selfcheck.py."""
+"""The parts of sova/real_window.py that need no real program. The rest is tried on the hidden desktop by `python -m evals.run_real paths`."""
 import os
 
 from sova.loop import Part

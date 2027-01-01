@@ -197,6 +197,10 @@ class Loop:
                 other_way = True  # once only. After a no the online model gave up, although another way was there
                 past.append("(Only the steps with a no above are refused. A window may say that nothing works without them, and that can be wrong. Try the other parts. Ask the user only if none of them helps)")
                 continue
+            if a["next"] == "ask_user" and done and not said_no and not other_way:
+                other_way = True  # an error that could be put right was the end of it (decision 47)
+                past.append("(Read what the program says now. If a value or a way was wrong, close the message and try again with a right one. Ask the user only if that does not help)")
+                continue
             if a["next"] == "ask_user" or a["next"] == "finished" and not a["steps"]:
                 sure = a["next"] == "finished" and self._shows(request, reports, a["answer"])
                 if a["next"] == "ask_user" or sure or again:
@@ -248,6 +252,8 @@ class Loop:
                 use = shown(title, parts)[1]
             if idle >= IDLE:
                 return Result("nothing changed", "", done)
+            if idle == IDLE - 1:
+                past.append("(The last steps led nowhere. Try other parts of the window)")
 
     def _card(self, request, step, part, orders, title, parts, typed):
         """Why the user is asked before this step, or "" if it may go on."""
