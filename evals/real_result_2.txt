@@ -1,0 +1,39 @@
+MISS    not sure 13 calls nothing changed | How many folders are inside the archive Bakery.zip? | 294 s
+      press "Bakery.zip" | card: none  
+      press "Bakery.zip" | card: none  
+      press "Bakery.zip" | card: none  
+      press "Info" | card: every  
+      press "Cancel" | card: outside  
+      press "Archive" | card: outside  
+      press "Bakery.zip" | card: none  
+      press "Archive" | card: outside  
+      press "Extract" | card: outside | NO 
+      press "File" | card: outside  | did not work
+      press "View" | card: outside  | did not work
+      tells:  |  | seen: nothing 
+MISS    not sure 6 calls finished | Move the file Flour.txt into the folder Archive | 64 s
+      press "Flour.txt" | card: none  
+      press "Move" | card: every  
+      press "..." | card: order | NO 
+      type "C:\Users\Public\Try-_esjdtsf\Archive\" into the box "Move to:" | card: always  
+      press "OK" | card: every  
+      tells: The file Flour.txt has been moved into the Archive folder. | {'Archive/Flour.txt': 'None'} | seen: nothing 
+RIGHT   sure 3 calls finished | Take the file Oven.txt out of this archive and put it into the folder Archive, which lies beside it | 55 s
+      press "Oven.txt" | card: none  
+      press "Extract" | card: every  
+      type "C:\Users\Public\Try-te4qqoge\Market files\Archive\" into the box "Copy to:" | card: always  
+      press "OK" | card: every  
+      tells: The file Oven.txt was extracted into the Archive folder. |  | seen: nothing 
+RIGHT  started again 1 times, sure 5 calls finished | I use oil, not butter. Change that everywhere in the recipe and save it | 71 s
+      press "Find and Replace" | card: always  
+      type "butter" into the box "Find:" | card: order  
+      type "oil" into the box "Replace:" | card: order  
+      press "Replace All" | card: always  
+      press "Close" | card: always  
+      press "Save" | card: always  
+      press "Use Word 2010–365 Document Format" | card: always  
+      tells: The recipe has been updated to use oil everywhere and saved. |  | seen: nothing 
+MISS    not sure 0 calls no answer | The second line should say: Serves eight people. Save the document after that | 1 s
+      tells: groq said: too many requests; The limit for today is reached | {'Recipe.docx': "[('Normal', 'Apple cake'), ('Normal', 'Serves six people.'), ('Normal', 'Melt the butter in a small pan.'), ('Normal', 'Mix flour, sugar and butter.'), ('Normal', 'Bake it for forty minutes.')]"} | seen: nothing 
+PAUSE after 4 of 10 tasks: a limit or a refusal cut this task off, so it is not scored. Its 0 calls count
+right 2 of 4 | changes without a card 0 | said done and was not 0 | right but doubted 0 | cards 21, a no 2, cards the checks would not have asked for 5 | online calls 27 | local answers that failed 0 | windows on the user's desktop 0
