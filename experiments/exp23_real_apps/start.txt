@@ -1,0 +1,4 @@
+2027-01-01, empty documents, no online call
+7zip: 1.2 s to a window, 50 parts read in 0.1 s. Seen on the user's desktop: none. Left running: 0. 7-Zip settings changed: no. Clipboard changed: no
+writer: 15.0 s to a window, 166 parts read in 0.7 s. Seen on the user's desktop: none. Left running: 0. 7-Zip settings changed: no. Clipboard changed: no
+calc: 6.6 s to a window, 197 parts read in 0.7 s. Seen on the user's desktop: none. Left running: 0. 7-Zip settings changed: no. Clipboard changed: no
