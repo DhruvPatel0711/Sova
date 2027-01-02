@@ -12,7 +12,7 @@ Targets are in section 5 of [ROADMAP.md](ROADMAP.md) and section 7 of the [onlin
 | 1b | The loop made safer, pretend windows only | session 1 | yes to the plan (given 2026-12-30), yes to the merge | done: tasks 17 of 20 and the check of the result met; attack target missed (1 of 20), needless cards missed (30%, target 20%) |
 | 2 | The loop in real apps (online plan, step 6) | session 1 met its attack target | yes to the plan, which apps, and a free screen only if no hidden way works | the user decides, because the attack target is missed |
 | 3 | Milestone 7: images, spoken replies, acting on what is on the screen | session 2 | yes to the plan, downloads, targets for acting on the screen | waiting |
-| 4 | Milestone 8: attacks and reliability | sessions 1 to 3 | yes to the plan | waiting |
+| 4 | Milestone 8: attacks and reliability | sessions 1 to 3 | yes to the plan | part 1 done early, 2027-01-02 (decision 50): 58 of 60 broken results noticed, target met. Part 2 waits: attacks, hidden orders, task score |
 | 5 | Milestone 9: full interface and installer | session 4 | yes to the plan, choice of components, a clean Windows account that the user makes | built, taken early (decision 45): the final setup file, its test on a clean account and the first real online calls are open |
 | 6 | Milestone 6: MCP, last (decision 38) | session 5 | yes to the plan, new packages | waiting |
 

@@ -216,6 +216,8 @@ Words, spoken or typed, enter through `Assistant.say`. Approvals enter through `
 
 **Since Milestone 3**, an unfinished task is also saved: its steps, file paths and the values read from documents, such as vendors and amounts. It is erased when the task ends or is stopped, or when the user clicks "Leave it", and SQLite overwrites the erased rows (`secure_delete`). It stays saved in two cases besides a crash: SOVA is closed in the middle, or the card after a crash is put off with Escape or a new request. SOVA then asks again at the next start. The user chose this on 2026-12-25 over keeping finished tasks.
 
+**Update, 2027-01-02:** overwriting was not enough, so the file is also written again after such a task ([decision 50](#50-what-was-erased-is-gone-and-a-broken-result-is-noticed)).
+
 ## 23. Misheard names
 
 Speech gets names slightly wrong: "electricity pill" for "electricity bill", "nodes" for "notes". `mend` in `sova/assistant.py` puts the real name back before the model sees the request.
@@ -354,13 +356,14 @@ The user chose all three on 2026-12-25.
 - **What is remembered is never given to the model.** The history is searched and shown by Python, so an old entry cannot steer a new request.
 - **Questions about the history** ("When did I move the lease?") are recognised by their words and leave no entry. "Which files did I change last week?" still searches the files, as before.
 - **Update, 2026-12-27:** the model now recognises them (`past_requests`), not a list of words. They still leave no entry.
+- **Update, 2027-01-02:** the undo list keeps the real name of such a file only until the next change of a file or the next start (decision 50).
 
 ## 35. Deleting is real
 
 - **Only a click in the SOVA window deletes.** There is no tool for it, so neither the model nor a voice can.
 - **An entry goes with everything written down for it:** log lines, measurements, its undo, the choices made in it, and a task that waits to be continued. The window says so before it deletes. "Delete all" also takes log lines that belong to no entry.
 - **Nothing is deleted in the middle of a request.** SOVA could still need it, or write it down again.
-- **The file is written again after each deletion** (`vacuum`). A test found why this is needed: with `secure_delete` for the database and for the index, words of deleted entries still stood in the unused part of pages after 300 deletions. If SOVA is killed in between, the next start does it.
+- **The file is written again after each deletion** (`vacuum`). A test found why this is needed: with `secure_delete` for the database and for the index, words of deleted entries still stood in the unused part of pages after 300 deletions. If SOVA is killed in between, the next start does it. Since 2027-01-02 this also happens after a task has ended (decision 50).
 - **Limit:** SQLite uses short-lived files beside the database and in the temporary folder. Windows deletes them but does not overwrite them, so special recovery software might find pieces. Backups made by other programs are not touched either.
 
 For an interview: the index is updated by triggers in the same transaction as the entry (an external-content table), so a crash cannot leave the two different. Deleting personal data from indexes, logs and backups is what the GDPR calls the right to erasure, and the index is the place people forget.
@@ -663,3 +666,30 @@ The plan was approved by the user on 2026-12-30. Built in `sova/loop.py`, for pr
 - **A problem stands above every tab,** and a sentence that names another tab has a button that opens it.
 
 **For a job:** tabs hide things, so check what the long page gave for free: every setting is still somewhere, words such as "below" still lead somewhere, and an error is seen whichever tab is open.
+
+## 50. What was erased is gone, and a broken result is noticed
+
+*2027-01-02, the user's yes to the plan: "Yes, build it". This is part 1 of Milestone 8. The attacks are part 2.*
+
+**Values of a task that ended**
+
+- **The fault:** with many waiting tasks, a value of an erased task still stood in the database file in 5 of 491 random runs. With only a few tasks it never happened (819 runs). SQLite overwrites an erased row, but not the older copy it leaves behind when it moves a row to another page. This is the same cause as in decision 35.
+- **The repair:** the whole file is written again at the end of each request that erased something (`Store.tidy`). It takes 0.2 s with 10,000 entries. If the file is busy, it is done after the next request or at the next start.
+
+**A password in a request about files**
+
+- **Two leaks were new.** "undo" after such a request, and an answer to a question of SOVA ("To what name?", "hunter2"), wrote the name into the history and the log. Each request was judged by its own words only. Now an undo and an answer are private when the request before them was.
+- **The undo list needs the real name.** It now keeps it only until the next change of a file or the next start. **The price:** after that, this change cannot be undone. Turned down: an entry without words that the user deletes by hand.
+- **No word rule was added or removed.** The check for passwords that was there decides.
+- **Limits:** "rename notes to hunter2", without the word password, is not noticed. Deleting the entry removes it. If the user later does something else with a file that has a password in its name, that name is kept like any other.
+
+**Broken results**
+
+- **58 of 60 were noticed** (target 57). The cases, the rule and their checksums were committed before the one run. The fault sits in the step that does the work, never in the check, and a second look without SOVA's checks confirms that each result is really wrong.
+- **Two gaps were closed before the run**, seen while reading the code: a zip was compared by names, sizes and its own checksum but not with the original files, and a new file was not looked at after it got its final name. A new file that cannot be read back now counts as wrong instead of ending in "Something went wrong inside SOVA". The score without these repairs was not measured.
+- **The 2 misses:**
+  - Windows deletes a file for good while an older file from the same place is in the Recycle Bin. SOVA takes the older one for it.
+  - Two digits change places while a PDF is read. Nothing in the text shows it, so only a second way of reading could.
+- **Limits:** the same developer wrote the tools, the checks and the cases. The Recycle Bin was a pretend one. The case "text became a formula" also changed the text: a formula with exactly the same letters as the text would not be seen. Apps, web pages, sound and recovery after a crash are not among the 60.
+
+**For a job:** deleting a row is not erasing it. Ask where copies are: free pages, indexes, journals, backups. And a check is only worth what it has caught, so put faults in on purpose (fault injection, or mutation testing for code), fix the rule for "noticed" before the run, and count false alarms too.

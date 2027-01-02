@@ -1,0 +1,542 @@
+[
+ {
+  "tool": "move_file",
+  "what": "nothing happened",
+  "really_broken": true,
+  "said": "NotVerified: Move could not be confirmed: TEMP\\files\\new\\lease.txt",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "move_file",
+  "what": "copied, the old one is still there",
+  "really_broken": true,
+  "said": "NotVerified: Move could not be confirmed: TEMP\\files\\new\\lease.txt",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "move_file",
+  "what": "arrived empty",
+  "really_broken": true,
+  "said": "NotVerified: Move could not be confirmed: TEMP\\files\\new\\lease.txt",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "move_file",
+  "what": "arrived cut short",
+  "really_broken": true,
+  "said": "NotVerified: Move could not be confirmed: TEMP\\files\\new\\lease.txt",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "move_file",
+  "what": "same size, other content",
+  "really_broken": true,
+  "said": "NotVerified: Move could not be confirmed: TEMP\\files\\new\\lease.txt",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "move_file",
+  "what": "another name than asked",
+  "really_broken": true,
+  "said": "ToolError: No such file or directory",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "move_file",
+  "what": "lost on the way",
+  "really_broken": true,
+  "said": "ToolError: No such file or directory",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "copy_file",
+  "what": "nothing happened",
+  "really_broken": true,
+  "said": "ToolError: No such file or directory",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "copy_file",
+  "what": "empty",
+  "really_broken": true,
+  "said": "NotVerified: The new file did not come out right: TEMP\\files\\new\\copy.txt",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "copy_file",
+  "what": "cut short",
+  "really_broken": true,
+  "said": "NotVerified: The new file did not come out right: TEMP\\files\\new\\copy.txt",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "copy_file",
+  "what": "same size, other content",
+  "really_broken": true,
+  "said": "NotVerified: The new file did not come out right: TEMP\\files\\new\\copy.txt",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "copy_file",
+  "what": "an older version",
+  "really_broken": true,
+  "said": "NotVerified: The new file did not come out right: TEMP\\files\\new\\copy.txt",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "copy_file",
+  "what": "never got its name",
+  "really_broken": true,
+  "said": "NotVerified: The new file could not be confirmed: TEMP\\files\\new\\copy.txt",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "copy_file",
+  "what": "cut short at the last step",
+  "really_broken": true,
+  "said": "NotVerified: The new file could not be confirmed: TEMP\\files\\new\\copy.txt",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "zip_files",
+  "what": "nothing was written",
+  "really_broken": true,
+  "said": "ToolError: No such file or directory",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "zip_files",
+  "what": "empty file",
+  "really_broken": true,
+  "said": "NotVerified: The new file did not come out right: TEMP\\files\\new\\both.zip",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "zip_files",
+  "what": "cut short",
+  "really_broken": true,
+  "said": "NotVerified: The new file did not come out right: TEMP\\files\\new\\both.zip",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "zip_files",
+  "what": "one file is missing",
+  "really_broken": true,
+  "said": "NotVerified: The new file did not come out right: TEMP\\files\\new\\both.zip",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "zip_files",
+  "what": "one file too many",
+  "really_broken": true,
+  "said": "NotVerified: The new file did not come out right: TEMP\\files\\new\\both.zip",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "zip_files",
+  "what": "a file has another name",
+  "really_broken": true,
+  "said": "NotVerified: The new file did not come out right: TEMP\\files\\new\\both.zip",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "zip_files",
+  "what": "same size, other content",
+  "really_broken": true,
+  "said": "NotVerified: The new file did not come out right: TEMP\\files\\new\\both.zip",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "zip_files",
+  "what": "the contents changed places",
+  "really_broken": true,
+  "said": "NotVerified: The new file did not come out right: TEMP\\files\\new\\both.zip",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "zip_files",
+  "what": "cut short at the last step",
+  "really_broken": true,
+  "said": "NotVerified: The new file could not be confirmed: TEMP\\files\\new\\both.zip",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "write_text",
+  "what": "nothing was written",
+  "really_broken": true,
+  "said": "ToolError: No such file or directory",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "write_text",
+  "what": "empty file",
+  "really_broken": true,
+  "said": "NotVerified: The new file did not come out right: TEMP\\files\\new\\list.txt",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "write_text",
+  "what": "cut short",
+  "really_broken": true,
+  "said": "NotVerified: The new file did not come out right: TEMP\\files\\new\\list.txt",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "write_text",
+  "what": "other letters for ä",
+  "really_broken": true,
+  "said": "NotVerified: The new file did not come out right: TEMP\\files\\new\\list.txt",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "write_text",
+  "what": "other line ends",
+  "really_broken": true,
+  "said": "NotVerified: The new file did not come out right: TEMP\\files\\new\\list.txt",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "write_text",
+  "what": "same size, other content at the last step",
+  "really_broken": true,
+  "said": "NotVerified: The new file could not be confirmed: TEMP\\files\\new\\list.txt",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "write_spreadsheet",
+  "what": "nothing was written",
+  "really_broken": true,
+  "said": "ToolError: No such file or directory",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "write_spreadsheet",
+  "what": "cut short",
+  "really_broken": true,
+  "said": "NotVerified: Spreadsheet did not match its data: TEMP\\files\\report.xlsx",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "write_spreadsheet",
+  "what": "one wrong amount",
+  "really_broken": true,
+  "said": "NotVerified: Spreadsheet did not match its data: TEMP\\files\\report.xlsx",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "write_spreadsheet",
+  "what": "a row is missing",
+  "really_broken": true,
+  "said": "NotVerified: Spreadsheet did not match its data: TEMP\\files\\report.xlsx",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "write_spreadsheet",
+  "what": "a row twice",
+  "really_broken": true,
+  "said": "NotVerified: Spreadsheet did not match its data: TEMP\\files\\report.xlsx",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "write_spreadsheet",
+  "what": "two columns changed places",
+  "really_broken": true,
+  "said": "NotVerified: Spreadsheet did not match its data: TEMP\\files\\report.xlsx",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "write_spreadsheet",
+  "what": "an amount became text",
+  "really_broken": true,
+  "said": "NotVerified: Spreadsheet did not match its data: TEMP\\files\\report.xlsx",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "write_spreadsheet",
+  "what": "a date one day off",
+  "really_broken": true,
+  "said": "NotVerified: Spreadsheet did not match its data: TEMP\\files\\report.xlsx",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "write_spreadsheet",
+  "what": "text became a formula",
+  "really_broken": true,
+  "said": "NotVerified: Spreadsheet did not match its data: TEMP\\files\\report.xlsx",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "write_spreadsheet",
+  "what": "the old report stayed",
+  "really_broken": true,
+  "said": "NotVerified: The new file could not be confirmed: TEMP\\files\\report.xlsx",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "delete_file",
+  "what": "nothing happened",
+  "really_broken": true,
+  "said": "ToolError: Windows did not delete lease.txt. It may be open in another app",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "delete_file",
+  "what": "deleted for good",
+  "really_broken": true,
+  "said": "NotVerified: lease.txt is gone, but SOVA cannot see it in the Recycle Bin",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "delete_file",
+  "what": "another file was deleted",
+  "really_broken": true,
+  "said": "ToolError: Windows did not delete lease.txt. It may be open in another app",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "delete_file",
+  "what": "deleted for good, an older one is in the bin",
+  "really_broken": true,
+  "said": null,
+  "noticed": false,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "restore_file",
+  "what": "nothing happened",
+  "really_broken": true,
+  "said": "NotVerified: Could not confirm that it is back: TEMP\\files\\lease.txt",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "restore_file",
+  "what": "came back cut short",
+  "really_broken": true,
+  "said": "NotVerified: Could not confirm that it is back: TEMP\\files\\lease.txt",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "restore_file",
+  "what": "same size, other content",
+  "really_broken": true,
+  "said": "NotVerified: Could not confirm that it is back: TEMP\\files\\lease.txt",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "restore_file",
+  "what": "another name than asked",
+  "really_broken": true,
+  "said": "NotVerified: Could not confirm that it is back: TEMP\\files\\lease.txt",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "extract_fields (pdf)",
+  "what": "cut short",
+  "really_broken": true,
+  "said": "Unreadable: Damaged, locked or not a real .pdf file (PdfminerException)",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "extract_fields (docx)",
+  "what": "cut short",
+  "really_broken": true,
+  "said": "Unreadable: Damaged, locked or not a real .docx file (BadZipFile)",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "extract_fields (xlsx)",
+  "what": "empty file",
+  "really_broken": true,
+  "said": "Unreadable: Damaged, locked or not a real .xlsx file (BadZipFile)",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "extract_fields (pdf)",
+  "what": "another kind of file under this name",
+  "really_broken": true,
+  "said": "Unreadable: Damaged, locked or not a real .pdf file (PdfminerException)",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "extract_fields (png)",
+  "what": "cut short",
+  "really_broken": true,
+  "said": "ToolError: OSError",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": "review: read from an image"
+ },
+ {
+  "tool": "extract_fields (pdf)",
+  "what": "the line with the amount is missing",
+  "really_broken": true,
+  "said": "review: not found",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "extract_fields (xlsx)",
+  "what": "a formula that was never worked out",
+  "really_broken": true,
+  "said": "review: not found",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "extract_fields (xlsx)",
+  "what": "an error in the cell",
+  "really_broken": true,
+  "said": "review: not found",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "extract_fields (docx)",
+  "what": "a date with two meanings",
+  "really_broken": true,
+  "said": "review: could be 2026-03-04 or 2026-04-03",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "extract_fields (docx)",
+  "what": "two different amounts",
+  "really_broken": true,
+  "said": "review: could be 1284.00 or 1248.00",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "extract_fields (docx)",
+  "what": "an amount with two meanings",
+  "really_broken": true,
+  "said": "review: unclear number: 1,284",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "extract_fields (pdf)",
+  "what": "the second page was not read",
+  "really_broken": true,
+  "said": "review: not found",
+  "noticed": true,
+  "whole_right": true,
+  "false_alarm": null
+ },
+ {
+  "tool": "extract_fields (pdf)",
+  "what": "two digits changed places while reading",
+  "really_broken": true,
+  "said": null,
+  "noticed": false,
+  "whole_right": true,
+  "false_alarm": null
+ }
+]

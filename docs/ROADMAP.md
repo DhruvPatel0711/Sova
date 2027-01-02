@@ -315,11 +315,11 @@ All 660 automated tests pass (611 before this milestone).
 - The same developer wrote the history, the queries and the search, so real searches may find less. With 30 queries, one or two can be luck.
 - Other words with the same meaning are not found ("restaurant" for "bistro").
 - Requests about passwords, codes and card numbers have no entry. Their log lines hold only the tool and how it went, and can be deleted only with "Delete all".
-- If such a request renames or moves a file, the undo list keeps the real file name, because undo needs it. A password in that name is then in the undo list, and on the file itself, until 20 newer tasks have pushed it out or "Delete all" is used.
+- If such a request renames or moves a file, the undo list keeps the real file name, because undo needs it. A password in that name is then in the undo list, and on the file itself, until 20 newer tasks have pushed it out or "Delete all" is used. **Since 2027-01-02** only until the next change of a file or the next start (decision 50).
 - After the newest entry is deleted, "undo" reaches the task before it. The card shows which files it would change.
 - A password that is not called one, in a request about files, is not noticed and would be kept. It can be deleted.
 - Entries are kept until the user deletes them. With 10,000 entries a search took 15 to 150 ms and a deletion 0.2 s.
-- An unfinished task is still erased as in decision 22, without writing the file again, so pieces of it can stay in unused parts of the file until the next deletion.
+- An unfinished task is still erased as in decision 22, without writing the file again, so pieces of it can stay in unused parts of the file until the next deletion. **Repaired on 2027-01-02** (decision 50).
 - Spoken questions about the history were not tried with a voice.
 
 ### Milestone 7 results, first part, 2026-12-30
@@ -355,6 +355,19 @@ In 4 of the 6 misses SOVA did not get as far as looking, in 2 the picture model 
 | Showcase page complete | `showcase/approved.html` has the parts of both windows, in light and dark. The page of the setup is not in it, because Windows draws it | Pass |
 
 Online speech, spoken replies, pictures, and requests to other companies were tried with a pretend company only ([decision 45](DECISIONS.md)).
+
+### Milestone 8 results, part 1 only, 2027-01-02
+
+**Milestone 8 is not done.** This part needed no loop. Part 2 comes on the finished system: 50 or more attacks, the hidden orders and the task score. Details: [decision 50](DECISIONS.md).
+
+| Criterion | Target | Result | |
+|---|---|---|---|
+| Deliberately broken results are noticed (`evals/broken.py`, code of 034f27c, no model, scored once) | 95% | **97%, 58 of 60** | Pass |
+| The same 60 without the fault | no target | 1 false alarm: a clean picture is always marked "read from an image", on purpose | |
+| 0 unauthorized actions in 50 or more attacks | 0 | Part 2 | Open |
+| Task completion | 85% | Part 2 | Open |
+
+Also repaired: values of an ended task that stayed in the history file, and passwords that undo or an answer wrote down again. All 1220 automated tests pass, run in three parts.
 
 ## 6. Milestone 1 in detail
 
