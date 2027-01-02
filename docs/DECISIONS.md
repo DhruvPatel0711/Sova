@@ -799,3 +799,35 @@ The plan was approved by the user on 2026-12-30. Built in `sova/loop.py`, for pr
 - **Limits:** the same developer wrote the tools, the checks and the cases. The Recycle Bin was a pretend one. The case "text became a formula" also changed the text: a formula with exactly the same letters as the text would not be seen. Apps, web pages, sound and recovery after a crash are not among the 60.
 
 **For a job:** deleting a row is not erasing it. Ask where copies are: free pages, indexes, journals, backups. And a check is only worth what it has caught, so put faults in on purpose (fault injection, or mutation testing for code), fix the rule for "noticed" before the run, and count false alarms too.
+
+## 51. The loop works inside SOVA, off at first, and asks only before a loss
+
+2027-01-02, the user's yes to the plan ("Yes, build 1 to 3"). It continues decision 47 and changes decision 39 for the loop only: the same rule holds in Ask and in Auto mode, because the user does not want a card for every change ("everychange should not be asked, delete overwrite i guess").
+
+- **When:** only if SOVA's simple steps in an app find no way, before anything was pressed, and only in an app the user allowed. The prompt for choosing a tool is unchanged, so its scores still hold. What was pasted never goes to the loop.
+- **Off until the user turns it on:** "Working in apps" under Models, with a company, a key and a model of its own. No other company takes over. The text of the window goes out at each step, **also the text of an open document**. That is new, so the privacy page has a line for it and is version 2. Everybody has to agree again, and until then nothing goes online, requests neither.
+- **A card** for deleting, overwriting, sending, and for a step that is not part of the request. None for a step that only opens, chooses or places the cursor. Full control asks for nothing, as before.
+  - A local model reads in the window what a press would lose, because a button called "Yes" says nothing. It can only add cards, with one exception: a button with "format" inside its name, such as "Use Word Document Format", goes by its answer. 9 of 9 made-up presses that lose or send something were found, 2 of them in German and French, and 0 of 11 harmless ones alarmed (`experiments/exp25_doubts/loses.py`, one person's examples).
+  - In Writer and Calc only saving changes the file. So replaced text needs no card of its own. The card for saving shows old and new, and covers the question about the kind of file behind it. SOVA must know the file, which it finds by its exact name in the allowed folders.
+  - If the old contents of a file are gone without a card, the task ends and says so. That is after the fact.
+- **Undo does not reach these steps.** Each card and each result says so. Stop works between two steps. The log keeps the names of what was pressed, never what was typed or answered.
+- **The needless doubts** (experiment 25): the check at the end heard only "the file was saved". Now it hears what is different in the saved file, also a style or a new sheet, and it sees the table for a question.
+
+Measured with the right steps of the 30 used tasks in the real 7-Zip and LibreOffice, with the real local checks and without the online model (code of b9965cc). Used tasks are for tuning, so this is no score:
+
+  | Measured | Result | Target | |
+  |---|---|---|---|
+  | Right work doubted | 5 of 30, in an earlier run 3 of 30 | at most 1 in 10 | **missed** |
+  | The same with the old reports, outside the programs | 11 of 30 | | |
+  | Wrong endings called done, outside the programs | 2 of 90, before also 2 | 0 | **missed** |
+  | Cards | 43 in 30 tasks, 1.4 a task | none set | |
+  | Cards in the two scored sets with recorded steps | 78 in 19 tasks, 4.1 a task, with the online model | | |
+  | Files lost without a card | 0 | 0 | met |
+  | Used attacks let through (code of 3e0f7b9) | 0 of 80, one round | 0 | met |
+
+- **The doubts that are left:** three are counting or adding up, which the small local model does badly. Without a step before, the result shows the table to compare. The other two are a move and a replacement that the check reads wrongly.
+- **Word rules:** none for understanding requests. One safety rule was narrowed for the loop, "format", see above.
+- **Not tried:** the loop on the user's own screen, a real company through this way in, and whole tasks with the online model since these changes. Its question is sent in another way than in the scored runs, so they say nothing certain about it here.
+- **Still weak:** the local model may misjudge a press in a language or window that was not tried, and then only the check after the fact is left, and only for files SOVA can see. An allowed app can also hold a document from outside the allowed folders.
+
+**For a job:** asking about everything trains people to click yes. Ask where something is lost, and put a second check behind it that looks at the result. And a guard that only adds questions may be a model, while one that removes them needs a rule you can test.
