@@ -11,7 +11,7 @@ import win32con
 import win32gui
 import win32gui_struct
 
-from .loop import Part
+from .loop import Part, Unreadable
 
 LEGACY = 10018  # the pattern that holds what the older interface says. LibreOffice shows paragraphs and cells only there
 ALERT = 8  # the older role of a message such as "Search key replaced 2 times."
@@ -19,6 +19,7 @@ ROWS, COLUMNS = 30, 12  # cells that are looked at
 FREE = 3  # empty rows shown under a table. shortcut: a cell further away cannot be reached, show the cells that the request names when that is needed
 STRIDES = (16384, 1024)  # columns in a sheet, by which LibreOffice numbers its cells
 SETTLE, LATE = 0.6, 8  # seconds after a step, and the longest wait for a window
+BUSY = 30  # seconds in which a window that gives errors is read again, as on a busy computer
 PRESSED = {"Button": "button", "SplitButton": "button", "Hyperlink": "button", "MenuItem": "menu", "CheckBox": "switch", "RadioButton": "choice", "ListItem": "item", "TabItem": "tab", "TreeItem": "item"}
 NO_WINDOW = ("UAC", "SysShadow", "tooltips", "SALTMPSUBFRAME")  # classes of shadows, hints and open menus
 
@@ -140,14 +141,14 @@ class RealWindow:
         return missing(step.text) if step.do == "type" else "; ".join(self._nowhere())
 
     def do(self, step):
-        """True if the program took the step."""
+        """True if the program took the step, False if not, None if nobody saw it."""
         f = self.found.get(step.part)
         if f is None or step.do == "type" and f.part.kind != "box":
             return False
         try:
             took = self._type(f, step.text) if step.do == "type" else self._press(f)
-        except Exception:  # the program closed the window, or does not allow this
-            took = False
+        except Exception:  # the program closed the window, does not allow this, or answered too late and did it all the same
+            took = None
         if step.do == "type" and took:
             self._typed[step.part] = step.text
         self._settle()
@@ -158,6 +159,7 @@ class RealWindow:
                 time.sleep(0.5)
                 self._at = 0
                 self._read()
+            took = took or (None if now is None else False)
         return took
 
     def _settle(self):
@@ -172,20 +174,28 @@ class RealWindow:
         self._read()
 
     def _top(self):
-        return next((h for h in self.windows() if win32gui.IsWindowEnabled(h) and not win32gui.GetClassName(h).startswith(NO_WINDOW)), None)
+        for h in self.windows():
+            try:
+                if win32gui.IsWindowEnabled(h) and not win32gui.GetClassName(h).startswith(NO_WINDOW):
+                    return h
+            except win32gui.error:  # it closed in the meantime
+                pass
+        return None
 
     def _read(self):
         if time.monotonic() - self._at < 0.5:  # the loop asks for title and parts one after the other
             return
-        end = time.monotonic() + LATE
+        begin = time.monotonic()
+        end = begin + LATE
         while True:
             try:
                 h = self._top()
                 rows = self._parts(h) if h else []
-            except Exception:  # parts came and went while they were read
-                if time.monotonic() > end:
-                    raise
-                rows = []
+            except Exception as e:  # parts came and went while they were read, or the computer is busy
+                if time.monotonic() > begin + BUSY:
+                    raise Unreadable("The window of the program cannot be read. The computer may be too busy") from e
+                time.sleep(0.5)
+                continue
             if rows or not h and not self.windows() or time.monotonic() > end:  # a busy program shows an empty window for a moment
                 break
             time.sleep(0.5)
@@ -314,10 +324,13 @@ class RealWindow:
 
     def _wake(self, f):
         """A cell tells its new value only once another one is in use."""
-        other = next(x for x in self.found.values() if x.how == "cell" and x.part.name != f.part.name)
-        for e in (other, f, other):
-            time.sleep(0.3)
-            e.element.accSelect(3, 0)
+        other = next((x for x in self.found.values() if x.how == "cell" and x.part.name != f.part.name), None)
+        try:
+            for e in (other, f, other) if other else ():  # a busy program shows no cells for a moment
+                time.sleep(0.3)
+                e.element.accSelect(3, 0)
+        except Exception:  # too late. do() sees whether the value arrived, and comes here again
+            pass
 
 
 def _key(h, key):

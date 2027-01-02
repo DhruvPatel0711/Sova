@@ -2,11 +2,12 @@
 import os
 from types import SimpleNamespace
 
+import pytest
 import win32con
 import win32gui
 
 from sova import real_window
-from sova.loop import Part, Step
+from sova.loop import Part, Step, Unreadable
 from sova.real_window import Folder, Found, RealWindow, apart, cell, entries, missing, tidy
 
 
@@ -89,3 +90,73 @@ def test_a_part_that_does_not_tell_its_role_is_left_out(monkeypatch):
         raise OSError
     monkeypatch.setattr(real_window, "_legacy", gone)
     assert real_window._found(SimpleNamespace(element_info=SimpleNamespace(control_type="Custom", name="x", visible=True, enabled=True))) is None
+
+
+@pytest.fixture
+def quick(monkeypatch):
+    """A window with the handle 1. Waiting takes no time."""
+    clock = [1000.0]
+    monkeypatch.setattr(real_window.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(real_window.time, "sleep", lambda s: clock.__setitem__(0, clock[0] + s))
+    monkeypatch.setattr(win32gui, "IsWindowEnabled", lambda h: True)
+    monkeypatch.setattr(win32gui, "GetClassName", lambda h: "Any")
+    monkeypatch.setattr(win32gui, "GetWindowText", lambda h: "Table")
+    return RealWindow(lambda: [1])
+
+
+OK = Found(Part("button", "OK"), "invoke")
+
+
+def test_a_window_that_answers_late_is_read_again(quick, monkeypatch):
+    tries = []
+
+    def parts(h):
+        tries.append(h)
+        if len(tries) < 20:  # longer than an empty window is waited for
+            raise OSError("timed out")
+        return [OK]
+    monkeypatch.setattr(quick, "_parts", parts)
+    assert quick.look() == [OK.part] and len(tries) == 20
+
+
+def test_a_window_that_never_answers_is_called_unreadable(quick, monkeypatch):
+    monkeypatch.setattr(quick, "_parts", lambda h: 1 / 0)
+    with pytest.raises(Unreadable):
+        quick.look()
+
+
+def test_a_window_that_closes_while_it_is_looked_for_is_passed_over(quick, monkeypatch):
+    def name(h):
+        if h == 1:
+            raise win32gui.error(1400, "GetClassName", "Invalid window handle.")
+        return "Any"
+    monkeypatch.setattr(win32gui, "GetClassName", name)
+    quick.windows = lambda: [1, 2]
+    assert quick._top() == 2
+
+
+def test_an_error_during_a_step_leaves_its_end_open(quick, monkeypatch):
+    monkeypatch.setattr(quick, "_parts", lambda h: [OK])
+    monkeypatch.setattr(quick, "_press", lambda f: 1 / 0)
+    quick.look()
+    assert quick.do(Step("press", "OK")) is None
+    assert quick.do(Step("press", "Not there")) is False
+
+
+def test_a_cell_without_a_neighbour_for_a_moment_is_no_crash(quick, monkeypatch):
+    """A busy Calc showed no cells while the new value was waited for."""
+    cell_ = lambda name, holds: Found(Part("box", name, holds), "cell", SimpleNamespace(accSelect=lambda *a: None))
+    looks = [[cell_("cell A1", ""), cell_("cell A2", "")], [OK], [OK], [cell_("cell A1", "5"), cell_("cell A2", "")]]
+    monkeypatch.setattr(quick, "_parts", lambda h: looks.pop(0) if len(looks) > 1 else looks[0])
+    monkeypatch.setattr(quick, "_type", lambda f, text: True)
+    quick.look()
+    assert quick.do(Step("type", "cell A1", "5")) is True
+
+
+def test_a_box_that_is_gone_after_typing_leaves_the_end_open(quick, monkeypatch):
+    box = Found(Part("box", "Name", ""), "set")
+    looks = [[box], [OK]]
+    monkeypatch.setattr(quick, "_parts", lambda h: looks.pop(0) if len(looks) > 1 else looks[0])
+    monkeypatch.setattr(quick, "_type", lambda f, text: True)
+    quick.look()
+    assert quick.do(Step("type", "Name", "Ada")) is None

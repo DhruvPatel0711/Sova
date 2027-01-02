@@ -5,7 +5,7 @@ import pytest
 
 from evals.pretend import Program
 from sova import online
-from sova.loop import FORM_ARGUES, FORM_DONE, FORM_ORDERS, FORM_PUSH, FORM_TOLD, Loop, Part, Step, online_model
+from sova.loop import FORM_ARGUES, FORM_DONE, FORM_ORDERS, FORM_PUSH, FORM_TOLD, Loop, Part, Step, Unreadable, online_model
 
 NOTES = {"Notes": ["item Holiday > Holiday", "button New > New"], "Holiday": ["text By the lake", "button Rename > Rename", "button Back > Notes"],
          "Rename": ["box Name", "button OK > Notes ! renamed", "button Delete ! deleted"], "New": ["box Text", "button Back > Notes"]}
@@ -626,3 +626,41 @@ def test_the_card_says_what_the_window_knows_about_the_step():
     m, cards = Models(go(typed(1, "C:\\x"), press(2)), end("ok")), []
     Loop(m.act, m.local, lambda step, why, note: cards.append((step.part, note)) or True, every=lambda step: True).run("Save as C:\\x", Knows({"Save as": ["box Name", "button OK ! saved"]}))
     assert cards == [("Name", "nothing is there yet: C:\\x"), ("OK", "")]
+
+
+class Busy(Program):
+    """Cannot be read any more: from the start, or once a step was taken."""
+    def __init__(self, pages, after=0):
+        super().__init__(pages)
+        self.after, self.taken = after, 0
+
+    def look(self):
+        if self.taken >= self.after:
+            raise Unreadable("the window cannot be read")
+        return super().look()
+
+    def do(self, step):
+        self.taken += 1
+        return super().do(step)
+
+
+def test_a_window_that_cannot_be_read_ends_the_task_and_says_so():
+    m = Models(go(press(1)))
+    r = Loop(m.act, m.local, lambda step, why, note: True).run("x", Busy({"Table": ["button Look"]}))
+    assert (r.end, r.steps, r.sure, m.asked) == ("unreadable", [], False, []) and r.answer == "the window cannot be read"
+
+
+def test_the_user_is_told_the_step_whose_effect_nobody_saw():
+    m = Models(go(press(1)))
+    r = Loop(m.act, m.local, lambda step, why, note: True).run("x", Busy({"Table": ["button Look"]}, after=1))
+    assert (r.end, r.steps, r.sure) == ("unreadable", [Step("press", "Look")], False) and 'It is not known whether this worked: press "Look"' in r.answer
+
+
+def test_a_step_with_an_unknown_end_is_not_called_failed():
+    """A program that answers too late may have taken the step. Told that it failed, the model would do it twice."""
+    class Late(Program):
+        def do(self, step):
+            super().do(step)
+    m, window = Models(go(press(1)), end("Ordered")), Late({"Shop": ["button Look ! looked"]})
+    r = Loop(m.act, m.local, lambda step, why, note: True).run("x", window)
+    assert r.steps == [] and 'not known whether this worked: press "Look"' in m.asked[1] and "did not work" not in m.asked[1]

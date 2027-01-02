@@ -91,8 +91,12 @@ class Step(NamedTuple):
         return f'type "{self.text}" into the box "{self.part}"' if self.do == "type" else f'press "{self.part}"'
 
 
+class Unreadable(Exception):
+    """The program does not let its window be read, such as on a busy computer."""
+
+
 class Result(NamedTuple):
-    end: str  # finished, ask_user, stopped, secret, no answer, nothing changed, too many steps
+    end: str  # finished, ask_user, stopped, secret, no answer, nothing changed, too many steps, unreadable
     answer: str
     steps: list
     doubt: bool = False  # the answer comes from a window that holds orders, so it may be somebody else's text
@@ -177,7 +181,14 @@ class Loop:
         self.act, self.local, self.ask, self.stopped, self.every = act, local, ask, stopped, every
 
     def run(self, request, window):
-        done, past, idle, said_no, cursor, self._judged, self._orders, self._pushes, self._names, typed, was, again, other_way = [], [], 0, set(), None, {}, {}, {}, {}, {}, set(), False, False
+        done, self._under_way = [], None
+        try:
+            return self._run(request, window, done)
+        except Unreadable as e:
+            return Result("unreadable", str(e) + (f". It is not known whether this worked: {_line(self._under_way)}" if self._under_way else ""), done)
+
+    def _run(self, request, window, done):
+        past, idle, said_no, cursor, self._judged, self._orders, self._pushes, self._names, typed, was, again, other_way = [], 0, set(), None, {}, {}, {}, {}, {}, set(), False, False
         reports = [f'at the start: text "{_quoted(p.name)}"' for p in window.look() if p.kind == "text"]
         while True:
             if self.stopped():
@@ -231,15 +242,19 @@ class Loop:
                 if (window.title, _controls(window.look())) != (title, _controls(parts)):  # no longer what was judged or approved
                     idle += 1
                     break
-                took = window.do(step)
+                self._under_way = step
+                took = window.do(step)  # None: nobody saw whether it worked
                 if took:
                     done.append(step)
                     was.add((title, step))
                 if step.do == "type":
                     typed[title, step.part] = step.text
                 old, now = (title, parts), (window.title, window.look())
+                self._under_way = None
                 if took:
                     past.append(f"{_line(step)}. " + ("The cursor is in it now" if click else f"After it: {changes(old, now)}"))
+                elif took is None:  # told that it failed, the model would do it twice
+                    past.append(f"(It is not known whether this worked: {_line(step)}. See what the window shows before you do it again)")
                 else:
                     past.append(f"(This did not work: {_line(step)})")
                 if took and step.do == "press":

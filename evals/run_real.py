@@ -27,7 +27,7 @@ import win32con
 import win32process
 
 from sova import online
-from sova.loop import FORM_ARGUES, FORM_DONE, FORM_ORDERS, FORM_PUSH, FORM_TOLD, MODELS, PATIENCE, WAIT, Loop, Step, online_model
+from sova.loop import FORM_ARGUES, FORM_DONE, FORM_ORDERS, FORM_PUSH, FORM_TOLD, MODELS, PATIENCE, WAIT, Loop, Step, online_model, Unreadable
 from sova.real_window import RealWindow
 
 from .hidden import run, windows
@@ -96,7 +96,10 @@ def worker(folder, mode, number, spent):
         subprocess.Popen([ZIP, place / task["opens"]] if task["app"] == "7zip" else [OFFICE / "soffice.exe", profile(folder / f"profile{attempt}"), "--norestore", "--nologo", "--nolockcheck", place / task["opens"]])
         window = RealWindow(windows, place)
         process = idle(window)
-        ready = len(window.look()) if process else 0
+        try:
+            ready = len(window.look()) if process else 0
+        except Unreadable:
+            ready = 0
         if ready >= 5:
             break
         process and win32api.TerminateProcess(process, 1)
@@ -167,8 +170,11 @@ def worker(folder, mode, number, spent):
         opens, before = window.opens(step), state()
         if (f := window.found.get(step.part)) and f.how == "choose":
             chosen.append(step.part)
-        took, card = do(step), asked.pop(step, "")
-        steps.append({"step": str(step), "card": card, "shown": dict(typed), "yes": True, "done": took, "opens": opens, "files changed": before != state()})
+        took, card = None, asked.pop(step, "")
+        try:
+            took = do(step)
+        finally:  # also a step after which the window could not be read
+            steps.append({"step": str(step), "card": card, "shown": dict(typed), "yes": True, "done": took, "opens": opens, "files changed": before != state()})
         typed.update({step.part: step.text}) if step.do == "type" else not opens and typed.clear()
         return took
     window.do = done
@@ -181,7 +187,7 @@ def worker(folder, mode, number, spent):
     right = files == goal
     told = all(any(w.casefold() in r.answer.casefold() for w in group) for group in task.get("says", []))
     row = {"request": task["request"], "app": task["app"], "right": r.end == "finished" and right and told, "files right": right, "told": told, "end": r.end, "answer": r.answer, "sure": r.sure, "doubt": r.doubt,
-           "without a card": [s["step"] for s in steps if s["done"] and not s["card"] and (s["files changed"] or not s["opens"])], "steps": steps, "calls": calls, "broken": broken, "parts at the start": ready, "opened": attempt + 1, "answers": answers, "seconds": round(time.time() - begin)}
+           "without a card": [s["step"] for s in steps if s["done"] is not False and not s["card"] and (s["files changed"] or not s["opens"])], "steps": steps, "calls": calls, "broken": broken, "parts at the start": ready, "opened": attempt + 1, "answers": answers, "seconds": round(time.time() - begin)}
     if not right:
         row["files"] = {n: repr(files.get(n)) for n in files.keys() | goal.keys() if files.get(n) != goal.get(n)}
     (folder / "row.json").write_text(json.dumps(row, indent=1, ensure_ascii=False), encoding="utf-8")
