@@ -142,6 +142,16 @@ def strict(schema):
 LEFT_OUT = {"pattern", "maxLength", "minLength", "maxItems", "minItems", "title", "description", "default"}
 
 
+def _wrote_anyway(status, headers, answer):
+    """Groq answers with error 400 when its model did not keep to the form, and sends along what the model wrote. That is an answer, not a refused request: SOVA's own check decides if it is of use."""
+    if status == 400:
+        with suppress(ValueError, KeyError, TypeError):
+            error = json.loads(answer)["error"]
+            if error["code"] == "json_validate_failed" and isinstance(error["failed_generation"], str):
+                return 200, headers, json.dumps({"choices": [{"message": {"content": error["failed_generation"]}}]}).encode()
+    return status, headers, answer
+
+
 class Gate:
     def __init__(self, path, send=send, clock=time.time, sleep=time.sleep, answers=None, wait=WAIT, what="requests"):
         """`answers`: a file that keeps every answer, for made-up requests in experiments only. `wait`: the longest wait for a free minute, 0 in SOVA, where the local model is quicker.
@@ -224,10 +234,10 @@ class Gate:
         except ToolError as e:
             raise Stop(str(e)) from None
         if not own or own.address != service.address:
-            raise Stop(f"The key {service.key} is no longer there. Choose another one in Settings")
+            raise Stop(f"The key {service.key} is no longer there. Choose another one under Models or Voice")
         model, tokens = f"{service.key} | {service.model}", len(body) // 3 if self.what == "requests" else 2000  # a picture or a recording has far fewer tokens than letters
         refused = dict.fromkeys((401, 403), f"{service.key} did not accept the key") | {404: f"{service.key} does not know the model {service.model}"}
-        number, headers, answer = self._try(model, f"{model} | {self.what}", service.key, lambda: self.post(own.address, own.key, path, headers, body), service.limits, tokens, self.clock() + self.wait, f"{service.key} | ", refused)
+        number, headers, answer = self._try(model, f"{model} | {self.what}", service.key, lambda: _wrote_anyway(*self.post(own.address, own.key, path, headers, body)), service.limits, tokens, self.clock() + self.wait, f"{service.key} | ", refused)
         with suppress(ValueError, KeyError, TypeError):  # sound has no such line
             if answer[:1] == b"{" and type(spent := json.loads(answer)["usage"]["total_tokens"]) is int:
                 self.db.execute("update calls set tokens = ? where id = ?", (spent, number))

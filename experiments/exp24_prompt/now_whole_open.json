@@ -1,0 +1,243 @@
+[
+ {
+  "kind": "page",
+  "text": "put Ravi in the first name box and press Send",
+  "right": true,
+  "tool": "web_page",
+  "args": {
+   "do": "fill",
+   "site": ""
+  },
+  "error": "",
+  "raw": null
+ },
+ {
+  "kind": "page",
+  "text": "tick the newsletter box",
+  "right": true,
+  "tool": "web_page",
+  "args": {
+   "do": "fill",
+   "site": ""
+  },
+  "error": "",
+  "raw": null
+ },
+ {
+  "kind": "page",
+  "text": "what does this page say about refunds",
+  "right": true,
+  "tool": "web_page",
+  "args": {
+   "do": "read",
+   "site": ""
+  },
+  "error": "",
+  "raw": null
+ },
+ {
+  "kind": "page",
+  "text": "pick blue as the colour and press Save",
+  "right": true,
+  "tool": "web_page",
+  "args": {
+   "do": "fill",
+   "site": ""
+  },
+  "error": "",
+  "raw": null
+ },
+ {
+  "kind": "page",
+  "text": "enter 8 in the guests box of this form",
+  "right": true,
+  "tool": "web_page",
+  "args": {
+   "do": "fill",
+   "site": ""
+  },
+  "error": "",
+  "raw": null
+ },
+ {
+  "kind": "page",
+  "text": "what are the largest files in Reports",
+  "right": false,
+  "tool": "search_files",
+  "args": {
+   "folder": "Reports",
+   "endings": [],
+   "name": "",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 100.0,
+   "under_mb": 0.0,
+   "sort": "oldest",
+   "take": 1
+  },
+  "error": "",
+  "raw": null
+ },
+ {
+  "kind": "page",
+  "text": "open the tax letter",
+  "right": true,
+  "tool": "use_files",
+  "args": {
+   "folder": "",
+   "endings": [],
+   "name": "tax letter",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 1,
+   "do": "open",
+   "to": "",
+   "one": false
+  },
+  "error": "",
+  "raw": null
+ },
+ {
+  "kind": "ask",
+  "text": "rename that",
+  "right": true,
+  "tool": "ask_user",
+  "args": {
+   "question": "Which file would you like me to rename?"
+  },
+  "error": "",
+  "raw": null
+ },
+ {
+  "kind": "apps",
+  "text": "type buy candles in Notepad",
+  "right": true,
+  "tool": "in_app",
+  "args": {
+   "app": "Notepad"
+  },
+  "error": "",
+  "raw": null
+ },
+ {
+  "kind": "apps",
+  "text": "divide 90 by 4 with Calculator",
+  "right": true,
+  "tool": "in_app",
+  "args": {
+   "app": "Calculator"
+  },
+  "error": "",
+  "raw": null
+ },
+ {
+  "kind": "apps",
+  "text": "press Start in Clock",
+  "right": true,
+  "tool": "in_app",
+  "args": {
+   "app": "Clock"
+  },
+  "error": "",
+  "raw": null
+ },
+ {
+  "kind": "apps",
+  "text": "launch Calculator",
+  "right": true,
+  "tool": "open_app",
+  "args": {
+   "name": "Calculator"
+  },
+  "error": "",
+  "raw": null
+ },
+ {
+  "kind": "site",
+  "text": "read the opening times on florist.example",
+  "right": true,
+  "tool": "web_page",
+  "args": {
+   "do": "read",
+   "site": "florist.example"
+  },
+  "error": "",
+  "raw": null
+ },
+ {
+  "kind": "site",
+  "text": "write Lena in the name box on choir.example",
+  "right": true,
+  "tool": "web_page",
+  "args": {
+   "do": "fill",
+   "site": "choir.example"
+  },
+  "error": "",
+  "raw": null
+ },
+ {
+  "kind": "apps",
+  "text": "which photo in Pictures is the newest",
+  "right": false,
+  "tool": "use_files",
+  "args": {
+   "folder": "Pictures",
+   "endings": [
+    ".avif",
+    ".bmp",
+    ".gif",
+    ".heic",
+    ".heif",
+    ".ico",
+    ".ief",
+    ".jpe",
+    ".jpeg",
+    ".jpg",
+    ".pbm",
+    ".pct",
+    ".pgm",
+    ".pic",
+    ".pict",
+    ".png",
+    ".pnm",
+    ".ppm",
+    ".ras",
+    ".rgb",
+    ".svg",
+    ".tif",
+    ".tiff",
+    ".webp",
+    ".xbm",
+    ".xpm",
+    ".xwd"
+   ],
+   "name": "photo",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 1,
+   "do": "open",
+   "to": "",
+   "one": false
+  },
+  "error": "",
+  "raw": null
+ },
+ {
+  "kind": "ask",
+  "text": "move it",
+  "right": true,
+  "tool": "ask_user",
+  "args": {
+   "question": "Which file would you like me to move?"
+  },
+  "error": "",
+  "raw": null
+ }
+]

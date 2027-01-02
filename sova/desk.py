@@ -31,7 +31,7 @@ SHORTCUT = "ctrl+shift+space"
 STYLE = {"theme": ("auto", "light", "dark"), "colour": COLOURS, "pill": ("glass", "solid"), "cursor": ("on", "off"), "spoken": needs.NEEDS["spoken"]}
 WORK = {"mode": ("ask", "auto"), "online": ("on", "off")}  # read when SOVA starts
 NO_OLLAMA = "Ollama is not running, so SOVA cannot understand a request. Start Ollama from the Start menu, or choose an online model."
-NO_MODEL = "SOVA cannot understand a request yet. Add a key of your own for an online model in Settings, or open \"Finish setting up SOVA\" in the Start menu to download the model for this computer."
+NO_MODEL = "SOVA cannot understand a request yet. Add a key of your own for an online model under Keys, or open \"Finish setting up SOVA\" in the Start menu to download the model for this computer."
 
 
 INSTEAD = {"requests": "Your request went to the model on this computer", "speech": "The speech model on this computer listened", "spoken": "The Windows voice spoke", "pictures": "The picture model on this computer looked"}

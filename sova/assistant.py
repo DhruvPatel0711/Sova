@@ -247,7 +247,7 @@ class Assistant:
         store.entry = None
         if how == "resumed":
             store.entry = store.entry_of(text[0])
-        elif how == "back" or acting.keepable(text):
+        elif how == "back" or acting.keepable(" / ".join([*(m["content"] for m in self._asked), text])) and not (UNDO.fullmatch(text) and store.last_is_private()):  # an answer, or an undo, would repeat the secret of the request before it
             store.open_entry(self._asked_entry if self._asked else None)
         store.private = store.entry is None
         try:
@@ -293,6 +293,7 @@ class Assistant:
             self._times["total"] = time.perf_counter() - begin
             self.session.store.measure({"how": how, "outcome": outcome, **self._did, "seconds": {k: round(v, 2) for k, v in self._times.items() if v is not None}, "memory": self.planner.memory()})
             store.entry, store.private = None, False
+            store.tidy()
 
     # --- the history -----------------------------------------------------------
 
@@ -773,7 +774,7 @@ class Assistant:
         if app not in self.session.desktop.allowed:
             why = apps.refusal(app)
             return self._refuse(f"SOVA does not control {name}", f"SOVA can open it, but never presses or types in it, because {why}." + (" A program that plays along could get you banned." if why == apps.GAME else "")
-                                if why else f"SOVA may not press or type in {name} yet. You can add it in the SOVA window, under Settings.")
+                                if why else f"SOVA may not press or type in {name} yet. You can add it in the SOVA window, under Access.")
         found = self._copy(text, acting.APP, acting.STEPS_SCHEMA, acting.Steps)
         plan = put_back(acting.steps(found, text), self._whole)
         plan = plan and [s for s in plan if s["do"] != "press" or key(s["what"]) not in (key(name), key("open " + name))]  # it is opened anyway
@@ -1231,9 +1232,11 @@ class Assistant:
         if not rows:
             return self._result({"title": "Nothing to undo", "text": "SOVA has no move left to take back."})
         if not any(source or destination for _, _, source, destination, _ in rows):  # an app, a page or the volume: there is nothing to put back
+            forgotten = store.private and not rows[0][-1]
+            why = "That request spoke of a password, a code or a card number, so SOVA no longer has the names." if forgotten else f"The last thing SOVA did was in {plain(rows[0][-1]) or 'the sound settings'}. SOVA cannot take back what it pressed, typed or sent."
             store.drop([i for i, *_ in rows])
             more = " Say undo again to go back to the task before it." if store.last_task()[1] else ""
-            return self._result({"title": "That cannot be undone", "text": f"The last thing SOVA did was in {plain(rows[0][-1]) or 'the sound settings'}. SOVA cannot take back what it pressed, typed or sent.{more}"})
+            return self._result({"title": "That cannot be undone", "text": f"{why}{more}"})
         actions, left, over, freed, new = [], [], [], set(), 0
         for i, _, source, destination, proof in rows:  # newest first, so a place is free again before it is needed
             self._check()

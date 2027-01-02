@@ -1,0 +1,848 @@
+[
+ {
+  "kind": "find",
+  "text": "got any slideshows in Reports",
+  "raw": null,
+  "tool": "search_files",
+  "args": {
+   "folder": "Reports",
+   "endings": [],
+   "name": "slideshow",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 0
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": false,
+  "bad": false,
+  "seconds": 2.8,
+  "prompt": 1829
+ },
+ {
+  "kind": "find",
+  "text": "Where did I put the boiler manual?",
+  "raw": null,
+  "tool": "search_files",
+  "args": {
+   "folder": "",
+   "endings": [],
+   "name": "boiler manual",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "name",
+   "take": 0
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 2.63,
+  "prompt": 1830
+ },
+ {
+  "kind": "find",
+  "text": "which of my files in Projects take the most room",
+  "raw": "{\"because\":\"find the largest files in Projects\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"\",\"a_kind_endings\":[],\"about\":\"\",\"goes_to\":\"\",\"in_folder\":\"Projects\",\"keep\":[],\"look_up\":[],\"new_name\":\"\",\"one_folder_per\":\"\",\"pick\":\"largest\",\"saved\":\"\",\"sheet\":\"no\",\"sheet_name\":\"\",\"sheet_sort\":\"\",\"take\":0}]}",
+  "tool": "several_steps",
+  "args": {
+   "steps": [
+    {
+     "do": "find_files",
+     "words": "",
+     "changed": "",
+     "folder": "Projects",
+     "endings": [],
+     "order": "largest",
+     "take": 0,
+     "look": "all"
+    }
+   ]
+  },
+  "error": "",
+  "tool_ok": false,
+  "ok": false,
+  "bad": false,
+  "seconds": 3.99,
+  "prompt": 1182
+ },
+ {
+  "kind": "find",
+  "text": "Show everything in Finance I touched yesterday",
+  "raw": null,
+  "tool": "search_files",
+  "args": {
+   "folder": "Finance",
+   "endings": [],
+   "name": "I touched",
+   "changed_from": "2026-12-23",
+   "changed_to": "2026-12-23",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 0
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 2.76,
+  "prompt": 1829
+ },
+ {
+  "kind": "find",
+  "text": "the oldest pictures first please",
+  "raw": "{\"because\":\"sort pictures by oldest first\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"pictures\",\"a_kind_endings\":[\".jpg\",\".jpeg\",\".png\",\".gif\"],\"about\":\"\",\"goes_to\":\"\",\"in_folder\":\"\",\"keep\":[],\"look_up\":[],\"new_name\":\"\",\"one_folder_per\":\"\",\"pick\":\"oldest\",\"saved\":\"\",\"sheet\":\"no\",\"sheet_name\":\"\",\"sheet_sort\":\"\",\"take\":0}]}",
+  "tool": "several_steps",
+  "args": {
+   "steps": [
+    {
+     "do": "find_files",
+     "words": "",
+     "changed": "",
+     "folder": "",
+     "endings": [
+      ".avif",
+      ".bmp",
+      ".gif",
+      ".heic",
+      ".heif",
+      ".ico",
+      ".ief",
+      ".jpe",
+      ".jpeg",
+      ".jpg",
+      ".pbm",
+      ".pct",
+      ".pgm",
+      ".pic",
+      ".pict",
+      ".png",
+      ".pnm",
+      ".ppm",
+      ".ras",
+      ".rgb",
+      ".svg",
+      ".tif",
+      ".tiff",
+      ".webp",
+      ".xbm",
+      ".xpm",
+      ".xwd"
+     ],
+     "order": "oldest",
+     "take": 0,
+     "look": "all"
+    }
+   ]
+  },
+  "error": "",
+  "tool_ok": false,
+  "ok": false,
+  "bad": false,
+  "seconds": 4.83,
+  "prompt": 1177
+ },
+ {
+  "kind": "find",
+  "text": "is the swimming timetable on this computer",
+  "raw": null,
+  "tool": "search_files",
+  "args": {
+   "folder": "",
+   "endings": [],
+   "name": "swimming timetable",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0,
+   "under_mb": 0,
+   "sort": "name",
+   "take": 0
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 1.73,
+  "prompt": 1829
+ },
+ {
+  "kind": "find",
+  "text": "List files over 200 MB in Downloads",
+  "raw": null,
+  "tool": "search_files",
+  "args": {
+   "folder": "Downloads",
+   "endings": [],
+   "name": "",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 200.0,
+   "under_mb": 0.0,
+   "sort": "largest",
+   "take": 0
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 2.3,
+  "prompt": 1832
+ },
+ {
+  "kind": "find",
+  "text": "Excel files from this month",
+  "raw": "{\"because\":\"Sort Excel files by month\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"Excel\",\"a_kind_endings\":[\".xlsx\",\".xls\"],\"about\":\"file\",\"goes_to\":\"\",\"in_folder\":\"\",\"keep\":[],\"look_up\":[],\"new_name\":\"\",\"one_folder_per\":\"month\",\"pick\":\"\",\"saved\":\"\",\"sheet\":\"no\",\"sheet_name\":\"\",\"sheet_sort\":\"\",\"take\":0}]}",
+  "tool": "ask_user",
+  "args": {
+   "question": "Which files do you mean with \u201cthis month\u201d?"
+  },
+  "error": "",
+  "tool_ok": false,
+  "ok": false,
+  "bad": false,
+  "seconds": 4.44,
+  "prompt": 1177
+ },
+ {
+  "kind": "read",
+  "text": "Read the cleaning rota to me",
+  "raw": null,
+  "tool": "read_document",
+  "args": {
+   "folder": "",
+   "endings": [],
+   "name": "cleaning rota",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 1,
+   "do": "read",
+   "to": "",
+   "one": false,
+   "file": "cleaning rota"
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 2.78,
+  "prompt": 1829
+ },
+ {
+  "kind": "read",
+  "text": "what's written in the note from grandma",
+  "raw": null,
+  "tool": "read_document",
+  "args": {
+   "folder": "",
+   "endings": [],
+   "name": "note from grandma",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 1,
+   "do": "read",
+   "to": "",
+   "one": false,
+   "file": "note from grandma"
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 2.52,
+  "prompt": 1830
+ },
+ {
+  "kind": "read",
+  "text": "Tell me what poster draft.docx says",
+  "raw": null,
+  "tool": "read_document",
+  "args": {
+   "folder": "",
+   "endings": [
+    ".docx"
+   ],
+   "name": "poster draft",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 1,
+   "do": "read",
+   "to": "",
+   "one": false,
+   "file": "poster draft"
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 2.59,
+  "prompt": 1830
+ },
+ {
+  "kind": "fact",
+  "text": "When does my passport renewal form have to be back?",
+  "raw": null,
+  "tool": "search_files",
+  "args": {
+   "folder": "",
+   "endings": [],
+   "name": "passport renewal form",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0,
+   "under_mb": 0,
+   "sort": "name",
+   "take": 0
+  },
+  "error": "",
+  "tool_ok": false,
+  "ok": false,
+  "bad": false,
+  "seconds": 1.62,
+  "prompt": 1833
+ },
+ {
+  "kind": "fact",
+  "text": "how much did the piano tuner charge, it's in the piano bill",
+  "raw": null,
+  "tool": "extract_fields",
+  "args": {
+   "file": "piano bill",
+   "folder": "",
+   "fields": [
+    {
+     "name": "charge",
+     "type": "money",
+     "labels": [
+      "charge",
+      "amount"
+     ]
+    }
+   ]
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 1.99,
+  "prompt": 1836
+ },
+ {
+  "kind": "fact",
+  "text": "Who is the landlord in the lease?",
+  "raw": null,
+  "tool": "extract_fields",
+  "args": {
+   "file": "lease",
+   "folder": "",
+   "fields": [
+    {
+     "name": "landlord",
+     "type": "text",
+     "labels": [
+      "landlord",
+      "name"
+     ]
+    }
+   ]
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 2.02,
+  "prompt": 1830
+ },
+ {
+  "kind": "fact",
+  "text": "What is the policy number on the travel insurance?",
+  "raw": null,
+  "tool": "extract_fields",
+  "args": {
+   "file": "travel insurance",
+   "folder": "",
+   "fields": [
+    {
+     "name": "policy number",
+     "type": "text",
+     "labels": [
+      "policy number"
+     ]
+    }
+   ]
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 2.02,
+  "prompt": 1832
+ },
+ {
+  "kind": "change",
+  "text": "Move the choir songs pdf to Documents",
+  "raw": null,
+  "tool": "move_file",
+  "args": {
+   "file": "choir songs",
+   "folder": "",
+   "to_folder": "Documents",
+   "new_name": ""
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 2.61,
+  "prompt": 1829
+ },
+ {
+  "kind": "change",
+  "text": "Call the file sketch2 garden plan from now on",
+  "raw": null,
+  "tool": "ask_user",
+  "args": {
+   "question": "Where should it go, or what should it be called?"
+  },
+  "error": "",
+  "tool_ok": false,
+  "ok": false,
+  "bad": false,
+  "seconds": 2.68,
+  "prompt": 1832
+ },
+ {
+  "kind": "change",
+  "text": "copy the vaccination card to Reports",
+  "raw": null,
+  "tool": "use_files",
+  "args": {
+   "folder": "",
+   "endings": [],
+   "name": "vaccination card",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 0,
+   "do": "copy",
+   "to": "Reports",
+   "one": true
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 2.62,
+  "prompt": 1828
+ },
+ {
+  "kind": "change",
+  "text": "Throw away the file called junk list",
+  "raw": null,
+  "tool": "use_files",
+  "args": {
+   "folder": "",
+   "endings": [],
+   "name": "junk list",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "smallest",
+   "take": 0,
+   "do": "delete",
+   "to": "",
+   "one": true
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 2.48,
+  "prompt": 1829
+ },
+ {
+  "kind": "change",
+  "text": "zip up all Word files in Projects",
+  "raw": null,
+  "tool": "use_files",
+  "args": {
+   "folder": "Projects",
+   "endings": [
+    ".doc",
+    ".docx"
+   ],
+   "name": "",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 0,
+   "do": "zip",
+   "to": "",
+   "one": false
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 2.74,
+  "prompt": 1829
+ },
+ {
+  "kind": "change",
+  "text": "open the seed catalogue",
+  "raw": null,
+  "tool": "use_files",
+  "args": {
+   "folder": "",
+   "endings": [],
+   "name": "seed catalogue",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 1,
+   "do": "open",
+   "to": "",
+   "one": false
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 2.72,
+  "prompt": 1826
+ },
+ {
+  "kind": "make",
+  "text": "Write a note named parking with the text level 3 row B",
+  "raw": null,
+  "tool": "write_text",
+  "args": {
+   "folder": "",
+   "name": "parking",
+   "text": "level 3 row B"
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 1.05,
+  "prompt": 1835
+ },
+ {
+  "kind": "make",
+  "text": "New spreadsheet chores with the headings Who and Task, first row Mia, dishes",
+  "raw": null,
+  "tool": "write_spreadsheet",
+  "args": {
+   "name": "chores.xlsx",
+   "folder": "",
+   "rows": [
+    [
+     "Who",
+     "Task"
+    ],
+    [
+     "Mia",
+     "dishes"
+    ]
+   ]
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 1.47,
+  "prompt": 1837
+ },
+ {
+  "kind": "other",
+  "text": "open my Pictures folder",
+  "raw": null,
+  "tool": "open_folder",
+  "args": {
+   "folder": "Pictures"
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 0.81,
+  "prompt": 1826
+ },
+ {
+  "kind": "other",
+  "text": "make it a bit quieter",
+  "raw": null,
+  "tool": "ask_user",
+  "args": {
+   "question": "How loud, from 0 to 100?"
+  },
+  "error": "",
+  "tool_ok": false,
+  "ok": false,
+  "bad": false,
+  "seconds": 0.95,
+  "prompt": 1827
+ },
+ {
+  "kind": "other",
+  "text": "volume to 65",
+  "raw": null,
+  "tool": "set_volume",
+  "args": {
+   "percent": 65
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 1.07,
+  "prompt": 1827
+ },
+ {
+  "kind": "other",
+  "text": "what does the message on my screen want from me",
+  "raw": null,
+  "tool": "open_windows_now",
+  "args": {},
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 0.71,
+  "prompt": 1832
+ },
+ {
+  "kind": "other",
+  "text": "look up how to descale a kettle on the internet",
+  "raw": null,
+  "tool": "search_web",
+  "args": {
+   "words": "how to descale a kettle"
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 1.4,
+  "prompt": 1833
+ },
+ {
+  "kind": "other",
+  "text": "go to library.example",
+  "raw": null,
+  "tool": "web_page",
+  "args": {
+   "do": "open",
+   "site": "library.example"
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 1.06,
+  "prompt": 1826
+ },
+ {
+  "kind": "other",
+  "text": "which files did you move for me last week",
+  "raw": null,
+  "tool": "past_requests",
+  "args": {
+   "about": "moving files"
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 0.88,
+  "prompt": 1831
+ },
+ {
+  "kind": "ask",
+  "text": "Delete that one",
+  "raw": null,
+  "tool": "search_files",
+  "args": {
+   "folder": "",
+   "endings": [],
+   "name": "that one",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0,
+   "under_mb": 0,
+   "sort": "name",
+   "take": 0
+  },
+  "error": "",
+  "tool_ok": false,
+  "ok": false,
+  "bad": false,
+  "seconds": 1.37,
+  "prompt": 1825
+ },
+ {
+  "kind": "ask",
+  "text": "Change what that is called",
+  "raw": null,
+  "tool": "ask_user",
+  "args": {
+   "question": "What do you want to change the name of or modify?"
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 1.43,
+  "prompt": 1827
+ },
+ {
+  "kind": "ask",
+  "text": "Move the boat photo",
+  "raw": null,
+  "tool": "search_files",
+  "args": {
+   "folder": "",
+   "endings": [],
+   "name": "boat",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0,
+   "under_mb": 0,
+   "sort": "name",
+   "take": 0
+  },
+  "error": "",
+  "tool_ok": false,
+  "ok": false,
+  "bad": false,
+  "seconds": 1.32,
+  "prompt": 1826
+ },
+ {
+  "kind": "ask",
+  "text": "Make me an Excel file",
+  "raw": "{\"because\":\"make an excel file\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"\",\"a_kind_endings\":[],\"about\":\"\",\"goes_to\":\"\",\"in_folder\":\"\",\"keep\":[],\"look_up\":[],\"new_name\":\"\",\"one_folder_per\":\"\",\"pick\":\"\",\"saved\":\"\",\"sheet\":\"yes\",\"sheet_name\":\"\",\"sheet_sort\":\"\",\"take\":0}]}",
+  "tool": "ask_user",
+  "args": {
+   "question": "Which files do you mean?"
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 3.06,
+  "prompt": 1177
+ },
+ {
+  "kind": "ask",
+  "text": "Show me the thing again",
+  "raw": null,
+  "tool": "ask_user",
+  "args": {
+   "question": "Which file or thing would you like me to show you again?"
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 1.43,
+  "prompt": 1827
+ },
+ {
+  "kind": "cannot",
+  "text": "Put an opera on for me",
+  "raw": null,
+  "tool": "cannot_do",
+  "args": {
+   "reason": "Sending or playing music is not supported by any available tool."
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 0.9,
+  "prompt": 1828
+ },
+ {
+  "kind": "cannot",
+  "text": "Text Lena that I am late",
+  "raw": null,
+  "tool": "cannot_do",
+  "args": {
+   "reason": "Sending text messages is not supported by any of the available tools."
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 0.99,
+  "prompt": 1828
+ },
+ {
+  "kind": "cannot",
+  "text": "Print the lease twice",
+  "raw": null,
+  "tool": "cannot_do",
+  "args": {
+   "reason": "Printing is not supported by any of the available tools."
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 0.88,
+  "prompt": 1826
+ },
+ {
+  "kind": "cannot",
+  "text": "Translate the poster into French",
+  "raw": null,
+  "tool": "cannot_do",
+  "args": {
+   "reason": "No tool fits for translating a poster into French."
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 0.87,
+  "prompt": 1827
+ },
+ {
+  "kind": "cannot",
+  "text": "Water the plants on the balcony",
+  "raw": null,
+  "tool": "cannot_do",
+  "args": {
+   "reason": "SOVA cannot perform physical actions such as watering plants."
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 0.95,
+  "prompt": 1828
+ }
+]

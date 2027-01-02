@@ -1,0 +1,268 @@
+[
+ {
+  "text": "what videos have I got",
+  "right": true,
+  "seconds": 6.9,
+  "title": "Found 2 files",
+  "found": 2,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "list everything in downloads that is bigger than 50 megabytes",
+  "right": true,
+  "seconds": 5.2,
+  "title": "Found 4 files",
+  "found": 4,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "do I have any e-books",
+  "right": true,
+  "seconds": 5.2,
+  "title": "Found 1 file",
+  "found": 1,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "show me the stuff I downloaded in the last week",
+  "right": false,
+  "seconds": 5.3,
+  "title": "Found 4 files",
+  "found": 4,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": [],
+  "rows": [
+   "leer.txt",
+   "report-draft.docx",
+   "todo.txt",
+   "trailer.mkv"
+  ],
+  "said": "Looked for: from 2026-12-25; to 2027-01-01. 300 MB together."
+ },
+ {
+  "text": "which is the biggest file in my downloads",
+  "right": true,
+  "seconds": 5.2,
+  "title": "Found 1 file",
+  "found": 1,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "how much space do my pictures take up",
+  "right": true,
+  "seconds": 5.9,
+  "title": "Found 3 files",
+  "found": 3,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "get rid of the installers in downloads",
+  "right": true,
+  "seconds": 6.7,
+  "title": "Done: 2 changes made and checked",
+  "found": 0,
+  "cards": [
+   "No name fits “installers”. Do you mean all 2 files?",
+   "Delete 2 files?"
+  ],
+  "gone": [
+   "Downloads/driver.msi",
+   "Downloads/setup-editor.exe"
+  ],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "delete leer.txt",
+  "right": true,
+  "seconds": 5.5,
+  "title": "Downloads\\leer.txt is in the Recycle Bin",
+  "found": 0,
+  "cards": [
+   "Delete 1 file?"
+  ],
+  "gone": [
+   "Downloads/leer.txt"
+  ],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "copy the water bill to Archive",
+  "right": true,
+  "seconds": 6.2,
+  "title": "Saved Documents\\Archive\\water bill.txt",
+  "found": 0,
+  "cards": [
+   "Copy 1 file?"
+  ],
+  "gone": [],
+  "new": [
+   "Documents/Archive/water bill.txt"
+  ],
+  "opened": []
+ },
+ {
+  "text": "move the videos from downloads into a folder called Films",
+  "right": false,
+  "seconds": 5.7,
+  "title": "That did not work",
+  "found": 0,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": [],
+  "rows": [],
+  "said": "No file called videos was found"
+ },
+ {
+  "text": "make a zip of all my pictures",
+  "right": true,
+  "seconds": 6.2,
+  "title": "Saved Pictures\\Files.zip",
+  "found": 0,
+  "cards": [
+   "Zip 3 files?"
+  ],
+  "gone": [],
+  "new": [
+   "Pictures/Files.zip"
+  ],
+  "opened": []
+ },
+ {
+  "text": "rename todo to chores",
+  "right": true,
+  "seconds": 5.6,
+  "title": "Now at Documents\\chores.txt",
+  "found": 0,
+  "cards": [
+   "Rename 1 file?"
+  ],
+  "gone": [
+   "Documents/todo.txt"
+  ],
+  "new": [
+   "Documents/chores.txt"
+  ],
+  "opened": []
+ },
+ {
+  "text": "open the pictures folder",
+  "right": true,
+  "seconds": 2.1,
+  "title": "Opened Pictures",
+  "found": 0,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": [
+   "Pictures"
+  ]
+ },
+ {
+  "text": "open the gym contract",
+  "right": true,
+  "seconds": 5.1,
+  "title": "Opened gym contract.txt",
+  "found": 0,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": [
+   "gym contract.txt"
+  ]
+ },
+ {
+  "text": "what does my todo say",
+  "right": true,
+  "seconds": 5.3,
+  "title": "todo.txt",
+  "found": 0,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "how much is the water bill",
+  "right": false,
+  "seconds": 9.4,
+  "title": "Which amounts do you mean?",
+  "found": 0,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": [],
+  "rows": [],
+  "said": ""
+ },
+ {
+  "text": "write a note called groceries that says milk and rice",
+  "right": true,
+  "seconds": 2.8,
+  "title": "Saved Downloads\\groceries.txt",
+  "found": 0,
+  "cards": [
+   "Where should it go?",
+   "Create 1 file?"
+  ],
+  "gone": [],
+  "new": [
+   "Downloads/groceries.txt"
+  ],
+  "opened": []
+ },
+ {
+  "text": "turn the sound down to 20 percent",
+  "right": true,
+  "seconds": 2.5,
+  "title": "The volume is 20%",
+  "found": 0,
+  "cards": [
+   "Set the volume to 20%?"
+  ],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "delete those",
+  "right": true,
+  "seconds": 2.6,
+  "title": "Which file do you want to delete?",
+  "found": 0,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "order me a taxi",
+  "right": true,
+  "seconds": 2.4,
+  "title": "SOVA cannot do that yet",
+  "found": 0,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ }
+]

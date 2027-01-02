@@ -138,7 +138,7 @@ def only_one():
 
 PROGRAM = f"Ollama, the program that runs the models. It takes {UNPACKED} GB once installed"
 PARTS = {"--requests": "Understand requests (2.5 GB)", "--speech": "Understand speech (0.7 GB)", "--pictures": "Answer questions about pictures and the screen (3.3 GB)"}
-KEY = "To understand requests, SOVA needs the model on this computer, or a key of your own for an online model: add it in SOVA's Settings."
+KEY = "To understand requests, SOVA needs the model on this computer, or a key of your own for an online model: add it in the SOVA window, under Keys."
 
 
 def choose():

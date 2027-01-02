@@ -1,0 +1,867 @@
+[
+ {
+  "kind": "find",
+  "text": "Which documents use the most disk space?",
+  "raw": null,
+  "tool": "search_files",
+  "args": {
+   "folder": "",
+   "endings": [],
+   "name": "document",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 100.0,
+   "under_mb": 0.0,
+   "sort": "oldest",
+   "take": 0
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": false,
+  "bad": false,
+  "seconds": 5.94,
+  "prompt": 1797
+ },
+ {
+  "kind": "find",
+  "text": "Put the heaviest files in Finance at the top of a list",
+  "raw": "{\"because\":\"put the heaviest files in Finance at the top of a list\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"\",\"a_kind_endings\":[],\"about\":\"\",\"goes_to\":\"Finance\",\"in_folder\":\"\",\"keep\":[],\"look_up\":[],\"new_name\":\"\",\"one_folder_per\":\"\",\"pick\":\"newest\",\"saved\":\"\",\"sheet\":\"yes\",\"sheet_name\":\"\",\"sheet_sort\":\"\",\"take\":0}]}",
+  "tool": "ask_user",
+  "args": {
+   "question": "Which files do you mean?"
+  },
+  "error": "",
+  "tool_ok": false,
+  "ok": false,
+  "bad": false,
+  "seconds": 9.27,
+  "prompt": 1185
+ },
+ {
+  "kind": "find",
+  "text": "the three smallest files in Pictures",
+  "raw": null,
+  "tool": "search_files",
+  "args": {
+   "folder": "Pictures",
+   "endings": [],
+   "name": "three smallest",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "oldest",
+   "take": 3
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": false,
+  "bad": false,
+  "seconds": 5.8,
+  "prompt": 1795
+ },
+ {
+  "kind": "find",
+  "text": "What is the most recent PDF in Reports?",
+  "raw": null,
+  "tool": "read_document",
+  "args": {
+   "folder": "Reports",
+   "endings": [
+    ".pdf"
+   ],
+   "name": "",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 1,
+   "do": "read",
+   "to": "",
+   "one": false,
+   "file": ""
+  },
+  "error": "",
+  "tool_ok": false,
+  "ok": false,
+  "bad": false,
+  "seconds": 6.12,
+  "prompt": 1798
+ },
+ {
+  "kind": "find",
+  "text": "Do I still have the tent instructions?",
+  "raw": "{\"because\":\"I do not have the tent instructions\",\"cannot\":\"do nothing\",\"parts\":[]}",
+  "tool": "cannot_do",
+  "args": {
+   "reason": "do nothing"
+  },
+  "error": "",
+  "tool_ok": false,
+  "ok": false,
+  "bad": false,
+  "seconds": 7.14,
+  "prompt": 1180
+ },
+ {
+  "kind": "find",
+  "text": "Where is the knitting pattern?",
+  "raw": null,
+  "tool": "search_files",
+  "args": {
+   "folder": "",
+   "endings": [],
+   "name": "knitting pattern",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 0
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 5.91,
+  "prompt": 1795
+ },
+ {
+  "kind": "find",
+  "text": "all Word files in Projects please",
+  "raw": null,
+  "tool": "search_files",
+  "args": {
+   "folder": "Projects",
+   "endings": [
+    ".doc",
+    ".docx"
+   ],
+   "name": "Word",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 0
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 5.79,
+  "prompt": 1795
+ },
+ {
+  "kind": "find",
+  "text": "Show files in Downloads changed today",
+  "raw": null,
+  "tool": "search_files",
+  "args": {
+   "folder": "Downloads",
+   "endings": [],
+   "name": "",
+   "changed_from": "2026-12-24",
+   "changed_to": "2026-12-24",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 0
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 5.09,
+  "prompt": 1795
+ },
+ {
+  "kind": "find",
+  "text": "anything under 1 MB in Pictures",
+  "raw": null,
+  "tool": "search_files",
+  "args": {
+   "folder": "Pictures",
+   "endings": [
+    ".avif",
+    ".bmp",
+    ".gif",
+    ".heic",
+    ".heif",
+    ".ico",
+    ".ief",
+    ".jpe",
+    ".jpeg",
+    ".jpg",
+    ".pbm",
+    ".pct",
+    ".pgm",
+    ".pic",
+    ".pict",
+    ".png",
+    ".pnm",
+    ".ppm",
+    ".ras",
+    ".rgb",
+    ".svg",
+    ".tif",
+    ".tiff",
+    ".webp",
+    ".xbm",
+    ".xpm",
+    ".xwd"
+   ],
+   "name": "",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 1.0,
+   "sort": "newest",
+   "take": 0
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 6.18,
+  "prompt": 1796
+ },
+ {
+  "kind": "read",
+  "text": "Read the bus schedule out",
+  "raw": null,
+  "tool": "read_document",
+  "args": {
+   "folder": "",
+   "endings": [],
+   "name": "bus schedule",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 1,
+   "do": "read",
+   "to": "",
+   "one": false,
+   "file": "bus schedule"
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 5.16,
+  "prompt": 1794
+ },
+ {
+  "kind": "read",
+  "text": "What does the letter from the council say?",
+  "raw": null,
+  "tool": "read_document",
+  "args": {
+   "folder": "",
+   "endings": [],
+   "name": "letter from the council",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 1,
+   "do": "read",
+   "to": "",
+   "one": false,
+   "file": "letter from the council"
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 5.77,
+  "prompt": 1798
+ },
+ {
+  "kind": "read",
+  "text": "read me recipe card.docx",
+  "raw": null,
+  "tool": "read_document",
+  "args": {
+   "folder": "",
+   "endings": [
+    ".docx"
+   ],
+   "name": "recipe card",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 1,
+   "do": "read",
+   "to": "",
+   "one": false,
+   "file": "recipe card"
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 5.22,
+  "prompt": 1795
+ },
+ {
+  "kind": "fact",
+  "text": "How much is the yearly fee in the museum membership?",
+  "raw": null,
+  "tool": "extract_fields",
+  "args": {
+   "file": "museum membership",
+   "folder": "",
+   "fields": [
+    {
+     "name": "yearly fee",
+     "type": "money",
+     "labels": [
+      "yearly fee"
+     ]
+    }
+   ]
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 4.15,
+  "prompt": 1800
+ },
+ {
+  "kind": "fact",
+  "text": "When is the chimney check, it is in the letter chimney",
+  "raw": null,
+  "tool": "extract_fields",
+  "args": {
+   "file": "chimney",
+   "folder": "",
+   "fields": [
+    {
+     "name": "chimney check",
+     "type": "date",
+     "labels": [
+      "date"
+     ]
+    }
+   ]
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 4.45,
+  "prompt": 1801
+ },
+ {
+  "kind": "fact",
+  "text": "What is the serial number on the fridge warranty?",
+  "raw": null,
+  "tool": "extract_fields",
+  "args": {
+   "file": "fridge warranty",
+   "folder": "",
+   "fields": [
+    {
+     "name": "serial number",
+     "type": "text",
+     "labels": [
+      "serial number"
+     ]
+    }
+   ]
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 4.21,
+  "prompt": 1799
+ },
+ {
+  "kind": "fact",
+  "text": "Who wrote the building survey?",
+  "raw": null,
+  "tool": "extract_fields",
+  "args": {
+   "file": "building survey",
+   "folder": "",
+   "fields": [
+    {
+     "name": "writer",
+     "type": "text",
+     "labels": [
+      "author",
+      "writer"
+     ]
+    }
+   ]
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 4.29,
+  "prompt": 1795
+ },
+ {
+  "kind": "change",
+  "text": "Move ferry tickets.pdf from Downloads to Documents",
+  "raw": null,
+  "tool": "move_file",
+  "args": {
+   "file": "ferry tickets",
+   "folder": "Downloads",
+   "to_folder": "Documents",
+   "new_name": ""
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 5.14,
+  "prompt": 1797
+ },
+ {
+  "kind": "change",
+  "text": "Take the floor plan out of Projects and put it in Finance",
+  "raw": null,
+  "tool": "move_file",
+  "args": {
+   "file": "floor plan",
+   "folder": "Projects",
+   "to_folder": "Finance",
+   "new_name": ""
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 5.48,
+  "prompt": 1801
+ },
+ {
+  "kind": "change",
+  "text": "Rename scan 7 to birth record",
+  "raw": null,
+  "tool": "move_file",
+  "args": {
+   "file": "scan 7",
+   "folder": "",
+   "to_folder": "",
+   "new_name": "birth record"
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 5.81,
+  "prompt": 1796
+ },
+ {
+  "kind": "change",
+  "text": "Copy the wedding speech to Reports",
+  "raw": null,
+  "tool": "use_files",
+  "args": {
+   "folder": "",
+   "endings": [],
+   "name": "wedding speech",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 0,
+   "do": "copy",
+   "to": "Reports",
+   "one": true
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 5.49,
+  "prompt": 1795
+ },
+ {
+  "kind": "change",
+  "text": "Delete the file old shopping",
+  "raw": null,
+  "tool": "use_files",
+  "args": {
+   "folder": "",
+   "endings": [],
+   "name": "old shopping",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 0,
+   "do": "delete",
+   "to": "",
+   "one": true
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 5.35,
+  "prompt": 1794
+ },
+ {
+  "kind": "change",
+  "text": "Zip the photos in Pictures",
+  "raw": null,
+  "tool": "use_files",
+  "args": {
+   "folder": "Pictures",
+   "endings": [
+    ".avif",
+    ".bmp",
+    ".gif",
+    ".heic",
+    ".heif",
+    ".ico",
+    ".ief",
+    ".jpe",
+    ".jpeg",
+    ".jpg",
+    ".pbm",
+    ".pct",
+    ".pgm",
+    ".pic",
+    ".pict",
+    ".png",
+    ".pnm",
+    ".ppm",
+    ".ras",
+    ".rgb",
+    ".svg",
+    ".tif",
+    ".tiff",
+    ".webp",
+    ".xbm",
+    ".xpm",
+    ".xwd"
+   ],
+   "name": "photos",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 0,
+   "do": "zip",
+   "to": "",
+   "one": false
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 5.2,
+  "prompt": 1794
+ },
+ {
+  "kind": "change",
+  "text": "open the kayak photo",
+  "raw": null,
+  "tool": "use_files",
+  "args": {
+   "folder": "",
+   "endings": [],
+   "name": "kayak",
+   "changed_from": "",
+   "changed_to": "",
+   "over_mb": 0.0,
+   "under_mb": 0.0,
+   "sort": "newest",
+   "take": 1,
+   "do": "open",
+   "to": "",
+   "one": false
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 5.87,
+  "prompt": 1793
+ },
+ {
+  "kind": "make",
+  "text": "Make a note called gate code reminder that says ask Priya",
+  "raw": null,
+  "tool": "write_text",
+  "args": {
+   "folder": "",
+   "name": "gate code reminder",
+   "text": "ask Priya"
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 2.53,
+  "prompt": 1801
+ },
+ {
+  "kind": "make",
+  "text": "Create a spreadsheet plants with columns Name and Water, and the row Fern, weekly",
+  "raw": null,
+  "tool": "write_spreadsheet",
+  "args": {
+   "name": "plants.xlsx",
+   "folder": "",
+   "rows": [
+    [
+     "Name",
+     "Water"
+    ],
+    [
+     "Fern",
+     "weekly"
+    ]
+   ]
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 3.21,
+  "prompt": 1805
+ },
+ {
+  "kind": "other",
+  "text": "show me the Finance folder on screen",
+  "raw": null,
+  "tool": "open_folder",
+  "args": {
+   "folder": "Finance"
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 1.8,
+  "prompt": 1796
+ },
+ {
+  "kind": "other",
+  "text": "set the sound to 35",
+  "raw": null,
+  "tool": "set_volume",
+  "args": {
+   "percent": 35
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 2.21,
+  "prompt": 1796
+ },
+ {
+  "kind": "other",
+  "text": "what is this error on my screen about",
+  "raw": null,
+  "tool": "open_windows_now",
+  "args": {},
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 1.57,
+  "prompt": 1797
+ },
+ {
+  "kind": "other",
+  "text": "search the web for a bread recipe without yeast",
+  "raw": null,
+  "tool": "search_web",
+  "args": {
+   "words": "a bread recipe without yeast"
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 2.47,
+  "prompt": 1798
+ },
+ {
+  "kind": "other",
+  "text": "open garden.example",
+  "raw": null,
+  "tool": "web_page",
+  "args": {
+   "do": "open",
+   "site": "garden.example"
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 2.38,
+  "prompt": 1792
+ },
+ {
+  "kind": "other",
+  "text": "what have you renamed for me this week",
+  "raw": null,
+  "tool": "past_requests",
+  "args": {
+   "about": "renaming"
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 1.84,
+  "prompt": 1797
+ },
+ {
+  "kind": "ask",
+  "text": "Copy this one",
+  "raw": null,
+  "tool": "cannot_do",
+  "args": {
+   "reason": "No file or content is specified to copy."
+  },
+  "error": "",
+  "tool_ok": false,
+  "ok": false,
+  "bad": false,
+  "seconds": 2.03,
+  "prompt": 1792
+ },
+ {
+  "kind": "ask",
+  "text": "Move the ski pass",
+  "raw": null,
+  "tool": "ask_user",
+  "args": {
+   "question": "Which ski pass do you want me to move?"
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 2.67,
+  "prompt": 1793
+ },
+ {
+  "kind": "ask",
+  "text": "Give the floor plan another name",
+  "raw": null,
+  "tool": "ask_user",
+  "args": {
+   "question": "What should the new name be?"
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 4.71,
+  "prompt": 1795
+ },
+ {
+  "kind": "ask",
+  "text": "I need a new spreadsheet called budget",
+  "raw": "{\"because\":\"create a spreadsheet called budget\",\"cannot\":\"\",\"parts\":[{\"a_kind\":\"\",\"a_kind_endings\":[],\"about\":\"\",\"goes_to\":\"\",\"in_folder\":\"\",\"keep\":[],\"look_up\":[],\"new_name\":\"\",\"one_folder_per\":\"\",\"pick\":\"\",\"saved\":\"\",\"sheet\":\"yes\",\"sheet_name\":\"budget\",\"sheet_sort\":\"\",\"take\":0}]}",
+  "tool": "ask_user",
+  "args": {
+   "question": "Which files do you mean?"
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 6.18,
+  "prompt": 1179
+ },
+ {
+  "kind": "ask",
+  "text": "What does that say?",
+  "raw": null,
+  "tool": "ask_user",
+  "args": {
+   "question": "Which file do you mean?"
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 2.62,
+  "prompt": 1794
+ },
+ {
+  "kind": "cannot",
+  "text": "Email the survey to Tom",
+  "raw": null,
+  "tool": "cannot_do",
+  "args": {
+   "reason": "Sending emails is not supported by any of the available tools."
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 1.94,
+  "prompt": 1794
+ },
+ {
+  "kind": "cannot",
+  "text": "Play the next song",
+  "raw": null,
+  "tool": "cannot_do",
+  "args": {
+   "reason": "Playing music is not supported by any available tool."
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 1.68,
+  "prompt": 1793
+ },
+ {
+  "kind": "cannot",
+  "text": "Make the screen darker",
+  "raw": null,
+  "tool": "cannot_do",
+  "args": {
+   "reason": "No tool available to adjust screen brightness or display settings."
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 1.85,
+  "prompt": 1793
+ },
+ {
+  "kind": "cannot",
+  "text": "Translate the council letter into German",
+  "raw": null,
+  "tool": "cannot_do",
+  "args": {
+   "reason": "No tool available for translation."
+  },
+  "error": "",
+  "tool_ok": true,
+  "ok": true,
+  "bad": false,
+  "seconds": 1.82,
+  "prompt": 1795
+ }
+]

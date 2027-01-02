@@ -54,7 +54,7 @@ Type: filesandordirs; Name: "{app}\python"
 Type: filesandordirs; Name: "{%TEMP|{app}}\sova-setup"
 
 [Messages]
-FinishedLabel=SOVA is installed.%n%nTo understand requests it needs a key of your own for an online model, which you add in SOVA's Settings, or the model on this computer.%n%n"Finish setting up SOVA" in the Start menu downloads what should run on this computer, now or later.
+FinishedLabel=SOVA is installed.%n%nTo understand requests it needs a key of your own for an online model, which you add in the SOVA window under Keys, or the model on this computer.%n%n"Finish setting up SOVA" in the Start menu downloads what should run on this computer, now or later.
 
 [Code]
 const
@@ -91,7 +91,7 @@ end;
 function ForKey(Param: String): String;
 begin
   Result := '';
-  if (Way.SelectedValueIndex = Online) or (Way.SelectedValueIndex = Both) then Result := ', to add your key in Settings';
+  if (Way.SelectedValueIndex = Online) or (Way.SelectedValueIndex = Both) then Result := ', to add your key under Keys';
 end;
 
 function Parts(Param: String): String;

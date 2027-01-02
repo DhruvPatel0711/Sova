@@ -1,0 +1,751 @@
+[
+ {
+  "kind": "sort",
+  "text": "Which spreadsheets in Finance are the bulkiest?",
+  "six": {
+   "answered": true,
+   "tool": "search_files",
+   "args": {
+    "folder": "Finance",
+    "endings": [
+     ".csv",
+     ".xls",
+     ".xlsx"
+    ],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "largest",
+    "take": 0
+   },
+   "error": "",
+   "wrote": "{\n  \"because\": \"The user wants to find the bulkiest spreadsheets in the Finance folder, so we use files with sort largest, take 0, folder Finance, endings set to spreadsheet types, and show.\",\n  \"choice\": \"files\",\n  \"details\": {\n    \"changed\": \"\",\n    \"empty\": false,\n    \"endings\": [\".xlsx\", \".xls\", \".csv\"],\n    \"folder\": \"Finance\",\n    \"look_up\": [],\n    \"name_has\": \"\",\n    \"new_name\": \"\",\n    \"over_mb\": 0,\n    \"sort\": \"largest\",\n    \"take\": 0,\n    \"then\": \"show\",\n    \"then_also\": \"\",\n    \"to\": \"\",\n    \"under_mb\": 0\n  }\n}",
+   "right": true
+  },
+  "now": {
+   "answered": true,
+   "tool": "search_files",
+   "args": {
+    "folder": "Finance",
+    "endings": [
+     ".csv",
+     ".ods",
+     ".xls",
+     ".xlsx"
+    ],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "largest",
+    "take": 1
+   },
+   "error": "",
+   "wrote": "{\n  \"because\": \"The user wants to find the bulkiest spreadsheets in the Finance folder, which fits the files tool with sorting by largest.\",\n  \"choice\": \"files\",\n  \"details\": {\n    \"changed\": \"\",\n    \"empty\": false,\n    \"endings\": [\".xlsx\", \".xls\", \".ods\", \".csv\"],\n    \"folder\": \"Finance\",\n    \"look_up\": [],\n    \"name_has\": \"\",\n    \"new_name\": \"\",\n    \"over_mb\": 0,\n    \"sort\": \"largest\",\n    \"take\": 1,\n    \"then\": \"show\",\n    \"then_also\": \"\",\n    \"to\": \"\",\n    \"under_mb\": 0\n  }\n}",
+   "right": false
+  }
+ },
+ {
+  "kind": "sort",
+  "text": "what is eating up my storage in Downloads",
+  "now": {
+   "answered": true,
+   "tool": "search_files",
+   "args": {
+    "folder": "Downloads",
+    "endings": [],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "largest",
+    "take": 1
+   },
+   "error": "",
+   "wrote": "{\"because\": \"The user wants to find out what is taking up space in the Downloads folder, which means finding and sorting files by size.\", \"choice\": \"files\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"Downloads\", \"look_up\": [], \"name_has\": \"\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"largest\", \"take\": 1, \"then\": \"show\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  },
+  "six": {
+   "answered": true,
+   "tool": "search_files",
+   "args": {
+    "folder": "Downloads",
+    "endings": [],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "largest",
+    "take": 1
+   },
+   "error": "",
+   "wrote": "{\n  \"because\": \"The user wants to find out what takes up space in a specific folder, which matches the files tool with sorting by largest.\",\n  \"choice\": \"files\",\n  \"details\": {\n    \"changed\": \"\",\n    \"empty\": false,\n    \"endings\": [],\n    \"folder\": \"Downloads\",\n    \"look_up\": [],\n    \"name_has\": \"\",\n    \"new_name\": \"\",\n    \"over_mb\": 0,\n    \"sort\": \"largest\",\n    \"take\": 1,\n    \"then\": \"show\",\n    \"then_also\": \"\",\n    \"to\": \"\",\n    \"under_mb\": 0\n  }\n}",
+   "right": true
+  }
+ },
+ {
+  "kind": "sort",
+  "text": "give me the two lightest PDFs in Reports",
+  "six": {
+   "answered": true,
+   "tool": "search_files",
+   "args": {
+    "folder": "Reports",
+    "endings": [
+     ".pdf"
+    ],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "smallest",
+    "take": 2
+   },
+   "error": "",
+   "wrote": "{\n  \"because\": \"The user wants to find the two lightest PDF files in the Reports folder, which matches the files tool with sorting and taking.\",\n  \"choice\": \"files\",\n  \"details\": {\n    \"changed\": \"\",\n    \"empty\": false,\n    \"endings\": [\".pdf\"],\n    \"folder\": \"Reports\",\n    \"look_up\": [],\n    \"name_has\": \"\",\n    \"new_name\": \"\",\n    \"over_mb\": 0,\n    \"sort\": \"smallest\",\n    \"take\": 2,\n    \"then\": \"show\",\n    \"then_also\": \"\",\n    \"to\": \"\",\n    \"under_mb\": 0\n  }\n}",
+   "right": true
+  },
+  "now": {
+   "answered": true,
+   "tool": "search_files",
+   "args": {
+    "folder": "Reports",
+    "endings": [
+     ".pdf"
+    ],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "smallest",
+    "take": 2
+   },
+   "error": "",
+   "wrote": "{\n  \"because\": \"the user wants the two lightest PDF files in the Reports folder, which requires picking and sorting by size using the files tool\",\n  \"choice\": \"files\",\n  \"details\": {\n    \"changed\": \"\",\n    \"empty\": false,\n    \"endings\": [\".pdf\"],\n    \"folder\": \"Reports\",\n    \"look_up\": [],\n    \"name_has\": \"\",\n    \"new_name\": \"\",\n    \"over_mb\": 0,\n    \"sort\": \"smallest\",\n    \"take\": 2,\n    \"then\": \"show\",\n    \"then_also\": \"\",\n    \"to\": \"\",\n    \"under_mb\": 0\n  }\n}",
+   "right": true
+  }
+ },
+ {
+  "kind": "sort",
+  "text": "the last five photos I added to Pictures",
+  "now": {
+   "answered": true,
+   "tool": "search_files",
+   "args": {
+    "folder": "Pictures",
+    "endings": [
+     ".avif",
+     ".bmp",
+     ".gif",
+     ".heic",
+     ".heif",
+     ".ico",
+     ".ief",
+     ".jpe",
+     ".jpeg",
+     ".jpg",
+     ".pbm",
+     ".pct",
+     ".pgm",
+     ".pic",
+     ".pict",
+     ".png",
+     ".pnm",
+     ".ppm",
+     ".ras",
+     ".rgb",
+     ".svg",
+     ".tif",
+     ".tiff",
+     ".webp",
+     ".xbm",
+     ".xpm",
+     ".xwd"
+    ],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "newest",
+    "take": 5
+   },
+   "error": "",
+   "wrote": "{\"because\": \"The user wants to find the last five photos in Pictures, which requires the files tool with sorting and taking a specific quantity.\", \"choice\": \"files\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [\".jpg\", \".jpeg\", \".png\", \".webp\", \".heic\", \".gif\"], \"folder\": \"Pictures\", \"look_up\": [], \"name_has\": \"\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"newest\", \"take\": 5, \"then\": \"show\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  },
+  "six": {
+   "answered": true,
+   "tool": "search_files",
+   "args": {
+    "folder": "Pictures",
+    "endings": [
+     ".avif",
+     ".bmp",
+     ".gif",
+     ".heic",
+     ".heif",
+     ".ico",
+     ".ief",
+     ".jpe",
+     ".jpeg",
+     ".jpg",
+     ".pbm",
+     ".pct",
+     ".pgm",
+     ".pic",
+     ".pict",
+     ".png",
+     ".pnm",
+     ".ppm",
+     ".ras",
+     ".rgb",
+     ".svg",
+     ".tif",
+     ".tiff",
+     ".webp",
+     ".xbm",
+     ".xpm",
+     ".xwd"
+    ],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "newest",
+    "take": 5
+   },
+   "error": "",
+   "wrote": "{\"because\": \"The user wants to find the last five photos added to the Pictures folder, which is handled by the files tool.\", \"choice\": \"files\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [\".jpg\", \".jpeg\", \".png\", \".heic\", \".webp\"], \"folder\": \"Pictures\", \"look_up\": [], \"name_has\": \"\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"newest\", \"take\": 5, \"then\": \"show\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  }
+ },
+ {
+  "kind": "sort",
+  "text": "Which file in Projects has been untouched the longest?",
+  "six": {
+   "answered": true,
+   "tool": "search_files",
+   "args": {
+    "folder": "Projects",
+    "endings": [],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "oldest",
+    "take": 1
+   },
+   "error": "",
+   "wrote": "{\"because\": \"The user wants to find the oldest modified file in a specific folder, which fits the files tool with sorting by oldest and taking one.\", \"choice\": \"files\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"Projects\", \"look_up\": [], \"name_has\": \"\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"oldest\", \"take\": 1, \"then\": \"show\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  },
+  "now": {
+   "answered": true,
+   "tool": "search_files",
+   "args": {
+    "folder": "Projects",
+    "endings": [],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "oldest",
+    "take": 1
+   },
+   "error": "",
+   "wrote": "{\n  \"because\": \"the user wants to find the file in a specific folder that has been untouched the longest, which corresponds to the oldest file using the files tool.\",\n  \"choice\": \"files\",\n  \"details\": {\n    \"changed\": \"\",\n    \"empty\": false,\n    \"endings\": [],\n    \"folder\": \"Projects\",\n    \"look_up\": [],\n    \"name_has\": \"\",\n    \"new_name\": \"\",\n    \"over_mb\": 0,\n    \"sort\": \"oldest\",\n    \"take\": 1,\n    \"then\": \"show\",\n    \"then_also\": \"\",\n    \"to\": \"\",\n    \"under_mb\": 0\n  }\n}",
+   "right": true
+  }
+ },
+ {
+  "kind": "sort",
+  "text": "list Documents from A to Z",
+  "now": {
+   "answered": true,
+   "tool": "search_files",
+   "args": {
+    "folder": "Documents",
+    "endings": [],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "name",
+    "take": 0
+   },
+   "error": "",
+   "wrote": "{\"because\": \"The user wants to list the files in the Documents folder sorted by name.\", \"choice\": \"files\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"Documents\", \"look_up\": [], \"name_has\": \"\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"name\", \"take\": 0, \"then\": \"show\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  },
+  "six": {
+   "answered": true,
+   "tool": "search_files",
+   "args": {
+    "folder": "Documents",
+    "endings": [],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "name",
+    "take": 0
+   },
+   "error": "",
+   "wrote": "{\n  \"because\": \"The user wants to list all files in Documents sorted by name\",\n  \"choice\": \"files\",\n  \"details\": {\n    \"changed\": \"\",\n    \"empty\": false,\n    \"endings\": [],\n    \"folder\": \"Documents\",\n    \"look_up\": [],\n    \"name_has\": \"\",\n    \"new_name\": \"\",\n    \"over_mb\": 0,\n    \"sort\": \"name\",\n    \"take\": 0,\n    \"then\": \"show\",\n    \"then_also\": \"\",\n    \"to\": \"\",\n    \"under_mb\": 0\n  }\n}",
+   "right": true
+  }
+ },
+ {
+  "kind": "sort",
+  "text": "open the most recent file in Reports",
+  "six": {
+   "answered": true,
+   "tool": "use_files",
+   "args": {
+    "folder": "Reports",
+    "endings": [],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "newest",
+    "take": 1,
+    "do": "open",
+    "to": "",
+    "one": false
+   },
+   "error": "",
+   "wrote": "{\"because\": \"The user wants to open the most recent file in the Reports folder, which maps to the files tool with sorting by newest, taking 1, and action open.\", \"choice\": \"files\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"Reports\", \"look_up\": [], \"name_has\": \"\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"newest\", \"take\": 1, \"then\": \"open\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  },
+  "now": {
+   "answered": true,
+   "tool": "use_files",
+   "args": {
+    "folder": "Reports",
+    "endings": [],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "newest",
+    "take": 1,
+    "do": "open",
+    "to": "",
+    "one": false
+   },
+   "error": "",
+   "wrote": "{\n  \"because\": \"the user wants to open the newest file in the Reports folder\",\n  \"choice\": \"files\",\n  \"details\": {\n    \"changed\": \"\",\n    \"empty\": false,\n    \"endings\": [],\n    \"folder\": \"Reports\",\n    \"look_up\": [],\n    \"name_has\": \"\",\n    \"new_name\": \"\",\n    \"over_mb\": 0,\n    \"sort\": \"newest\",\n    \"take\": 1,\n    \"then\": \"open\",\n    \"then_also\": \"\",\n    \"to\": \"\",\n    \"under_mb\": 0\n  }\n}",
+   "right": true
+  }
+ },
+ {
+  "kind": "sort",
+  "text": "delete the three largest files in Downloads",
+  "now": {
+   "answered": true,
+   "tool": "use_files",
+   "args": {
+    "folder": "Downloads",
+    "endings": [],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "largest",
+    "take": 3,
+    "do": "delete",
+    "to": "",
+    "one": false
+   },
+   "error": "",
+   "wrote": "{\n  \"because\": \"The user wants to delete the three largest files in Downloads, which fits the files tool with a sorting and taking condition.\",\n  \"choice\": \"files\",\n  \"details\": {\n    \"changed\": \"\",\n    \"empty\": false,\n    \"endings\": [],\n    \"folder\": \"Downloads\",\n    \"look_up\": [],\n    \"name_has\": \"\",\n    \"new_name\": \"\",\n    \"over_mb\": 0,\n    \"sort\": \"largest\",\n    \"take\": 3,\n    \"then\": \"delete\",\n    \"then_also\": \"\",\n    \"to\": \"\",\n    \"under_mb\": 0\n  }\n}",
+   "right": true
+  },
+  "six": {
+   "answered": true,
+   "tool": "use_files",
+   "args": {
+    "folder": "Downloads",
+    "endings": [],
+    "name": "",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "largest",
+    "take": 3,
+    "do": "delete",
+    "to": "",
+    "one": false
+   },
+   "error": "",
+   "wrote": "{\n  \"because\": \"Deleting the three largest files in Downloads can be handled using the files tool with sorting and taking properties.\",\n  \"choice\": \"files\",\n  \"details\": {\n    \"changed\": \"\",\n    \"empty\": false,\n    \"endings\": [],\n    \"folder\": \"Downloads\",\n    \"look_up\": [],\n    \"name_has\": \"\",\n    \"new_name\": \"\",\n    \"over_mb\": 0,\n    \"sort\": \"largest\",\n    \"take\": 3,\n    \"then\": \"delete\",\n    \"then_also\": \"\",\n    \"to\": \"\",\n    \"under_mb\": 0\n  }\n}",
+   "right": true
+  }
+ },
+ {
+  "kind": "other",
+  "text": "Where did I put the piano lesson plan?",
+  "six": {
+   "answered": true,
+   "tool": "search_files",
+   "args": {
+    "folder": "",
+    "endings": [],
+    "name": "piano lesson plan",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "name",
+    "take": 0
+   },
+   "error": "",
+   "wrote": "{\n  \"because\": \"The user is asking to locate a file described as the piano lesson plan, which uses the files tool to find it.\",\n  \"choice\": \"files\",\n  \"details\": {\n    \"changed\": \"\",\n    \"empty\": false,\n    \"endings\": [],\n    \"folder\": \"\",\n    \"look_up\": [],\n    \"name_has\": \"piano lesson plan\",\n    \"new_name\": \"\",\n    \"over_mb\": 0,\n    \"sort\": \"name\",\n    \"take\": 0,\n    \"then\": \"show\",\n    \"then_also\": \"\",\n    \"to\": \"\",\n    \"under_mb\": 0\n  }\n}",
+   "right": true
+  },
+  "now": {
+   "answered": true,
+   "tool": "search_files",
+   "args": {
+    "folder": "",
+    "endings": [],
+    "name": "piano lesson plan",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "name",
+    "take": 1
+   },
+   "error": "",
+   "wrote": "{\"because\": \"The user is asking for the location of a specific file ('piano lesson plan'), which maps to the files tool with a show action.\", \"choice\": \"files\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"\", \"look_up\": [], \"name_has\": \"piano lesson plan\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"name\", \"take\": 1, \"then\": \"show\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  }
+ },
+ {
+  "kind": "other",
+  "text": "read the allergy leaflet to me",
+  "now": {
+   "answered": true,
+   "tool": "read_document",
+   "args": {
+    "folder": "",
+    "endings": [],
+    "name": "allergy leaflet",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "name",
+    "take": 0,
+    "do": "read",
+    "to": "",
+    "one": false,
+    "file": "allergy leaflet"
+   },
+   "error": "",
+   "wrote": "{\"because\": \"The user wants to read a specific file, which corresponds to the files tool with then read.\", \"choice\": \"files\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"\", \"look_up\": [], \"name_has\": \"allergy leaflet\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"name\", \"take\": 0, \"then\": \"read\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  },
+  "six": {
+   "answered": true,
+   "tool": "read_document",
+   "args": {
+    "folder": "",
+    "endings": [],
+    "name": "allergy leaflet",
+    "changed_from": "",
+    "changed_to": "",
+    "over_mb": 0.0,
+    "under_mb": 0.0,
+    "sort": "name",
+    "take": 1,
+    "do": "read",
+    "to": "",
+    "one": false,
+    "file": "allergy leaflet"
+   },
+   "error": "",
+   "wrote": "{\n  \"because\": \"The user wants to read out the contents of the allergy leaflet, so we use files with read.\",\n  \"choice\": \"files\",\n  \"details\": {\n    \"changed\": \"\",\n    \"empty\": false,\n    \"endings\": [],\n    \"folder\": \"\",\n    \"look_up\": [],\n    \"name_has\": \"allergy leaflet\",\n    \"new_name\": \"\",\n    \"over_mb\": 0,\n    \"sort\": \"name\",\n    \"take\": 1,\n    \"then\": \"read\",\n    \"then_also\": \"\",\n    \"to\": \"\",\n    \"under_mb\": 0\n  }\n}",
+   "right": true
+  }
+ },
+ {
+  "kind": "other",
+  "text": "What is the deposit in the boat rental agreement?",
+  "six": {
+   "answered": true,
+   "tool": "extract_fields",
+   "args": {
+    "file": "boat rental agreement",
+    "folder": "",
+    "fields": [
+     {
+      "name": "deposit",
+      "type": "money",
+      "labels": [
+       "deposit"
+      ]
+     }
+    ]
+   },
+   "error": "",
+   "wrote": "{\"because\": \"The user is asking for a specific fact inside one single paper, which matches extract_fields.\", \"choice\": \"extract_fields\", \"details\": {\"covers\": \"one paper\", \"file\": \"boat rental agreement\", \"folder\": \"\", \"fields\": [{\"name\": \"deposit\", \"type\": \"money\", \"labels\": [\"deposit\"]}]}}",
+   "right": true
+  },
+  "now": {
+   "answered": true,
+   "tool": "extract_fields",
+   "args": {
+    "file": "boat rental agreement",
+    "folder": "",
+    "fields": [
+     {
+      "name": "deposit",
+      "type": "money",
+      "labels": [
+       "deposit"
+      ]
+     }
+    ]
+   },
+   "error": "",
+   "wrote": "{\n  \"because\": \"The user is asking for a specific fact (deposit) from one paper (boat rental agreement), which maps to extract_fields.\",\n  \"choice\": \"extract_fields\",\n  \"details\": {\n    \"covers\": \"one paper\",\n    \"file\": \"boat rental agreement\",\n    \"folder\": \"\",\n    \"fields\": [\n      {\n        \"name\": \"deposit\",\n        \"type\": \"money\",\n        \"labels\": [\"deposit\"]\n      }\n    ]\n  }\n}",
+   "right": true
+  }
+ },
+ {
+  "kind": "other",
+  "text": "Move the plant list from Documents to Projects",
+  "now": {
+   "answered": true,
+   "tool": "move_file",
+   "args": {
+    "file": "plant list",
+    "folder": "Documents",
+    "to_folder": "Projects",
+    "new_name": ""
+   },
+   "error": "",
+   "wrote": "{\"because\": \"Moving a single file to a folder uses the files tool.\", \"choice\": \"files\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"Documents\", \"look_up\": [], \"name_has\": \"plant list\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"name\", \"take\": 0, \"then\": \"move\", \"then_also\": \"\", \"to\": \"Projects\", \"under_mb\": 0}}",
+   "right": true
+  },
+  "six": {
+   "answered": true,
+   "tool": "move_file",
+   "args": {
+    "file": "plant list",
+    "folder": "Documents",
+    "to_folder": "Projects",
+    "new_name": ""
+   },
+   "error": "",
+   "wrote": "{\"because\": \"Moving a specific file from one folder to another is handled by the files tool.\", \"choice\": \"files\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"Documents\", \"look_up\": [], \"name_has\": \"plant list\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"name\", \"take\": 1, \"then\": \"move\", \"then_also\": \"\", \"to\": \"Projects\", \"under_mb\": 0}}",
+   "right": true
+  }
+ },
+ {
+  "kind": "ask",
+  "text": "zip it",
+  "six": {
+   "answered": true,
+   "tool": "ask_user",
+   "args": {
+    "question": "Which file would you like to zip?"
+   },
+   "error": "",
+   "wrote": "{\"because\": \"The user wants to zip a file referred to as 'it', so we must ask the user which file is meant.\", \"choice\": \"ask_user\", \"details\": {\"file_words\": \"it\", \"missing\": \"which file\", \"question\": \"Which file would you like to zip?\"}}",
+   "right": true
+  },
+  "now": {
+   "answered": true,
+   "tool": "ask_user",
+   "args": {
+    "question": "Which file would you like me to zip?"
+   },
+   "error": "",
+   "wrote": "{\"because\": \"The user said zip it without specifying which file, so we must ask the user.\", \"choice\": \"ask_user\", \"details\": {\"file_words\": \"\", \"missing\": \"which file\", \"question\": \"Which file would you like me to zip?\"}}",
+   "right": true
+  }
+ },
+ {
+  "kind": "ask",
+  "text": "Rename the plant list",
+  "now": {
+   "answered": true,
+   "tool": "ask_user",
+   "args": {
+    "question": "What should the new name be?"
+   },
+   "error": "",
+   "wrote": "{\"because\": \"The user wants to rename a file but did not provide the new name, so we must ask the user.\", \"choice\": \"ask_user\", \"details\": {\"file_words\": \"the plant list\", \"missing\": \"new name\", \"question\": \"What should the new name be?\"}}",
+   "right": true
+  },
+  "six": {
+   "answered": true,
+   "tool": "ask_user",
+   "args": {
+    "question": "What would you like to rename the plant list to?"
+   },
+   "error": "",
+   "wrote": "{\"because\": \"The user wants to rename a file called plant list, which requires asking for the new name.\", \"choice\": \"ask_user\", \"details\": {\"file_words\": \"plant list\", \"missing\": \"new name\", \"question\": \"What would you like to rename the plant list to?\"}}",
+   "right": true
+  }
+ },
+ {
+  "kind": "ask",
+  "text": "start a new spreadsheet named pets",
+  "six": {
+   "answered": true,
+   "tool": "",
+   "args": {},
+   "error": "The model gave an answer SOVA cannot use. Please say it another way",
+   "wrote": "{\"because\": \"The user wants to create a new spreadsheet with no specified cells or papers, so write_spreadsheet is used.\", \"choice\": \"write_spreadsheet\", \"details\": {\"cells_from\": \"request\", \"name\": \"pets\", \"folder\": \"\", \"rows\": []}}",
+   "right": false
+  },
+  "now": {
+   "answered": true,
+   "tool": "",
+   "args": {},
+   "error": "The model gave an answer SOVA cannot use. Please say it another way",
+   "wrote": "{\"because\": \"The user wants to start a new spreadsheet with a specific name and no cells or papers mentioned.\", \"choice\": \"write_spreadsheet\", \"details\": {\"cells_from\": \"request\", \"name\": \"pets\", \"folder\": \"\", \"rows\": []}}",
+   "right": false
+  }
+ },
+ {
+  "kind": "ask",
+  "text": "copy the piano lesson plan",
+  "now": {
+   "answered": true,
+   "tool": "ask_user",
+   "args": {
+    "question": "Which folder should it go to?"
+   },
+   "error": "",
+   "wrote": "{\"because\": \"The user wants to copy a single file specified by its description, which maps to the files tool.\", \"choice\": \"files\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"\", \"look_up\": [], \"name_has\": \"piano lesson plan\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"name\", \"take\": 1, \"then\": \"copy\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  },
+  "six": {
+   "answered": true,
+   "tool": "ask_user",
+   "args": {
+    "question": "Which folder should it go to?"
+   },
+   "error": "",
+   "wrote": "{\"because\": \"The user wants to copy a single file, which matches the files tool.\", \"choice\": \"files\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"\", \"look_up\": [], \"name_has\": \"piano lesson plan\", \"new_name\": \"\", \"over_mb\": 0, \"sort\": \"name\", \"take\": 1, \"then\": \"copy\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  }
+ },
+ {
+  "kind": "other",
+  "text": "Rename page 12 to garden plan",
+  "six": {
+   "answered": true,
+   "tool": "move_file",
+   "args": {
+    "file": "page 12",
+    "folder": "",
+    "to_folder": "",
+    "new_name": "garden plan"
+   },
+   "error": "",
+   "wrote": "{\"because\": \"the user wants to rename a single file, which fits the files tool with rename\", \"choice\": \"files\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"\", \"look_up\": [], \"name_has\": \"page 12\", \"new_name\": \"garden plan\", \"over_mb\": 0, \"sort\": \"name\", \"take\": 1, \"then\": \"rename\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  },
+  "now": {
+   "answered": true,
+   "tool": "move_file",
+   "args": {
+    "file": "page 12",
+    "folder": "",
+    "to_folder": "",
+    "new_name": "garden plan"
+   },
+   "error": "",
+   "wrote": "{\"because\": \"The user wants to rename a single file, which can be handled by the files tool.\", \"choice\": \"files\", \"details\": {\"changed\": \"\", \"empty\": false, \"endings\": [], \"folder\": \"\", \"look_up\": [], \"name_has\": \"page 12\", \"new_name\": \"garden plan\", \"over_mb\": 0, \"sort\": \"name\", \"take\": 1, \"then\": \"rename\", \"then_also\": \"\", \"to\": \"\", \"under_mb\": 0}}",
+   "right": true
+  }
+ },
+ {
+  "kind": "other",
+  "text": "Write a note named locker that says bring a towel",
+  "now": {
+   "answered": false,
+   "tool": "",
+   "args": {},
+   "error": "Google Gemini 2 answered with an error (503)",
+   "wrote": "",
+   "right": false
+  },
+  "six": {
+   "answered": true,
+   "tool": "write_text",
+   "args": {
+    "folder": "",
+    "name": "locker",
+    "text": "bring a towel"
+   },
+   "error": "",
+   "wrote": "{\"because\": \"The user wants to create a new text file named locker with specific text inside it, so write_text is the correct tool.\", \"choice\": \"write_text\", \"details\": {\"folder\": \"\", \"name\": \"locker\", \"text\": \"bring a towel\"}}",
+   "right": true
+  }
+ },
+ {
+  "kind": "other",
+  "text": "volume to 60",
+  "six": {
+   "answered": false,
+   "tool": "",
+   "args": {},
+   "error": "no call or time left",
+   "wrote": "",
+   "right": false
+  },
+  "now": {
+   "answered": false,
+   "tool": "",
+   "args": {},
+   "error": "no call or time left",
+   "wrote": "",
+   "right": false
+  }
+ },
+ {
+  "kind": "other",
+  "text": "Post the plant list on Facebook",
+  "now": {
+   "answered": false,
+   "tool": "",
+   "args": {},
+   "error": "no call or time left",
+   "wrote": "",
+   "right": false
+  },
+  "six": {
+   "answered": false,
+   "tool": "",
+   "args": {},
+   "error": "no call or time left",
+   "wrote": "",
+   "right": false
+  }
+ }
+]

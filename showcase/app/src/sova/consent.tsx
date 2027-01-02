@@ -1,4 +1,4 @@
-// The privacy page: at the first start in place of everything else, later from Settings. What it says is in privacy.ts.
+// The privacy page: at the first start in place of everything else, later from its tab. What it says is in privacy.ts.
 import { useEffect, useRef } from "react"
 import { Icon, Logo } from "./desk"
 import { PRIVACY, RULES } from "./privacy"
@@ -9,7 +9,7 @@ export function Privacy({ first, agreed, companies, onRules, onAnswer }: { first
   useEffect(() => title.current?.focus({ preventScroll: true }), []) // never on a button, or a stray Enter would agree
   return (
     <div className="desk"><div className="desk-sheet">
-      <header className="desk-bar"><div><Logo /><div className="desk-status"><h1 ref={title} tabIndex={-1}>Your privacy</h1><p>{first ? "Read this once. It stays in Settings." : agreed ? "You agreed to this." : "You have not agreed. SOVA works on this PC only."}</p></div></div></header>
+      <header className="desk-bar"><div><Logo /><div className="desk-status"><h1 ref={title} tabIndex={-1}>Your privacy</h1><p>{first ? "Read this once. It stays under Privacy." : agreed ? "You agreed to this." : "You have not agreed. SOVA works on this PC only."}</p></div></div></header>
       <main className="desk-main">
         <div className="desk-folds">{PRIVACY.map((p, i) => (
           <details key={p.title} className="desk-group" open={i === 0}>

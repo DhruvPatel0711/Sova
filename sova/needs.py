@@ -71,7 +71,7 @@ def missing(config, need):
             online.key("gemini")
         return ""
     except online.Stop:
-        return "There is no key for Google Gemini yet. Add one below"
+        return "There is no key for Google Gemini yet. Add one under Keys"
     except ToolError as e:
         return str(e)
 

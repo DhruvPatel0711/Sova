@@ -1,0 +1,262 @@
+[
+ {
+  "text": "any music files on here",
+  "right": true,
+  "seconds": 7.3,
+  "title": "Found 1 file",
+  "found": 1,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "list the things in downloads older than a year",
+  "right": true,
+  "seconds": 4.7,
+  "title": "Found 2 files",
+  "found": 2,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "how many files are in downloads",
+  "right": true,
+  "seconds": 5.5,
+  "title": "Found 10 files",
+  "found": 10,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "show my three biggest files",
+  "right": false,
+  "seconds": 5.2,
+  "title": "Found 2 files",
+  "found": 2,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": [],
+  "rows": [
+   "lecture.mp4",
+   "trailer.mkv"
+  ],
+  "said": "Looked for: over 100 MB; only the oldest 3. 1.8 GB together."
+ },
+ {
+  "text": "is there a python script somewhere",
+  "right": true,
+  "seconds": 5.7,
+  "title": "Found 1 file",
+  "found": 1,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "what have I saved since yesterday",
+  "right": true,
+  "seconds": 4.7,
+  "title": "Found 1 file",
+  "found": 1,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "throw out the empty file in downloads",
+  "right": false,
+  "seconds": 5.2,
+  "title": "Which file do you mean?",
+  "found": 0,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": [],
+  "rows": [],
+  "said": ""
+ },
+ {
+  "text": "trash everything bigger than a gigabyte",
+  "right": true,
+  "seconds": 7.4,
+  "title": "Downloads\\lecture.mp4 is in the Recycle Bin",
+  "found": 0,
+  "cards": [
+   "Delete 1 file?"
+  ],
+  "gone": [
+   "Downloads/lecture.mp4"
+  ],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "put the fonts zip in the archive folder",
+  "right": true,
+  "seconds": 7.1,
+  "title": "Now at Documents\\Archive\\fonts.zip",
+  "found": 0,
+  "cards": [
+   "Move 1 file?"
+  ],
+  "gone": [
+   "Downloads/fonts.zip"
+  ],
+  "new": [
+   "Documents/Archive/fonts.zip"
+  ],
+  "opened": []
+ },
+ {
+  "text": "duplicate my gym contract into pictures",
+  "right": false,
+  "seconds": 2.9,
+  "title": "SOVA cannot do that yet",
+  "found": 0,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": [],
+  "rows": [],
+  "said": "Nothing was changed. The request is kept, so that it can become a test for a later version: “sova missed” lists them. With files SOVA can find, open, read, move, copy, rename, zip and delete them, get"
+ },
+ {
+  "text": "compress the novel",
+  "right": true,
+  "seconds": 6.5,
+  "title": "Saved Documents\\novel.zip",
+  "found": 0,
+  "cards": [
+   "Zip 1 file?"
+  ],
+  "gone": [],
+  "new": [
+   "Documents/novel.zip"
+  ],
+  "opened": []
+ },
+ {
+  "text": "change the name of trailer to teaser",
+  "right": true,
+  "seconds": 9.5,
+  "title": "Now at Downloads\\teaser.mkv",
+  "found": 0,
+  "cards": [
+   "Rename 1 file?"
+  ],
+  "gone": [
+   "Downloads/trailer.mkv"
+  ],
+  "new": [
+   "Downloads/teaser.mkv"
+  ],
+  "opened": []
+ },
+ {
+  "text": "show me what's in the archive folder",
+  "right": true,
+  "seconds": 6.3,
+  "title": "Found 1 file",
+  "found": 1,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "open the beach photo",
+  "right": true,
+  "seconds": 6.2,
+  "title": "Opened beach.jpg",
+  "found": 0,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": [
+   "beach.jpg"
+  ]
+ },
+ {
+  "text": "read me the todo list",
+  "right": false,
+  "seconds": 5.7,
+  "title": "No files found",
+  "found": 0,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": [],
+  "rows": [],
+  "said": ""
+ },
+ {
+  "text": "when is the water bill due",
+  "right": true,
+  "seconds": 4.1,
+  "title": "From water bill.txt",
+  "found": 1,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "when does my gym contract run out",
+  "right": true,
+  "seconds": 4.4,
+  "title": "gym contract.txt",
+  "found": 0,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "jot down a note named wifi with the text ask Tom",
+  "right": true,
+  "seconds": 2.9,
+  "title": "Saved Downloads\\wifi.txt",
+  "found": 0,
+  "cards": [
+   "Where should it go?",
+   "Create 1 file?"
+  ],
+  "gone": [],
+  "new": [
+   "Downloads/wifi.txt"
+  ],
+  "opened": []
+ },
+ {
+  "text": "mute my computer",
+  "right": true,
+  "seconds": 2.2,
+  "title": "The volume is 0%",
+  "found": 0,
+  "cards": [
+   "Set the volume to 0%?"
+  ],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "rename it",
+  "right": true,
+  "seconds": 3.1,
+  "title": "Which file would you like me to rename?",
+  "found": 0,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ }
+]

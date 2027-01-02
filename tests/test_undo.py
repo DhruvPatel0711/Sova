@@ -157,7 +157,7 @@ def test_files_that_swapped_names_go_back(desk):
     sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
     one, two = sha(a), sha(c)
     a.rename(b); c.rename(a)
-    n = store.batch(); store.remember(n, {"source": str(a), "destination": str(b)}, one); store.remember(n, {"source": str(c), "destination": str(a)}, two); store.close()
+    store.open_entry(); n = store.batch(); store.remember(n, {"source": str(a), "destination": str(b)}, one); store.remember(n, {"source": str(c), "destination": str(a)}, two); store.close()
     yes(desk, say(desk, "undo"))
     assert sha(a) == one and sha(c) == two and not b.exists()
 
@@ -196,6 +196,7 @@ def test_undo_and_more_is_not_half_done(desk):
 
 def test_only_the_last_tasks_are_kept(tmp_path):
     store = Store(tmp_path / "log.db")
+    store.open_entry()
     for i in range(KEEP + 5):
         store.remember(store.batch(), {"source": f"a{i}", "destination": f"b{i}"}, "x")
     assert store.db.execute("select count(*), min(source) from history").fetchone() == (KEEP, "a10") and store.last_task()[1][0][2] == f"a{KEEP + 4}"

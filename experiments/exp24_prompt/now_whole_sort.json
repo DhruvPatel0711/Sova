@@ -1,0 +1,117 @@
+[
+ {
+  "text": "which two pictures are the heaviest",
+  "right": false,
+  "seconds": 6.0,
+  "title": "No files found",
+  "found": 0,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": [],
+  "rows": [],
+  "said": ""
+ },
+ {
+  "text": "what is hogging the disk in downloads",
+  "right": false,
+  "seconds": 4.6,
+  "title": "Found 10 files",
+  "found": 10,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": [],
+  "rows": [
+   "driver.msi",
+   "fonts.zip",
+   "gear.stl",
+   "lecture.mp4",
+   "leer.txt",
+   "photos-backup.zip",
+   "podcast.mp3",
+   "report-draft.docx",
+   "setup-editor.exe",
+   "trailer.mkv"
+  ],
+  "said": "2.0 GB together."
+ },
+ {
+  "text": "the two tiniest things in Pictures",
+  "right": false,
+  "seconds": 6.2,
+  "title": "Found 3 files",
+  "found": 3,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": [],
+  "rows": [
+   "beach.jpg",
+   "forest.png",
+   "logo.svg"
+  ],
+  "said": "Looked for: .3fr, .ari, .arw, .avif, .bay, .bmp and similar. No name fits “two tiniest things”, so these are all of that kind. 10 MB together."
+ },
+ {
+  "text": "find the lightest picture I have",
+  "right": true,
+  "seconds": 6.2,
+  "title": "Found 1 file",
+  "found": 1,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "open my latest download",
+  "right": false,
+  "seconds": 4.6,
+  "title": "Opened todo.txt",
+  "found": 0,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": [
+   "todo.txt"
+  ],
+  "rows": [],
+  "said": ""
+ },
+ {
+  "text": "what has been sitting in Documents the longest",
+  "right": true,
+  "seconds": 5.9,
+  "title": "Found 1 file",
+  "found": 1,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "show my four newest files",
+  "right": true,
+  "seconds": 5.8,
+  "title": "Found 4 files",
+  "found": 4,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "delete the oldest installer in downloads",
+  "right": false,
+  "seconds": 6.0,
+  "title": "No files found",
+  "found": 0,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": [],
+  "rows": [],
+  "said": "Nothing was changed."
+ }
+]

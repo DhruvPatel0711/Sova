@@ -75,7 +75,7 @@ with sync_playwright() as p:
     ask("find the file zanzibarquokka"); ask("find my password zanzibarsecret")
     view = ask("when did I move the lease?")
     check("a question about the history is answered in the pill", view["ask"]["rows"][0]["name"] == "move the lease agreement to Old", view)
-    page.get_by_text("History", exact=True).first.click()
+    page.get_by_role("tab", name="History").click()
     page.locator(".mem-open").first.wait_for(); titles = page.locator(".mem-open > span").all_inner_texts()
     check("the window shows every entry and not the secret one", titles == ["find the file zanzibarquokka", "rename the budget to budget 2027", "rename the budget to budget 2027", "move the lease agreement to Old"], titles)
     page.locator(".mem-open").last.click(); page.screenshot(path=out / "memory_light.png")

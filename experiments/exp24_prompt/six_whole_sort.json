@@ -1,0 +1,98 @@
+[
+ {
+  "text": "which two pictures are the heaviest",
+  "right": true,
+  "seconds": 7.9,
+  "title": "Found 2 files",
+  "found": 2,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "what is hogging the disk in downloads",
+  "right": true,
+  "seconds": 4.9,
+  "title": "Found 10 files",
+  "found": 10,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "the two tiniest things in Pictures",
+  "right": true,
+  "seconds": 9.3,
+  "title": "Found 2 files",
+  "found": 2,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "find the lightest picture I have",
+  "right": true,
+  "seconds": 10.2,
+  "title": "Found 3 files",
+  "found": 3,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "open my latest download",
+  "right": false,
+  "seconds": 6.5,
+  "title": "Opened todo.txt",
+  "found": 0,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": [
+   "todo.txt"
+  ],
+  "rows": [],
+  "said": ""
+ },
+ {
+  "text": "what has been sitting in Documents the longest",
+  "right": true,
+  "seconds": 9.1,
+  "title": "Found 6 files",
+  "found": 6,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "show my four newest files",
+  "right": true,
+  "seconds": 5.9,
+  "title": "Found 4 files",
+  "found": 4,
+  "cards": [],
+  "gone": [],
+  "new": [],
+  "opened": []
+ },
+ {
+  "text": "delete the oldest installer in downloads",
+  "right": true,
+  "seconds": 7.5,
+  "title": "Downloads\\driver.msi is in the Recycle Bin",
+  "found": 0,
+  "cards": [
+   "Delete 1 file?"
+  ],
+  "gone": [
+   "Downloads/driver.msi"
+  ],
+  "new": [],
+  "opened": []
+ }
+]

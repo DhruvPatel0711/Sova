@@ -3,6 +3,7 @@ Also the task in progress, so that it can be finished after a crash. It is erase
 And the memory: one entry for each request, and what the user picked on cards. The user can delete all of it."""
 import json
 import sqlite3
+from contextlib import suppress
 from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -94,10 +95,8 @@ class Store:
                 for task, data in self.db.execute("select id, data from tasks order by id").fetchall()]
 
     def forget(self, task):
-        self.db.execute("begin")
-        self.db.execute("delete from actions where task = ?", (task,))
-        self.db.execute("delete from tasks where id = ?", (task,))
-        self.db.execute("commit")
+        """`tidy` has to follow, or pieces of it can stay in the file."""
+        self._erase(("pragma user_version = 1",), ("delete from actions where task = ?", (task,)), ("delete from tasks where id = ?", (task,)))
 
     # --- what can be undone --------------------------------------------------
 
@@ -106,6 +105,8 @@ class Store:
         return self.db.execute("select 1 + max((select coalesce(max(id), 0) from tasks), (select coalesce(max(batch), 0) from history))").fetchone()[0]
 
     def remember(self, batch, args, proof):
+        if args.get("source") or args.get("destination") or args.get("path"):
+            self._drop_private(batch)
         self.db.execute("insert into history (entry, batch, time, source, destination, proof) values (?,?,?,?,?,?)",
                         (self.entry, batch, _now(), args.get("source", ""), args.get("destination") or args.get("path", ""), proof or args.get("title") or urlsplit(args.get("address", "")).hostname or ""))
         self.db.execute("delete from history where batch not in (select batch from history group by batch order by max(id) desc limit ?)", (KEEP,))
@@ -115,8 +116,23 @@ class Store:
         rows = self.db.execute("select batch, id, time, source, destination, proof from history where batch = (select batch from history where ? is null or entry = ? order by id desc limit 1) order by id desc", (entry, entry)).fetchall()
         return rows[0][0] if rows else None, [r[1:] for r in rows]
 
+    def _drop_private(self, batch=0):
+        """Undo needs the real names of a request that is not kept because of a password in it. So that undo lasts only until the next change of a file or the next start.
+        The row stays without names, or "undo" would take back the task before it. `batch` and tasks that still wait keep theirs."""
+        which = "entry is null and source || destination || proof != '' and batch != ? and batch not in (select id from tasks)"
+        if self.db.execute(f"select 1 from history where {which}", (batch,)).fetchone():
+            self.db.execute("pragma user_version = 1")
+            self.db.execute(f"update history set source = '', destination = '', proof = '' where {which}", (batch,))
+
+    def last_is_private(self):
+        """Did the last change belong to a request that is not kept?"""
+        row = self.db.execute("select entry from history order by id desc limit 1").fetchone()
+        return row is not None and row[0] is None
+
     def drop(self, ids):
-        self.db.executemany("delete from history where id = ?", [(i,) for i in ids])
+        if ids:
+            self.db.execute("pragma user_version = 1")
+            self.db.executemany("delete from history where id = ?", [(i,) for i in ids])
 
     # --- the memory ----------------------------------------------------------
 
@@ -164,8 +180,8 @@ class Store:
 
     def close_entries(self):
         """At the start: what is still open was cut off by a crash, unless its task is waiting to be continued. A clean-up that was cut off is done now."""
-        if self.db.execute("pragma user_version").fetchone()[0]:
-            self.clean()
+        self._drop_private()
+        self.tidy()
         self.db.execute("update entries set outcome = 'interrupted' where outcome = 'started' and id not in (select entry from tasks where entry is not null)")
 
     def entries(self, query="", limit=50, today=None):
@@ -200,6 +216,12 @@ class Store:
         """Write the whole file again. Erased rows are overwritten at once, but SQLite moves rows between pages and then copies of them can stay in the unused part of a page."""
         self.db.execute("vacuum")
         self.db.execute("pragma user_version = 0")
+
+    def tidy(self):
+        """`clean`, if something was erased since the last time. If the file is in use it is done after the next request or at the next start: this must never end SOVA's work."""
+        if self.db.execute("pragma user_version").fetchone()[0]:
+            with suppress(sqlite3.OperationalError):
+                self.clean()
 
     def delete_entry(self, entry, clean=True):
         """The entry and everything that was written down for it, also its undo and a task that waits to be continued."""
