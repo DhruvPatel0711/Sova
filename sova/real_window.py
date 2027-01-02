@@ -100,12 +100,15 @@ class Folder:
     """What the program wrote to the disk. Many programs say nothing after saving, and the file is the better proof anyway."""
 
     def __init__(self, path):
-        self.path, self.said, self.held, self.kept, self.missed = Path(path), [], None, None, []
+        """`path`: a folder, or the one document that is open. Then only that one can be lost: another program may write beside it."""
+        path = Path(path)
+        self.only = path.name if path.is_file() else None
+        self.path, self.said, self.held, self.kept, self.missed = path.parent if self.only else path, [], None, None, []
         self.files = self._files()
 
     def _files(self):
         out = {}
-        for p in self.path.rglob("*"):
+        for p in self.path.glob("*") if self.only else self.path.rglob("*"):
             try:
                 if p.is_file() and not p.name.startswith((".~lock", "~$")) and p.suffix != ".tmp":
                     out[p.relative_to(self.path).as_posix()] = (p.stat().st_mtime_ns, p.stat().st_size)
@@ -127,7 +130,7 @@ class Folder:
     def lost(self):
         """The files whose old contents are gone since the last time. A file that was only moved is not lost."""
         out, self.missed = self.missed, []
-        return out
+        return [n for n in out if self.only in (None, n)]
 
     def news(self, parts):
         """Lines about the files. `parts`: boxes and tabs of the document window now, to tell what was saved with it."""
@@ -153,7 +156,7 @@ class RealWindow:
     clicks = True  # a box can be pressed: that only puts the cursor there
 
     def __init__(self, windows, folder=None, point=lambda box, press=False, button=False: None):
-        """`windows` lists the visible windows of this one program, the front one first. `folder`: where its files are. `point` moves SOVA's own cursor, never the user's mouse."""
+        """`windows` lists the visible windows of this one program, the front one first. `folder`: where its files are, or its one document. `point` moves SOVA's own cursor, never the user's mouse."""
         self.point = point
         self.windows, self.folder = windows, folder and Folder(folder)
         self.found, self._at, self._title = {}, 0, ""

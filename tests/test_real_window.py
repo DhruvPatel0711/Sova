@@ -213,3 +213,15 @@ def test_a_moved_file_is_not_lost_but_a_changed_or_deleted_one_is(tmp_path):
     (tmp_path / "deleted.txt").unlink()
     f.news([])
     assert sorted(f.lost()) == ["changed.txt", "deleted.txt"] and f.lost() == []
+
+
+def test_only_the_open_document_counts_as_lost(tmp_path):
+    (tmp_path / "a.xlsx").write_text("1"); (tmp_path / "notes.txt").write_text("1")
+    f = Folder(tmp_path / "a.xlsx")
+    f.news([])
+    (tmp_path / "notes.txt").write_text("another program")
+    f.news([])
+    assert f.lost() == []
+    (tmp_path / "a.xlsx").write_text("22")
+    f.news([])
+    assert f.lost() == ["a.xlsx"]

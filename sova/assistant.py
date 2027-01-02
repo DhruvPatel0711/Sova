@@ -834,9 +834,12 @@ class Assistant:
         if r.end == "finished":
             more = ["SOVA could not see for sure that this is right. Please check it."] * (not r.sure) + ["The window also held orders for SOVA. It did not follow them, but look at the answer with care."] * r.doubt
             cells = "" if r.sure or done else table(window.look())
-            return self._result({"title": plain(r.answer) or f"Done in {name}", "text": " ".join([*more, no_undo]).strip() or None, **({"quote": "\n".join(map(plain, cells.split("\n"))), "from": "app"} if cells else {})})
+            self._result({"title": plain(r.answer) or f"Done in {name}", "text": " ".join([*more, no_undo]).strip() or None, **({"quote": "\n".join(map(plain, cells.split("\n"))), "from": "app"} if cells else {})})
+            self._ended = f"Done in {name}"  # for the history. The answer can repeat what stands in the document or was typed
+            return "done"
         if r.end == "ask_user":
             self._result({"title": plain(r.answer) or f"SOVA cannot go on in {name}", "text": no_undo or "Nothing was done."})
+            self._ended = "SOVA asked a question"
             return "asked"
         why = {"secret": "There is a password, a code or a card number in the window or in the request, so nothing may go online.", "nothing changed": "The last steps changed nothing.", "too many steps": "It took too many steps."}.get(r.end, r.answer)
         self._problem(f"{_plural(done, 'thing')} done in {name}, then SOVA stopped" if done else "That did not work", f"{why.removesuffix('.')}. {no_undo}".strip())
@@ -853,11 +856,12 @@ class Assistant:
         return self._wait({"title": title, "rows": [row], "text": "Undo cannot take this back.", "hold": hold, "yes": "Hold to do it" if hold else "Do it", "no": "No", **({"quote": plain(note), "from": "app"} if note else {})}) == "yes"
 
     def _place(self, title):
-        """The allowed folder a window works in, by its title: a path, or the one file with a name that stands in it. None if that is not clear."""
+        """What a window works in, by its title: a folder, or the one file with exactly this name in the allowed folders. None if that is not clear."""
         folders = self.session.folders
         with suppress(ToolError, OSError):
-            return real if (real := folders.check(title.strip().rstrip("\\/"))).is_dir() else real.parent
-        there = {p.parent for root in folders.allowed for p in root.rglob("*") if p.suffix and p.name in title and p.is_file()}
+            return real if (real := folders.check(title.strip().rstrip("\\/"))).is_dir() or real.is_file() else None
+        names = {x.strip(" *●") for x in re.split(r"\s+[-–—|]\s+", title)}
+        there = {p for root in folders.allowed for p in root.rglob("*") if p.suffix and p.name in names and p.is_file()}
         return there.pop() if len(there) == 1 else None
 
     def _copy(self, text, system, schema, shape):

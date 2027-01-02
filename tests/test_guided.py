@@ -1,6 +1,9 @@
 """The loop inside SOVA (decision 51): when it takes over in an app, what it asks, and what it says afterwards. The app and both models are pretend; nothing on this computer is used and nothing goes online."""
+import sqlite3
+
 from evals.pretend import Program
 from sova import online
+from sova import planner as P
 from tests.test_acting import Room, Thing, sova, start_menu, steps  # noqa: F401 (fixtures)
 from tests.test_loop import Models, end, go, press, typed
 
@@ -105,6 +108,15 @@ def test_full_control_asks_nothing(sova):
     assert a.until()["ask"]["title"] == "Deleted" and place.program.done == [("deleted", {})]
 
 
+def test_the_answer_stays_out_of_the_history(sova):
+    """It can repeat what stands in the document or what was typed."""
+    a, place, guide = start(sova, end("The third line says Summer"), proof="Three")
+    a.planner.picks.append(P.Choice(tool="in_app", args={"app": "Desk"})); a.say("what does the third line say")
+    assert a.until()["ask"]["title"] == "The third line says Summer"
+    a.quit(); a.wait()
+    assert "Summer" not in str(sqlite3.connect(a.home / "log.db").execute("select * from entries").fetchall())
+
+
 def test_what_is_not_sure_is_said_and_a_table_is_shown(sova):
     a, place, guide = start(sova, end("There are 11 in all"), proof="never", pages={"Table": ["box cell A1 = Maps", "box cell B1 = 3", "box cell A2 = Poems", "box cell B2 = 8"]})
     a.app("Desk", "how many are there in all")
@@ -143,7 +155,6 @@ def test_each_step_is_in_the_log_without_what_was_typed(sova):
     a.app("Desk", "rename the trip to Summer")
     a.answer(a.until()["ask"]["id"], "yes"); a.until()
     a.quit(); a.wait()
-    import sqlite3
     log = str(sqlite3.connect(a.home / "log.db").execute("select tool, args, result from log").fetchall())
     assert log.count("loop_step") == 3 and "Keep" in log and "Summer" not in log
 
@@ -153,7 +164,8 @@ def test_the_document_is_found_only_in_the_allowed_folders(sova, tmp_path):
     while not hasattr(a, "roots"): pass
     docs = tmp_path / "docs"
     (docs / "Work").mkdir(); (docs / "Work/Loans.xlsx").write_text("x")
-    assert a._place("Loans.xlsx — LibreOffice Calc") == docs / "Work" and a._place(f"{docs / 'Work'}\\") == docs / "Work"
+    assert a._place("Loans.xlsx — LibreOffice Calc") == docs / "Work/Loans.xlsx" and a._place(f"{docs / 'Work'}\\") == docs / "Work"
     assert a._place("Other.xlsx — LibreOffice Calc") is None and a._place("C:\\Windows") is None
+    assert a._place("My Loans.xlsx — LibreOffice Calc") is None and a._place("*Loans.xlsx - Notepad") == docs / "Work/Loans.xlsx"  # a part of a name is another file
     (docs / "Loans.xlsx").write_text("y")
     assert a._place("Loans.xlsx — LibreOffice Calc") is None  # which one is open is not known

@@ -216,3 +216,8 @@ def test_full_control_fills_a_form_unless_the_value_does_not_fit(sova, address, 
     a._did = {}
     a._fill_boxes(address, "a.test", [(Box(0, "Address", "text" if sure else "select", value, ["14 Lake View"], 0, False), wish)])
     assert seen == [sure]
+
+
+def test_formatting_a_disk_always_gets_a_card():
+    from sova.tools import needs_card
+    assert needs_card("press_button", {"button": "Disk Format"}) and needs_card("press_button", {"button": "Start Format"})

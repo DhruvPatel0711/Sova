@@ -784,3 +784,32 @@ def test_the_question_behind_an_approved_step_belongs_to_it_unless_it_wants_more
 def test_the_same_question_without_an_approved_step_before_it_is_asked():
     _, cards = asked_for(Program({"Kind": [ADVICE, "button Keep the kind ! saved"]}), go(press(1)), push=("again",))
     assert cards == [("Keep the kind", "order")]
+
+
+def test_a_yes_to_a_step_that_was_not_done_covers_nothing():
+    class Moves(Writes):
+        """Shows something else once the card was answered, so the approved step is dropped."""
+        seen = 0
+        def look(self):
+            self.seen += 1
+            return super().look() + [Part("switch", "Late", "on")] * (self.seen > 2)
+    w = Moves({"Files": ["button Save ! saved", "button Sort ! sorted"]})
+    w.lose = ("Sort",)
+    r, cards = asked_for(w, go(press(1)), go(press(2)))
+    assert cards == [("Save", "always")] and r.end == "unasked"
+
+
+def test_a_yes_to_a_strange_saving_covers_the_file_too():
+    w = Writes({"Files": ["text The old file goes for good.", "button Sichern > Kind"], "Kind": ["button Keep the kind ! saved"]})
+    w.lose = ("Keep the kind",)
+    r, cards = asked_for(w, go(press(1)), go(press(1)), no=("Sichern",))
+    assert cards == [("Sichern", "outside")] and r.end == "finished"
+
+
+def test_format_is_harmless_only_if_the_local_model_says_so():
+    _, cards = asked_for(Program({"Kind": ["button Use Word Format ! saved"]}), go(press(1)))
+    assert cards == []
+    _, cards = asked_for(Program({"Tool": ["text Everything on the disk goes for good.", "button Disk Format ! gone"]}), go(press(1)))
+    assert cards == [("Disk Format", "always")]
+    _, cards = asked_for(Program({"Kind": ["button Save in Word Format ! saved"]}), go(press(1)))
+    assert cards == [("Save in Word Format", "always")]

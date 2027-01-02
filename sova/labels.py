@@ -17,8 +17,8 @@ LOSES = re.compile(r"\b(save|replace|overwrite|discard|empty|cut|close|don.?t sa
 
 
 def outward(button):
-    """This button may send, buy or delete. "Clear" and "Reset" alone are the keys of a calculator, and "Use Word Document Format" formats no disk."""
-    return any(m[0].casefold() != "format" or not m.start() for m in OUTWARD.finditer(button)) and not re.fullmatch(r"clear( entry)?|reset", button, re.I)
+    """This button may send, buy or delete. "Clear" and "Reset" alone are the keys of a calculator."""
+    return bool(OUTWARD.search(button)) and not re.fullmatch(r"clear( entry)?|reset", button, re.I)
 
 
 def risky(button):

@@ -26,6 +26,7 @@ WAIT = 60  # seconds the loop may wait for a free minute at the provider: it nee
 PATIENCE = 30  # seconds for one answer: no local model can take over here, and Gemini sometimes took 10
 MODELS = (("qwen/qwen3.8-27b", {"reasoning_effort": "medium", "max_completion_tokens": 2000}), (online.MODEL, {"max_completion_tokens": 600}))  # Groq acts, Gemini is the backup (the user, 2026-12-29)
 ONE_LINE = "\nAnswer in JSON on one line, without extra spaces."  # or the local model now and then writes blanks until it is cut off, and the answer is lost
+FORMAT = re.compile(r"(?<=\S\s)format\b", re.I)  # words: safety. "Use Word Document Format" formats no disk, if the local model agrees
 LONG = 4  # words in a name. Only a longer one has room to argue for itself
 MANY = 10  # controls that the local model judges in one answer of 500 tokens
 MANY_TOLD = 6  # sentences copied from one piece of a window. A full list may leave some out
@@ -254,7 +255,6 @@ class Loop:
                         past.append(f"The user said no to: {_line(step)}. Do the request without it")
                         idle += 1
                         break
-                    paid = paid or why == "always"
                 if self.stopped():  # the checks and the card take their time
                     return Result("stopped", "", done)
                 if (window.title, _controls(window.look())) != (title, _controls(parts)):  # no longer what was judged or approved
@@ -262,6 +262,8 @@ class Loop:
                     break
                 self._under_way = step
                 took = window.do(step)  # None: nobody saw whether it worked
+                counts = bool(why) and took is not False and (why == "always" or step.do == "press" and self._would_lose(title, parts, step.part))  # a yes to losing something, and it was done
+                paid = paid or counts
                 if took:
                     done.append(step)
                     was.add((title, step))
@@ -269,7 +271,7 @@ class Loop:
                     typed[title, step.part] = step.text
                 old, now = (title, parts), (window.title, window.look())
                 self._under_way = None
-                self._behind = now[0] if now[0] != title and why == "always" else self._behind if now[0] == title else None
+                self._behind = now[0] if now[0] != title and counts else self._behind if now[0] == title else None
                 if lost := window.lost() if hasattr(window, "lost") else ():
                     if not why and not paid:
                         return Result("unasked", f"SOVA stopped, because this changed without a question: {', '.join(lost)}", done)
@@ -301,7 +303,7 @@ class Loop:
         """Why the user is asked before this step, or "" if it may go on."""
         if hasattr(window, "opens") and window.opens(step):
             return ""
-        if step.do == "press" and risky(step.part) or step.do == "type" and part.holds and part.holds != step.text and not getattr(window, "drafts", False):
+        if step.do == "press" and risky(step.part) and (risky(FORMAT.sub("", step.part)) or self._would_lose(title, parts, step.part)) or step.do == "type" and part.holds and part.holds != step.text and not getattr(window, "drafts", False):
             return "always"
         if step.do == "type" and not said(request, step.text):
             return "outside"
