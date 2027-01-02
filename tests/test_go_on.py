@@ -12,6 +12,7 @@ def test_a_model_is_free_only_with_calls_left_and_no_pause():
     now = 1_800_000_000
     assert go_on.free("m", [(now - 100, 10)] * 20, LIMITS, 0, now) == ""
     assert "paused" in go_on.free("m", [], LIMITS, now + 60, now)
+    assert "0 tokens left" in go_on.free("m", [(now - 100, 200_001)], LIMITS, 0, now)
     assert "0 calls left" in go_on.free("m", [(now - 100, 10)] * 60, LIMITS, 0, now)
 
 

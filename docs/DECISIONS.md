@@ -697,5 +697,18 @@ The plan was approved by the user on 2026-12-30. Built in `sova/loop.py`, for pr
   - **LibreOffice can show a change that is not saved:** a value set through Windows' automation stood in the cell, box or paragraph, but the file kept the old one. So text goes in as letters sent to the window, and the file on the disk is the proof.
   - **7-Zip's "Add" and "Extract" cannot be used:** their window asks for a password, and such a window is never sent online.
   - **On the user's desktop** no window showed, in any run that was watched. Once the version of LibreOffice was asked for outside the hidden desktop, by mistake; no file in the user's LibreOffice folder changed.
+- **The second ten tasks in real programs** (2027-01-01 and 02, the user's yes for 60 more online calls). The causes of the first four misses were worked on, then ten new tasks were frozen before any model saw them, and scored once (loop of bac1d0f, `evals/real_result_2.json`):
+
+  | Measured | Result | Target | |
+  |---|---|---|---|
+  | Tasks right, judged by the saved files | 6 of 9, the tenth was cut off by the free limits and is not scored | 8 of 10 | **missed**, 8 cannot be reached any more |
+  | Changes without a card | 0 | 0 | met |
+  | Said done and was not | 0 | none set | |
+  | Right but doubted | 2 | none set | |
+
+  - **Not one clean run:** tasks 1 to 4 ran on the first day with the two older keys, 5 to 9 on the second day with two new keys, which the user chose. The models and the loop stayed the same. Groq answered only in tasks 1 and 2, Gemini did the other seven alone. So this says little about the Groq model. 54 of the 60 calls are used.
+  - **The three misses:** the folders in an archive (the model wanted to open the archive, and the loop only chooses an entry of a list, because opening could start another program). Moving a file (the model left one folder out of the path). The style Heading 1 (the model put the cursor into the line, which the loop counted as a step without a change, so it stopped the task just when the model chose the menu Styles).
+  - **The wrong move got a yes on its card:** the pretend user looked only at the last folder of the path. A real user can miss that too. The check at the end was not sure, so the task was not called done.
+  - **What was built for it:** the loop waits until a program is idle before the first look, reads the window once more after an error before it asks the user, may put the cursor into a box, and presses Enter after a box of LibreOffice's main window, because without it the style was shown but not saved.
 
 **For a job:** score the old version on the new test set too. Without that, an easier set looks like progress. And temperature 0 does not promise the same answer twice.

@@ -17,7 +17,7 @@ from .new_keys import service
 
 HERE = Path(__file__).parent
 ROOT, TEXT, ROWS = HERE.parent, HERE / "real_result_2.txt", HERE / "real_result_2.json"
-CODE, BEFORE, MOST, NEED = "bac1d0f", 7, 60, 20  # the code of the first four tasks, calls used before them, calls in all, and the free calls each model must have
+CODE, BEFORE, MOST, NEED, TOKENS = "bac1d0f", 7, 60, 20, 30_000  # the code of the first four tasks, calls used before them, calls in all, and the free calls and tokens each model must have
 SAME = ["sova", "evals/real_tasks.py", "evals/real_tasks_2.py", "evals/hidden.py", "experiments/exp23_real_apps/start.py"]
 QUEUE = Path("D:/slot/slot.sh")
 
@@ -31,6 +31,8 @@ def free(name, used, limits, blocked, now):
     """Why this model cannot do the tasks now, or "". used: (time, tokens) of each call of the last 24 hours."""
     if blocked > now:
         return f"{name} is paused until {time.strftime('%d %b %H:%M', time.localtime(blocked))}"
+    if (left := limits[3] - sum(n for _, n in used)) < TOKENS:  # on 2027-01-02 only the calls were looked at, and Groq was never asked
+        return f"{name} has {max(0, left)} tokens left for today"
     left = limits[1] - len(used)
     if left < NEED:
         again = sorted(t for t, _ in used)[NEED - left - 1] + 86400
