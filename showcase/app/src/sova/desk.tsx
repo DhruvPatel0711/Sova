@@ -42,7 +42,7 @@ export type DeskState = {
   /** Saved keys, without the keys themselves. `day`: calls a day, null for no limit. */
   keys: { name: string; host: string; day: number | null }[]; companies: string[]
   /** Who answers each need. `using`: the key it takes when none was chosen. `missing`: what an online one still lacks. `check`: how the last check went. */
-  needs: Record<"requests" | "speech" | "spoken" | "pictures", { by: string; key: string; model: string; voice: string; using: string; missing: string; tested: boolean; check?: { good: boolean; text: string } | "busy" | null }>
+  needs: Record<"requests" | "speech" | "spoken" | "pictures" | "windows", { by: string; key: string; model: string; voice: string; using: string; missing: string; tested: boolean; check?: { good: boolean; text: string } | "busy" | null }>
   /** Kept on this PC: online calls, `old` of them more than a day ago, and whether SOVA's browser has data. */
   calls: { all: number; old: number }; browsed: boolean
 }
@@ -127,6 +127,7 @@ const NEEDS = {
   speech: { title: "Speech to text", about: "Your voice becomes words.", choices: { local: "This PC", online: "Online", off: "Off" }, local: "The speech model on this computer listens.", off: "The microphone stays off. You can type.", backup: "Without an answer, the speech model on this computer takes over, if it is here. The Stop button is the sure way to stop." },
   spoken: { title: "Spoken replies", about: "SOVA reads its answers aloud. Press the shortcut to end it.", choices: { on: "Windows", online: "Online", off: "Off" }, on: "The voice that Windows has.", off: "", backup: "Without an answer, the Windows voice speaks." },
   pictures: { title: "Pictures and screen", about: "Questions about what can be seen.", choices: { local: "This PC", online: "Online", off: "Off" }, local: "The picture model on this computer looks.", off: "SOVA does not look at pictures or the screen.", backup: "Without an answer, the picture model on this computer takes over, if it is here." },
+  windows: { title: "Working in apps", about: "For what SOVA's simple steps cannot do in an app you allowed.", choices: { off: "Off", online: "Online" }, off: "SOVA presses and types only what you name.", backup: "For each step the text of the window goes out, also of an open document. Without an answer, SOVA stops." },
 } as const
 
 /** A name the user types. It is saved on Enter and when the field is left. */
@@ -225,6 +226,7 @@ const ROWS = {
   speech: (p) => <NeedRow name="speech" {...p} />,
   spoken: (p) => <NeedRow name="spoken" {...p} />,
   pictures: (p) => <NeedRow name="pictures" {...p} />,
+  windows: (p) => <NeedRow name="windows" {...p} />,
   local: ({ state: s, send }) => {
     const local = [{ value: "", text: TESTED, note: "Tested with SOVA" }, ...(s.model && !s.models.includes(s.model) ? [{ value: s.model, text: s.model, note: s.models.length ? "Not found" : undefined }] : []), ...s.models.filter((m) => m !== TESTED).map((m) => ({ value: m, text: m, note: "Not tested with SOVA" }))]
     return (
@@ -284,7 +286,7 @@ export type Tab = { name: string; icon: keyof typeof PATHS; rows: RowName[] | "k
 export const TABS: Tab[] = [
   { name: "Access", icon: "folder", rows: ["folders", "apps", "before"], off: FREE, on: LOCKED },
   { name: "Voice", icon: "voice", rows: ["shortcut", "microphone", "speech", "spoken"], off: FREE, on: `${LOCKED} Spoken replies can change at any time.` },
-  { name: "Models", icon: "model", rows: ["online", "requests", "pictures", "local"], off: "For each need: this PC, or a company you choose.", on: LOCKED },
+  { name: "Models", icon: "model", rows: ["online", "requests", "pictures", "windows", "local"], off: "For each need: this PC, or a company you choose.", on: LOCKED },
   { name: "Keys", icon: "key", rows: "keys", off: "For online models. One key can serve several needs. The limit counts all of them, speech too.", on: LOCKED },
   { name: "Privacy", icon: "lock", rows: ["agreed", "calls", "browser", "browsed"], off: "What may leave this PC, and what SOVA keeps on it.", on: "Stop SOVA to open its browser or delete the browser's data." },
   { name: "Style", icon: "style", rows: ["theme", "colour", "pill", "cursor"], off: FREE, on: FREE },

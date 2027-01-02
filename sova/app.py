@@ -9,7 +9,7 @@ from contextlib import suppress
 
 from PIL import ImageGrab
 
-from . import needs, online, services, traces
+from . import loop, needs, online, services, traces
 from .assistant import Assistant, is_stop
 from .cli import open_session
 from .config import settings
@@ -88,10 +88,12 @@ class App:
                 except ToolError as e:
                     wrong[need] = str(e)
                     continue
-                gates[need] = self._gates.get(need) or for_sova(self.home / "online.db", 0, 20 if need == "pictures" else PATIENCE, what=need)
+                wait, patience = (loop.WAIT, loop.PATIENCE) if need == "windows" else (0, 20 if need == "pictures" else PATIENCE)
+                gates[need] = self._gates.get(need) or for_sova(self.home / "online.db", wait, patience, what=need)
         self._gates |= gates
         self._services = there  # first, so that nothing that starts now can go out
         planner.gate, planner.service, planner.eyes = gates.get("requests"), there.get("requests"), gates.get("pictures")
+        self.assistant.guide = loop.Guide(gates["windows"], there["windows"]) if "windows" in gates else None
         planner.sight = "pictures" in gates and (lambda *asked: self._over("pictures", services.see, *asked)) or None
         planner.unready = wrong.get("requests", "")
         planner.off = {need: f"{what} switched off in SOVA's settings" for need, what in (("requests", "Requests are"), ("pictures", "Questions about pictures are")) if needs.chosen(config, need) == "off"}

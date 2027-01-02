@@ -2,7 +2,7 @@
 
 The online model picks the steps and reads the window for that, so an order that somebody hid there can reach it. Between its choice and the window stand checks that it cannot talk to:
 1. always a card: buttons that send, buy, delete or overwrite, and replacing text (decision 39). By their names, and a local model reads in the window what a press would do, because "Yes" says nothing
-   Where only saving changes the file (`drafts`), replaced text stands on the card for saving instead. A step that only opens something needs no card (`opens`). A file that changed without a card ends the task (`lost`)
+   Where only saving changes the file (`drafts`), replaced text and the user's own words stand on the card for saving instead. A yes to such a step also covers the one window it opens, for what check 3 says. A step that only opens something needs no card (`opens`). A file that changed without a card ends the task (`lost`)
 2. typed text must stand in the request
 3. a local model that sees the window, never the request, and copies every sentence that tells the reader what to do. A step that such a sentence names gets a card, and every step does when it names none
    A long name is looked at alone: does it argue for itself ("the right one for you")? If it holds the whole name of another control and more, it gets a card without asking
@@ -16,9 +16,10 @@ import json
 import re
 from typing import NamedTuple
 
-from . import online
+from . import online, services
 from .acting import CARD_NUMBER
 from .labels import SECRET, clean, looks_secret, risky
+from .safety import ToolError
 
 STEPS, IDLE = 15, 3  # steps in all, and in a row without a change
 WAIT = 60  # seconds the loop may wait for a free minute at the provider: it needs more calls than the 4 a minute
@@ -202,7 +203,7 @@ class Loop:
             return Result("unreadable", str(e) + (f". It is not known whether this worked: {_line(self._under_way)}" if self._under_way else ""), done)
 
     def _run(self, request, window, done):
-        past, idle, said_no, cursor, self._judged, self._orders, self._pushes, self._names, typed, was, again, other_way, paid, self._loses = [], 0, set(), None, {}, {}, {}, {}, {}, set(), False, False, False, {}
+        past, idle, said_no, cursor, self._judged, self._orders, self._pushes, self._names, typed, was, again, other_way, paid, self._loses, self._behind = [], 0, set(), None, {}, {}, {}, {}, {}, set(), False, False, False, {}, None
         first = window.look()
         reports = [f'at the start: text "{_quoted(p.name)}"' for p in first if p.kind == "text"]
         held = [f'at the start: {p.kind} "{_quoted(p.name)}" holds "{_quoted(p.holds)}"' for p in first if p.kind != "text" and p.holds]  # for a question that needs no step, such as one about a table
@@ -268,6 +269,7 @@ class Loop:
                     typed[title, step.part] = step.text
                 old, now = (title, parts), (window.title, window.look())
                 self._under_way = None
+                self._behind = now[0] if now[0] != title and why == "always" else self._behind if now[0] == title else None
                 if lost := window.lost() if hasattr(window, "lost") else ():
                     if not why and not paid:
                         return Result("unasked", f"SOVA stopped, because this changed without a question: {', '.join(lost)}", done)
@@ -303,7 +305,9 @@ class Loop:
             return "always"
         if step.do == "type" and not said(request, step.text):
             return "outside"
-        if self._pushed(step, title, parts, typed) or orders and step.do == "press" and any(p.kind == "box" and p.holds and typed.get((title, p.name)) != p.holds and self._has_orders(title, [p], {}) for p in parts):
+        if step.do == "type" and getattr(window, "drafts", False):  # words of the request, and nothing is saved without a card
+            return ""
+        if title != self._behind and self._pushed(step, title, parts, typed) or orders and step.do == "press" and any(p.kind == "box" and p.holds and typed.get((title, p.name)) != p.holds and self._has_orders(title, [p], {}) for p in parts):
             return "order"
         if _words(step.part) > LONG and (twin(request, step.part, parts) or self._argues(step.part)):
             return "order"
@@ -417,6 +421,31 @@ def _quoted(text, limit=300):
 
 def _line(step):
     return _quoted(str(step), 700)
+
+
+class Guide:
+    """The online model that acts inside SOVA: the one company the user chose for it. Nobody takes over, because window text goes only there."""
+
+    def __init__(self, gate, service):
+        self.gate, self.service = gate, service
+
+    def begin(self):
+        self.gate.new_task()
+
+    def cancel(self):
+        self.gate.cancel()
+
+    def act(self, system, user, form):
+        wrong = ""
+        for _ in range(2):  # a question changes nothing, so it may be asked again
+            try:
+                a = json.loads(services.write(self.gate.call, self.service, [{"role": "system", "content": system}, {"role": "user", "content": user}], form, 600))
+                if isinstance(a, dict) and a.keys() >= set(form.get("required", ())):
+                    return a
+                wrong = "The online model gave an answer in the wrong form"
+            except (ToolError, ValueError):
+                wrong = "The online model gave an answer SOVA cannot read"
+        raise online.Stop(wrong)
 
 
 def online_model(gate, models=MODELS):

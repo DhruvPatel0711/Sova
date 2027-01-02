@@ -20,7 +20,7 @@ shortcut = 'ctrl+shift+space'
 microphone = ''
 """  # The SOVA window adds the rest when it is changed there: apps, mode, online, agreed, theme, colour, pill and cursor
 
-PAGE = 1  # the version of the privacy page. It goes up only when a new kind of data would leave this computer, and then SOVA asks again
+PAGE = 2  # the version of the privacy page. It goes up only when a new kind of data would leave this computer, and then SOVA asks again. 2: the text of an app's window (decision 51)
 
 ALLOWED = ("Microsoft.WindowsNotepad_8wekyb3d8bbwe!App", "Microsoft.WindowsCalculator_8wekyb3d8bbwe!App", "Microsoft.WindowsAlarms_8wekyb3d8bbwe!App")  # Notepad, Calculator and Clock: the apps SOVA may press and type in at first
 

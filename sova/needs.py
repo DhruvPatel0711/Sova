@@ -8,7 +8,8 @@ from .online import DAY, Service
 from .safety import ToolError
 
 # The choices for each need, the first one is taken when nothing is saved. "on" is the Windows voice
-NEEDS = {"requests": ("online", "local", "off"), "speech": ("local", "online", "off"), "spoken": ("off", "on", "online"), "pictures": ("local", "online", "off")}
+NEEDS = {"requests": ("online", "local", "off"), "speech": ("local", "online", "off"), "spoken": ("off", "on", "online"), "pictures": ("local", "online", "off"),
+         "windows": ("off", "online")}  # the loop in an app, for what the simple steps cannot do. Off until the user turns it on (decision 51)
 GEMINI = keys.COMPANIES["Google Gemini"]
 
 
@@ -145,7 +146,14 @@ def _pictures(gate, made):
     return "47" in reply, "It answers in the right form" if "47" in reply else f"It answers, but read a simple picture wrong: “{reply}”" if reply else "It answers, but SOVA cannot use it"
 
 
-CHECKS = {"requests": _requests, "speech": _speech, "spoken": _spoken, "pictures": _pictures}
+def _windows(gate, made):
+    from .loop import ACT, FORM_ACT, Guide
+    a = Guide(gate, made).act(ACT, "REQUEST: open the list of boats\n<window>\nwindow Harbour\n1 button Weather\n2 button Boats\n3 button Close\nDone so far:\nnothing\n</window>", FORM_ACT)
+    right = [(s["do"], s["number"]) for s in a["steps"]] == [("press", 2)]
+    return right, "It answers in the right form" if right else "It answers in the right form, but chose a wrong button in a simple window"
+
+
+CHECKS = {"requests": _requests, "speech": _speech, "spoken": _spoken, "pictures": _pictures, "windows": _windows}
 
 
 def _windows_says(text):

@@ -8,10 +8,11 @@ export const PRIVACY: Part[] = [
     { what: "Your voice, if speech is online", more: "Up to 30 seconds each time you hold the shortcut. A password you say goes with it: SOVA cannot find it in a recording.", strong: true },
     { what: "What SOVA reads aloud, if spoken replies are online", more: "This can hold file names, values from your documents and answers about a picture." },
     { what: "The picture or screen you ask about, if pictures are online", more: "With your question, the text SOVA read from it, and everything that can be seen on it, also passwords and private messages. SOVA cannot remove them.", strong: true },
+    { what: "The text of an app's window, if working in apps is online", more: "For each step: the names of its buttons and boxes and what is written there, also the text of an open document, a table and the names of files. SOVA sends nothing from a window where it finds a box for a password, a code or a card number, but it can miss private things.", strong: true },
     { what: "Web searches and pages", more: "A search goes to Bing, and a page you ask for to its own site, through SOVA's Edge window." },
   ] },
   { title: "What stays here", short: "Your files, your history and your keys.", lines: [
-    { what: "Files and the text in them", more: "Except a picture you ask about, and a value SOVA reads aloud, while those two are online." },
+    { what: "Files and the text in them", more: "Except a picture you ask about, a value SOVA reads aloud, and a document that is open in an app SOVA works in, while those are online." },
     { what: "Typed or spoken words in which SOVA finds a password, a code or a card number", more: "They are not sent as text. SOVA can miss one that nothing points to." },
     { what: "Pasted text", more: "It goes out only if you press “Yes, do this”, or while Full control is on." },
     { what: "Your history, the log and your keys", more: "A key goes only to the company it belongs to. SOVA sends nothing to its maker." },

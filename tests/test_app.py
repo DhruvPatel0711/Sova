@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from sova import app as M
-from sova.config import save
+from sova.config import PAGE, save
 from sova.safety import ToolError
 
 
@@ -281,7 +281,7 @@ def test_nothing_goes_online_before_the_user_agrees_nor_after_it_was_switched_of
     keys.put("Google", "https://generativelanguage.googleapis.com/v1beta/openai", "made-up-key")
     gate = lambda: M.App(tmp_path / "home").assistant.planner.gate
     assert gate() is None  # a key alone is no yes
-    save(app.home, agreed="1 2026-12-31")
+    save(app.home, agreed=f"{PAGE} 2026-12-31")
     assert gate()
     save(app.home, online="off")
     assert gate() is None
@@ -290,7 +290,7 @@ def test_nothing_goes_online_before_the_user_agrees_nor_after_it_was_switched_of
 def test_taking_the_agreement_back_ends_a_call_and_the_local_model_answers(app):
     import sova.online as G
     sent, planner = [], app.assistant.planner
-    save(app.home, agreed="1 2026-12-31"); app.connect()
+    save(app.home, agreed=f"{PAGE} 2026-12-31"); app.connect()
 
     def send(provider, body):
         sent.append(provider); save(app.home, agreed=""); app.connect()  # the user clicks while the answer is on its way
@@ -303,12 +303,12 @@ def test_taking_the_agreement_back_ends_a_call_and_the_local_model_answers(app):
     with pytest.raises(G.Stop):
         planner._online([{"role": "user", "content": "find my notes"}])
     assert len(sent) == 1
-    save(app.home, agreed="1 2026-12-31"); app.connect()
+    save(app.home, agreed=f"{PAGE} 2026-12-31"); app.connect()
     assert planner.gate is app._gates["requests"]  # one counter, one file to close
 
 
 def test_the_counter_of_online_calls_is_closed_when_sova_ends(app):
-    save(app.home, agreed="1 2026-12-31"); app.connect()
+    save(app.home, agreed=f"{PAGE} 2026-12-31"); app.connect()
     app._ears = threading.Thread(target=lambda: None)  # without the speech model
     app.lines.put("closed")
     app.run()

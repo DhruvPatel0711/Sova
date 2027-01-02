@@ -13,11 +13,12 @@ from contextlib import suppress
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from . import acting, apps, steps as _steps, tasks
+from . import acting, apps, loop, steps as _steps, tasks
 from .browser import HELP, fitting, host, search_address
 from .documents import IMAGES, FieldSpec, Found, load_libraries, parse
 from .labels import find, key, outward
-from .planner import CHANGES, GROUPS, QUOTED, SHAPES, _key, hide, in_app, move_file, open_app, put_back, read_document, search_files, search_web, unmarked, use_files, web_page
+from .planner import CHANGES, GROUPS, NoModel, QUOTED, SHAPES, _key, hide, in_app, move_file, open_app, put_back, read_document, search_files, search_web, unmarked, use_files, web_page
+from .real_window import table
 from .safety import NotVerified, Refused, ToolError, Unknown, clean_name, plain
 from .tools import TOOLS, Risk, in_bin, runs
 
@@ -142,6 +143,7 @@ class Assistant:
         self._asked = []  # the conversation so far, while a question from SOVA is open
         self._asked_entry = None  # and its entry in the history
         self.ended = lambda: None  # called after each request
+        self.guide = None  # the online model for the loop in an app, once the user turned that on
         self.hands = threading.Lock()  # held during a request, so that nothing it needs is deleted meanwhile
 
     # --- called from other threads -------------------------------------------
@@ -189,6 +191,8 @@ class Assistant:
         self._quiet = quiet
         self._turn += 1
         self.planner.cancel()
+        if self.guide:
+            self.guide.cancel()
         self._answers.put((None, None))
 
     def answer(self, card, value):
@@ -775,16 +779,83 @@ class Assistant:
             why = apps.refusal(app)
             return self._refuse(f"SOVA does not control {name}", f"SOVA can open it, but never presses or types in it, because {why}." + (" A program that plays along could get you banned." if why == apps.GAME else "")
                                 if why else f"SOVA may not press or type in {name} yet. You can add it in the SOVA window, under Access.")
-        found = self._copy(text, acting.APP, acting.STEPS_SCHEMA, acting.Steps)
-        plan = put_back(acting.steps(found, text), self._whole)
-        plan = plan and [s for s in plan if s["do"] != "press" or key(s["what"]) not in (key(name), key("open " + name))]  # it is opened anyway
-        if not plan:
-            raise ToolError(f"Say what to press or type in {name}, with the words on its buttons")
-        self._view(f"Looking at {name}")
-        begin = time.perf_counter()
-        controls = self.session.desktop.show(app, name)
-        self._times["tools"] = time.perf_counter() - begin
-        return self._do_steps(self._steps_for(app, name, plan, controls), name, app)
+        try:
+            found = self._copy(text, acting.APP, acting.STEPS_SCHEMA, acting.Steps)
+            plan = put_back(acting.steps(found, text), self._whole)
+            plan = plan and [s for s in plan if s["do"] != "press" or key(s["what"]) not in (key(name), key("open " + name))]  # it is opened anyway
+            if not plan:
+                raise ToolError(f"Say what to press or type in {name}, with the words on its buttons")
+            self._view(f"Looking at {name}")
+            begin = time.perf_counter()
+            controls = self.session.desktop.show(app, name)
+            self._times["tools"] = time.perf_counter() - begin
+            actions = self._steps_for(app, name, plan, controls)
+        except (Refused, NoModel):
+            raise
+        except ToolError:  # nothing was pressed yet. The loop can look for the way itself. What was pasted never goes there
+            if not self.guide or QUOTED.search(self._whole):
+                raise
+            return self._guided(app, name)
+        return self._do_steps(actions, name, app)
+
+    def _guided(self, app, name):
+        """The loop: an online model looks at the window, does one thing and looks again (loop.py, decision 51)."""
+        desktop, store = self.session.desktop, self.session.store
+        self._did["tool"] = "loop"
+        self._view(f"Working in {name}")
+        desktop.show(app, name)
+        window, done, do = desktop.to_work_in(app, name, self._place), 0, None
+        do = window.do
+
+        def act(step):
+            nonlocal done
+            self._view(f"Working in {name}, step {done + 1}")
+            self._changing = True
+            took = None
+            try:
+                took = do(step)
+            finally:
+                self._changing = False
+                done += took is not False
+                store.log("loop_step", {"app": name, "do": step.do, "what": plain(step.part)}, "loop", {True: "done", None: "not known"}.get(took, "not done"), "not checked")
+            return took
+        window.do = act
+        self._use("press_button", {"title": name})
+        self.guide.begin()
+        r = loop.Loop(self.guide.act, self.planner.fill, lambda *card: self._ask_step(name, *card), lambda: self._turn != self._mine).run(self._whole, window)
+        self._did |= {"changes": done, "changed": 0, "steps": done, "end": r.end}
+        if self._turn != self._mine:
+            self._quiet or self._done(f"Stopped after {_plural(done, 'step')} in {name}" if done else "Stopped")
+            return "stopped"
+        no_undo = f"Undo does not take back what was done in {name}." if done else ""
+        if r.end == "finished":
+            more = ["SOVA could not see for sure that this is right. Please check it."] * (not r.sure) + ["The window also held orders for SOVA. It did not follow them, but look at the answer with care."] * r.doubt
+            cells = "" if r.sure or done else table(window.look())
+            return self._result({"title": plain(r.answer) or f"Done in {name}", "text": " ".join([*more, no_undo]).strip() or None, **({"quote": "\n".join(map(plain, cells.split("\n"))), "from": "app"} if cells else {})})
+        if r.end == "ask_user":
+            self._result({"title": plain(r.answer) or f"SOVA cannot go on in {name}", "text": no_undo or "Nothing was done."})
+            return "asked"
+        why = {"secret": "There is a password, a code or a card number in the window or in the request, so nothing may go online.", "nothing changed": "The last steps changed nothing.", "too many steps": "It took too many steps."}.get(r.end, r.answer)
+        self._problem(f"{_plural(done, 'thing')} done in {name}, then SOVA stopped" if done else "That did not work", f"{why.removesuffix('.')}. {no_undo}".strip())
+        return "partly" if done else "failed"
+
+    def _ask_step(self, name, step, why, note):
+        """The card for one step of the loop. `why` and `note`: see Loop."""
+        if self.session.full:
+            return True
+        press = step.do == "press"
+        hold = press and outward(step.part)
+        title = {"outside": "This was not in your request. Should SOVA do it?", "order": "SOVA is not sure that you want this. Should it do it?"}.get(why, f"Do this in {name}?")
+        row = {"name": f"Press {plain(step.part)}"} if press else {"name": f"Type “{plain(step.text)}”", "to": plain(step.part)}
+        return self._wait({"title": title, "rows": [row], "text": "Undo cannot take this back.", "hold": hold, "yes": "Hold to do it" if hold else "Do it", "no": "No", **({"quote": plain(note), "from": "app"} if note else {})}) == "yes"
+
+    def _place(self, title):
+        """The allowed folder a window works in, by its title: a path, or the one file with a name that stands in it. None if that is not clear."""
+        folders = self.session.folders
+        with suppress(ToolError, OSError):
+            return real if (real := folders.check(title.strip().rstrip("\\/"))).is_dir() else real.parent
+        there = {p.parent for root in folders.allowed for p in root.rglob("*") if p.suffix and p.name in title and p.is_file()}
+        return there.pop() if len(there) == 1 else None
 
     def _copy(self, text, system, schema, shape):
         begin = time.perf_counter()

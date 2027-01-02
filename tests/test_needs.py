@@ -12,12 +12,12 @@ import pytest
 from sova import acting, keys, needs, online
 from sova import app as M
 from sova import planner as P
-from sova.config import save, settings
+from sova.config import PAGE, save, settings
 from sova.keys import COMPANIES
 from sova.safety import ToolError
 from tests.test_app import FakeMicrophone, FakeWindow
 
-AGREED = "1 2026-12-31"
+AGREED = f"{PAGE} 2026-12-31"
 VOLUME = {"because": "", "choice": "set_volume", "details": {"how": "to a number", "percent": 30}}
 SAY = [{"role": "user", "content": "set the volume to 30"}]
 
@@ -94,7 +94,7 @@ def test_each_need_goes_to_its_own_company_and_model(sova, company):
     assert [(a, s) for a, s, *_ in company.got] == [(COMPANIES["Groq"], "made-up")] * 3 + [(COMPANIES["Google Gemini"], "made-up-g")]
 
 
-@pytest.mark.parametrize("change", [{"online": "off"}, {"agreed": ""}, {"agreed": "no 1 2026-12-31"}, {"requests": "local", "speech": "local", "spoken": "on", "pictures": "local"}, {"requests": "off", "speech": "off", "spoken": "off", "pictures": "off"}])
+@pytest.mark.parametrize("change", [{"online": "off"}, {"agreed": ""}, {"agreed": f"no {PAGE} 2026-12-31"}, {"agreed": "1 2026-12-31"}, {"requests": "local", "speech": "local", "spoken": "on", "pictures": "local"}, {"requests": "off", "speech": "off", "spoken": "off", "pictures": "off"}])
 def test_one_switch_the_agreement_and_each_choice_keep_everything_here(sova, company, change):
     sova._ears = threading.Thread(target=lambda: None); sova.recognizer = type("R", (), {"text": lambda self, audio: "local words"})()
     save(sova.home, **change); sova.connect(); everything(sova)
@@ -102,7 +102,7 @@ def test_one_switch_the_agreement_and_each_choice_keep_everything_here(sova, com
 
 
 def test_nothing_is_online_at_first_but_requests():
-    assert [needs.goes({"agreed": AGREED}, need) for need in needs.NEEDS] == [True, False, False, False]
+    assert [needs.goes({"agreed": AGREED}, need) for need in needs.NEEDS] == [True, False, False, False, False]
     assert not any(needs.goes({"agreed": AGREED, "speech": wrong}, "speech") for wrong in ("on", "yes", ["online"], 1))
 
 
@@ -279,6 +279,25 @@ def test_a_check_makes_one_call_with_something_made_up(sova, company, monkeypatc
     played = []; monkeypatch.setattr(Player, "play", lambda self, *sound: played.append(sound))
     company.form = form
     assert needs.check(sova.home, need)[0] is good and len(company.got) == 1 and len(played) == (need == "spoken")
+
+
+def test_the_check_for_working_in_apps_wants_the_right_button(sova, company):
+    save(sova.home, windows="online", windows_key="Groq", windows_model="g")
+    step = lambda n: {"because": "", "next": "steps", "steps": [{"do": "press", "number": n, "text": ""}], "answer": ""}
+    company.form = step(2); assert needs.check(sova.home, "windows")[0] and len(company.got) == 1
+    company.form = step(3); assert "wrong button" in needs.check(sova.home, "windows")[1]
+
+
+def test_working_in_apps_is_there_only_when_it_is_chosen_and_agreed(sova, company):
+    assert sova.assistant.guide is None
+    save(sova.home, windows="online", windows_key="Groq", windows_model="g"); sova.connect()
+    guide = sova.assistant.guide
+    guide.begin(); company.form = {"because": "", "next": "finished", "steps": [], "answer": "x"}
+    from sova.loop import ACT, FORM_ACT
+    assert guide.act(ACT, "REQUEST: x", FORM_ACT)["answer"] == "x" and company.sent[-1]["model"] == "g"
+    save(sova.home, agreed="1 2026-12-31"); sova.connect()
+    assert sova.assistant.guide is None and guide.gate.cancelled
+    with pytest.raises(online.Stop): guide.act(ACT, "REQUEST: x", FORM_ACT)
 
 
 @pytest.mark.parametrize("status,said", [(401, "did not accept the key"), (404, "does not know the model"), (500, "500")])

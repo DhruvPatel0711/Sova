@@ -86,5 +86,5 @@ function Page() {
     </main>
   )
 }
-const NAMES: Record<RowName, string> = { folders: "Folders", apps: "Apps SOVA may use", before: "Before a change", browser: "Browser", shortcut: "Shortcut", microphone: "Microphone", online: "Online", requests: "Requests", speech: "Speech to text", spoken: "Spoken replies", pictures: "Pictures and screen", local: "Model on this computer", agreed: "Privacy page", calls: "Count of online calls", browsed: "Data of SOVA's browser", theme: "Mode", colour: "Colour", pill: "Pill", cursor: "Cursor" }
+const NAMES: Record<RowName, string> = { folders: "Folders", apps: "Apps SOVA may use", before: "Before a change", browser: "Browser", shortcut: "Shortcut", microphone: "Microphone", online: "Online", requests: "Requests", speech: "Speech to text", spoken: "Spoken replies", pictures: "Pictures and screen", windows: "Working in apps", local: "Model on this computer", agreed: "Privacy page", calls: "Count of online calls", browsed: "Data of SOVA's browser", theme: "Mode", colour: "Colour", pill: "Pill", cursor: "Cursor" }
 createRoot(document.getElementById("root")!).render(<Page />)

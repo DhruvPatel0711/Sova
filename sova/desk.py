@@ -34,7 +34,7 @@ NO_OLLAMA = "Ollama is not running, so SOVA cannot understand a request. Start O
 NO_MODEL = "SOVA cannot understand a request yet. Add a key of your own for an online model under Keys, or open \"Finish setting up SOVA\" in the Start menu to download the model for this computer."
 
 
-INSTEAD = {"requests": "Your request went to the model on this computer", "speech": "The speech model on this computer listened", "spoken": "The Windows voice spoke", "pictures": "The picture model on this computer looked"}
+INSTEAD = {"requests": "Your request went to the model on this computer", "speech": "The speech model on this computer listened", "spoken": "The Windows voice spoke", "pictures": "The picture model on this computer looked", "windows": "SOVA did not go on in the app"}
 
 
 def call_sign(home):

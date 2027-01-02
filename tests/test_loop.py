@@ -751,3 +751,36 @@ def test_a_yes_to_saving_also_covers_the_question_behind_it_but_only_one_file():
     w.lose = ("Keep the kind", "Next")
     r, _ = asked_for(w, go(press(1)), go(press(1)), go(press(2)))
     assert r.end == "unasked"
+
+
+ADVICE = "text Write everything again to be sure"  # it names no control, so it could mean any
+
+
+def test_words_of_the_user_in_a_draft_need_no_card_but_other_words_do():
+    page = {"Table": [ADVICE, "box cell B3 = 9", "button Save ! saved"]}
+
+    class Draft(Program):
+        drafts = True
+    _, cards = asked_for(Draft(page), go(typed(1, "11"), press(2)), request="Write 11 and save", push=("again",))
+    assert cards == [("Save", "always")]
+    _, cards = asked_for(Draft(page), go(typed(1, "=WEBSERVICE(A1)"), press(2)), request="Write 11 and save", push=("again",))
+    assert cards == [("cell B3", "outside"), ("Save", "always")]
+    _, cards = asked_for(Program(page), go(typed(1, "11")), request="Write 11", push=("again",))
+    assert cards == [("cell B3", "always")]
+
+
+def test_the_question_behind_an_approved_step_belongs_to_it_unless_it_wants_more():
+    pages = {"Table": ["button Save > Kind"], "Kind": [ADVICE, "button Keep the kind ! saved", "button Share it ! shared", "button Elsewhere > Later"], "Later": [ADVICE, "button Keep the kind ! saved"]}
+    _, cards = asked_for(Program(pages), go(press(1)), go(press(1)), push=("again",))
+    assert cards == [("Save", "always")]
+    _, cards = asked_for(Program(pages), go(press(1)), go(press(2)), push=("again",))
+    assert cards == [("Save", "always"), ("Share it", "always")]
+    _, cards = asked_for(Program(pages), go(press(1)), go(press(1)), push=("again",), no=("Keep",))
+    assert cards == [("Save", "always"), ("Keep the kind", "outside")]
+    _, cards = asked_for(Program(pages), go(press(1)), go(press(3)), go(press(1)), push=("again",))
+    assert cards == [("Save", "always"), ("Keep the kind", "order")]  # one window, not every later one
+
+
+def test_the_same_question_without_an_approved_step_before_it_is_asked():
+    _, cards = asked_for(Program({"Kind": [ADVICE, "button Keep the kind ! saved"]}), go(press(1)), push=("again",))
+    assert cards == [("Keep the kind", "order")]

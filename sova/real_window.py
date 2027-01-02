@@ -31,6 +31,22 @@ class Found(NamedTuple):
     element: object = None
 
 
+def family(main):
+    """This window and the ones it opened, the front one first."""
+    out = []
+    win32gui.EnumWindows(lambda h, _: out.append(h) if win32gui.IsWindowVisible(h) and (h == main or win32gui.GetAncestor(h, win32con.GA_ROOTOWNER) == main) else None, None)
+    return out
+
+
+def table(parts):
+    """The cells of a window, row by row, for the user to look at."""
+    rows = {}
+    for p in parts:
+        if p.holds and (m := re.fullmatch(r"cell [A-Z]+(\d+)", p.name)):
+            rows.setdefault(int(m[1]), []).append(p.holds)
+    return "\n".join(" | ".join(cells) for _, cells in sorted(rows.items())[:12])
+
+
 def tidy(name):
     """A name without its shortcut, its & and signs nobody sees."""
     name = re.sub(r"&(.)", r"\1", (name or "").partition("\t")[0])
@@ -136,8 +152,9 @@ class Folder:
 class RealWindow:
     clicks = True  # a box can be pressed: that only puts the cursor there
 
-    def __init__(self, windows, folder=None):
-        """`windows` lists the visible windows of this one program, the front one first. `folder`: where its files are."""
+    def __init__(self, windows, folder=None, point=lambda box, press=False, button=False: None):
+        """`windows` lists the visible windows of this one program, the front one first. `folder`: where its files are. `point` moves SOVA's own cursor, never the user's mouse."""
+        self.point = point
         self.windows, self.folder = windows, folder and Folder(folder)
         self.found, self._at, self._title = {}, 0, ""
         self._menu, self._typed = None, {}  # (window, menu, its name) of an older program. What was typed into which box
@@ -177,6 +194,8 @@ class RealWindow:
         f = self.found.get(step.part)
         if f is None or step.do == "type" and f.part.kind != "box":
             return False
+        if box := _place(f.element):
+            self.point(box, button=step.do == "press")
         try:
             took = self._type(f, step.text) if step.do == "type" else self._press(f)
         except Exception:  # the program closed the window, does not allow this, or answered too late and did it all the same
@@ -380,6 +399,18 @@ def _letters(h, text):
 def _legacy(e):
     import pywinauto.uia_defines as d
     return d.get_elem_interface(e.element_info.element, "LegacyIAccessible")
+
+
+def _place(e):
+    """Where it is on the screen: left, top, right, bottom. None for an entry of an older menu, which is never opened there."""
+    try:
+        if hasattr(e, "accLocation"):
+            left, top, wide, high = e.accLocation(0)
+            return left, top, left + wide, top + high
+        r = e.element_info.rectangle
+        return r.left, r.top, r.right, r.bottom
+    except Exception:
+        return None
 
 
 def _message(e):

@@ -29,7 +29,7 @@ import win32process
 
 from sova import online
 from sova.loop import FORM_ARGUES, FORM_DONE, FORM_LOSES, FORM_ORDERS, FORM_PUSH, FORM_TOLD, MODELS, PATIENCE, WAIT, Loop, Step, online_model, Unreadable
-from sova.real_window import RealWindow
+from sova.real_window import RealWindow, family
 
 from .hidden import run, windows
 from .run_loop import limited
@@ -125,6 +125,8 @@ def worker(folder, mode, number, spent):
         time.sleep(2)
     else:
         raise RuntimeError(NO_START)
+    main = window._top()
+    window.windows = lambda: family(main)  # as inside SOVA: this window and what it opens
     chosen = [""]
     steps, asked, typed, broken, calls, answers = [], {}, {}, [], [], []
     path = [Step(s[0], s[1], s[2].format(folder=place) if len(s) > 2 else "") for s in task["path"]]

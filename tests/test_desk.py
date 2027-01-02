@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from sova import desk as M
-from sova.config import EXAMPLE, save, settings
+from sova.config import EXAMPLE, PAGE, save, settings
 from sova.safety import ToolError
 
 
@@ -163,11 +163,11 @@ def test_only_the_window_agrees_and_taking_it_back_works_while_sova_runs(working
     for wrong in ("yes", 1, None): working.press(agree=wrong)
     assert working.state()["agreed"] is False
     working.press(agree=True)
-    assert working.state()["agreed"] and settings(working.home)["agreed"].startswith("1 20")
+    assert working.state()["agreed"] and settings(working.home)["agreed"].startswith(f"{PAGE} 20")
     working.press(run=True); working.until("on")
     asked = []; working.app.connect = lambda: asked.append(settings(working.home)["agreed"])
     working.press(agree=False)
-    assert [a.split(" ")[:2] for a in asked] == [["no", "1"]] and working.state()["agreed"] is False
+    assert [a.split(" ")[:2] for a in asked] == [["no", f"{PAGE}"]] and working.state()["agreed"] is False
 
 
 def test_a_missing_speech_model_is_said_and_sova_stays_on(working):
@@ -402,7 +402,7 @@ def test_a_removed_key_is_used_for_nothing_also_not_when_the_name_comes_back(des
         desk.press(need=name, by="online"); desk.press(need=name, key="Groq"); desk.press(need=name, model="m")
     desk.press(limit={"name": "Groq", "day": 500}); assert [k["day"] for k in desk.state()["keys"]] == [60, 500]
     desk.press(unkey="Groq"); desk.press(key={"company": "Mistral", "name": "Groq", "key": SECRET})
-    assert {n: (v["by"], v["key"]) for n, v in desk.state()["needs"].items()} == {"requests": ("local", ""), "speech": ("local", ""), "spoken": ("on", ""), "pictures": ("local", "")}
+    assert {n: (v["by"], v["key"]) for n, v in desk.state()["needs"].items()} == {"requests": ("local", ""), "speech": ("local", ""), "spoken": ("on", ""), "pictures": ("local", ""), "windows": ("off", "")}
     assert [k["day"] for k in desk.state()["keys"]] == [60, 100]
 
 

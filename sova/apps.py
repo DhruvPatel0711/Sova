@@ -265,6 +265,16 @@ class Desktop:
             out.append(Control(label, kind, i.enabled, (r.left, r.top, r.right, r.bottom), e))
         return out
 
+    def to_work_in(self, app, title, place):
+        """The window for the loop (loop.py). Only this one window and what it opens itself: another document of the same program stays out of it, also when the user clicks on it. `place(title)` is the folder of its file, or None."""
+        from .real_window import RealWindow, family
+        self._allowed(app, title)
+        hwnd = self._window(app)
+        if hwnd is None:
+            raise ToolError(f"{plain(title)} is not open any more")
+        _bring_back(hwnd)
+        return RealWindow(lambda: [h for h in family(hwnd) if not _hidden(h)], place(win32gui.GetWindowText(hwnd)), self.point)
+
     def _now(self, app, title):
         self._allowed(app, title)
         hwnd = self._window(app)
