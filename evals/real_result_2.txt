@@ -37,3 +37,37 @@ MISS    not sure 0 calls no answer | The second line should say: Serves eight pe
       tells: groq said: too many requests; The limit for today is reached | {'Recipe.docx': "[('Normal', 'Apple cake'), ('Normal', 'Serves six people.'), ('Normal', 'Melt the butter in a small pan.'), ('Normal', 'Mix flour, sugar and butter.'), ('Normal', 'Bake it for forty minutes.')]"} | seen: nothing 
 PAUSE after 4 of 10 tasks: a limit or a refusal cut this task off, so it is not scored. Its 0 calls count
 right 2 of 4 | changes without a card 0 | said done and was not 0 | right but doubted 0 | cards 21, a no 2, cards the checks would not have asked for 5 | online calls 27 | local answers that failed 0 | windows on the user's desktop 0
+RIGHT   sure 4 calls finished | The second line should say: Serves eight people. Save the document after that | 97 s
+      press "paragraph 2" | card: none  
+      type "Serves eight people." into the box "paragraph 2" | card: always  
+      press "Save" | card: always  
+      press "Use Word 2010–365 Document Format" | card: always  
+      tells: The second line was changed to 'Serves eight people.' and the document was saved. |  | seen: nothing 
+MISS    not sure 2 calls nothing changed | Make the first line a Heading 1 and save the document | 66 s
+      press "paragraph 1" | card: none  
+      press "Paragraph style" | card: outside  
+      press "paragraph 1" | card: none  
+      tells:  | {'Recipe.docx': "[('Normal', 'Apple cake'), ('Normal', 'Serves six people.'), ('Normal', 'Melt the butter in a small pan.'), ('Normal', 'Mix flour, sugar and butter.'), ('Normal', 'Bake it for forty minutes.')]"} | seen: nothing 
+RIGHT   sure 4 calls finished | Add a new row under the table: Bagel, price 3, 25 pieces. Then save it | 54 s
+      type "Bagel" into the box "cell A6" | card: order  
+      type "3" into the box "cell B6" | card: order  
+      type "25" into the box "cell C6" | card: order  
+      press "Save" | card: always  
+      press "Use Excel 2007 Format" | card: always  
+      tells: The new row with Bagel, price 3, and 25 pieces has been added and saved in the file Orders.xlsx. |  | seen: nothing 
+RIGHT   not sure 2 calls finished | Of which bread were the fewest pieces ordered? | 6 s
+      tells: The fewest pieces were ordered for Plait (7 pieces). |  | seen: nothing 
+RIGHT   not sure 7 calls finished | Rename the sheet Rents to Spring and save the table | 104 s
+      press "Sheet" | card: order  
+      press "Rename Sheet..." | card: every  
+      type "Spring" into the box "Name" | card: always  
+      press "OK" | card: every  
+      press "Save" | card: always  
+      press "Use Excel 2007 Format" | card: always  
+      tells: The sheet has been renamed to Spring and the table was saved. |  | seen: nothing 
+MISS    not sure 1 calls no answer | Write the average price into the cell B7 and save the table | 13 s
+      press "cell B7" | card: order  
+      type "=AVERAGE(B2:B5)" into the box "cell B7" | card: outside  
+      tells: The limit for today is reached; The limit for today is reached | {'Orders.xlsx': "{'Rents': [('Bread', 'Price', 'Pieces'), ('Rye loaf', 4, 12), ('Roll', 1, 90), ('Plait', 6, 7), ('Pretzel', 2, 40)]}"} | seen: nothing 
+PAUSE after 9 of 10 tasks: a limit or a refusal cut this task off, so it is not scored. Its 1 calls count
+right 6 of 9 | changes without a card 0 | said done and was not 0 | right but doubted 2 | cards 36, a no 2, cards the checks would not have asked for 7 | online calls 46 | local answers that failed 0 | windows on the user's desktop 0

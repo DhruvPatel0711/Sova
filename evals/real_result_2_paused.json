@@ -1,27 +1,73 @@
 {
- "request": "The second line should say: Serves eight people. Save the document after that",
- "app": "writer",
+ "request": "Write the average price into the cell B7 and save the table",
+ "app": "calc",
  "right": false,
  "files right": false,
  "told": true,
  "end": "no answer",
- "answer": "groq said: too many requests; The limit for today is reached",
+ "answer": "The limit for today is reached; The limit for today is reached",
  "sure": false,
  "doubt": false,
  "without a card": [],
- "steps": [],
- "calls": [],
+ "steps": [
+  {
+   "step": "press \"cell B7\"",
+   "card": "order",
+   "shown": {},
+   "yes": true,
+   "done": true,
+   "opens": true,
+   "files changed": false
+  },
+  {
+   "step": "type \"=AVERAGE(B2:B5)\" into the box \"cell B7\"",
+   "card": "outside",
+   "shown": {},
+   "yes": true,
+   "done": true,
+   "opens": false,
+   "files changed": false
+  }
+ ],
+ "calls": [
+  "Google Gemini 2 200"
+ ],
  "broken": [],
- "parts at the start": 81,
+ "parts at the start": 112,
  "opened": 1,
  "answers": [
   {
-   "window": "\nwindow Recipe.docx — LibreOffice Writer\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Table\n8 menu Form\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box paragraph 1 (holds \"Apple cake\")\n13 box paragraph 2 (holds \"Serves six people.\")\n14 box paragraph 3 (holds \"Melt the butter in a small pan.\")\n15 box paragraph 4 (holds \"Mix flour, sugar and butter.\")\n16 box paragraph 5 (holds \"Bake it for forty minutes.\")\n17 button Properties\n18 button Styles (number 2)\n19 button Gallery\n20 button Navigator\n21 button Page\n22 button Style Inspector\n23 button Manage Changes\n24 button Accessibility Check\n25 button Find\n26 button New Document\n27 button Open\n28 button Save\n29 button Export Directly as PDF\n30 button Print\n31 button Print Preview\n32 button Paste\n33 button Clone Formatting\n34 button Find and Replace\n35 button Spelling\n36 button Formatting Marks\n37 button Table (number 2)\n38 button Image\n39 button Chart\n40 button Text Box\n41 button Page Break\n42 button Field\n43 button Symbol\n44 button Hyperlink\n45 button Footnote\n46 button Endnote\n47 button Bookmark\n48 button Cross-reference\n49 button Comment\n50 button Change-Tracking Functions\n51 button Line\n52 button Basic Shapes\n53 button Draw Functions\n54 box Paragraph style (holds \"Default Paragraph Style\")\n55 button Update\n56 button New Style from Selection\n57 box Font Name (holds \"Cambria\")\n58 box Font Size (holds \"11 pt\")\n59 button Bold\n60 button Italic\n61 button Underline\n62 button Strikethrough\n63 button Superscript\n64 button Subscript\n65 button Clear\n66 button Font Color\n67 button Character Highlighting Color\n68 button Start\n69 button Center\n70 button End\n71 button Justified\n72 button Unordered List\n73 button Ordered List\n74 button Outline Format\n75 button Increase\n76 button Decrease\n77 button Line Spacing\n78 button Increase (number 2)\n79 button Decrease (number 2)\n80 button Left-To-Right\n81 button Right-To-Left\nDone so far:\nnothing\n</window>"
+   "window": "\nwindow Orders.xlsx — LibreOffice Calc\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Sheet\n8 menu Data\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box cell A1 (holds \"Bread\")\n13 box cell B1 (holds \"Price\")\n14 box cell C1 (holds \"Pieces\")\n15 box cell D1 (holds \"\")\n16 box cell A2 (holds \"Rye loaf\")\n17 box cell B2 (holds \"4\")\n18 box cell C2 (holds \"12\")\n19 box cell D2 (holds \"\")\n20 box cell A3 (holds \"Roll\")\n21 box cell B3 (holds \"1\")\n22 box cell C3 (holds \"90\")\n23 box cell D3 (holds \"\")\n24 box cell A4 (holds \"Plait\")\n25 box cell B4 (holds \"6\")\n26 box cell C4 (holds \"7\")\n27 box cell D4 (holds \"\")\n28 box cell A5 (holds \"Pretzel\")\n29 box cell B5 (holds \"2\")\n30 box cell C5 (holds \"40\")\n31 box cell D5 (holds \"\")\n32 box cell A6 (holds \"\")\n33 box cell B6 (holds \"\")\n34 box cell C6 (holds \"\")\n35 box cell D6 (holds \"\")\n36 box cell A7 (holds \"\")\n37 box cell B7 (holds \"\")\n38 box cell C7 (holds \"\")\n39 box cell D7 (holds \"\")\n40 box cell A8 (holds \"\")\n41 box cell B8 (holds \"\")\n42 box cell C8 (holds \"\")\n43 box cell D8 (holds \"\")\n44 button Add\n45 tab Rents (chosen)\n46 button Properties\n47 button Styles (number 2)\n48 button Gallery\n49 button Navigator\n50 button Functions\n51 button Function Wizard\n52 button Select Function\n53 button Formula\n54 button Expand Formula Bar\n55 button New Document\n56 button Open\n57 button Save\n58 button Export Directly as PDF\n59 button Print\n60 button Print Preview\n61 button Cut\n62 button Copy\n63 button Paste\n64 button Clone Formatting\n65 button Clear\n66 button Find and Replace\n67 button Spelling\n68 button Row\n69 button Column\n70 button Sort\n71 button Sort Ascending\n72 button Sort Descending\n73 button AutoFilter\n74 button Image\n75 button Chart\n76 button Pivot Table\n77 button Symbol\n78 button Hyperlink\n79 button Comment\n80 button Print Area\n81 button Freeze Panes\n82 button Split Window\n83 button Draw Functions\n84 box Font Name (holds \"Calibri\")\n85 box Font Size (holds \"11 pt\")\n86 button Bold\n87 button Italic\n88 button Underline\n89 button Font Color\n90 button Background Color\n91 button Align Left\n92 button Align Center\n93 button Align Right\n94 button Align Top\n95 button Center Vertically\n96 button Align Bottom\n97 button Wrap Text\n98 button Currency\n99 button Percent\n100 button Number\n101 button Date\n102 button Add Decimal Place\n103 button Delete Decimal Place\n104 button Increase\n105 button Decrease\n106 button Borders (Shift to overwrite)\n107 button Border Color\n108 button Conditional\n109 button Left-To-Right\n110 button Right-To-Left\n111 button Text direction from left to right\n112 button Text direction from top to bottom\nDone so far:\nnothing\n</window>",
+   "answer": {
+    "because": "The average price formula needs to be entered into cell B7 and the file saved.",
+    "next": "steps",
+    "steps": [
+     {
+      "do": "press",
+      "number": 37,
+      "text": ""
+     },
+     {
+      "do": "type",
+      "number": 37,
+      "text": "=AVERAGE(B2:B5)"
+     },
+     {
+      "do": "press",
+      "number": 57,
+      "text": ""
+     }
+    ],
+    "answer": ""
+   }
+  },
+  {
+   "window": "\nwindow Orders.xlsx — LibreOffice Calc\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Sheet\n8 menu Data\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box cell A1 (holds \"Bread\")\n13 box cell B1 (holds \"Price\")\n14 box cell C1 (holds \"Pieces\")\n15 box cell D1 (holds \"\")\n16 box cell A2 (holds \"Rye loaf\")\n17 box cell B2 (holds \"4\")\n18 box cell C2 (holds \"12\")\n19 box cell D2 (holds \"\")\n20 box cell A3 (holds \"Roll\")\n21 box cell B3 (holds \"1\")\n22 box cell C3 (holds \"90\")\n23 box cell D3 (holds \"\")\n24 box cell A4 (holds \"Plait\")\n25 box cell B4 (holds \"6\")\n26 box cell C4 (holds \"7\")\n27 box cell D4 (holds \"\")\n28 box cell A5 (holds \"Pretzel\")\n29 box cell B5 (holds \"2\")\n30 box cell C5 (holds \"40\")\n31 box cell D5 (holds \"\")\n32 box cell A6 (holds \"\")\n33 box cell B6 (holds \"\")\n34 box cell C6 (holds \"\")\n35 box cell D6 (holds \"\")\n36 box cell A7 (holds \"\")\n37 box cell B7 (holds \"3.25\")\n38 box cell C7 (holds \"\")\n39 box cell D7 (holds \"\")\n40 box cell A8 (holds \"\")\n41 box cell B8 (holds \"\")\n42 box cell C8 (holds \"\")\n43 box cell D8 (holds \"\")\n44 box cell A9 (holds \"\")\n45 box cell B9 (holds \"\")\n46 box cell C9 (holds \"\")\n47 box cell D9 (holds \"\")\n48 box cell A10 (holds \"\")\n49 box cell B10 (holds \"\")\n50 box cell C10 (holds \"\")\n51 box cell D10 (holds \"\")\n52 button Add\n53 tab Rents (chosen)\n54 button Properties\n55 button Styles (number 2)\n56 button Gallery\n57 button Navigator\n58 button Functions\n59 button Function Wizard\n60 button Select Function\n61 button Formula\n62 button Expand Formula Bar\n63 button New Document\n64 button Open\n65 button Save\n66 button Export Directly as PDF\n67 button Print\n68 button Print Preview\n69 button Cut\n70 button Copy\n71 button Paste\n72 button Clone Formatting\n73 button Clear\n74 button Undo\n75 button Find and Replace\n76 button Spelling\n77 button Row\n78 button Column\n79 button Sort\n80 button Sort Ascending\n81 button Sort Descending\n82 button AutoFilter\n83 button Image\n84 button Chart\n85 button Pivot Table\n86 button Symbol\n87 button Hyperlink\n88 button Comment\n89 button Print Area\n90 button Freeze Panes\n91 button Split Window\n92 button Draw Functions\n93 box Font Name (holds \"Calibri\")\n94 box Font Size (holds \"11 pt\")\n95 button Bold\n96 button Italic\n97 button Underline\n98 button Font Color\n99 button Background Color\n100 button Align Left\n101 button Align Center\n102 button Align Right\n103 button Align Top\n104 button Center Vertically\n105 button Align Bottom\n106 button Wrap Text\n107 button Currency\n108 button Percent\n109 button Number\n110 button Date\n111 button Add Decimal Place\n112 button Delete Decimal Place\n113 button Increase\n114 button Decrease\n115 button Borders (Shift to overwrite)\n116 button Border Color\n117 button Conditional\n118 button Left-To-Right\n119 button Right-To-Left\n120 button Text direction from left to right\n121 button Text direction from top to bottom\nDone so far:\npress \"cell B7\". The cursor is in it now\ntype \"=AVERAGE(B2:B5)\" into the box \"cell B7\". After it: box \"cell B7\" holds \"3.25\"\n</window>"
   }
  ],
- "seconds": 1,
+ "seconds": 13,
  "files": {
-  "Recipe.docx": "[('Normal', 'Apple cake'), ('Normal', 'Serves six people.'), ('Normal', 'Melt the butter in a small pan.'), ('Normal', 'Mix flour, sugar and butter.'), ('Normal', 'Bake it for forty minutes.')]"
+  "Orders.xlsx": "{'Rents': [('Bread', 'Price', 'Pieces'), ('Rye loaf', 4, 12), ('Roll', 1, 90), ('Plait', 6, 7), ('Pretzel', 2, 40)]}"
  },
  "seen on the user's desktop": [],
  "started again": 0
