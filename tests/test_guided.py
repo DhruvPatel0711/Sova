@@ -130,6 +130,14 @@ def test_stop_ends_it_between_two_steps(sova):
     assert place.program.done == []
 
 
+def test_stop_says_that_something_was_done_before(sova):
+    a, place, guide = start(sova, go(press(1)), go(typed(1, "Summer")), end("Renamed"))
+    a.app("Desk", "rename the trip to Summer")
+    a.until()
+    a.stop()
+    assert a.until()["line"] == "Stopped after 1 step in Desk"
+
+
 def test_each_step_is_in_the_log_without_what_was_typed(sova):
     a, place, guide = start(sova, *RENAME, proof="renamed")
     a.app("Desk", "rename the trip to Summer")

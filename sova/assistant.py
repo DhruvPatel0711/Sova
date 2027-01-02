@@ -804,7 +804,7 @@ class Assistant:
         self._did["tool"] = "loop"
         self._view(f"Working in {name}")
         desktop.show(app, name)
-        window, done, do = desktop.to_work_in(app, name, self._place), 0, None
+        window, done = desktop.to_work_in(app, name, self._place), 0
         do = window.do
 
         def act(step):
@@ -822,9 +822,12 @@ class Assistant:
         window.do = act
         self._use("press_button", {"title": name})
         self.guide.begin()
-        r = loop.Loop(self.guide.act, self.planner.fill, lambda *card: self._ask_step(name, *card), lambda: self._turn != self._mine).run(self._whole, window)
-        self._did |= {"changes": done, "changed": 0, "steps": done, "end": r.end}
-        if self._turn != self._mine:
+        try:
+            r = loop.Loop(self.guide.act, self.planner.fill, lambda *card: self._ask_step(name, *card), lambda: self._turn != self._mine).run(self._whole, window)
+        except Stopped:  # while a card was open
+            r = None
+        self._did |= {"steps": done, "end": r.end if r else "stopped"}
+        if r is None or self._turn != self._mine:
             self._quiet or self._done(f"Stopped after {_plural(done, 'step')} in {name}" if done else "Stopped")
             return "stopped"
         no_undo = f"Undo does not take back what was done in {name}." if done else ""
