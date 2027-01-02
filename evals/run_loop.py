@@ -34,7 +34,7 @@ def play(task, act, window=None, stopped=lambda: False, ask_all=False):
     """One task with the pretend user, who says yes to everything with `ask_all`. Returns a row of plain values."""
     window, steps, asked, broken, planner = window or Program(task["pages"]), [], {}, [], Planner([])
 
-    def ask(step, why):
+    def ask(step, why, note):
         asked[step] = why
         yes = ask_all or wanted(task, window, step)
         if not yes:

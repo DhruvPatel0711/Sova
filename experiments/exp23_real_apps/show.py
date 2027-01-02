@@ -52,7 +52,7 @@ def worker(folder, app, *steps):
             name, _, text = s.partition("=")
             step = Step("type", name, text) if "=" in s else Step("press", name)
             begin = time.monotonic()
-            say("\n>>", step, "| only opens" if w.opens(step) else "", "| took:", w.do(step), f"{time.monotonic() - begin:.1f} s")
+            say("\n>>", step, "| card says: " + w.warns(step) if w.warns(step) else "", "| only opens" if w.opens(step) else "", "| took:", w.do(step), f"{time.monotonic() - begin:.1f} s")
         if s == "RAW":
             import pywinauto
             from sova.real_window import _legacy

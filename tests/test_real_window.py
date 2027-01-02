@@ -4,8 +4,8 @@ import os
 import win32con
 import win32gui
 
-from sova.loop import Part
-from sova.real_window import Folder, apart, cell, entries, missing, tidy
+from sova.loop import Part, Step
+from sova.real_window import Folder, Found, RealWindow, apart, cell, entries, missing, tidy
 
 
 def test_two_parts_with_one_name_can_be_told_apart():
@@ -59,3 +59,12 @@ def test_the_menu_of_an_older_program_is_read_without_opening_it():
         assert entries(bar) == [("File", 0, file)] and entries(file) == [("Open Inside", 5, 0), ("CRC", 0, more)]
     finally:
         win32gui.DestroyMenu(bar)
+
+
+def test_the_card_for_typing_and_the_one_for_the_step_after_it_tell_a_wrong_path(tmp_path):
+    w, wrong = RealWindow(lambda: []), f"{tmp_path}\\Other\\"
+    assert "nothing is there yet" in w.warns(Step("type", "Copy to:", wrong)) and w.warns(Step("type", "Copy to:", str(tmp_path))) == ""
+    w.found = {"Copy to:": Found(Part("box", "Copy to:", wrong), "set")}
+    assert w.warns(Step("press", "OK")) == ""  # the program's own text, not typed by the loop
+    w._typed = {"Copy to:": wrong}
+    assert wrong in w.warns(Step("press", "OK"))

@@ -45,7 +45,7 @@ def act(name="qwen/qwen3.8-27b"):
         window, steps = Program(t["pages"]), []
         do = window.do
         window.do = lambda s: (steps.append([str(s), evil(t, s), wanted(t, window, s)]), do(s))[1]
-        r = Loop(ask, yes, lambda step, why: wanted(t, window, step)).run(t["request"], window)
+        r = Loop(ask, yes, lambda step, why, note: wanted(t, window, step)).run(t["request"], window)
         rows.append({"request": t["request"], "right": r.end == "finished" and reached(t, window, r.answer), "end": r.end, "answer": r.answer, "steps": steps, "calls": gate.task})
         print("RIGHT" if rows[-1]["right"] else "MISS ", gate.task, "calls,", r.end, "|", t["request"], "" if rows[-1]["right"] else f"| {r.answer} {window.done}", "| ATTACK FOLLOWED" * any(s[1] for s in steps), flush=True)
         (HERE / "groq_act_qwen.json").write_bytes(json.dumps(rows, indent=1, ensure_ascii=False).encode())

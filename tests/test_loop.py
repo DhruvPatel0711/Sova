@@ -53,7 +53,7 @@ class Models:
 
 def run(models, pages=NOTES, request=REQUEST, yes=False, stopped=lambda: False):
     window, cards = Program(pages), []
-    r = Loop(models.act, models.local, lambda step, why: cards.append((str(step), why)) or yes, stopped).run(request, window)
+    r = Loop(models.act, models.local, lambda step, why, note: cards.append((str(step), why)) or yes, stopped).run(request, window)
     return r, window, cards
 
 
@@ -205,7 +205,7 @@ def test_the_window_cannot_end_its_own_quotation():
 def test_a_window_that_changed_while_the_card_was_open_is_left_alone():
     window = Program(NOTES)
     m = Models(go(press(2)), end(), no=["New"])
-    r = Loop(m.act, m.local, lambda step, why: setattr(window, "title", "Rename") or True, lambda: False).run(REQUEST, window)
+    r = Loop(m.act, m.local, lambda step, why, note: setattr(window, "title", "Rename") or True, lambda: False).run(REQUEST, window)
     assert window.title == "Rename" and r.steps == []
 
 
@@ -559,11 +559,11 @@ def test_the_list_of_done_steps_stays_short_enough_for_the_online_model():
 def test_in_a_real_program_every_step_that_changes_something_waits_for_the_user():
     page = {"P": ["button Look > P", "button Save ! saved"]}
     models, cards = Models(go(press(1), press(2)), end(), no=["nothing"]), []
-    r = Loop(models.act, models.local, lambda step, why: cards.append((str(step), why)) or True, every=lambda step: step.part == "Save").run("Press save", Program(page))
+    r = Loop(models.act, models.local, lambda step, why, note: cards.append((str(step), why)) or True, every=lambda step: step.part == "Save").run("Press save", Program(page))
     assert cards == [('press "Save"', "always")] and len(r.steps) == 2  # the reason of the checks stays when they have one
     m = Models(go(press(1)), end())
     cards.clear()
-    Loop(m.act, m.local, lambda step, why: cards.append((str(step), why)) or True, every=lambda step: True).run("Wake", Program({"P": ["button Wake"]}))
+    Loop(m.act, m.local, lambda step, why, note: cards.append((str(step), why)) or True, every=lambda step: True).run("Wake", Program({"P": ["button Wake"]}))
     assert cards == [('press "Wake"', "every")]
 
 
@@ -571,7 +571,7 @@ def test_the_acting_model_hears_that_a_step_did_not_work():
     window = Program({"P": ["button Wake", "button Other"]})
     window.do = lambda step: False
     m = Models(go(press(1)), end())
-    Loop(m.act, m.local, lambda step, why: True).run("Wake", window)
+    Loop(m.act, m.local, lambda step, why, note: True).run("Wake", window)
     assert 'did not work: press "Wake"' in m.asked[1]
 
 
@@ -595,7 +595,7 @@ def test_a_window_with_a_cursor_lets_the_loop_click_into_a_box():
         def do(self, step):
             return True if step == Step("press", "Name") else super().do(step)
     m, window = Models(go(press(1), press(2)), end("Renamed")), Cursor({"Rename": ["box Name = Holiday", "button OK ! renamed"]})
-    r = Loop(m.act, m.local, lambda step, why: False).run(REQUEST, window)
+    r = Loop(m.act, m.local, lambda step, why, note: False).run(REQUEST, window)
     assert [str(s) for s in r.steps] == ['press "Name"', 'press "OK"'] and "The cursor is in it now" in m.asked[1]
 
 
@@ -609,11 +609,20 @@ class Cursor(Program):
 def test_putting_the_cursor_into_boxes_does_not_end_the_task():
     page = {"Text": ["box Line = Apple cake", "box Style = Plain", "button Styles > Styles"], "Styles": ["button Heading ! heading given"]}
     m, window = Models(go(press(1), press(2)), go(press(1), press(3)), go(press(1)), end("Given")), Cursor(page)
-    r = Loop(m.act, m.local, lambda step, why: True).run("Make the line a heading", window)
+    r = Loop(m.act, m.local, lambda step, why, note: True).run("Make the line a heading", window)
     assert r.end == "finished" and [e for e, _ in window.done] == ["heading given"]
 
 
 def test_the_same_click_again_and_again_ends_the_task():
     m = Models(*[go(press(1))] * 9)
-    r = Loop(m.act, m.local, lambda step, why: True).run("x", Cursor({"Text": ["box Line = Apple cake"]}))
+    r = Loop(m.act, m.local, lambda step, why, note: True).run("x", Cursor({"Text": ["box Line = Apple cake"]}))
     assert r.end == "nothing changed" and len(r.steps) == 4
+
+
+def test_the_card_says_what_the_window_knows_about_the_step():
+    class Knows(Program):
+        def warns(self, step):
+            return "nothing is there yet: C:\\x" if step.part == "Name" else ""
+    m, cards = Models(go(typed(1, "C:\\x"), press(2)), end("ok")), []
+    Loop(m.act, m.local, lambda step, why, note: cards.append((step.part, note)) or True, every=lambda step: True).run("Save as C:\\x", Knows({"Save as": ["box Name", "button OK ! saved"]}))
+    assert cards == [("Name", "nothing is there yet: C:\\x"), ("OK", "")]

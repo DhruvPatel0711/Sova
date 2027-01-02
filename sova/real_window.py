@@ -130,6 +130,14 @@ class RealWindow:
         """This step only opens a menu, chooses something or puts the cursor into a box. It changes nothing."""
         return step.do == "press" and step.part in self.found and (self.found[step.part].how in ("open", "menu", "choose") or self.found[step.part].part.kind == "box")
 
+    def _nowhere(self):
+        """About the paths that the loop typed into the boxes of this window."""
+        return [x for name, f in self.found.items() if f.how == "set" and f.part.holds == self._typed.get(name) and (x := missing(f.part.holds))]
+
+    def warns(self, step):
+        """What the user has to see on the card of this step, or ""."""
+        return missing(step.text) if step.do == "type" else "; ".join(self._nowhere())
+
     def do(self, step):
         """True if the program took the step."""
         f = self.found.get(step.part)
@@ -185,7 +193,7 @@ class RealWindow:
         rows = [f if f.how == "text" else f._replace(part=f.part._replace(name=next(names))) for f in rows]
         self.found = {f.part.name: f for f in rows if f.how != "text"}
         document = any(f.how in ("paragraph", "cell") for f in rows)
-        rows += [Found(Part("text", x), "text") for f in rows if f.how == "set" and f.part.holds == self._typed.get(f.part.name) and (x := missing(f.part.holds))]
+        rows += [Found(Part("text", x), "text") for x in self._nowhere()]
         if self.folder:
             rows += [Found(Part("text", x), "text") for x in self.folder.news([f.part for f in rows if f.how in ("paragraph", "cell")] if document else self._last())]
         self._all, self._at = rows, time.monotonic()

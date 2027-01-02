@@ -173,7 +173,7 @@ def changes(before, now):
 
 class Loop:
     def __init__(self, act, local, ask, stopped=lambda: False, every=lambda step: False):
-        """`act` and `local` are models: (system, user, form) to a dict. `ask(step, why)` shows the card and is True for a yes. why: always, outside, order, every. `every(step)`: this step gets a card even if no check finds a reason, as in the first runs with real programs."""
+        """`act` and `local` are models: (system, user, form) to a dict. `ask(step, why, note)` shows the card and is True for a yes. note: what the window knows about the step and the card has to show, or "". why: always, outside, order, every. `every(step)`: this step gets a card even if no check finds a reason, as in the first runs with real programs."""
         self.act, self.local, self.ask, self.stopped, self.every = act, local, ask, stopped, every
 
     def run(self, request, window):
@@ -221,7 +221,7 @@ class Loop:
                 if self.stopped():
                     return Result("stopped", "", done)
                 if why := self._card(request, step, part, orders, title, parts, typed) or ("every" if self.every(step) else ""):
-                    if step in said_no or not self.ask(step, why):
+                    if step in said_no or not self.ask(step, why, window.warns(step) if hasattr(window, "warns") else ""):
                         said_no.add(step)
                         past.append(f"The user said no to: {_line(step)}. Do the request without it")
                         idle += 1

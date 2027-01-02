@@ -1,4 +1,4 @@
-"""The two keys the user saved in SOVA's Settings on 2027-01-01, for the rest of the run in evals/run_real.py. The user chose them on 2027-01-02, because the limit of the older Gemini key was used up. The models stay the same."""
+"""The keys for the third ten tasks of evals/run_real.py: the two the user saved in SOVA's Settings on 2027-01-01 come first, the two older ones are the backup (the user, 2027-01-02). The models stay the same, and each key has its own count."""
 import json
 
 from sova import online
@@ -13,13 +13,33 @@ def service(model):
 
 
 def asker(gate):
-    """Does what gate.ask does, with the same question, through SOVA's own way for a saved key."""
-    def ask(model, messages, wait=None, **options):
-        s = service(model)
+    """Does what gate.ask does, with the same question: first with the new key and without waiting, then with the older one."""
+    older, saved = gate.ask, {k.name: k for k in online.keys.saved()}
+    online.keys.get, online.keys.saved = saved.get, lambda: []  # or the gate would take a saved key for the older one too
+
+    def newer(model, messages, options):
+        s, wait = service(model), gate.wait
         body = {"model": model, "messages": messages, "temperature": 0, "max_completion_tokens": 1500} | options
-        _, answer = gate.call(s, PATH, {"Content-Type": "application/json"}, json.dumps(body).encode())
+        gate.wait = 0
+        try:
+            _, answer = gate.call(s, PATH, {"Content-Type": "application/json"}, json.dumps(body).encode())
+        finally:
+            gate.wait = wait
         try:
             return json.loads(answer)["choices"][0]["message"].get("content") or ""
         except (ValueError, KeyError, IndexError, TypeError, AttributeError):
             raise online.Stop(f"{s.key} gave an answer that cannot be read") from None
+
+    def ask(model, messages, wait=None, **options):
+        try:
+            return newer(model, messages, options)
+        except online.Stopped:
+            raise
+        except online.Stop as first:
+            try:
+                return older(model, messages, wait, **options)
+            except online.Stopped:
+                raise
+            except online.Stop as second:
+                raise type(second)(f"{first}; {second}") from None
     return ask
