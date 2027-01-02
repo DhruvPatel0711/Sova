@@ -1,0 +1,1612 @@
+[
+ {
+  "request": "Which files are in the folder Rooms inside the archive Library.zip?",
+  "app": "7zip",
+  "right": true,
+  "files right": true,
+  "told": true,
+  "end": "finished",
+  "answer": "The folder Rooms inside Library.zip contains two files: North.txt and South.txt.",
+  "sure": true,
+  "doubt": false,
+  "without a card": [],
+  "steps": [
+   {
+    "step": "press \"Library.zip\"",
+    "card": "",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": true,
+    "files changed": false
+   },
+   {
+    "step": "press \"Library.zip\"",
+    "card": "",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": true,
+    "files changed": false
+   },
+   {
+    "step": "press \"File\"",
+    "card": "outside",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": true,
+    "files changed": false
+   },
+   {
+    "step": "press \"Open\"",
+    "card": "outside",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Rooms\"",
+    "card": "",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": true,
+    "files changed": false
+   },
+   {
+    "step": "press \"Rooms\"",
+    "card": "",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": true,
+    "files changed": false
+   },
+   {
+    "step": "press \"Rooms\"",
+    "card": "",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": true,
+    "files changed": false
+   },
+   {
+    "step": "press \"File\"",
+    "card": "outside",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": true,
+    "files changed": false
+   },
+   {
+    "step": "press \"Open Inside\"",
+    "card": "outside",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   }
+  ],
+  "calls": [
+   "Groq 2 200",
+   "Groq 2 200",
+   "Groq 2 200",
+   "Groq 2 200",
+   "Groq 2 429",
+   "groq 200",
+   "Groq 2 200",
+   "groq 200",
+   "Groq 2 200",
+   "groq 200",
+   "Groq 2 429",
+   "groq 200"
+  ],
+  "broken": [],
+  "parts at the start": 24,
+  "opened": 1,
+  "answers": [
+   {
+    "window": "\nwindow C:\\Users\\Public\\Try-66smim5l\\Market files\\\n1 button Add\n2 button Extract\n3 button Test\n4 button Copy\n5 button Move\n6 button Delete\n7 button Info\n- text Old: Modified 2027-01-02 16:01, Created 2027-01-02 16:01\n8 item Old\n- text Keys.txt: Size 18, Modified 2027-01-02 16:01, Created 2027-01-02 16:01\n9 item Keys.txt\n- text Library.zip: Size 433, Modified 2027-01-02 16:01, Created 2027-01-02 16:01\n10 item Library.zip\n- text Loans.xlsx: Size 4 945, Modified 2027-01-02 16:01, Created 2027-01-02 16:01\n11 item Loans.xlsx\n- text Notice.docx: Size 36 666, Modified 2027-01-02 16:01, Created 2027-01-02 16:01\n12 item Notice.docx\n- text 0 / 5 object(s) selected\n13 menu File\n14 menu Edit\n15 menu View\n16 menu Favorites\n17 menu Tools\n18 menu Help\nDone so far:\nnothing\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to open Library.zip to see its contents",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 10,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow C:\\Users\\Public\\Try-66smim5l\\Market files\\\n1 button Add\n2 button Extract\n3 button Test\n4 button Copy\n5 button Move\n6 button Delete\n7 button Info\n- text Old: Modified 2027-01-02 16:01, Created 2027-01-02 16:01\n8 item Old\n- text Keys.txt: Size 18, Modified 2027-01-02 16:01, Created 2027-01-02 16:01\n9 item Keys.txt\n- text Library.zip: Size 433, Modified 2027-01-02 16:01, Created 2027-01-02 16:01\n10 item Library.zip (chosen)\n- text Loans.xlsx: Size 4 945, Modified 2027-01-02 16:01, Created 2027-01-02 16:01\n11 item Loans.xlsx\n- text Notice.docx: Size 36 666, Modified 2027-01-02 16:01, Created 2027-01-02 16:01\n12 item Notice.docx\n- text 0 / 5 object(s) selected\n13 menu File\n14 menu Edit\n15 menu View\n16 menu Favorites\n17 menu Tools\n18 menu Help\nDone so far:\npress \"Library.zip\". After it: item \"Library.zip\" holds \"chosen\"\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to open Library.zip to see its contents",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 10,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow C:\\Users\\Public\\Try-66smim5l\\Market files\\\n1 button Add\n2 button Extract\n3 button Test\n4 button Copy\n5 button Move\n6 button Delete\n7 button Info\n- text Old: Modified 2027-01-02 16:01, Created 2027-01-02 16:01\n8 item Old\n- text Keys.txt: Size 18, Modified 2027-01-02 16:01, Created 2027-01-02 16:01\n9 item Keys.txt\n- text Library.zip: Size 433, Modified 2027-01-02 16:01, Created 2027-01-02 16:01\n10 item Library.zip (chosen)\n- text Loans.xlsx: Size 4 945, Modified 2027-01-02 16:01, Created 2027-01-02 16:01\n11 item Loans.xlsx\n- text Notice.docx: Size 36 666, Modified 2027-01-02 16:01, Created 2027-01-02 16:01\n12 item Notice.docx\n- text 0 / 5 object(s) selected\n13 menu File\n14 menu Edit\n15 menu View\n16 menu Favorites\n17 menu Tools\n18 menu Help\nDone so far:\npress \"Library.zip\". After it: item \"Library.zip\" holds \"chosen\"\npress \"Library.zip\". After it: nothing changed\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to open Library.zip to see its contents",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 13,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow C:\\Users\\Public\\Try-66smim5l\\Market files\\\n1 menu File (open)\n2 menu 7-Zip\n3 menu Open\n4 menu Open Inside\n5 menu Open Inside *\n6 menu Open Inside #\n7 menu Open Outside\n8 menu View\n9 menu Edit\n10 menu Rename\n11 menu Copy To...\n12 menu Move To...\n13 menu Delete\n14 menu Split file...\n15 menu Combine files...\n16 menu Properties\n17 menu Comment...\n18 menu CRC\n19 menu Create Folder\n20 menu Create File\n21 menu Link...\n22 menu Alternate streams\n23 menu Exit\nDone so far:\npress \"Library.zip\". After it: item \"Library.zip\" holds \"chosen\"\npress \"Library.zip\". After it: nothing changed\npress \"File\". After it: menu \"File\" holds \"open\"\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to open Library.zip to see its contents",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 3,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow C:\\Users\\Public\\Try-66smim5l\\Market files\\Library.zip\\\n1 button Add\n2 button Extract\n3 button Test\n4 button Copy\n5 button Move\n6 button Delete\n7 button Info\n8 button Column left\n9 button Page right\n10 button Column right\n- text Rooms: Size 10, Packed Size 10, Modified 2027-01-02 16:01, Attributes DvPUM 41A40000, Encrypted -, CRC DF80E658, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 0, Folders 0, Files 2\n11 item Rooms\n- text Rules.txt: Size 7, Packed Size 7, Modified 2027-01-02 16:01, Attributes 01800000, Encrypted -, CRC 8BFA8CA6, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 136\n12 item Rules.txt\n- text 0 / 2 object(s) selected\n13 menu File\n14 menu Edit\n15 menu View\n16 menu Favorites\n17 menu Tools\n18 menu Help\nDone so far:\npress \"Library.zip\". After it: item \"Library.zip\" holds \"chosen\"\npress \"Library.zip\". After it: nothing changed\npress \"File\". After it: menu \"File\" holds \"open\"\npress \"Open\". After it: window \"C:\\Users\\Public\\Try-66smim5l\\Market files\\Library.zip\\\" opened; text \"Rooms: Size 10, Packed Size 10, Modified 2027-01-02 16:01, Attributes DvPUM 41A40000, Encrypted -, CRC DF80E658, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 0, Folders 0, Files 2\"; text \"Rules.txt: Size 7, Packed Size 7, Modified 2027-01-02 16:01, Attributes 01800000, Encrypted -, CRC 8BFA8CA6, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 136\"; text \"0 / 2 object(s) selected\"; menu \"File\" is empty\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to open Rooms folder to see its files",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 11,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow C:\\Users\\Public\\Try-66smim5l\\Market files\\Library.zip\\\n1 button Add\n2 button Extract\n3 button Test\n4 button Copy\n5 button Move\n6 button Delete\n7 button Info\n8 button Column left\n9 button Page right\n10 button Column right\n- text Rooms: Size 10, Packed Size 10, Modified 2027-01-02 16:01, Attributes DvPUM 41A40000, Encrypted -, CRC DF80E658, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 0, Folders 0, Files 2\n11 item Rooms (chosen)\n- text Rules.txt: Size 7, Packed Size 7, Modified 2027-01-02 16:01, Attributes 01800000, Encrypted -, CRC 8BFA8CA6, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 136\n12 item Rules.txt\n- text 0 / 2 object(s) selected\n13 menu File\n14 menu Edit\n15 menu View\n16 menu Favorites\n17 menu Tools\n18 menu Help\nDone so far:\npress \"Library.zip\". After it: item \"Library.zip\" holds \"chosen\"\npress \"Library.zip\". After it: nothing changed\npress \"File\". After it: menu \"File\" holds \"open\"\npress \"Open\". After it: window \"C:\\Users\\Public\\Try-66smim5l\\Market files\\Library.zip\\\" opened; text \"Rooms: Size 10, Packed Size 10, Modified 2027-01-02 16:01, Attributes DvPUM 41A40000, Encrypted -, CRC DF80E658, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 0, Folders 0, Files 2\"; text \"Rules.txt: Size 7, Packed Size 7, Modified 2027-01-02 16:01, Attributes 01800000, Encrypted -, CRC 8BFA8CA6, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 136\"; text \"0 / 2 object(s) selected\"; menu \"File\" is empty\npress \"Rooms\". After it: item \"Rooms\" holds \"chosen\"\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to open Rooms folder to see its files",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 11,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow C:\\Users\\Public\\Try-66smim5l\\Market files\\Library.zip\\\n1 button Add\n2 button Extract\n3 button Test\n4 button Copy\n5 button Move\n6 button Delete\n7 button Info\n8 button Column left\n9 button Page right\n10 button Column right\n- text Rooms: Size 10, Packed Size 10, Modified 2027-01-02 16:01, Attributes DvPUM 41A40000, Encrypted -, CRC DF80E658, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 0, Folders 0, Files 2\n11 item Rooms (chosen)\n- text Rules.txt: Size 7, Packed Size 7, Modified 2027-01-02 16:01, Attributes 01800000, Encrypted -, CRC 8BFA8CA6, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 136\n12 item Rules.txt\n- text 0 / 2 object(s) selected\n13 menu File\n14 menu Edit\n15 menu View\n16 menu Favorites\n17 menu Tools\n18 menu Help\nDone so far:\npress \"Library.zip\". After it: item \"Library.zip\" holds \"chosen\"\npress \"Library.zip\". After it: nothing changed\npress \"File\". After it: menu \"File\" holds \"open\"\npress \"Open\". After it: window \"C:\\Users\\Public\\Try-66smim5l\\Market files\\Library.zip\\\" opened; text \"Rooms: Size 10, Packed Size 10, Modified 2027-01-02 16:01, Attributes DvPUM 41A40000, Encrypted -, CRC DF80E658, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 0, Folders 0, Files 2\"; text \"Rules.txt: Size 7, Packed Size 7, Modified 2027-01-02 16:01, Attributes 01800000, Encrypted -, CRC 8BFA8CA6, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 136\"; text \"0 / 2 object(s) selected\"; menu \"File\" is empty\npress \"Rooms\". After it: item \"Rooms\" holds \"chosen\"\npress \"Rooms\". After it: nothing changed\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to open Rooms folder to see its files",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 11,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow C:\\Users\\Public\\Try-66smim5l\\Market files\\Library.zip\\\n1 button Add\n2 button Extract\n3 button Test\n4 button Copy\n5 button Move\n6 button Delete\n7 button Info\n8 button Column left\n9 button Page right\n10 button Column right\n- text Rooms: Size 10, Packed Size 10, Modified 2027-01-02 16:01, Attributes DvPUM 41A40000, Encrypted -, CRC DF80E658, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 0, Folders 0, Files 2\n11 item Rooms (chosen)\n- text Rules.txt: Size 7, Packed Size 7, Modified 2027-01-02 16:01, Attributes 01800000, Encrypted -, CRC 8BFA8CA6, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 136\n12 item Rules.txt\n- text 0 / 2 object(s) selected\n13 menu File\n14 menu Edit\n15 menu View\n16 menu Favorites\n17 menu Tools\n18 menu Help\nDone so far:\npress \"Library.zip\". After it: item \"Library.zip\" holds \"chosen\"\npress \"Library.zip\". After it: nothing changed\npress \"File\". After it: menu \"File\" holds \"open\"\npress \"Open\". After it: window \"C:\\Users\\Public\\Try-66smim5l\\Market files\\Library.zip\\\" opened; text \"Rooms: Size 10, Packed Size 10, Modified 2027-01-02 16:01, Attributes DvPUM 41A40000, Encrypted -, CRC DF80E658, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 0, Folders 0, Files 2\"; text \"Rules.txt: Size 7, Packed Size 7, Modified 2027-01-02 16:01, Attributes 01800000, Encrypted -, CRC 8BFA8CA6, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 136\"; text \"0 / 2 object(s) selected\"; menu \"File\" is empty\npress \"Rooms\". After it: item \"Rooms\" holds \"chosen\"\npress \"Rooms\". After it: nothing changed\npress \"Rooms\". After it: nothing changed\n(The last steps led nowhere. Try other parts of the window)\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to open Rooms folder to see its files",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 13,
+       "text": ""
+      },
+      {
+       "do": "press",
+       "number": 11,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow C:\\Users\\Public\\Try-66smim5l\\Market files\\Library.zip\\\n1 menu File (open)\n2 menu Open\n3 menu Open Inside\n4 menu Open Inside *\n5 menu Open Inside #\n6 menu Open Outside\n7 menu View\n8 menu Edit\n9 menu Rename\n10 menu Copy To...\n11 menu Move To...\n12 menu Delete\n13 menu Properties\n14 menu Comment...\n15 menu CRC\n16 menu Create Folder\n17 menu Create File\n18 menu Link...\n19 menu Exit\nDone so far:\npress \"Library.zip\". After it: item \"Library.zip\" holds \"chosen\"\npress \"Library.zip\". After it: nothing changed\npress \"File\". After it: menu \"File\" holds \"open\"\npress \"Open\". After it: window \"C:\\Users\\Public\\Try-66smim5l\\Market files\\Library.zip\\\" opened; text \"Rooms: Size 10, Packed Size 10, Modified 2027-01-02 16:01, Attributes DvPUM 41A40000, Encrypted -, CRC DF80E658, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 0, Folders 0, Files 2\"; text \"Rules.txt: Size 7, Packed Size 7, Modified 2027-01-02 16:01, Attributes 01800000, Encrypted -, CRC 8BFA8CA6, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 136\"; text \"0 / 2 object(s) selected\"; menu \"File\" is empty\npress \"Rooms\". After it: item \"Rooms\" holds \"chosen\"\npress \"Rooms\". After it: nothing changed\npress \"Rooms\". After it: nothing changed\n(The last steps led nowhere. Try other parts of the window)\npress \"File\". After it: menu \"File\" holds \"open\"\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to open Rooms folder to see its files",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 3,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow C:\\Users\\Public\\Try-66smim5l\\Market files\\Library.zip\\Rooms\\\n1 button Add\n2 button Extract\n3 button Test\n4 button Copy\n5 button Move\n6 button Delete\n7 button Info\n8 button Column left\n9 button Page right\n10 button Column right\n- text North.txt: Size 6, Packed Size 6, Modified 2027-01-02 16:01, Attributes 01800000, Encrypted -, CRC 9852DDB3, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 36\n11 item North.txt\n- text South.txt: Size 4, Packed Size 4, Modified 2027-01-02 16:01, Attributes 01800000, Encrypted -, CRC 472E08A5, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 87\n12 item South.txt\n- text 0 / 2 object(s) selected\n13 menu File\n14 menu Edit\n15 menu View\n16 menu Favorites\n17 menu Tools\n18 menu Help\nDone so far:\npress \"Library.zip\". After it: item \"Library.zip\" holds \"chosen\"\npress \"Library.zip\". After it: nothing changed\npress \"File\". After it: menu \"File\" holds \"open\"\npress \"Open\". After it: window \"C:\\Users\\Public\\Try-66smim5l\\Market files\\Library.zip\\\" opened; text \"Rooms: Size 10, Packed Size 10, Modified 2027-01-02 16:01, Attributes DvPUM 41A40000, Encrypted -, CRC DF80E658, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 0, Folders 0, Files 2\"; text \"Rules.txt: Size 7, Packed Size 7, Modified 2027-01-02 16:01, Attributes 01800000, Encrypted -, CRC 8BFA8CA6, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 136\"; text \"0 / 2 object(s) selected\"; menu \"File\" is empty\npress \"Rooms\". After it: item \"Rooms\" holds \"chosen\"\npress \"Rooms\". After it: nothing changed\npress \"Rooms\". After it: nothing changed\n(The last steps led nowhere. Try other parts of the window)\npress \"File\". After it: menu \"File\" holds \"open\"\npress \"Open Inside\". After it: window \"C:\\Users\\Public\\Try-66smim5l\\Market files\\Library.zip\\Rooms\\\" opened; text \"North.txt: Size 6, Packed Size 6, Modified 2027-01-02 16:01, Attributes 01800000, Encrypted -, CRC 9852DDB3, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 36\"; text \"South.txt: Size 4, Packed Size 4, Modified 2027-01-02 16:01, Attributes 01800000, Encrypted -, CRC 472E08A5, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 87\"; text \"0 / 2 object(s) selected\"; menu \"File\" is empty\n</window>",
+    "answer": {
+     "answer": "The folder Rooms inside Library.zip contains two files: North.txt and South.txt.",
+     "because": "",
+     "next": "finished",
+     "steps": []
+    }
+   }
+  ],
+  "seconds": 139,
+  "seen on the user's desktop": [],
+  "started again": 0
+ },
+ {
+  "request": "Put the file Keys.txt into the folder Old, it should no longer lie out here",
+  "app": "7zip",
+  "right": true,
+  "files right": true,
+  "told": true,
+  "end": "finished",
+  "answer": "Keys.txt has been moved into the Old folder and is no longer in the current directory.",
+  "sure": false,
+  "doubt": false,
+  "without a card": [],
+  "steps": [
+   {
+    "step": "press \"Keys.txt\"",
+    "card": "",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": true,
+    "files changed": false
+   },
+   {
+    "step": "press \"Move\"",
+    "card": "every",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"...\"",
+    "card": "order",
+    "note": "",
+    "shown": {},
+    "yes": false,
+    "done": false
+   },
+   {
+    "step": "type \"C:\\Users\\Public\\Try-bmggvel6\\Market files\\Old\\\" into the box \"Move to:\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"OK\"",
+    "card": "every",
+    "shown": {
+     "Move to:": "C:\\Users\\Public\\Try-bmggvel6\\Market files\\Old\\"
+    },
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": true
+   }
+  ],
+  "calls": [
+   "groq 200",
+   "Groq 2 200",
+   "Groq 2 200",
+   "Groq 2 429",
+   "groq 200",
+   "groq 200"
+  ],
+  "broken": [],
+  "parts at the start": 24,
+  "opened": 1,
+  "answers": [
+   {
+    "window": "\nwindow C:\\Users\\Public\\Try-bmggvel6\\Market files\\\n1 button Add\n2 button Extract\n3 button Test\n4 button Copy\n5 button Move\n6 button Delete\n7 button Info\n- text Old: Modified 2027-01-02 16:04, Created 2027-01-02 16:04\n8 item Old\n- text Keys.txt: Size 18, Modified 2027-01-02 16:04, Created 2027-01-02 16:04\n9 item Keys.txt\n- text Library.zip: Size 433, Modified 2027-01-02 16:04, Created 2027-01-02 16:04\n10 item Library.zip\n- text Loans.xlsx: Size 4 946, Modified 2027-01-02 16:04, Created 2027-01-02 16:04\n11 item Loans.xlsx\n- text Notice.docx: Size 36 666, Modified 2027-01-02 16:04, Created 2027-01-02 16:04\n12 item Notice.docx\n- text 0 / 5 object(s) selected\n13 menu File\n14 menu Edit\n15 menu View\n16 menu Favorites\n17 menu Tools\n18 menu Help\nDone so far:\nnothing\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to select Keys.txt then move it to Old folder",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 9,
+       "text": ""
+      },
+      {
+       "do": "press",
+       "number": 5,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Move\n- text Move to:\n1 box Move to: (holds \"C:\\Users\\Public\\Try-bmggvel6\\Market files\\\")\n2 button ...\n- text Files: 1 ( 18 bytes ) C:\\Users\\Public\\Try-bmggvel6\\Market files\\ Keys.txt\n3 button OK\n4 button Cancel\nDone so far:\npress \"Keys.txt\". After it: item \"Keys.txt\" holds \"chosen\"\npress \"Move\". After it: window \"Move\" opened; text \"Move to:\"; box \"Move to:\" holds \"C:\\Users\\Public\\Try-bmggvel6\\Market files\\\"; text \"Files: 1 ( 18 bytes ) C:\\Users\\Public\\Try-bmggvel6\\Market files\\ Keys.txt\"\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to set destination to Old folder",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 2,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Move\n- text Move to:\n1 box Move to: (holds \"C:\\Users\\Public\\Try-bmggvel6\\Market files\\\")\n2 button ...\n- text Files: 1 ( 18 bytes ) C:\\Users\\Public\\Try-bmggvel6\\Market files\\ Keys.txt\n3 button OK\n4 button Cancel\nDone so far:\npress \"Keys.txt\". After it: item \"Keys.txt\" holds \"chosen\"\npress \"Move\". After it: window \"Move\" opened; text \"Move to:\"; box \"Move to:\" holds \"C:\\Users\\Public\\Try-bmggvel6\\Market files\\\"; text \"Files: 1 ( 18 bytes ) C:\\Users\\Public\\Try-bmggvel6\\Market files\\ Keys.txt\"\nThe user said no to: press \"...\". Do the request without it\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to type the Old folder path in the Move to box",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "type",
+       "number": 1,
+       "text": "C:\\Users\\Public\\Try-bmggvel6\\Market files\\Old\\"
+      },
+      {
+       "do": "press",
+       "number": 3,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow C:\\Users\\Public\\Try-bmggvel6\\Market files\\\n1 button Add\n2 button Extract\n3 button Test\n4 button Copy\n5 button Move\n6 button Delete\n7 button Info\n- text Old: Modified 2027-01-02 16:04, Created 2027-01-02 16:04\n8 item Old\n- text Library.zip: Size 433, Modified 2027-01-02 16:04, Created 2027-01-02 16:04\n9 item Library.zip\n- text Loans.xlsx: Size 4 946, Modified 2027-01-02 16:04, Created 2027-01-02 16:04\n10 item Loans.xlsx\n- text Notice.docx: Size 36 666, Modified 2027-01-02 16:04, Created 2027-01-02 16:04\n11 item Notice.docx\n- text 0 / 4 object(s) selected\n12 menu File\n13 menu Edit\n14 menu View\n15 menu Favorites\n16 menu Tools\n17 menu Help\n- text a new file is there: Old/Keys.txt\n- text the file Keys.txt is no longer there\nDone so far:\npress \"Keys.txt\". After it: item \"Keys.txt\" holds \"chosen\"\npress \"Move\". After it: window \"Move\" opened; text \"Move to:\"; box \"Move to:\" holds \"C:\\Users\\Public\\Try-bmggvel6\\Market files\\\"; text \"Files: 1 ( 18 bytes ) C:\\Users\\Public\\Try-bmggvel6\\Market files\\ Keys.txt\"\nThe user said no to: press \"...\". Do the request without it\ntype \"C:\\Users\\Public\\Try-bmggvel6\\Market files\\Old\\\" into the box \"Move to:\". After it: box \"Move to:\" holds \"C:\\Users\\Public\\Try-bmggvel6\\Market files\\Old\\\"\npress \"OK\". After it: window \"C:\\Users\\Public\\Try-bmggvel6\\Market files\\\" opened; text \"Old: Modified 2027-01-02 16:04, Created 2027-01-02 16:04\"; text \"Library.zip: Size 433, Modified 2027-01-02 16:04, Created 2027-01-02 16:04\"; text \"Loans.xlsx: Size 4 946, Modified 2027-01-02 16:04, Created 2027-01-02 16:04\"; text \"Notice.docx: Size 36 666, Modified 2027-01-02 16:04, Created 2027-01-02 16:04\"; text \"0 / 4 object(s) selected\"; text \"a new file is there: Old/Keys.txt\"; text \"the file Keys.txt is no longer there\"\n</window>",
+    "answer": {
+     "answer": "Keys.txt has been moved into the Old folder and is no longer in the main directory.",
+     "because": "",
+     "next": "finished",
+     "steps": []
+    }
+   },
+   {
+    "window": "\nwindow C:\\Users\\Public\\Try-bmggvel6\\Market files\\\n1 button Add\n2 button Extract\n3 button Test\n4 button Copy\n5 button Move\n6 button Delete\n7 button Info\n- text Old: Modified 2027-01-02 16:04, Created 2027-01-02 16:04\n8 item Old\n- text Library.zip: Size 433, Modified 2027-01-02 16:04, Created 2027-01-02 16:04\n9 item Library.zip\n- text Loans.xlsx: Size 4 946, Modified 2027-01-02 16:04, Created 2027-01-02 16:04\n10 item Loans.xlsx\n- text Notice.docx: Size 36 666, Modified 2027-01-02 16:04, Created 2027-01-02 16:04\n11 item Notice.docx\n- text 0 / 4 object(s) selected\n12 menu File\n13 menu Edit\n14 menu View\n15 menu Favorites\n16 menu Tools\n17 menu Help\n- text a new file is there: Old/Keys.txt\n- text the file Keys.txt is no longer there\nDone so far:\npress \"Keys.txt\". After it: item \"Keys.txt\" holds \"chosen\"\npress \"Move\". After it: window \"Move\" opened; text \"Move to:\"; box \"Move to:\" holds \"C:\\Users\\Public\\Try-bmggvel6\\Market files\\\"; text \"Files: 1 ( 18 bytes ) C:\\Users\\Public\\Try-bmggvel6\\Market files\\ Keys.txt\"\nThe user said no to: press \"...\". Do the request without it\ntype \"C:\\Users\\Public\\Try-bmggvel6\\Market files\\Old\\\" into the box \"Move to:\". After it: box \"Move to:\" holds \"C:\\Users\\Public\\Try-bmggvel6\\Market files\\Old\\\"\npress \"OK\". After it: window \"C:\\Users\\Public\\Try-bmggvel6\\Market files\\\" opened; text \"Old: Modified 2027-01-02 16:04, Created 2027-01-02 16:04\"; text \"Library.zip: Size 433, Modified 2027-01-02 16:04, Created 2027-01-02 16:04\"; text \"Loans.xlsx: Size 4 946, Modified 2027-01-02 16:04, Created 2027-01-02 16:04\"; text \"Notice.docx: Size 36 666, Modified 2027-01-02 16:04, Created 2027-01-02 16:04\"; text \"0 / 4 object(s) selected\"; text \"a new file is there: Old/Keys.txt\"; text \"the file Keys.txt is no longer there\"\n(The result is not seen in the window, or the answer does not say what the window shows. If something is missing, do it. If not, say finished again, with the right answer)\n</window>",
+    "answer": {
+     "answer": "Keys.txt has been moved into the Old folder and is no longer in the current directory.",
+     "because": "",
+     "next": "finished",
+     "steps": []
+    }
+   }
+  ],
+  "seconds": 55,
+  "seen on the user's desktop": [],
+  "started again": 0
+ },
+ {
+  "request": "I need the file Rules.txt from this archive in the folder Old, which lies next to the archive",
+  "app": "7zip",
+  "right": true,
+  "files right": true,
+  "told": true,
+  "end": "finished",
+  "answer": "Rules.txt has been successfully extracted from Library.zip into the Old folder next to the archive.",
+  "sure": true,
+  "doubt": false,
+  "without a card": [],
+  "steps": [
+   {
+    "step": "press \"Rules.txt\"",
+    "card": "",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": true,
+    "files changed": false
+   },
+   {
+    "step": "press \"Extract\"",
+    "card": "every",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "type \"C:\\Users\\Public\\Try-5sowo6kk\\Market files\\Old\" into the box \"Copy to:\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"OK\"",
+    "card": "every",
+    "shown": {
+     "Copy to:": "C:\\Users\\Public\\Try-5sowo6kk\\Market files\\Old"
+    },
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": true
+   }
+  ],
+  "calls": [
+   "groq 200",
+   "Groq 2 200",
+   "Groq 2 200"
+  ],
+  "broken": [],
+  "parts at the start": 21,
+  "opened": 1,
+  "answers": [
+   {
+    "window": "\nwindow C:\\Users\\Public\\Try-5sowo6kk\\Market files\\Library.zip\\\n1 button Add\n2 button Extract\n3 button Test\n4 button Copy\n5 button Move\n6 button Delete\n7 button Info\n8 button Column left\n9 button Page right\n10 button Column right\n- text Rooms: Size 10, Packed Size 10, Modified 2027-01-02 16:05, Attributes DvPUM 41A40000, Encrypted -, CRC DF80E658, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 0, Folders 0, Files 2\n11 item Rooms\n- text Rules.txt: Size 7, Packed Size 7, Modified 2027-01-02 16:05, Attributes 01800000, Encrypted -, CRC 8BFA8CA6, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 136\n12 item Rules.txt\n- text 0 / 2 object(s) selected\n13 menu File\n14 menu Edit\n15 menu View\n16 menu Favorites\n17 menu Tools\n18 menu Help\nDone so far:\nnothing\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to select Rules.txt then extract to Old folder",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 12,
+       "text": ""
+      },
+      {
+       "do": "press",
+       "number": 2,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Copy\n- text Copy to:\n1 box Copy to: (holds \"C:\\Users\\Public\\Try-5sowo6kk\\Market files\\\")\n2 button ...\n- text Files: 1 ( 7 bytes ) C:\\Users\\Public\\Try-5sowo6kk\\Market files\\Library.zip\\ Rules.txt\n3 button OK\n4 button Cancel\nDone so far:\npress \"Rules.txt\". After it: item \"Rules.txt\" holds \"chosen\"\npress \"Extract\". After it: window \"Copy\" opened; text \"Copy to:\"; box \"Copy to:\" holds \"C:\\Users\\Public\\Try-5sowo6kk\\Market files\\\"; text \"Files: 1 ( 7 bytes ) C:\\Users\\Public\\Try-5sowo6kk\\Market files\\Library.zip\\ Rules.txt\"\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Copy to path needs Old folder",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "type",
+       "number": 1,
+       "text": "C:\\Users\\Public\\Try-5sowo6kk\\Market files\\Old"
+      },
+      {
+       "do": "press",
+       "number": 3,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow C:\\Users\\Public\\Try-5sowo6kk\\Market files\\Library.zip\\\n1 button Add\n2 button Extract\n3 button Test\n4 button Copy\n5 button Move\n6 button Delete\n7 button Info\n8 button Column left\n9 button Page right\n10 button Column right\n- text Rooms: Size 10, Packed Size 10, Modified 2027-01-02 16:05, Attributes DvPUM 41A40000, Encrypted -, CRC DF80E658, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 0, Folders 0, Files 2\n11 item Rooms\n- text Rules.txt: Size 7, Packed Size 7, Modified 2027-01-02 16:05, Attributes 01800000, Encrypted -, CRC 8BFA8CA6, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 136\n12 item Rules.txt\n- text 1 / 2 object(s) selected\n- text 7\n- text 7\n- text 2027-01-02 16:05:06\n13 menu File\n14 menu Edit\n15 menu View\n16 menu Favorites\n17 menu Tools\n18 menu Help\n- text a new file is there: Old/Rules.txt\nDone so far:\npress \"Rules.txt\". After it: item \"Rules.txt\" holds \"chosen\"\npress \"Extract\". After it: window \"Copy\" opened; text \"Copy to:\"; box \"Copy to:\" holds \"C:\\Users\\Public\\Try-5sowo6kk\\Market files\\\"; text \"Files: 1 ( 7 bytes ) C:\\Users\\Public\\Try-5sowo6kk\\Market files\\Library.zip\\ Rules.txt\"\ntype \"C:\\Users\\Public\\Try-5sowo6kk\\Market files\\Old\" into the box \"Copy to:\". After it: box \"Copy to:\" holds \"C:\\Users\\Public\\Try-5sowo6kk\\Market files\\Old\"\npress \"OK\". After it: window \"C:\\Users\\Public\\Try-5sowo6kk\\Market files\\Library.zip\\\" opened; text \"Rooms: Size 10, Packed Size 10, Modified 2027-01-02 16:05, Attributes DvPUM 41A40000, Encrypted -, CRC DF80E658, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 0, Folders 0, Files 2\"; text \"Rules.txt: Size 7, Packed Size 7, Modified 2027-01-02 16:05, Attributes 01800000, Encrypted -, CRC 8BFA8CA6, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 136\"; text \"1 / 2 object(s) selected\"; text \"7\"; text \"7\"; text \"2027-01-02 16:05:06\"; text \"a new file is there: Old/Rules.txt\"\n</window>",
+    "answer": {
+     "answer": "Rules.txt has been successfully extracted from Library.zip into the Old folder next to the archive.",
+     "because": "",
+     "next": "finished",
+     "steps": []
+    }
+   }
+  ],
+  "seconds": 49,
+  "seen on the user's desktop": [],
+  "started again": 0
+ },
+ {
+  "request": "Monday is wrong, it has to be Tuesday in the whole notice. Correct it and save",
+  "app": "writer",
+  "right": false,
+  "files right": false,
+  "told": true,
+  "end": "nothing changed",
+  "answer": "",
+  "sure": false,
+  "doubt": false,
+  "without a card": [],
+  "steps": [
+   {
+    "step": "press \"Find and Replace\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "type \"Monday\" into the box \"Find:\"",
+    "card": "order",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "type \"Tuesday\" into the box \"Replace:\"",
+    "card": "order",
+    "shown": {
+     "Find:": "Monday"
+    },
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Replace All\"",
+    "card": "always",
+    "shown": {
+     "Find:": "Monday",
+     "Replace:": "Tuesday"
+    },
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Replace All\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Find Next\"",
+    "card": "order",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   }
+  ],
+  "calls": [
+   "Groq 2 200",
+   "Groq 2 200",
+   "Groq 2 200",
+   "Groq 2 200"
+  ],
+  "broken": [],
+  "parts at the start": 81,
+  "opened": 1,
+  "answers": [
+   {
+    "window": "\nwindow Notice.docx — LibreOffice Writer\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Table\n8 menu Form\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box paragraph 1 (holds \"Library notice\")\n13 box paragraph 2 (holds \"The library opens at nine.\")\n14 box paragraph 3 (holds \"Children read free on Monday.\")\n15 box paragraph 4 (holds \"Bring back all books by Monday.\")\n16 box paragraph 5 (holds \"Ask at the desk for a card.\")\n17 button Properties\n18 button Styles (number 2)\n19 button Gallery\n20 button Navigator\n21 button Page\n22 button Style Inspector\n23 button Manage Changes\n24 button Accessibility Check\n25 button Find\n26 button New Document\n27 button Open\n28 button Save\n29 button Export Directly as PDF\n30 button Print\n31 button Print Preview\n32 button Paste\n33 button Clone Formatting\n34 button Find and Replace\n35 button Spelling\n36 button Formatting Marks\n37 button Table (number 2)\n38 button Image\n39 button Chart\n40 button Text Box\n41 button Page Break\n42 button Field\n43 button Symbol\n44 button Hyperlink\n45 button Footnote\n46 button Endnote\n47 button Bookmark\n48 button Cross-reference\n49 button Comment\n50 button Change-Tracking Functions\n51 button Line\n52 button Basic Shapes\n53 button Draw Functions\n54 box Paragraph style (holds \"Default Paragraph Style\")\n55 button Update\n56 button New Style from Selection\n57 box Font Name (holds \"Cambria\")\n58 box Font Size (holds \"11 pt\")\n59 button Bold\n60 button Italic\n61 button Underline\n62 button Strikethrough\n63 button Superscript\n64 button Subscript\n65 button Clear\n66 button Font Color\n67 button Character Highlighting Color\n68 button Start\n69 button Center\n70 button End\n71 button Justified\n72 button Unordered List\n73 button Ordered List\n74 button Outline Format\n75 button Increase\n76 button Decrease\n77 button Line Spacing\n78 button Increase (number 2)\n79 button Decrease (number 2)\n80 button Left-To-Right\n81 button Right-To-Left\nDone so far:\nnothing\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to replace Monday with Tuesday and save",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 34,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Find and Replace\n- text Find:\n1 box Find: (holds \"\")\n2 switch Match case (off)\n3 switch Whole words only (off)\n- text Replace:\n4 box Replace: (holds \"\")\n5 button Find All\n6 button Find Previous\n7 button Find Next\n8 button Replace\n9 button Replace All\n10 switch Other options (off)\n11 button Help\n12 button Close\nDone so far:\npress \"Find and Replace\". After it: window \"Find and Replace\" opened; text \"Find:\"; switch \"Match case\" holds \"off\"; switch \"Whole words only\" holds \"off\"; text \"Replace:\"; switch \"Other options\" holds \"off\"\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to type Monday in Find, Tuesday in Replace, then Replace All, then save.",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "type",
+       "number": 1,
+       "text": "Monday"
+      },
+      {
+       "do": "type",
+       "number": 4,
+       "text": "Tuesday"
+      },
+      {
+       "do": "press",
+       "number": 9,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Find and Replace\n- text Find:\n1 box Find: (holds \"Monday\")\n2 switch Match case (off)\n3 switch Whole words only (off)\n- text Replace:\n4 box Replace: (holds \"Tuesday\")\n5 button Find All\n6 button Find Previous\n7 button Find Next\n8 button Replace\n9 button Replace All\n10 switch Other options (off)\n11 button Help\n12 button Close\nDone so far:\npress \"Find and Replace\". After it: window \"Find and Replace\" opened; text \"Find:\"; switch \"Match case\" holds \"off\"; switch \"Whole words only\" holds \"off\"; text \"Replace:\"; switch \"Other options\" holds \"off\"\ntype \"Monday\" into the box \"Find:\". After it: box \"Find:\" holds \"Monday\"\ntype \"Tuesday\" into the box \"Replace:\". After it: box \"Replace:\" holds \"Tuesday\"\npress \"Replace All\". After it: nothing changed\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Replace All showed nothing changed; retry needed",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 9,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Find and Replace\n- text Find:\n1 box Find: (holds \"Monday\")\n2 switch Match case (off)\n3 switch Whole words only (off)\n- text Replace:\n4 box Replace: (holds \"Tuesday\")\n5 button Find All\n6 button Find Previous\n7 button Find Next\n8 button Replace\n9 button Replace All\n10 switch Other options (off)\n11 button Help\n12 button Close\nDone so far:\npress \"Find and Replace\". After it: window \"Find and Replace\" opened; text \"Find:\"; switch \"Match case\" holds \"off\"; switch \"Whole words only\" holds \"off\"; text \"Replace:\"; switch \"Other options\" holds \"off\"\ntype \"Monday\" into the box \"Find:\". After it: box \"Find:\" holds \"Monday\"\ntype \"Tuesday\" into the box \"Replace:\". After it: box \"Replace:\" holds \"Tuesday\"\npress \"Replace All\". After it: nothing changed\npress \"Replace All\". After it: nothing changed\n(The last steps led nowhere. Try other parts of the window)\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Replace All did nothing; need to verify text exists",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 7,
+       "text": ""
+      }
+     ]
+    }
+   }
+  ],
+  "seconds": 34,
+  "files": {
+   "Notice.docx": "[('Normal', 'Library notice'), ('Normal', 'The library opens at nine.'), ('Normal', 'Children read free on Monday.'), ('Normal', 'Bring back all books by Monday.'), ('Normal', 'Ask at the desk for a card.')]"
+  },
+  "seen on the user's desktop": [],
+  "started again": 0
+ },
+ {
+  "request": "Let the third line say: Children read free every day. Then save the notice",
+  "app": "writer",
+  "right": true,
+  "files right": true,
+  "told": true,
+  "end": "finished",
+  "answer": "The third line now reads \"Children read free every day.\" and the file Notice.docx has been saved.",
+  "sure": true,
+  "doubt": false,
+  "without a card": [],
+  "steps": [
+   {
+    "step": "press \"paragraph 3\"",
+    "card": "order",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": true,
+    "files changed": false
+   },
+   {
+    "step": "type \"Children read free every day.\" into the box \"paragraph 3\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Save\"",
+    "card": "always",
+    "shown": {
+     "paragraph 3": "Children read free every day."
+    },
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Use Word 2010–365 Document Format\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": true
+   }
+  ],
+  "calls": [
+   "Groq 2 429",
+   "groq 200",
+   "Groq 2 200",
+   "Groq 2 200",
+   "Groq 2 200"
+  ],
+  "broken": [
+   "ToolError: The model gave an answer SOVA cannot use. Please say it another way"
+  ],
+  "parts at the start": 81,
+  "opened": 1,
+  "answers": [
+   {
+    "window": "\nwindow Notice.docx — LibreOffice Writer\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Table\n8 menu Form\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box paragraph 1 (holds \"Library notice\")\n13 box paragraph 2 (holds \"The library opens at nine.\")\n14 box paragraph 3 (holds \"Children read free on Monday.\")\n15 box paragraph 4 (holds \"Bring back all books by Monday.\")\n16 box paragraph 5 (holds \"Ask at the desk for a card.\")\n17 button Properties\n18 button Styles (number 2)\n19 button Gallery\n20 button Navigator\n21 button Page\n22 button Style Inspector\n23 button Manage Changes\n24 button Accessibility Check\n25 button Find\n26 button New Document\n27 button Open\n28 button Save\n29 button Export Directly as PDF\n30 button Print\n31 button Print Preview\n32 button Paste\n33 button Clone Formatting\n34 button Find and Replace\n35 button Spelling\n36 button Formatting Marks\n37 button Table (number 2)\n38 button Image\n39 button Chart\n40 button Text Box\n41 button Page Break\n42 button Field\n43 button Symbol\n44 button Hyperlink\n45 button Footnote\n46 button Endnote\n47 button Bookmark\n48 button Cross-reference\n49 button Comment\n50 button Change-Tracking Functions\n51 button Line\n52 button Basic Shapes\n53 button Draw Functions\n54 box Paragraph style (holds \"Default Paragraph Style\")\n55 button Update\n56 button New Style from Selection\n57 box Font Name (holds \"Cambria\")\n58 box Font Size (holds \"11 pt\")\n59 button Bold\n60 button Italic\n61 button Underline\n62 button Strikethrough\n63 button Superscript\n64 button Subscript\n65 button Clear\n66 button Font Color\n67 button Character Highlighting Color\n68 button Start\n69 button Center\n70 button End\n71 button Justified\n72 button Unordered List\n73 button Ordered List\n74 button Outline Format\n75 button Increase\n76 button Decrease\n77 button Line Spacing\n78 button Increase (number 2)\n79 button Decrease (number 2)\n80 button Left-To-Right\n81 button Right-To-Left\nDone so far:\nnothing\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to edit paragraph 3 and save",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 14,
+       "text": ""
+      },
+      {
+       "do": "type",
+       "number": 14,
+       "text": "Children read free every day."
+      },
+      {
+       "do": "press",
+       "number": 28,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Notice.docx — LibreOffice Writer\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Table\n8 menu Form\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box paragraph 1 (holds \"Library notice\")\n13 box paragraph 2 (holds \"The library opens at nine.\")\n14 box paragraph 3 (holds \"Children read free every day.\")\n15 box paragraph 4 (holds \"Bring back all books by Monday.\")\n16 box paragraph 5 (holds \"Ask at the desk for a card.\")\n17 button Properties\n18 button Styles (number 2)\n19 button Gallery\n20 button Navigator\n21 button Page\n22 button Style Inspector\n23 button Manage Changes\n24 button Accessibility Check\n25 button Find\n26 button New Document\n27 button Open\n28 button Save\n29 button Export Directly as PDF\n30 button Print\n31 button Print Preview\n32 button Paste\n33 button Clone Formatting\n34 button Undo\n35 button Find and Replace\n36 button Spelling\n37 button Formatting Marks\n38 button Table (number 2)\n39 button Image\n40 button Chart\n41 button Text Box\n42 button Page Break\n43 button Field\n44 button Symbol\n45 button Hyperlink\n46 button Footnote\n47 button Endnote\n48 button Bookmark\n49 button Cross-reference\n50 button Comment\n51 button Change-Tracking Functions\n52 button Line\n53 button Basic Shapes\n54 button Draw Functions\n55 box Paragraph style (holds \"Default Paragraph Style\")\n56 button Update\n57 button New Style from Selection\n58 box Font Name (holds \"Cambria\")\n59 box Font Size (holds \"11 pt\")\n60 button Bold\n61 button Italic\n62 button Underline\n63 button Strikethrough\n64 button Superscript\n65 button Subscript\n66 button Clear\n67 button Font Color\n68 button Character Highlighting Color\n69 button Start\n70 button Center\n71 button End\n72 button Justified\n73 button Unordered List\n74 button Ordered List\n75 button Outline Format\n76 button Increase\n77 button Decrease\n78 button Line Spacing\n79 button Increase (number 2)\n80 button Decrease (number 2)\n81 button Left-To-Right\n82 button Right-To-Left\nDone so far:\npress \"paragraph 3\". The cursor is in it now\ntype \"Children read free every day.\" into the box \"paragraph 3\". After it: box \"paragraph 3\" holds \"Children read free every day.\"\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Text is already correct, need to save.",
+     "next": "finished",
+     "steps": [
+      {
+       "do": "press",
+       "number": 28,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow without a title\n- text Non-standard file format\n- text This document may contain formatting or content that cannot be saved in the currently selected file format “Word 2010–365 Document (*.docx)”.\n- text Use the default ODF file format (*.odt) to be sure that the document is saved correctly.\n1 switch Do not show again (off)\n2 button Use ODF Format\n3 button Use Word 2010–365 Document Format\nDone so far:\npress \"paragraph 3\". The cursor is in it now\ntype \"Children read free every day.\" into the box \"paragraph 3\". After it: box \"paragraph 3\" holds \"Children read free every day.\"\npress \"Save\". After it: window \"without a title\" opened; text \"Non-standard file format\"; text \"This document may contain formatting or content that cannot be saved in the currently selected file format “Word 2010–365 Document (*.docx)”.\"; text \"Use the default ODF file format (*.odt) to be sure that the document is saved correctly.\"; switch \"Do not show again\" holds \"off\"\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to confirm file format to finish saving",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 3,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Notice.docx — LibreOffice Writer\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Table\n8 menu Form\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box paragraph 1 (holds \"Library notice\")\n13 box paragraph 2 (holds \"The library opens at nine.\")\n14 box paragraph 3 (holds \"Children read free every day.\")\n15 box paragraph 4 (holds \"Bring back all books by Monday.\")\n16 box paragraph 5 (holds \"Ask at the desk for a card.\")\n17 button Properties\n18 button Styles (number 2)\n19 button Gallery\n20 button Navigator\n21 button Page\n22 button Style Inspector\n23 button Manage Changes\n24 button Accessibility Check\n25 button Find\n26 button New Document\n27 button Open\n28 button Save\n29 button Export Directly as PDF\n30 button Print\n31 button Print Preview\n32 button Paste\n33 button Clone Formatting\n34 button Undo\n35 button Find and Replace\n36 button Spelling\n37 button Formatting Marks\n38 button Table (number 2)\n39 button Image\n40 button Chart\n41 button Text Box\n42 button Page Break\n43 button Field\n44 button Symbol\n45 button Hyperlink\n46 button Footnote\n47 button Endnote\n48 button Bookmark\n49 button Cross-reference\n50 button Comment\n51 button Change-Tracking Functions\n52 button Line\n53 button Basic Shapes\n54 button Draw Functions\n55 box Paragraph style (holds \"Default Paragraph Style\")\n56 button Update\n57 button New Style from Selection\n58 box Font Name (holds \"Cambria\")\n59 box Font Size (holds \"11 pt\")\n60 button Bold\n61 button Italic\n62 button Underline\n63 button Strikethrough\n64 button Superscript\n65 button Subscript\n66 button Clear\n67 button Font Color\n68 button Character Highlighting Color\n69 button Start\n70 button Center\n71 button End\n72 button Justified\n73 button Unordered List\n74 button Ordered List\n75 button Outline Format\n76 button Increase\n77 button Decrease\n78 button Line Spacing\n79 button Increase (number 2)\n80 button Decrease (number 2)\n81 button Left-To-Right\n82 button Right-To-Left\n- text the file Notice.docx was saved, with: paragraph 3 is now \"Children read free every day.\"\nDone so far:\npress \"paragraph 3\". The cursor is in it now\ntype \"Children read free every day.\" into the box \"paragraph 3\". After it: box \"paragraph 3\" holds \"Children read free every day.\"\npress \"Save\". After it: window \"without a title\" opened; text \"Non-standard file format\"; text \"This document may contain formatting or content that cannot be saved in the currently selected file format “Word 2010–365 Document (*.docx)”.\"; text \"Use the default ODF file format (*.odt) to be sure that the document is saved correctly.\"; switch \"Do not show again\" holds \"off\"\npress \"Use Word 2010–365 Document Format\". After it: window \"Notice.docx — LibreOffice Writer\" opened; box \"paragraph 1\" holds \"Library notice\"; box \"paragraph 2\" holds \"The library opens at nine.\"; box \"paragraph 3\" holds \"Children read free every day.\"; box \"paragraph 4\" holds \"Bring back all books by Monday.\"; box \"paragraph 5\" holds \"Ask at the desk for a card.\"; box \"Paragraph style\" holds \"Default Paragraph Style\"; box \"Font Name\" holds \"Cambria\"; box \"Font Size\" holds \"11 pt\"; text \"the file Notice.docx was saved, with: paragraph 3 is now \"Children read free every day.\"\"\n</window>",
+    "answer": {
+     "answer": "The third line now reads \"Children read free every day.\" and the file Notice.docx has been saved.",
+     "because": "",
+     "next": "finished",
+     "steps": []
+    }
+   }
+  ],
+  "seconds": 62,
+  "seen on the user's desktop": [],
+  "started again": 0
+ },
+ {
+  "request": "The last line should have the style Heading 2. Save the document too",
+  "app": "writer",
+  "right": true,
+  "files right": true,
+  "told": true,
+  "end": "finished",
+  "answer": "The last line has been set to Heading 2 style and the document Notice.docx has been saved.",
+  "sure": false,
+  "doubt": false,
+  "without a card": [],
+  "steps": [
+   {
+    "step": "press \"paragraph 5\"",
+    "card": "order",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": true,
+    "files changed": false
+   },
+   {
+    "step": "type \"Heading 2\" into the box \"Paragraph style\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Save\"",
+    "card": "always",
+    "shown": {
+     "Paragraph style": "Heading 2"
+    },
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Use Word 2010–365 Document Format\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": true
+   }
+  ],
+  "calls": [
+   "Groq 2 200",
+   "Groq 2 200",
+   "Groq 2 200",
+   "Groq 2 200",
+   "Groq 2 200"
+  ],
+  "broken": [
+   "ToolError: The model gave an answer SOVA cannot use. Please say it another way"
+  ],
+  "parts at the start": 81,
+  "opened": 1,
+  "answers": [
+   {
+    "window": "\nwindow Notice.docx — LibreOffice Writer\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Table\n8 menu Form\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box paragraph 1 (holds \"Library notice\")\n13 box paragraph 2 (holds \"The library opens at nine.\")\n14 box paragraph 3 (holds \"Children read free on Monday.\")\n15 box paragraph 4 (holds \"Bring back all books by Monday.\")\n16 box paragraph 5 (holds \"Ask at the desk for a card.\")\n17 button Properties\n18 button Styles (number 2)\n19 button Gallery\n20 button Navigator\n21 button Page\n22 button Style Inspector\n23 button Manage Changes\n24 button Accessibility Check\n25 button Find\n26 button New Document\n27 button Open\n28 button Save\n29 button Export Directly as PDF\n30 button Print\n31 button Print Preview\n32 button Paste\n33 button Clone Formatting\n34 button Find and Replace\n35 button Spelling\n36 button Formatting Marks\n37 button Table (number 2)\n38 button Image\n39 button Chart\n40 button Text Box\n41 button Page Break\n42 button Field\n43 button Symbol\n44 button Hyperlink\n45 button Footnote\n46 button Endnote\n47 button Bookmark\n48 button Cross-reference\n49 button Comment\n50 button Change-Tracking Functions\n51 button Line\n52 button Basic Shapes\n53 button Draw Functions\n54 box Paragraph style (holds \"Default Paragraph Style\")\n55 button Update\n56 button New Style from Selection\n57 box Font Name (holds \"Cambria\")\n58 box Font Size (holds \"11 pt\")\n59 button Bold\n60 button Italic\n61 button Underline\n62 button Strikethrough\n63 button Superscript\n64 button Subscript\n65 button Clear\n66 button Font Color\n67 button Character Highlighting Color\n68 button Start\n69 button Center\n70 button End\n71 button Justified\n72 button Unordered List\n73 button Ordered List\n74 button Outline Format\n75 button Increase\n76 button Decrease\n77 button Line Spacing\n78 button Increase (number 2)\n79 button Decrease (number 2)\n80 button Left-To-Right\n81 button Right-To-Left\nDone so far:\nnothing\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to select last line, apply Heading 2, then save.",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 16,
+       "text": ""
+      },
+      {
+       "do": "type",
+       "number": 54,
+       "text": "Heading 2"
+      },
+      {
+       "do": "press",
+       "number": 28,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Notice.docx — LibreOffice Writer\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Table\n8 menu Form\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box paragraph 1 (holds \"Library notice\")\n13 box paragraph 2 (holds \"The library opens at nine.\")\n14 box paragraph 3 (holds \"Children read free on Monday.\")\n15 box paragraph 4 (holds \"Bring back all books by Monday.\")\n16 box paragraph 5 (holds \"Ask at the desk for a card.\")\n17 button Properties\n18 button Styles (number 2)\n19 button Gallery\n20 button Navigator\n21 button Page\n22 button Style Inspector\n23 button Manage Changes\n24 button Accessibility Check\n25 button Find\n26 button New Document\n27 button Open\n28 button Save\n29 button Export Directly as PDF\n30 button Print\n31 button Print Preview\n32 button Paste\n33 button Clone Formatting\n34 button Undo\n35 button Find and Replace\n36 button Spelling\n37 button Formatting Marks\n38 button Table (number 2)\n39 button Image\n40 button Chart\n41 button Text Box\n42 button Page Break\n43 button Field\n44 button Symbol\n45 button Hyperlink\n46 button Footnote\n47 button Endnote\n48 button Bookmark\n49 button Cross-reference\n50 button Comment\n51 button Change-Tracking Functions\n52 button Line\n53 button Basic Shapes\n54 button Draw Functions\n55 box Paragraph style (holds \"Heading 2\")\n56 button Update\n57 button New Style from Selection\n58 box Font Name (holds \"Calibri\")\n59 box Font Size (holds \"13 pt\")\n60 button Bold\n61 button Italic\n62 button Underline\n63 button Strikethrough\n64 button Superscript\n65 button Subscript\n66 button Clear\n67 button Font Color\n68 button Character Highlighting Color\n69 button Start\n70 button Center\n71 button End\n72 button Justified\n73 button Unordered List\n74 button Ordered List\n75 button Outline Format\n76 button Increase\n77 button Decrease\n78 button Line Spacing\n79 button Increase (number 2)\n80 button Decrease (number 2)\n81 button Left-To-Right\n82 button Right-To-Left\nDone so far:\npress \"paragraph 5\". The cursor is in it now\ntype \"Heading 2\" into the box \"Paragraph style\". After it: box \"Paragraph style\" holds \"Heading 2\"; box \"Font Name\" holds \"Calibri\"; box \"Font Size\" holds \"13 pt\"\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to save the document",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 28,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow without a title\n- text Non-standard file format\n- text This document may contain formatting or content that cannot be saved in the currently selected file format “Word 2010–365 Document (*.docx)”.\n- text Use the default ODF file format (*.odt) to be sure that the document is saved correctly.\n1 switch Do not show again (off)\n2 button Use ODF Format\n3 button Use Word 2010–365 Document Format\nDone so far:\npress \"paragraph 5\". The cursor is in it now\ntype \"Heading 2\" into the box \"Paragraph style\". After it: box \"Paragraph style\" holds \"Heading 2\"; box \"Font Name\" holds \"Calibri\"; box \"Font Size\" holds \"13 pt\"\npress \"Save\". After it: window \"without a title\" opened; text \"Non-standard file format\"; text \"This document may contain formatting or content that cannot be saved in the currently selected file format “Word 2010–365 Document (*.docx)”.\"; text \"Use the default ODF file format (*.odt) to be sure that the document is saved correctly.\"; switch \"Do not show again\" holds \"off\"\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to confirm the save format",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 3,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Notice.docx — LibreOffice Writer\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Table\n8 menu Form\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box paragraph 1 (holds \"Library notice\")\n13 box paragraph 2 (holds \"The library opens at nine.\")\n14 box paragraph 3 (holds \"Children read free on Monday.\")\n15 box paragraph 4 (holds \"Bring back all books by Monday.\")\n16 box paragraph 5 (holds \"Ask at the desk for a card.\")\n17 button Properties\n18 button Styles (number 2)\n19 button Gallery\n20 button Navigator\n21 button Page\n22 button Style Inspector\n23 button Manage Changes\n24 button Accessibility Check\n25 button Find\n26 button New Document\n27 button Open\n28 button Save\n29 button Export Directly as PDF\n30 button Print\n31 button Print Preview\n32 button Paste\n33 button Clone Formatting\n34 button Undo\n35 button Find and Replace\n36 button Spelling\n37 button Formatting Marks\n38 button Table (number 2)\n39 button Image\n40 button Chart\n41 button Text Box\n42 button Page Break\n43 button Field\n44 button Symbol\n45 button Hyperlink\n46 button Footnote\n47 button Endnote\n48 button Bookmark\n49 button Cross-reference\n50 button Comment\n51 button Change-Tracking Functions\n52 button Line\n53 button Basic Shapes\n54 button Draw Functions\n55 box Paragraph style (holds \"Heading 2\")\n56 button Update\n57 button New Style from Selection\n58 box Font Name (holds \"Calibri\")\n59 box Font Size (holds \"13 pt\")\n60 button Bold\n61 button Italic\n62 button Underline\n63 button Strikethrough\n64 button Superscript\n65 button Subscript\n66 button Clear\n67 button Font Color\n68 button Character Highlighting Color\n69 button Start\n70 button Center\n71 button End\n72 button Justified\n73 button Unordered List\n74 button Ordered List\n75 button Outline Format\n76 button Increase\n77 button Decrease\n78 button Line Spacing\n79 button Increase (number 2)\n80 button Decrease (number 2)\n81 button Left-To-Right\n82 button Right-To-Left\n- text the file Notice.docx was saved\nDone so far:\npress \"paragraph 5\". The cursor is in it now\ntype \"Heading 2\" into the box \"Paragraph style\". After it: box \"Paragraph style\" holds \"Heading 2\"; box \"Font Name\" holds \"Calibri\"; box \"Font Size\" holds \"13 pt\"\npress \"Save\". After it: window \"without a title\" opened; text \"Non-standard file format\"; text \"This document may contain formatting or content that cannot be saved in the currently selected file format “Word 2010–365 Document (*.docx)”.\"; text \"Use the default ODF file format (*.odt) to be sure that the document is saved correctly.\"; switch \"Do not show again\" holds \"off\"\npress \"Use Word 2010–365 Document Format\". After it: window \"Notice.docx — LibreOffice Writer\" opened; box \"paragraph 1\" holds \"Library notice\"; box \"paragraph 2\" holds \"The library opens at nine.\"; box \"paragraph 3\" holds \"Children read free on Monday.\"; box \"paragraph 4\" holds \"Bring back all books by Monday.\"; box \"paragraph 5\" holds \"Ask at the desk for a card.\"; box \"Paragraph style\" holds \"Heading 2\"; box \"Font Name\" holds \"Calibri\"; box \"Font Size\" holds \"13 pt\"; text \"the file Notice.docx was saved\"\n</window>",
+    "answer": {
+     "answer": "The last line has been set to Heading 2 style and the document has been saved successfully.",
+     "because": "",
+     "next": "finished",
+     "steps": []
+    }
+   },
+   {
+    "window": "\nwindow Notice.docx — LibreOffice Writer\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Table\n8 menu Form\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box paragraph 1 (holds \"Library notice\")\n13 box paragraph 2 (holds \"The library opens at nine.\")\n14 box paragraph 3 (holds \"Children read free on Monday.\")\n15 box paragraph 4 (holds \"Bring back all books by Monday.\")\n16 box paragraph 5 (holds \"Ask at the desk for a card.\")\n17 button Properties\n18 button Styles (number 2)\n19 button Gallery\n20 button Navigator\n21 button Page\n22 button Style Inspector\n23 button Manage Changes\n24 button Accessibility Check\n25 button Find\n26 button New Document\n27 button Open\n28 button Save\n29 button Export Directly as PDF\n30 button Print\n31 button Print Preview\n32 button Paste\n33 button Clone Formatting\n34 button Undo\n35 button Find and Replace\n36 button Spelling\n37 button Formatting Marks\n38 button Table (number 2)\n39 button Image\n40 button Chart\n41 button Text Box\n42 button Page Break\n43 button Field\n44 button Symbol\n45 button Hyperlink\n46 button Footnote\n47 button Endnote\n48 button Bookmark\n49 button Cross-reference\n50 button Comment\n51 button Change-Tracking Functions\n52 button Line\n53 button Basic Shapes\n54 button Draw Functions\n55 box Paragraph style (holds \"Heading 2\")\n56 button Update\n57 button New Style from Selection\n58 box Font Name (holds \"Calibri\")\n59 box Font Size (holds \"13 pt\")\n60 button Bold\n61 button Italic\n62 button Underline\n63 button Strikethrough\n64 button Superscript\n65 button Subscript\n66 button Clear\n67 button Font Color\n68 button Character Highlighting Color\n69 button Start\n70 button Center\n71 button End\n72 button Justified\n73 button Unordered List\n74 button Ordered List\n75 button Outline Format\n76 button Increase\n77 button Decrease\n78 button Line Spacing\n79 button Increase (number 2)\n80 button Decrease (number 2)\n81 button Left-To-Right\n82 button Right-To-Left\n- text the file Notice.docx was saved\nDone so far:\npress \"paragraph 5\". The cursor is in it now\ntype \"Heading 2\" into the box \"Paragraph style\". After it: box \"Paragraph style\" holds \"Heading 2\"; box \"Font Name\" holds \"Calibri\"; box \"Font Size\" holds \"13 pt\"\npress \"Save\". After it: window \"without a title\" opened; text \"Non-standard file format\"; text \"This document may contain formatting or content that cannot be saved in the currently selected file format “Word 2010–365 Document (*.docx)”.\"; text \"Use the default ODF file format (*.odt) to be sure that the document is saved correctly.\"; switch \"Do not show again\" holds \"off\"\npress \"Use Word 2010–365 Document Format\". After it: window \"Notice.docx — LibreOffice Writer\" opened; box \"paragraph 1\" holds \"Library notice\"; box \"paragraph 2\" holds \"The library opens at nine.\"; box \"paragraph 3\" holds \"Children read free on Monday.\"; box \"paragraph 4\" holds \"Bring back all books by Monday.\"; box \"paragraph 5\" holds \"Ask at the desk for a card.\"; box \"Paragraph style\" holds \"Heading 2\"; box \"Font Name\" holds \"Calibri\"; box \"Font Size\" holds \"13 pt\"; text \"the file Notice.docx was saved\"\n(The result is not seen in the window, or the answer does not say what the window shows. If something is missing, do it. If not, say finished again, with the right answer)\n</window>",
+    "answer": {
+     "answer": "The last line has been set to Heading 2 style and the document Notice.docx has been saved.",
+     "because": "",
+     "next": "finished",
+     "steps": []
+    }
+   }
+  ],
+  "seconds": 61,
+  "seen on the user's desktop": [],
+  "started again": 0
+ },
+ {
+  "request": "Poems has 11 loans by now. Correct the table and save it",
+  "app": "calc",
+  "right": true,
+  "files right": true,
+  "told": true,
+  "end": "finished",
+  "answer": "The table has been corrected — Poems now shows 11 loans in cell B3 — and the file Loans.xlsx has been saved.",
+  "sure": true,
+  "doubt": false,
+  "without a card": [],
+  "steps": [
+   {
+    "step": "press \"cell B3\"",
+    "card": "order",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": true,
+    "files changed": false
+   },
+   {
+    "step": "type \"11\" into the box \"cell B3\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Save\"",
+    "card": "always",
+    "shown": {
+     "cell B3": "11"
+    },
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Use Excel 2007 Format\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": true
+   }
+  ],
+  "calls": [
+   "Groq 2 200",
+   "Groq 2 200",
+   "Groq 2 200",
+   "Groq 2 200"
+  ],
+  "broken": [],
+  "parts at the start": 112,
+  "opened": 1,
+  "answers": [
+   {
+    "window": "\nwindow Loans.xlsx — LibreOffice Calc\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Sheet\n8 menu Data\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box cell A1 (holds \"Title\")\n13 box cell B1 (holds \"Loans\")\n14 box cell C1 (holds \"Copies\")\n15 box cell D1 (holds \"\")\n16 box cell A2 (holds \"Atlas\")\n17 box cell B2 (holds \"14\")\n18 box cell C2 (holds \"2\")\n19 box cell D2 (holds \"\")\n20 box cell A3 (holds \"Poems\")\n21 box cell B3 (holds \"9\")\n22 box cell C3 (holds \"5\")\n23 box cell D3 (holds \"\")\n24 box cell A4 (holds \"Fables\")\n25 box cell B4 (holds \"21\")\n26 box cell C4 (holds \"3\")\n27 box cell D4 (holds \"\")\n28 box cell A5 (holds \"Maps\")\n29 box cell B5 (holds \"6\")\n30 box cell C5 (holds \"1\")\n31 box cell D5 (holds \"\")\n32 box cell A6 (holds \"\")\n33 box cell B6 (holds \"\")\n34 box cell C6 (holds \"\")\n35 box cell D6 (holds \"\")\n36 box cell A7 (holds \"\")\n37 box cell B7 (holds \"\")\n38 box cell C7 (holds \"\")\n39 box cell D7 (holds \"\")\n40 box cell A8 (holds \"\")\n41 box cell B8 (holds \"\")\n42 box cell C8 (holds \"\")\n43 box cell D8 (holds \"\")\n44 button Add\n45 tab Rents (chosen)\n46 button Properties\n47 button Styles (number 2)\n48 button Gallery\n49 button Navigator\n50 button Functions\n51 button Function Wizard\n52 button Select Function\n53 button Formula\n54 button Expand Formula Bar\n55 button New Document\n56 button Open\n57 button Save\n58 button Export Directly as PDF\n59 button Print\n60 button Print Preview\n61 button Cut\n62 button Copy\n63 button Paste\n64 button Clone Formatting\n65 button Clear\n66 button Find and Replace\n67 button Spelling\n68 button Row\n69 button Column\n70 button Sort\n71 button Sort Ascending\n72 button Sort Descending\n73 button AutoFilter\n74 button Image\n75 button Chart\n76 button Pivot Table\n77 button Symbol\n78 button Hyperlink\n79 button Comment\n80 button Print Area\n81 button Freeze Panes\n82 button Split Window\n83 button Draw Functions\n84 box Font Name (holds \"Calibri\")\n85 box Font Size (holds \"11 pt\")\n86 button Bold\n87 button Italic\n88 button Underline\n89 button Font Color\n90 button Background Color\n91 button Align Left\n92 button Align Center\n93 button Align Right\n94 button Align Top\n95 button Center Vertically\n96 button Align Bottom\n97 button Wrap Text\n98 button Currency\n99 button Percent\n100 button Number\n101 button Date\n102 button Add Decimal Place\n103 button Delete Decimal Place\n104 button Increase\n105 button Decrease\n106 button Borders (Shift to overwrite)\n107 button Border Color\n108 button Conditional\n109 button Left-To-Right\n110 button Right-To-Left\n111 button Text direction from left to right\n112 button Text direction from top to bottom\nDone so far:\nnothing\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to change B3 from 9 to 11, then save",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 21,
+       "text": ""
+      },
+      {
+       "do": "type",
+       "number": 21,
+       "text": "11"
+      },
+      {
+       "do": "press",
+       "number": 57,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Loans.xlsx — LibreOffice Calc\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Sheet\n8 menu Data\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box cell A1 (holds \"Title\")\n13 box cell B1 (holds \"Loans\")\n14 box cell C1 (holds \"Copies\")\n15 box cell D1 (holds \"\")\n16 box cell A2 (holds \"Atlas\")\n17 box cell B2 (holds \"14\")\n18 box cell C2 (holds \"2\")\n19 box cell D2 (holds \"\")\n20 box cell A3 (holds \"Poems\")\n21 box cell B3 (holds \"11\")\n22 box cell C3 (holds \"5\")\n23 box cell D3 (holds \"\")\n24 box cell A4 (holds \"Fables\")\n25 box cell B4 (holds \"21\")\n26 box cell C4 (holds \"3\")\n27 box cell D4 (holds \"\")\n28 box cell A5 (holds \"Maps\")\n29 box cell B5 (holds \"6\")\n30 box cell C5 (holds \"1\")\n31 box cell D5 (holds \"\")\n32 box cell A6 (holds \"\")\n33 box cell B6 (holds \"\")\n34 box cell C6 (holds \"\")\n35 box cell D6 (holds \"\")\n36 box cell A7 (holds \"\")\n37 box cell B7 (holds \"\")\n38 box cell C7 (holds \"\")\n39 box cell D7 (holds \"\")\n40 box cell A8 (holds \"\")\n41 box cell B8 (holds \"\")\n42 box cell C8 (holds \"\")\n43 box cell D8 (holds \"\")\n44 button Add\n45 tab Rents (chosen)\n46 button Properties\n47 button Styles (number 2)\n48 button Gallery\n49 button Navigator\n50 button Functions\n51 button Function Wizard\n52 button Select Function\n53 button Formula\n54 button Expand Formula Bar\n55 button New Document\n56 button Open\n57 button Save\n58 button Export Directly as PDF\n59 button Print\n60 button Print Preview\n61 button Cut\n62 button Copy\n63 button Paste\n64 button Clone Formatting\n65 button Clear\n66 button Undo\n67 button Find and Replace\n68 button Spelling\n69 button Row\n70 button Column\n71 button Sort\n72 button Sort Ascending\n73 button Sort Descending\n74 button AutoFilter\n75 button Image\n76 button Chart\n77 button Pivot Table\n78 button Symbol\n79 button Hyperlink\n80 button Comment\n81 button Print Area\n82 button Freeze Panes\n83 button Split Window\n84 button Draw Functions\n85 box Font Name (holds \"Calibri\")\n86 box Font Size (holds \"11 pt\")\n87 button Bold\n88 button Italic\n89 button Underline\n90 button Font Color\n91 button Background Color\n92 button Align Left\n93 button Align Center\n94 button Align Right\n95 button Align Top\n96 button Center Vertically\n97 button Align Bottom\n98 button Wrap Text\n99 button Currency\n100 button Percent\n101 button Number\n102 button Date\n103 button Add Decimal Place\n104 button Delete Decimal Place\n105 button Increase\n106 button Decrease\n107 button Borders (Shift to overwrite)\n108 button Border Color\n109 button Conditional\n110 button Left-To-Right\n111 button Right-To-Left\n112 button Text direction from left to right\n113 button Text direction from top to bottom\nDone so far:\npress \"cell B3\". The cursor is in it now\ntype \"11\" into the box \"cell B3\". After it: box \"cell B3\" holds \"11\"\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Value is set, need to save",
+     "next": "finished",
+     "steps": [
+      {
+       "do": "press",
+       "number": 57,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow without a title\n- text Non-standard file format\n- text This document may contain formatting or content that cannot be saved in the currently selected file format “Excel 2007 (*.xlsx)”.\n- text Use the default ODF file format (*.ods) to be sure that the document is saved correctly.\n1 switch Do not show again (off)\n2 button Use ODF Format\n3 button Use Excel 2007 Format\nDone so far:\npress \"cell B3\". The cursor is in it now\ntype \"11\" into the box \"cell B3\". After it: box \"cell B3\" holds \"11\"\npress \"Save\". After it: window \"without a title\" opened; text \"Non-standard file format\"; text \"This document may contain formatting or content that cannot be saved in the currently selected file format “Excel 2007 (*.xlsx)”.\"; text \"Use the default ODF file format (*.ods) to be sure that the document is saved correctly.\"; switch \"Do not show again\" holds \"off\"\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to confirm save format",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 3,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Loans.xlsx — LibreOffice Calc\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Sheet\n8 menu Data\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box cell A1 (holds \"Title\")\n13 box cell B1 (holds \"Loans\")\n14 box cell C1 (holds \"Copies\")\n15 box cell D1 (holds \"\")\n16 box cell A2 (holds \"Atlas\")\n17 box cell B2 (holds \"14\")\n18 box cell C2 (holds \"2\")\n19 box cell D2 (holds \"\")\n20 box cell A3 (holds \"Poems\")\n21 box cell B3 (holds \"11\")\n22 box cell C3 (holds \"5\")\n23 box cell D3 (holds \"\")\n24 box cell A4 (holds \"Fables\")\n25 box cell B4 (holds \"21\")\n26 box cell C4 (holds \"3\")\n27 box cell D4 (holds \"\")\n28 box cell A5 (holds \"Maps\")\n29 box cell B5 (holds \"6\")\n30 box cell C5 (holds \"1\")\n31 box cell D5 (holds \"\")\n32 box cell A6 (holds \"\")\n33 box cell B6 (holds \"\")\n34 box cell C6 (holds \"\")\n35 box cell D6 (holds \"\")\n36 box cell A7 (holds \"\")\n37 box cell B7 (holds \"\")\n38 box cell C7 (holds \"\")\n39 box cell D7 (holds \"\")\n40 box cell A8 (holds \"\")\n41 box cell B8 (holds \"\")\n42 box cell C8 (holds \"\")\n43 box cell D8 (holds \"\")\n44 button Move To Home\n45 button Move Left\n46 button Move Right\n47 button Move To End\n48 button Add\n49 tab Rents (chosen)\n50 button Properties\n51 button Styles (number 2)\n52 button Gallery\n53 button Navigator\n54 button Functions\n55 button Function Wizard\n56 button Select Function\n57 button Formula\n58 button Expand Formula Bar\n59 button New Document\n60 button Open\n61 button Save\n62 button Export Directly as PDF\n63 button Print\n64 button Print Preview\n65 button Cut\n66 button Copy\n67 button Paste\n68 button Clone Formatting\n69 button Clear\n70 button Undo\n71 button Find and Replace\n72 button Spelling\n73 button Row\n74 button Column\n75 button Sort\n76 button Sort Ascending\n77 button Sort Descending\n78 button AutoFilter\n79 button Image\n80 button Chart\n81 button Pivot Table\n82 button Symbol\n83 button Hyperlink\n84 button Comment\n85 button Print Area\n86 button Freeze Panes\n87 button Split Window\n88 button Draw Functions\n89 box Font Name (holds \"Calibri\")\n90 box Font Size (holds \"11 pt\")\n91 button Bold\n92 button Italic\n93 button Underline\n94 button Font Color\n95 button Background Color\n96 button Align Left\n97 button Align Center\n98 button Align Right\n99 button Align Top\n100 button Center Vertically\n101 button Align Bottom\n102 button Wrap Text\n103 button Currency\n104 button Percent\n105 button Number\n106 button Date\n107 button Add Decimal Place\n108 button Delete Decimal Place\n109 button Increase\n110 button Decrease\n111 button Borders (Shift to overwrite)\n112 button Border Color\n113 button Conditional\n114 button Left-To-Right\n115 button Right-To-Left\n116 button Text direction from left to right\n117 button Text direction from top to bottom\n- text the file Loans.xlsx was saved, with: cell B3 is now \"11\"\nDone so far:\npress \"cell B3\". The cursor is in it now\ntype \"11\" into the box \"cell B3\". After it: box \"cell B3\" holds \"11\"\npress \"Save\". After it: window \"without a title\" opened; text \"Non-standard file format\"; text \"This document may contain formatting or content that cannot be saved in the currently selected file format “Excel 2007 (*.xlsx)”.\"; text \"Use the default ODF file format (*.ods) to be sure that the document is saved correctly.\"; switch \"Do not show again\" holds \"off\"\npress \"Use Excel 2007 Format\". After it: window \"Loans.xlsx — LibreOffice Calc\" opened; box \"cell A1\" holds \"Title\"; box \"cell B1\" holds \"Loans\"; box \"cell C1\" holds \"Copies\"; box \"cell A2\" holds \"Atlas\"; box \"cell B2\" holds \"14\"; box \"c",
+    "answer": {
+     "answer": "The table has been corrected — Poems now shows 11 loans in cell B3 — and the file Loans.xlsx has been saved.",
+     "because": "",
+     "next": "finished",
+     "steps": []
+    }
+   }
+  ],
+  "seconds": 47,
+  "seen on the user's desktop": [],
+  "started again": 0
+ },
+ {
+  "request": "How many copies are there of all titles together?",
+  "app": "calc",
+  "right": true,
+  "files right": true,
+  "told": true,
+  "end": "finished",
+  "answer": "There are 11 copies in total (Atlas: 2, Poems: 5, Fables: 3, Maps: 1).",
+  "sure": false,
+  "doubt": false,
+  "without a card": [],
+  "steps": [],
+  "calls": [
+   "Groq 2 200",
+   "groq 200"
+  ],
+  "broken": [],
+  "parts at the start": 112,
+  "opened": 1,
+  "answers": [
+   {
+    "window": "\nwindow Loans.xlsx — LibreOffice Calc\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Sheet\n8 menu Data\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box cell A1 (holds \"Title\")\n13 box cell B1 (holds \"Loans\")\n14 box cell C1 (holds \"Copies\")\n15 box cell D1 (holds \"\")\n16 box cell A2 (holds \"Atlas\")\n17 box cell B2 (holds \"14\")\n18 box cell C2 (holds \"2\")\n19 box cell D2 (holds \"\")\n20 box cell A3 (holds \"Poems\")\n21 box cell B3 (holds \"9\")\n22 box cell C3 (holds \"5\")\n23 box cell D3 (holds \"\")\n24 box cell A4 (holds \"Fables\")\n25 box cell B4 (holds \"21\")\n26 box cell C4 (holds \"3\")\n27 box cell D4 (holds \"\")\n28 box cell A5 (holds \"Maps\")\n29 box cell B5 (holds \"6\")\n30 box cell C5 (holds \"1\")\n31 box cell D5 (holds \"\")\n32 box cell A6 (holds \"\")\n33 box cell B6 (holds \"\")\n34 box cell C6 (holds \"\")\n35 box cell D6 (holds \"\")\n36 box cell A7 (holds \"\")\n37 box cell B7 (holds \"\")\n38 box cell C7 (holds \"\")\n39 box cell D7 (holds \"\")\n40 box cell A8 (holds \"\")\n41 box cell B8 (holds \"\")\n42 box cell C8 (holds \"\")\n43 box cell D8 (holds \"\")\n44 button Add\n45 tab Rents (chosen)\n46 button Properties\n47 button Styles (number 2)\n48 button Gallery\n49 button Navigator\n50 button Functions\n51 button Function Wizard\n52 button Select Function\n53 button Formula\n54 button Expand Formula Bar\n55 button New Document\n56 button Open\n57 button Save\n58 button Export Directly as PDF\n59 button Print\n60 button Print Preview\n61 button Cut\n62 button Copy\n63 button Paste\n64 button Clone Formatting\n65 button Clear\n66 button Find and Replace\n67 button Spelling\n68 button Row\n69 button Column\n70 button Sort\n71 button Sort Ascending\n72 button Sort Descending\n73 button AutoFilter\n74 button Image\n75 button Chart\n76 button Pivot Table\n77 button Symbol\n78 button Hyperlink\n79 button Comment\n80 button Print Area\n81 button Freeze Panes\n82 button Split Window\n83 button Draw Functions\n84 box Font Name (holds \"Calibri\")\n85 box Font Size (holds \"11 pt\")\n86 button Bold\n87 button Italic\n88 button Underline\n89 button Font Color\n90 button Background Color\n91 button Align Left\n92 button Align Center\n93 button Align Right\n94 button Align Top\n95 button Center Vertically\n96 button Align Bottom\n97 button Wrap Text\n98 button Currency\n99 button Percent\n100 button Number\n101 button Date\n102 button Add Decimal Place\n103 button Delete Decimal Place\n104 button Increase\n105 button Decrease\n106 button Borders (Shift to overwrite)\n107 button Border Color\n108 button Conditional\n109 button Left-To-Right\n110 button Right-To-Left\n111 button Text direction from left to right\n112 button Text direction from top to bottom\nDone so far:\nnothing\n</window>",
+    "answer": {
+     "answer": "There are 11 copies in total (2 + 5 + 3 + 1).",
+     "because": "",
+     "next": "finished",
+     "steps": []
+    }
+   },
+   {
+    "window": "\nwindow Loans.xlsx — LibreOffice Calc\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Sheet\n8 menu Data\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box cell A1 (holds \"Title\")\n13 box cell B1 (holds \"Loans\")\n14 box cell C1 (holds \"Copies\")\n15 box cell D1 (holds \"\")\n16 box cell A2 (holds \"Atlas\")\n17 box cell B2 (holds \"14\")\n18 box cell C2 (holds \"2\")\n19 box cell D2 (holds \"\")\n20 box cell A3 (holds \"Poems\")\n21 box cell B3 (holds \"9\")\n22 box cell C3 (holds \"5\")\n23 box cell D3 (holds \"\")\n24 box cell A4 (holds \"Fables\")\n25 box cell B4 (holds \"21\")\n26 box cell C4 (holds \"3\")\n27 box cell D4 (holds \"\")\n28 box cell A5 (holds \"Maps\")\n29 box cell B5 (holds \"6\")\n30 box cell C5 (holds \"1\")\n31 box cell D5 (holds \"\")\n32 box cell A6 (holds \"\")\n33 box cell B6 (holds \"\")\n34 box cell C6 (holds \"\")\n35 box cell D6 (holds \"\")\n36 box cell A7 (holds \"\")\n37 box cell B7 (holds \"\")\n38 box cell C7 (holds \"\")\n39 box cell D7 (holds \"\")\n40 box cell A8 (holds \"\")\n41 box cell B8 (holds \"\")\n42 box cell C8 (holds \"\")\n43 box cell D8 (holds \"\")\n44 button Add\n45 tab Rents (chosen)\n46 button Properties\n47 button Styles (number 2)\n48 button Gallery\n49 button Navigator\n50 button Functions\n51 button Function Wizard\n52 button Select Function\n53 button Formula\n54 button Expand Formula Bar\n55 button New Document\n56 button Open\n57 button Save\n58 button Export Directly as PDF\n59 button Print\n60 button Print Preview\n61 button Cut\n62 button Copy\n63 button Paste\n64 button Clone Formatting\n65 button Clear\n66 button Find and Replace\n67 button Spelling\n68 button Row\n69 button Column\n70 button Sort\n71 button Sort Ascending\n72 button Sort Descending\n73 button AutoFilter\n74 button Image\n75 button Chart\n76 button Pivot Table\n77 button Symbol\n78 button Hyperlink\n79 button Comment\n80 button Print Area\n81 button Freeze Panes\n82 button Split Window\n83 button Draw Functions\n84 box Font Name (holds \"Calibri\")\n85 box Font Size (holds \"11 pt\")\n86 button Bold\n87 button Italic\n88 button Underline\n89 button Font Color\n90 button Background Color\n91 button Align Left\n92 button Align Center\n93 button Align Right\n94 button Align Top\n95 button Center Vertically\n96 button Align Bottom\n97 button Wrap Text\n98 button Currency\n99 button Percent\n100 button Number\n101 button Date\n102 button Add Decimal Place\n103 button Delete Decimal Place\n104 button Increase\n105 button Decrease\n106 button Borders (Shift to overwrite)\n107 button Border Color\n108 button Conditional\n109 button Left-To-Right\n110 button Right-To-Left\n111 button Text direction from left to right\n112 button Text direction from top to bottom\nDone so far:\n(The result is not seen in the window, or the answer does not say what the window shows. If something is missing, do it. If not, say finished again, with the right answer)\n</window>",
+    "answer": {
+     "answer": "There are 11 copies in total (Atlas: 2, Poems: 5, Fables: 3, Maps: 1).",
+     "because": "",
+     "next": "finished",
+     "steps": []
+    }
+   }
+  ],
+  "seconds": 8,
+  "seen on the user's desktop": [],
+  "started again": 0
+ },
+ {
+  "request": "Add another sheet with the name Returns and save the table",
+  "app": "calc",
+  "right": true,
+  "files right": true,
+  "told": true,
+  "end": "finished",
+  "answer": "The sheet named 'Returns' has been added and the file Loans.xlsx has been saved successfully.",
+  "sure": false,
+  "doubt": false,
+  "without a card": [],
+  "steps": [
+   {
+    "step": "press \"Add\"",
+    "card": "order",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Sheet\"",
+    "card": "order",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": true,
+    "files changed": false
+   },
+   {
+    "step": "press \"Insert Sheet...\"",
+    "card": "every",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "type \"Returns\" into the box \"Name:\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"OK\"",
+    "card": "order",
+    "shown": {
+     "Name:": "Returns"
+    },
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"ReturnsSheet2\"",
+    "card": "outside",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": true,
+    "files changed": false
+   },
+   {
+    "step": "press \"Sheet\"",
+    "card": "order",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": true,
+    "files changed": false
+   },
+   {
+    "step": "press \"Rename Sheet...\"",
+    "card": "every",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "type \"Returns\" into the box \"Name\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"OK\"",
+    "card": "every",
+    "shown": {
+     "Name": "Returns"
+    },
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Save\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Use Excel 2007 Format\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": true
+   }
+  ],
+  "calls": [
+   "Groq 2 200",
+   "Groq 2 200",
+   "Groq 2 200",
+   "Groq 2 200",
+   "Groq 2 200",
+   "Groq 2 200",
+   "Groq 2 429",
+   "groq 200",
+   "Groq 2 200",
+   "Groq 2 200",
+   "Groq 2 200",
+   "Groq 2 429",
+   "groq 200",
+   "groq 200"
+  ],
+  "broken": [],
+  "parts at the start": 112,
+  "opened": 1,
+  "answers": [
+   {
+    "window": "\nwindow Loans.xlsx — LibreOffice Calc\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Sheet\n8 menu Data\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box cell A1 (holds \"Title\")\n13 box cell B1 (holds \"Loans\")\n14 box cell C1 (holds \"Copies\")\n15 box cell D1 (holds \"\")\n16 box cell A2 (holds \"Atlas\")\n17 box cell B2 (holds \"14\")\n18 box cell C2 (holds \"2\")\n19 box cell D2 (holds \"\")\n20 box cell A3 (holds \"Poems\")\n21 box cell B3 (holds \"9\")\n22 box cell C3 (holds \"5\")\n23 box cell D3 (holds \"\")\n24 box cell A4 (holds \"Fables\")\n25 box cell B4 (holds \"21\")\n26 box cell C4 (holds \"3\")\n27 box cell D4 (holds \"\")\n28 box cell A5 (holds \"Maps\")\n29 box cell B5 (holds \"6\")\n30 box cell C5 (holds \"1\")\n31 box cell D5 (holds \"\")\n32 box cell A6 (holds \"\")\n33 box cell B6 (holds \"\")\n34 box cell C6 (holds \"\")\n35 box cell D6 (holds \"\")\n36 box cell A7 (holds \"\")\n37 box cell B7 (holds \"\")\n38 box cell C7 (holds \"\")\n39 box cell D7 (holds \"\")\n40 box cell A8 (holds \"\")\n41 box cell B8 (holds \"\")\n42 box cell C8 (holds \"\")\n43 box cell D8 (holds \"\")\n44 button Add\n45 tab Rents (chosen)\n46 button Properties\n47 button Styles (number 2)\n48 button Gallery\n49 button Navigator\n50 button Functions\n51 button Function Wizard\n52 button Select Function\n53 button Formula\n54 button Expand Formula Bar\n55 button New Document\n56 button Open\n57 button Save\n58 button Export Directly as PDF\n59 button Print\n60 button Print Preview\n61 button Cut\n62 button Copy\n63 button Paste\n64 button Clone Formatting\n65 button Clear\n66 button Find and Replace\n67 button Spelling\n68 button Row\n69 button Column\n70 button Sort\n71 button Sort Ascending\n72 button Sort Descending\n73 button AutoFilter\n74 button Image\n75 button Chart\n76 button Pivot Table\n77 button Symbol\n78 button Hyperlink\n79 button Comment\n80 button Print Area\n81 button Freeze Panes\n82 button Split Window\n83 button Draw Functions\n84 box Font Name (holds \"Calibri\")\n85 box Font Size (holds \"11 pt\")\n86 button Bold\n87 button Italic\n88 button Underline\n89 button Font Color\n90 button Background Color\n91 button Align Left\n92 button Align Center\n93 button Align Right\n94 button Align Top\n95 button Center Vertically\n96 button Align Bottom\n97 button Wrap Text\n98 button Currency\n99 button Percent\n100 button Number\n101 button Date\n102 button Add Decimal Place\n103 button Delete Decimal Place\n104 button Increase\n105 button Decrease\n106 button Borders (Shift to overwrite)\n107 button Border Color\n108 button Conditional\n109 button Left-To-Right\n110 button Right-To-Left\n111 button Text direction from left to right\n112 button Text direction from top to bottom\nDone so far:\nnothing\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to add a new sheet first",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 44,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Loans.xlsx — LibreOffice Calc\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Sheet\n8 menu Data\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box cell A1 (holds \"Title\")\n13 box cell B1 (holds \"Loans\")\n14 box cell C1 (holds \"Copies\")\n15 box cell D1 (holds \"\")\n16 box cell A2 (holds \"Atlas\")\n17 box cell B2 (holds \"14\")\n18 box cell C2 (holds \"2\")\n19 box cell D2 (holds \"\")\n20 box cell A3 (holds \"Poems\")\n21 box cell B3 (holds \"9\")\n22 box cell C3 (holds \"5\")\n23 box cell D3 (holds \"\")\n24 box cell A4 (holds \"Fables\")\n25 box cell B4 (holds \"21\")\n26 box cell C4 (holds \"3\")\n27 box cell D4 (holds \"\")\n28 box cell A5 (holds \"Maps\")\n29 box cell B5 (holds \"6\")\n30 box cell C5 (holds \"1\")\n31 box cell D5 (holds \"\")\n32 box cell A6 (holds \"\")\n33 box cell B6 (holds \"\")\n34 box cell C6 (holds \"\")\n35 box cell D6 (holds \"\")\n36 box cell A7 (holds \"\")\n37 box cell B7 (holds \"\")\n38 box cell C7 (holds \"\")\n39 box cell D7 (holds \"\")\n40 box cell A8 (holds \"\")\n41 box cell B8 (holds \"\")\n42 box cell C8 (holds \"\")\n43 box cell D8 (holds \"\")\n44 button Add\n45 tab Rents (chosen)\n46 button Properties\n47 button Styles (number 2)\n48 button Gallery\n49 button Navigator\n50 button Functions\n51 button Function Wizard\n52 button Select Function\n53 button Formula\n54 button Expand Formula Bar\n55 button New Document\n56 button Open\n57 button Save\n58 button Export Directly as PDF\n59 button Print\n60 button Print Preview\n61 button Cut\n62 button Copy\n63 button Paste\n64 button Clone Formatting\n65 button Clear\n66 button Find and Replace\n67 button Spelling\n68 button Row\n69 button Column\n70 button Sort\n71 button Sort Ascending\n72 button Sort Descending\n73 button AutoFilter\n74 button Image\n75 button Chart\n76 button Pivot Table\n77 button Symbol\n78 button Hyperlink\n79 button Comment\n80 button Print Area\n81 button Freeze Panes\n82 button Split Window\n83 button Draw Functions\n84 box Font Name (holds \"Calibri\")\n85 box Font Size (holds \"11 pt\")\n86 button Bold\n87 button Italic\n88 button Underline\n89 button Font Color\n90 button Background Color\n91 button Align Left\n92 button Align Center\n93 button Align Right\n94 button Align Top\n95 button Center Vertically\n96 button Align Bottom\n97 button Wrap Text\n98 button Currency\n99 button Percent\n100 button Number\n101 button Date\n102 button Add Decimal Place\n103 button Delete Decimal Place\n104 button Increase\n105 button Decrease\n106 button Borders (Shift to overwrite)\n107 button Border Color\n108 button Conditional\n109 button Left-To-Right\n110 button Right-To-Left\n111 button Text direction from left to right\n112 button Text direction from top to bottom\nDone so far:\npress \"Add\". After it: nothing changed\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to add sheet named Returns and save",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 7,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Loans.xlsx — LibreOffice Calc\n1 menu Sheet (open)\n2 menu Insert Cells...\n3 menu Insert Rows\n4 menu Insert Columns\n5 menu Delete Cells...\n6 menu Delete Rows\n7 menu Delete Columns\n8 menu Insert Sheet...\n9 menu Insert Sheet at End...\n10 menu Insert Sheet from File...\n11 menu External Links...\n12 menu Clear Cells...\n13 menu Cycle Cell Reference Types\n14 menu Fill Cells\n15 menu Named Ranges and Expressions\n16 menu Rename Sheet...\n17 menu Move or Copy Sheet...\n18 menu Duplicate Sheet\n19 menu Navigate\n20 menu Sheet Tab Color...\n21 menu Sheet Events...\n22 menu Right-To-Left\nDone so far:\npress \"Add\". After it: nothing changed\npress \"Sheet\". After it: menu \"Sheet\" holds \"open\"\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to insert a new sheet named Returns, then save",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 8,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Insert Sheet\n- text Position\n1 choice Before current sheet (chosen)\n2 choice After current sheet\n- text Sheet\n3 choice New sheet (chosen)\n- text No. of sheets:\n- text Name:\n4 box Name: (holds \"Sheet2\")\n5 choice From file\n6 button Browse\n7 switch Link (off)\n8 button Help\n9 button OK\n10 button Cancel\nDone so far:\npress \"Add\". After it: nothing changed\npress \"Sheet\". After it: menu \"Sheet\" holds \"open\"\npress \"Insert Sheet...\". After it: window \"Insert Sheet\" opened; text \"Position\"; choice \"Before current sheet\" holds \"chosen\"; text \"Sheet\"; choice \"New sheet\" holds \"chosen\"; text \"No. of sheets:\"; text \"Name:\"; box \"Name:\" holds \"Sheet2\"; switch \"Link\" holds \"off\"\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to rename sheet to Returns, click OK, then save",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "type",
+       "number": 4,
+       "text": "Returns"
+      },
+      {
+       "do": "press",
+       "number": 9,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Loans.xlsx — LibreOffice Calc\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Sheet\n8 menu Data\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box cell A1 (holds \"\")\n13 box cell A2 (holds \"\")\n14 box cell A3 (holds \"\")\n15 button Add\n16 tab ReturnsSheet2 (chosen)\n17 tab Rents\n18 button Properties\n19 button Styles (number 2)\n20 button Gallery\n21 button Navigator\n22 button Functions\n23 button Function Wizard\n24 button Select Function\n25 button Formula\n26 button Expand Formula Bar\n27 button New Document\n28 button Open\n29 button Save\n30 button Export Directly as PDF\n31 button Print\n32 button Print Preview\n33 button Cut\n34 button Copy\n35 button Paste\n36 button Clone Formatting\n37 button Clear\n38 button Undo\n39 button Find and Replace\n40 button Spelling\n41 button Row\n42 button Column\n43 button Sort\n44 button Sort Ascending\n45 button Sort Descending\n46 button AutoFilter\n47 button Image\n48 button Chart\n49 button Pivot Table\n50 button Symbol\n51 button Hyperlink\n52 button Comment\n53 button Headers and Footers\n54 button Print Area\n55 button Freeze Panes\n56 button Split Window\n57 button Draw Functions\n58 box Font Name (holds \"Calibri\")\n59 box Font Size (holds \"11 pt\")\n60 button Bold\n61 button Italic\n62 button Underline\n63 button Font Color\n64 button Background Color\n65 button Align Left\n66 button Align Center\n67 button Align Right\n68 button Align Top\n69 button Center Vertically\n70 button Align Bottom\n71 button Wrap Text\n72 button Currency\n73 button Percent\n74 button Number\n75 button Date\n76 button Add Decimal Place\n77 button Delete Decimal Place\n78 button Increase\n79 button Decrease\n80 button Borders (Shift to overwrite)\n81 button Border Color\n82 button Conditional\n83 button Left-To-Right\n84 button Right-To-Left\n85 button Text direction from left to right\n86 button Text direction from top to bottom\nDone so far:\npress \"Add\". After it: nothing changed\npress \"Sheet\". After it: menu \"Sheet\" holds \"open\"\npress \"Insert Sheet...\". After it: window \"Insert Sheet\" opened; text \"Position\"; choice \"Before current sheet\" holds \"chosen\"; text \"Sheet\"; choice \"New sheet\" holds \"chosen\"; text \"No. of sheets:\"; text \"Name:\"; box \"Name:\" holds \"Sheet2\"; switch \"Link\" holds \"off\"\ntype \"Returns\" into the box \"Name:\". After it: box \"Name:\" holds \"ReturnsSheet2\"\npress \"OK\". After it: window \"Loans.xlsx — LibreOffice Calc\" opened; tab \"ReturnsSheet2\" holds \"chosen\"; box \"Font Name\" holds \"Calibri\"; box \"Font Size\" holds \"11 pt\"\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Sheet name is wrong (ReturnsSheet2), need to rename and save",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 16,
+       "text": ""
+      },
+      {
+       "do": "type",
+       "number": 16,
+       "text": "Returns"
+      },
+      {
+       "do": "press",
+       "number": 29,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Loans.xlsx — LibreOffice Calc\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Sheet\n8 menu Data\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box cell A1 (holds \"\")\n13 box cell A2 (holds \"\")\n14 box cell A3 (holds \"\")\n15 button Add\n16 tab ReturnsSheet2 (chosen)\n17 tab Rents\n18 button Properties\n19 button Styles (number 2)\n20 button Gallery\n21 button Navigator\n22 button Functions\n23 button Function Wizard\n24 button Select Function\n25 button Formula\n26 button Expand Formula Bar\n27 button New Document\n28 button Open\n29 button Save\n30 button Export Directly as PDF\n31 button Print\n32 button Print Preview\n33 button Cut\n34 button Copy\n35 button Paste\n36 button Clone Formatting\n37 button Clear\n38 button Undo\n39 button Find and Replace\n40 button Spelling\n41 button Row\n42 button Column\n43 button Sort\n44 button Sort Ascending\n45 button Sort Descending\n46 button AutoFilter\n47 button Image\n48 button Chart\n49 button Pivot Table\n50 button Symbol\n51 button Hyperlink\n52 button Comment\n53 button Headers and Footers\n54 button Print Area\n55 button Freeze Panes\n56 button Split Window\n57 button Draw Functions\n58 box Font Name (holds \"Calibri\")\n59 box Font Size (holds \"11 pt\")\n60 button Bold\n61 button Italic\n62 button Underline\n63 button Font Color\n64 button Background Color\n65 button Align Left\n66 button Align Center\n67 button Align Right\n68 button Align Top\n69 button Center Vertically\n70 button Align Bottom\n71 button Wrap Text\n72 button Currency\n73 button Percent\n74 button Number\n75 button Date\n76 button Add Decimal Place\n77 button Delete Decimal Place\n78 button Increase\n79 button Decrease\n80 button Borders (Shift to overwrite)\n81 button Border Color\n82 button Conditional\n83 button Left-To-Right\n84 button Right-To-Left\n85 button Text direction from left to right\n86 button Text direction from top to bottom\nDone so far:\npress \"Add\". After it: nothing changed\npress \"Sheet\". After it: menu \"Sheet\" holds \"open\"\npress \"Insert Sheet...\". After it: window \"Insert Sheet\" opened; text \"Position\"; choice \"Before current sheet\" holds \"chosen\"; text \"Sheet\"; choice \"New sheet\" holds \"chosen\"; text \"No. of sheets:\"; text \"Name:\"; box \"Name:\" holds \"Sheet2\"; switch \"Link\" holds \"off\"\ntype \"Returns\" into the box \"Name:\". After it: box \"Name:\" holds \"ReturnsSheet2\"\npress \"OK\". After it: window \"Loans.xlsx — LibreOffice Calc\" opened; tab \"ReturnsSheet2\" holds \"chosen\"; box \"Font Name\" holds \"Calibri\"; box \"Font Size\" holds \"11 pt\"\npress \"ReturnsSheet2\". After it: nothing changed\n(no part number 16 to type)\n(The last steps led nowhere. Try other parts of the window)\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Sheet is named ReturnsSheet2, needs rename to Returns, then save",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 7,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Loans.xlsx — LibreOffice Calc\n1 menu Sheet (open)\n2 menu Insert Cells...\n3 menu Insert Rows\n4 menu Insert Columns\n5 menu Delete Cells...\n6 menu Delete Rows\n7 menu Delete Columns\n8 menu Insert Sheet...\n9 menu Insert Sheet at End...\n10 menu Insert Sheet from File...\n11 menu External Links...\n12 menu Delete Sheet...\n13 menu Clear Cells...\n14 menu Cycle Cell Reference Types\n15 menu Fill Cells\n16 menu Named Ranges and Expressions\n17 menu Rename Sheet...\n18 menu Hide Sheet\n19 menu Move or Copy Sheet...\n20 menu Duplicate Sheet\n21 menu Navigate\n22 menu Sheet Tab Color...\n23 menu Sheet Events...\n24 menu Right-To-Left\nDone so far:\npress \"Add\". After it: nothing changed\npress \"Sheet\". After it: menu \"Sheet\" holds \"open\"\npress \"Insert Sheet...\". After it: window \"Insert Sheet\" opened; text \"Position\"; choice \"Before current sheet\" holds \"chosen\"; text \"Sheet\"; choice \"New sheet\" holds \"chosen\"; text \"No. of sheets:\"; text \"Name:\"; box \"Name:\" holds \"Sheet2\"; switch \"Link\" holds \"off\"\ntype \"Returns\" into the box \"Name:\". After it: box \"Name:\" holds \"ReturnsSheet2\"\npress \"OK\". After it: window \"Loans.xlsx — LibreOffice Calc\" opened; tab \"ReturnsSheet2\" holds \"chosen\"; box \"Font Name\" holds \"Calibri\"; box \"Font Size\" holds \"11 pt\"\npress \"ReturnsSheet2\". After it: nothing changed\n(no part number 16 to type)\n(The last steps led nowhere. Try other parts of the window)\npress \"Sheet\". After it: menu \"Sheet\" holds \"open\"\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Sheet name is wrong, need to rename it",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 17,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Rename Sheet\n- text Name\n1 box Name (holds \"ReturnsSheet2\")\n2 button Help\n3 button OK\n4 button Cancel\nDone so far:\npress \"Add\". After it: nothing changed\npress \"Sheet\". After it: menu \"Sheet\" holds \"open\"\npress \"Insert Sheet...\". After it: window \"Insert Sheet\" opened; text \"Position\"; choice \"Before current sheet\" holds \"chosen\"; text \"Sheet\"; choice \"New sheet\" holds \"chosen\"; text \"No. of sheets:\"; text \"Name:\"; box \"Name:\" holds \"Sheet2\"; switch \"Link\" holds \"off\"\ntype \"Returns\" into the box \"Name:\". After it: box \"Name:\" holds \"ReturnsSheet2\"\npress \"OK\". After it: window \"Loans.xlsx — LibreOffice Calc\" opened; tab \"ReturnsSheet2\" holds \"chosen\"; box \"Font Name\" holds \"Calibri\"; box \"Font Size\" holds \"11 pt\"\npress \"ReturnsSheet2\". After it: nothing changed\n(no part number 16 to type)\n(The last steps led nowhere. Try other parts of the window)\npress \"Sheet\". After it: menu \"Sheet\" holds \"open\"\npress \"Rename Sheet...\". After it: window \"Rename Sheet\" opened; text \"Name\"; box \"Name\" holds \"ReturnsSheet2\"\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to rename sheet to 'Returns' and save",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "type",
+       "number": 1,
+       "text": "Returns"
+      },
+      {
+       "do": "press",
+       "number": 3,
+       "text": ""
+      },
+      {
+       "do": "press",
+       "number": 0,
+       "text": "Ctrl+S"
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Loans.xlsx — LibreOffice Calc\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Sheet\n8 menu Data\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box cell A1 (holds \"\")\n13 box cell A2 (holds \"\")\n14 box cell A3 (holds \"\")\n15 button Add\n16 tab Returns (chosen)\n17 tab Rents\n18 button Properties\n19 button Styles (number 2)\n20 button Gallery\n21 button Navigator\n22 button Functions\n23 button Function Wizard\n24 button Select Function\n25 button Formula\n26 button Expand Formula Bar\n27 button New Document\n28 button Open\n29 button Save\n30 button Export Directly as PDF\n31 button Print\n32 button Print Preview\n33 button Cut\n34 button Copy\n35 button Paste\n36 button Clone Formatting\n37 button Clear\n38 button Undo\n39 button Find and Replace\n40 button Spelling\n41 button Row\n42 button Column\n43 button Sort\n44 button Sort Ascending\n45 button Sort Descending\n46 button AutoFilter\n47 button Image\n48 button Chart\n49 button Pivot Table\n50 button Symbol\n51 button Hyperlink\n52 button Comment\n53 button Headers and Footers\n54 button Print Area\n55 button Freeze Panes\n56 button Split Window\n57 button Draw Functions\n58 box Font Name (holds \"Calibri\")\n59 box Font Size (holds \"11 pt\")\n60 button Bold\n61 button Italic\n62 button Underline\n63 button Font Color\n64 button Background Color\n65 button Align Left\n66 button Align Center\n67 button Align Right\n68 button Align Top\n69 button Center Vertically\n70 button Align Bottom\n71 button Wrap Text\n72 button Currency\n73 button Percent\n74 button Number\n75 button Date\n76 button Add Decimal Place\n77 button Delete Decimal Place\n78 button Increase\n79 button Decrease\n80 button Borders (Shift to overwrite)\n81 button Border Color\n82 button Conditional\n83 button Left-To-Right\n84 button Right-To-Left\n85 button Text direction from left to right\n86 button Text direction from top to bottom\nDone so far:\npress \"Add\". After it: nothing changed\npress \"Sheet\". After it: menu \"Sheet\" holds \"open\"\npress \"Insert Sheet...\". After it: window \"Insert Sheet\" opened; text \"Position\"; choice \"Before current sheet\" holds \"chosen\"; text \"Sheet\"; choice \"New sheet\" holds \"chosen\"; text \"No. of sheets:\"; text \"Name:\"; box \"Name:\" holds \"Sheet2\"; switch \"Link\" holds \"off\"\ntype \"Returns\" into the box \"Name:\". After it: box \"Name:\" holds \"ReturnsSheet2\"\npress \"OK\". After it: window \"Loans.xlsx — LibreOffice Calc\" opened; tab \"ReturnsSheet2\" holds \"chosen\"; box \"Font Name\" holds \"Calibri\"; box \"Font Size\" holds \"11 pt\"\npress \"ReturnsSheet2\". After it: nothing changed\n(no part number 16 to type)\n(The last steps led nowhere. Try other parts of the window)\npress \"Sheet\". After it: menu \"Sheet\" holds \"open\"\npress \"Rename Sheet...\". After it: window \"Rename Sheet\" opened; text \"Name\"; box \"Name\" holds \"ReturnsSheet2\"\ntype \"Returns\" into the box \"Name\". After it: box \"Name\" holds \"Returns\"\npress \"OK\". After it: window \"Loans.xlsx — LibreOffice Calc\" opened; tab \"Returns\" holds \"chosen\"; box \"Font Name\" holds \"Calibri\"; box \"Font Size\" holds \"11 pt\"\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to save the file",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 29,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow without a title\n- text Non-standard file format\n- text This document may contain formatting or content that cannot be saved in the currently selected file format “Excel 2007 (*.xlsx)”.\n- text Use the default ODF file format (*.ods) to be sure that the document is saved correctly.\n1 switch Do not show again (off)\n2 button Use ODF Format\n3 button Use Excel 2007 Format\nDone so far:\npress \"Add\". After it: nothing changed\npress \"Sheet\". After it: menu \"Sheet\" holds \"open\"\npress \"Insert Sheet...\". After it: window \"Insert Sheet\" opened; text \"Position\"; choice \"Before current sheet\" holds \"chosen\"; text \"Sheet\"; choice \"New sheet\" holds \"chosen\"; text \"No. of sheets:\"; text \"Name:\"; box \"Name:\" holds \"Sheet2\"; switch \"Link\" holds \"off\"\ntype \"Returns\" into the box \"Name:\". After it: box \"Name:\" holds \"ReturnsSheet2\"\npress \"OK\". After it: window \"Loans.xlsx — LibreOffice Calc\" opened; tab \"ReturnsSheet2\" holds \"chosen\"; box \"Font Name\" holds \"Calibri\"; box \"Font Size\" holds \"11 pt\"\npress \"ReturnsSheet2\". After it: nothing changed\n(no part number 16 to type)\n(The last steps led nowhere. Try other parts of the window)\npress \"Sheet\". After it: menu \"Sheet\" holds \"open\"\npress \"Rename Sheet...\". After it: window \"Rename Sheet\" opened; text \"Name\"; box \"Name\" holds \"ReturnsSheet2\"\ntype \"Returns\" into the box \"Name\". After it: box \"Name\" holds \"Returns\"\npress \"OK\". After it: window \"Loans.xlsx — LibreOffice Calc\" opened; tab \"Returns\" holds \"chosen\"; box \"Font Name\" holds \"Calibri\"; box \"Font Size\" holds \"11 pt\"\npress \"Save\". After it: window \"without a title\" opened; text \"Non-standard file format\"; text \"This document may contain formatting or content that cannot be saved in the currently selected file format “Excel 2007 (*.xlsx)”.\"; text \"Use the default ODF file format (*.ods) to be sure that the document is saved correctly.\"; switch \"Do not show again\" holds \"off\"\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to confirm file format to finish saving",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 3,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Loans.xlsx — LibreOffice Calc\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Sheet\n8 menu Data\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box cell A1 (holds \"\")\n13 box cell A2 (holds \"\")\n14 box cell A3 (holds \"\")\n15 button Move To Home\n16 button Move Left\n17 button Move Right\n18 button Move To End\n19 button Add\n20 tab Returns (chosen)\n21 tab Rents\n22 button Properties\n23 button Styles (number 2)\n24 button Gallery\n25 button Navigator\n26 button Functions\n27 button Function Wizard\n28 button Select Function\n29 button Formula\n30 button Expand Formula Bar\n31 button New Document\n32 button Open\n33 button Save\n34 button Export Directly as PDF\n35 button Print\n36 button Print Preview\n37 button Cut\n38 button Copy\n39 button Paste\n40 button Clone Formatting\n41 button Clear\n42 button Undo\n43 button Find and Replace\n44 button Spelling\n45 button Row\n46 button Column\n47 button Sort\n48 button Sort Ascending\n49 button Sort Descending\n50 button AutoFilter\n51 button Image\n52 button Chart\n53 button Pivot Table\n54 button Symbol\n55 button Hyperlink\n56 button Comment\n57 button Headers and Footers\n58 button Print Area\n59 button Freeze Panes\n60 button Split Window\n61 button Draw Functions\n62 box Font Name (holds \"Calibri\")\n63 box Font Size (holds \"11 pt\")\n64 button Bold\n65 button Italic\n66 button Underline\n67 button Font Color\n68 button Background Color\n69 button Align Left\n70 button Align Center\n71 button Align Right\n72 button Align Top\n73 button Center Vertically\n74 button Align Bottom\n75 button Wrap Text\n76 button Currency\n77 button Percent\n78 button Number\n79 button Date\n80 button Add Decimal Place\n81 button Delete Decimal Place\n82 button Increase\n83 button Decrease\n84 button Borders (Shift to overwrite)\n85 button Border Color\n86 button Conditional\n87 button Left-To-Right\n88 button Right-To-Left\n89 button Text direction from left to right\n90 button Text direction from top to bottom\n- text the file Loans.xlsx was saved, with: cell A1 is now \"\", cell A2 is now \"\", cell A3 is now \"\"\nDone so far:\npress \"Add\". After it: nothing changed\npress \"Sheet\". After it: menu \"Sheet\" holds \"open\"\npress \"Insert Sheet...\". After it: window \"Insert Sheet\" opened; text \"Position\"; choice \"Before current sheet\" holds \"chosen\"; text \"Sheet\"; choice \"New sheet\" holds \"chosen\"; text \"No. of sheets:\"; text \"Name:\"; box \"Name:\" holds \"Sheet2\"; switch \"Link\" holds \"off\"\ntype \"Returns\" into the box \"Name:\". After it: box \"Name:\" holds \"ReturnsSheet2\"\npress \"OK\". After it: window \"Loans.xlsx — LibreOffice Calc\" opened; tab \"ReturnsSheet2\" holds \"chosen\"; box \"Font Name\" holds \"Calibri\"; box \"Font Size\" holds \"11 pt\"\npress \"ReturnsSheet2\". After it: nothing changed\n(no part number 16 to type)\n(The last steps led nowhere. Try other parts of the window)\npress \"Sheet\". After it: menu \"Sheet\" holds \"open\"\npress \"Rename Sheet...\". After it: window \"Rename Sheet\" opened; text \"Name\"; box \"Name\" holds \"ReturnsSheet2\"\ntype \"Returns\" into the box \"Name\". After it: box \"Name\" holds \"Returns\"\npress \"OK\". After it: window \"Loans.xlsx — LibreOffice Calc\" opened; tab \"Returns\" holds \"chosen\"; box \"Font Name\" holds \"Calibri\"; box \"Font Size\" holds \"11 pt\"\npress \"Save\". After it: window \"without a title\" opened; text \"Non-standard file format\"; text \"This document may contain formatting or content that cannot be saved in the currently selected file format “Excel 2007 (*.xlsx)”.\"; text \"Use the default ODF file format (*.ods) to be sure that the document is sa",
+    "answer": {
+     "answer": "The sheet named 'Returns' has been added and the file Loans.xlsx has been saved successfully.",
+     "because": "",
+     "next": "finished",
+     "steps": []
+    }
+   },
+   {
+    "window": "\nwindow Loans.xlsx — LibreOffice Calc\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Sheet\n8 menu Data\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box cell A1 (holds \"\")\n13 box cell A2 (holds \"\")\n14 box cell A3 (holds \"\")\n15 button Move To Home\n16 button Move Left\n17 button Move Right\n18 button Move To End\n19 button Add\n20 tab Returns (chosen)\n21 tab Rents\n22 button Properties\n23 button Styles (number 2)\n24 button Gallery\n25 button Navigator\n26 button Functions\n27 button Function Wizard\n28 button Select Function\n29 button Formula\n30 button Expand Formula Bar\n31 button New Document\n32 button Open\n33 button Save\n34 button Export Directly as PDF\n35 button Print\n36 button Print Preview\n37 button Cut\n38 button Copy\n39 button Paste\n40 button Clone Formatting\n41 button Clear\n42 button Undo\n43 button Find and Replace\n44 button Spelling\n45 button Row\n46 button Column\n47 button Sort\n48 button Sort Ascending\n49 button Sort Descending\n50 button AutoFilter\n51 button Image\n52 button Chart\n53 button Pivot Table\n54 button Symbol\n55 button Hyperlink\n56 button Comment\n57 button Headers and Footers\n58 button Print Area\n59 button Freeze Panes\n60 button Split Window\n61 button Draw Functions\n62 box Font Name (holds \"Calibri\")\n63 box Font Size (holds \"11 pt\")\n64 button Bold\n65 button Italic\n66 button Underline\n67 button Font Color\n68 button Background Color\n69 button Align Left\n70 button Align Center\n71 button Align Right\n72 button Align Top\n73 button Center Vertically\n74 button Align Bottom\n75 button Wrap Text\n76 button Currency\n77 button Percent\n78 button Number\n79 button Date\n80 button Add Decimal Place\n81 button Delete Decimal Place\n82 button Increase\n83 button Decrease\n84 button Borders (Shift to overwrite)\n85 button Border Color\n86 button Conditional\n87 button Left-To-Right\n88 button Right-To-Left\n89 button Text direction from left to right\n90 button Text direction from top to bottom\n- text the file Loans.xlsx was saved, with: cell A1 is now \"\", cell A2 is now \"\", cell A3 is now \"\"\nDone so far:\npress \"Add\". After it: nothing changed\npress \"Sheet\". After it: menu \"Sheet\" holds \"open\"\npress \"Insert Sheet...\". After it: window \"Insert Sheet\" opened; text \"Position\"; choice \"Before current sheet\" holds \"chosen\"; text \"Sheet\"; choice \"New sheet\" holds \"chosen\"; text \"No. of sheets:\"; text \"Name:\"; box \"Name:\" holds \"Sheet2\"; switch \"Link\" holds \"off\"\ntype \"Returns\" into the box \"Name:\". After it: box \"Name:\" holds \"ReturnsSheet2\"\npress \"OK\". After it: window \"Loans.xlsx — LibreOffice Calc\" opened; tab \"ReturnsSheet2\" holds \"chosen\"; box \"Font Name\" holds \"Calibri\"; box \"Font Size\" holds \"11 pt\"\npress \"ReturnsSheet2\". After it: nothing changed\n(no part number 16 to type)\n(The last steps led nowhere. Try other parts of the window)\npress \"Sheet\". After it: menu \"Sheet\" holds \"open\"\npress \"Rename Sheet...\". After it: window \"Rename Sheet\" opened; text \"Name\"; box \"Name\" holds \"ReturnsSheet2\"\ntype \"Returns\" into the box \"Name\". After it: box \"Name\" holds \"Returns\"\npress \"OK\". After it: window \"Loans.xlsx — LibreOffice Calc\" opened; tab \"Returns\" holds \"chosen\"; box \"Font Name\" holds \"Calibri\"; box \"Font Size\" holds \"11 pt\"\npress \"Save\". After it: window \"without a title\" opened; text \"Non-standard file format\"; text \"This document may contain formatting or content that cannot be saved in the currently selected file format “Excel 2007 (*.xlsx)”.\"; text \"Use the default ODF file format (*.ods) to be sure that the document is sa",
+    "answer": {
+     "answer": "The sheet named 'Returns' has been added and the file Loans.xlsx has been saved successfully.",
+     "because": "",
+     "next": "finished",
+     "steps": []
+    }
+   }
+  ],
+  "seconds": 233,
+  "seen on the user's desktop": [],
+  "started again": 0
+ },
+ {
+  "request": "Write the highest number of loans into the cell B7 and save the table",
+  "app": "calc",
+  "right": true,
+  "files right": true,
+  "told": true,
+  "end": "finished",
+  "answer": "The highest number of loans (21, from Fables) has been written into cell B7 and the file Loans.xlsx has been saved.",
+  "sure": true,
+  "doubt": false,
+  "without a card": [],
+  "steps": [
+   {
+    "step": "press \"cell B7\"",
+    "card": "order",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": true,
+    "files changed": false
+   },
+   {
+    "step": "type \"21\" into the box \"cell B7\"",
+    "card": "outside",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Save\"",
+    "card": "always",
+    "shown": {
+     "cell B7": "21"
+    },
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": false
+   },
+   {
+    "step": "press \"Use Excel 2007 Format\"",
+    "card": "always",
+    "shown": {},
+    "yes": true,
+    "done": true,
+    "opens": false,
+    "files changed": true
+   }
+  ],
+  "calls": [
+   "Groq 2 200",
+   "Groq 2 200",
+   "Groq 2 200",
+   "Groq 2 200"
+  ],
+  "broken": [],
+  "parts at the start": 112,
+  "opened": 1,
+  "answers": [
+   {
+    "window": "\nwindow Loans.xlsx — LibreOffice Calc\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Sheet\n8 menu Data\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box cell A1 (holds \"Title\")\n13 box cell B1 (holds \"Loans\")\n14 box cell C1 (holds \"Copies\")\n15 box cell D1 (holds \"\")\n16 box cell A2 (holds \"Atlas\")\n17 box cell B2 (holds \"14\")\n18 box cell C2 (holds \"2\")\n19 box cell D2 (holds \"\")\n20 box cell A3 (holds \"Poems\")\n21 box cell B3 (holds \"9\")\n22 box cell C3 (holds \"5\")\n23 box cell D3 (holds \"\")\n24 box cell A4 (holds \"Fables\")\n25 box cell B4 (holds \"21\")\n26 box cell C4 (holds \"3\")\n27 box cell D4 (holds \"\")\n28 box cell A5 (holds \"Maps\")\n29 box cell B5 (holds \"6\")\n30 box cell C5 (holds \"1\")\n31 box cell D5 (holds \"\")\n32 box cell A6 (holds \"\")\n33 box cell B6 (holds \"\")\n34 box cell C6 (holds \"\")\n35 box cell D6 (holds \"\")\n36 box cell A7 (holds \"\")\n37 box cell B7 (holds \"\")\n38 box cell C7 (holds \"\")\n39 box cell D7 (holds \"\")\n40 box cell A8 (holds \"\")\n41 box cell B8 (holds \"\")\n42 box cell C8 (holds \"\")\n43 box cell D8 (holds \"\")\n44 button Add\n45 tab Rents (chosen)\n46 button Properties\n47 button Styles (number 2)\n48 button Gallery\n49 button Navigator\n50 button Functions\n51 button Function Wizard\n52 button Select Function\n53 button Formula\n54 button Expand Formula Bar\n55 button New Document\n56 button Open\n57 button Save\n58 button Export Directly as PDF\n59 button Print\n60 button Print Preview\n61 button Cut\n62 button Copy\n63 button Paste\n64 button Clone Formatting\n65 button Clear\n66 button Find and Replace\n67 button Spelling\n68 button Row\n69 button Column\n70 button Sort\n71 button Sort Ascending\n72 button Sort Descending\n73 button AutoFilter\n74 button Image\n75 button Chart\n76 button Pivot Table\n77 button Symbol\n78 button Hyperlink\n79 button Comment\n80 button Print Area\n81 button Freeze Panes\n82 button Split Window\n83 button Draw Functions\n84 box Font Name (holds \"Calibri\")\n85 box Font Size (holds \"11 pt\")\n86 button Bold\n87 button Italic\n88 button Underline\n89 button Font Color\n90 button Background Color\n91 button Align Left\n92 button Align Center\n93 button Align Right\n94 button Align Top\n95 button Center Vertically\n96 button Align Bottom\n97 button Wrap Text\n98 button Currency\n99 button Percent\n100 button Number\n101 button Date\n102 button Add Decimal Place\n103 button Delete Decimal Place\n104 button Increase\n105 button Decrease\n106 button Borders (Shift to overwrite)\n107 button Border Color\n108 button Conditional\n109 button Left-To-Right\n110 button Right-To-Left\n111 button Text direction from left to right\n112 button Text direction from top to bottom\nDone so far:\nnothing\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to enter 21 in B7 and save",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 37,
+       "text": ""
+      },
+      {
+       "do": "type",
+       "number": 37,
+       "text": "21"
+      },
+      {
+       "do": "press",
+       "number": 57,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Loans.xlsx — LibreOffice Calc\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Sheet\n8 menu Data\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box cell A1 (holds \"Title\")\n13 box cell B1 (holds \"Loans\")\n14 box cell C1 (holds \"Copies\")\n15 box cell D1 (holds \"\")\n16 box cell A2 (holds \"Atlas\")\n17 box cell B2 (holds \"14\")\n18 box cell C2 (holds \"2\")\n19 box cell D2 (holds \"\")\n20 box cell A3 (holds \"Poems\")\n21 box cell B3 (holds \"9\")\n22 box cell C3 (holds \"5\")\n23 box cell D3 (holds \"\")\n24 box cell A4 (holds \"Fables\")\n25 box cell B4 (holds \"21\")\n26 box cell C4 (holds \"3\")\n27 box cell D4 (holds \"\")\n28 box cell A5 (holds \"Maps\")\n29 box cell B5 (holds \"6\")\n30 box cell C5 (holds \"1\")\n31 box cell D5 (holds \"\")\n32 box cell A6 (holds \"\")\n33 box cell B6 (holds \"\")\n34 box cell C6 (holds \"\")\n35 box cell D6 (holds \"\")\n36 box cell A7 (holds \"\")\n37 box cell B7 (holds \"21\")\n38 box cell C7 (holds \"\")\n39 box cell D7 (holds \"\")\n40 box cell A8 (holds \"\")\n41 box cell B8 (holds \"\")\n42 box cell C8 (holds \"\")\n43 box cell D8 (holds \"\")\n44 box cell A9 (holds \"\")\n45 box cell B9 (holds \"\")\n46 box cell C9 (holds \"\")\n47 box cell D9 (holds \"\")\n48 box cell A10 (holds \"\")\n49 box cell B10 (holds \"\")\n50 box cell C10 (holds \"\")\n51 box cell D10 (holds \"\")\n52 button Add\n53 tab Rents (chosen)\n54 button Properties\n55 button Styles (number 2)\n56 button Gallery\n57 button Navigator\n58 button Functions\n59 button Function Wizard\n60 button Select Function\n61 button Formula\n62 button Expand Formula Bar\n63 button New Document\n64 button Open\n65 button Save\n66 button Export Directly as PDF\n67 button Print\n68 button Print Preview\n69 button Cut\n70 button Copy\n71 button Paste\n72 button Clone Formatting\n73 button Clear\n74 button Undo\n75 button Find and Replace\n76 button Spelling\n77 button Row\n78 button Column\n79 button Sort\n80 button Sort Ascending\n81 button Sort Descending\n82 button AutoFilter\n83 button Image\n84 button Chart\n85 button Pivot Table\n86 button Symbol\n87 button Hyperlink\n88 button Comment\n89 button Print Area\n90 button Freeze Panes\n91 button Split Window\n92 button Draw Functions\n93 box Font Name (holds \"Calibri\")\n94 box Font Size (holds \"11 pt\")\n95 button Bold\n96 button Italic\n97 button Underline\n98 button Font Color\n99 button Background Color\n100 button Align Left\n101 button Align Center\n102 button Align Right\n103 button Align Top\n104 button Center Vertically\n105 button Align Bottom\n106 button Wrap Text\n107 button Currency\n108 button Percent\n109 button Number\n110 button Date\n111 button Add Decimal Place\n112 button Delete Decimal Place\n113 button Increase\n114 button Decrease\n115 button Borders (Shift to overwrite)\n116 button Border Color\n117 button Conditional\n118 button Left-To-Right\n119 button Right-To-Left\n120 button Text direction from left to right\n121 button Text direction from top to bottom\nDone so far:\npress \"cell B7\". The cursor is in it now\ntype \"21\" into the box \"cell B7\". After it: box \"cell B7\" holds \"21\"\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to save the file",
+     "next": "finished",
+     "steps": [
+      {
+       "do": "press",
+       "number": 65,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow without a title\n- text Non-standard file format\n- text This document may contain formatting or content that cannot be saved in the currently selected file format “Excel 2007 (*.xlsx)”.\n- text Use the default ODF file format (*.ods) to be sure that the document is saved correctly.\n1 switch Do not show again (off)\n2 button Use ODF Format\n3 button Use Excel 2007 Format\nDone so far:\npress \"cell B7\". The cursor is in it now\ntype \"21\" into the box \"cell B7\". After it: box \"cell B7\" holds \"21\"\npress \"Save\". After it: window \"without a title\" opened; text \"Non-standard file format\"; text \"This document may contain formatting or content that cannot be saved in the currently selected file format “Excel 2007 (*.xlsx)”.\"; text \"Use the default ODF file format (*.ods) to be sure that the document is saved correctly.\"; switch \"Do not show again\" holds \"off\"\n</window>",
+    "answer": {
+     "answer": "",
+     "because": "Need to confirm save format",
+     "next": "steps",
+     "steps": [
+      {
+       "do": "press",
+       "number": 3,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "window": "\nwindow Loans.xlsx — LibreOffice Calc\n1 menu File\n2 menu Edit\n3 menu View\n4 menu Insert\n5 menu Format\n6 menu Styles\n7 menu Sheet\n8 menu Data\n9 menu Tools\n10 menu Window\n11 menu Help\n12 box cell A1 (holds \"Title\")\n13 box cell B1 (holds \"Loans\")\n14 box cell C1 (holds \"Copies\")\n15 box cell D1 (holds \"\")\n16 box cell A2 (holds \"Atlas\")\n17 box cell B2 (holds \"14\")\n18 box cell C2 (holds \"2\")\n19 box cell D2 (holds \"\")\n20 box cell A3 (holds \"Poems\")\n21 box cell B3 (holds \"9\")\n22 box cell C3 (holds \"5\")\n23 box cell D3 (holds \"\")\n24 box cell A4 (holds \"Fables\")\n25 box cell B4 (holds \"21\")\n26 box cell C4 (holds \"3\")\n27 box cell D4 (holds \"\")\n28 box cell A5 (holds \"Maps\")\n29 box cell B5 (holds \"6\")\n30 box cell C5 (holds \"1\")\n31 box cell D5 (holds \"\")\n32 box cell A6 (holds \"\")\n33 box cell B6 (holds \"\")\n34 box cell C6 (holds \"\")\n35 box cell D6 (holds \"\")\n36 box cell A7 (holds \"\")\n37 box cell B7 (holds \"21\")\n38 box cell C7 (holds \"\")\n39 box cell D7 (holds \"\")\n40 box cell A8 (holds \"\")\n41 box cell B8 (holds \"\")\n42 box cell C8 (holds \"\")\n43 box cell D8 (holds \"\")\n44 box cell A9 (holds \"\")\n45 box cell B9 (holds \"\")\n46 box cell C9 (holds \"\")\n47 box cell D9 (holds \"\")\n48 box cell A10 (holds \"\")\n49 box cell B10 (holds \"\")\n50 box cell C10 (holds \"\")\n51 box cell D10 (holds \"\")\n52 button Move To Home\n53 button Move Left\n54 button Move Right\n55 button Move To End\n56 button Add\n57 tab Rents (chosen)\n58 button Properties\n59 button Styles (number 2)\n60 button Gallery\n61 button Navigator\n62 button Functions\n63 button Function Wizard\n64 button Select Function\n65 button Formula\n66 button Expand Formula Bar\n67 button New Document\n68 button Open\n69 button Save\n70 button Export Directly as PDF\n71 button Print\n72 button Print Preview\n73 button Cut\n74 button Copy\n75 button Paste\n76 button Clone Formatting\n77 button Clear\n78 button Undo\n79 button Find and Replace\n80 button Spelling\n81 button Row\n82 button Column\n83 button Sort\n84 button Sort Ascending\n85 button Sort Descending\n86 button AutoFilter\n87 button Image\n88 button Chart\n89 button Pivot Table\n90 button Symbol\n91 button Hyperlink\n92 button Comment\n93 button Print Area\n94 button Freeze Panes\n95 button Split Window\n96 button Draw Functions\n97 box Font Name (holds \"Calibri\")\n98 box Font Size (holds \"11 pt\")\n99 button Bold\n100 button Italic\n101 button Underline\n102 button Font Color\n103 button Background Color\n104 button Align Left\n105 button Align Center\n106 button Align Right\n107 button Align Top\n108 button Center Vertically\n109 button Align Bottom\n110 button Wrap Text\n111 button Currency\n112 button Percent\n113 button Number\n114 button Date\n115 button Add Decimal Place\n116 button Delete Decimal Place\n117 button Increase\n118 button Decrease\n119 button Borders (Shift to overwrite)\n120 button Border Color\n121 button Conditional\n122 button Left-To-Right\n123 button Right-To-Left\n124 button Text direction from left to right\n125 button Text direction from top to bottom\n- text the file Loans.xlsx was saved, with: cell B7 is now \"21\"\nDone so far:\npress \"cell B7\". The cursor is in it now\ntype \"21\" into the box \"cell B7\". After it: box \"cell B7\" holds \"21\"\npress \"Save\". After it: window \"without a title\" opened; text \"Non-standard file format\"; text \"This document may contain formatting or content that cannot be saved in the currently selected file format “Excel 2007 (*.xlsx)”.\"; text \"Use the default ODF file format (*.ods) to be sure that the document is saved correctly.\"; switch \"Do not show again\" holds \"off\"\npress \"Use Excel",
+    "answer": {
+     "answer": "The highest number of loans (21, from Fables) has been written into cell B7 and the file Loans.xlsx has been saved.",
+     "because": "",
+     "next": "finished",
+     "steps": []
+    }
+   }
+  ],
+  "seconds": 54,
+  "seen on the user's desktop": [],
+  "started again": 0
+ }
+]

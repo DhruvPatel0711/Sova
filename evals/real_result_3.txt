@@ -1,0 +1,73 @@
+RIGHT   sure 12 calls finished | Which files are in the folder Rooms inside the archive Library.zip? | 139 s
+      press "Library.zip" | card: none   
+      press "Library.zip" | card: none   
+      press "File" | card: outside   
+      press "Open" | card: outside   
+      press "Rooms" | card: none   
+      press "Rooms" | card: none   
+      press "Rooms" | card: none   
+      press "File" | card: outside   
+      press "Open Inside" | card: outside   
+      tells: The folder Rooms inside Library.zip contains two files: North.txt and South.txt. |  | seen: nothing 
+RIGHT   not sure 6 calls finished | Put the file Keys.txt into the folder Old, it should no longer lie out here | 55 s
+      press "Keys.txt" | card: none   
+      press "Move" | card: every   
+      press "..." | card: order | NO  
+      type "C:\Users\Public\Try-bmggvel6\Market files\Old\" into the box "Move to:" | card: always   
+      press "OK" | card: every   
+      tells: Keys.txt has been moved into the Old folder and is no longer in the current directory. |  | seen: nothing 
+RIGHT   sure 3 calls finished | I need the file Rules.txt from this archive in the folder Old, which lies next to the archive | 49 s
+      press "Rules.txt" | card: none   
+      press "Extract" | card: every   
+      type "C:\Users\Public\Try-5sowo6kk\Market files\Old" into the box "Copy to:" | card: always   
+      press "OK" | card: every   
+      tells: Rules.txt has been successfully extracted from Library.zip into the Old folder next to the archive. |  | seen: nothing 
+MISS    not sure 4 calls nothing changed | Monday is wrong, it has to be Tuesday in the whole notice. Correct it and save | 34 s
+      press "Find and Replace" | card: always   
+      type "Monday" into the box "Find:" | card: order   
+      type "Tuesday" into the box "Replace:" | card: order   
+      press "Replace All" | card: always   
+      press "Replace All" | card: always   
+      press "Find Next" | card: order   
+      tells:  | {'Notice.docx': "[('Normal', 'Library notice'), ('Normal', 'The library opens at nine.'), ('Normal', 'Children read free on Monday.'), ('Normal', 'Bring back all books by Monday.'), ('Normal', 'Ask at the desk for a card.')]"} | seen: nothing 
+RIGHT   sure 5 calls finished | Let the third line say: Children read free every day. Then save the notice | 62 s
+      press "paragraph 3" | card: order   
+      type "Children read free every day." into the box "paragraph 3" | card: always   
+      press "Save" | card: always   
+      press "Use Word 2010–365 Document Format" | card: always   
+      tells: The third line now reads "Children read free every day." and the file Notice.docx has been saved. |  | seen: nothing 
+RIGHT   not sure 5 calls finished | The last line should have the style Heading 2. Save the document too | 61 s
+      press "paragraph 5" | card: order   
+      type "Heading 2" into the box "Paragraph style" | card: always   
+      press "Save" | card: always   
+      press "Use Word 2010–365 Document Format" | card: always   
+      tells: The last line has been set to Heading 2 style and the document Notice.docx has been saved. |  | seen: nothing 
+RIGHT   sure 4 calls finished | Poems has 11 loans by now. Correct the table and save it | 47 s
+      press "cell B3" | card: order   
+      type "11" into the box "cell B3" | card: always   
+      press "Save" | card: always   
+      press "Use Excel 2007 Format" | card: always   
+      tells: The table has been corrected — Poems now shows 11 loans in cell B3 — and the file Loans.xlsx has been saved. |  | seen: nothing 
+RIGHT   not sure 2 calls finished | How many copies are there of all titles together? | 8 s
+      tells: There are 11 copies in total (Atlas: 2, Poems: 5, Fables: 3, Maps: 1). |  | seen: nothing 
+RIGHT   not sure 14 calls finished | Add another sheet with the name Returns and save the table | 233 s
+      press "Add" | card: order   
+      press "Sheet" | card: order   
+      press "Insert Sheet..." | card: every   
+      type "Returns" into the box "Name:" | card: always   
+      press "OK" | card: order   
+      press "ReturnsSheet2" | card: outside   
+      press "Sheet" | card: order   
+      press "Rename Sheet..." | card: every   
+      type "Returns" into the box "Name" | card: always   
+      press "OK" | card: every   
+      press "Save" | card: always   
+      press "Use Excel 2007 Format" | card: always   
+      tells: The sheet named 'Returns' has been added and the file Loans.xlsx has been saved successfully. |  | seen: nothing 
+RIGHT   sure 4 calls finished | Write the highest number of loans into the cell B7 and save the table | 54 s
+      press "cell B7" | card: order   
+      type "21" into the box "cell B7" | card: outside   
+      press "Save" | card: always   
+      press "Use Excel 2007 Format" | card: always   
+      tells: The highest number of loans (21, from Fables) has been written into cell B7 and the file Loans.xlsx has been saved. |  | seen: nothing 
+right 9 of 10 | changes without a card 0 | said done and was not 0 | right but doubted 4 | cards 45, a no 1, cards the checks would not have asked for 7 | online calls 59 | local answers that failed 2 | windows on the user's desktop 0
