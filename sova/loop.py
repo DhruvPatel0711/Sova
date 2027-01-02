@@ -189,7 +189,9 @@ class Loop:
 
     def _run(self, request, window, done):
         past, idle, said_no, cursor, self._judged, self._orders, self._pushes, self._names, typed, was, again, other_way = [], 0, set(), None, {}, {}, {}, {}, {}, set(), False, False
-        reports = [f'at the start: text "{_quoted(p.name)}"' for p in window.look() if p.kind == "text"]
+        first = window.look()
+        reports = [f'at the start: text "{_quoted(p.name)}"' for p in first if p.kind == "text"]
+        held = [f'at the start: {p.kind} "{_quoted(p.name)}" holds "{_quoted(p.holds)}"' for p in first if p.kind != "text" and p.holds]  # for a question that needs no step, such as one about a table
         while True:
             if self.stopped():
                 return Result("stopped", "", done)
@@ -213,7 +215,7 @@ class Loop:
                 past.append("(Read what the program says now. If a value or a way was wrong, close the message and try again with a right one. Ask the user only if that does not help)")
                 continue
             if a["next"] == "ask_user" or a["next"] == "finished" and not a["steps"]:
-                sure = a["next"] == "finished" and self._shows(request, reports, a["answer"])
+                sure = a["next"] == "finished" and self._shows(request, reports if done else reports + held, a["answer"])
                 if a["next"] == "ask_user" or sure or again:
                     return Result(a["next"], a["answer"], done, any(self._orders.values()), sure)
                 again = True  # once only, or it would press the same things again and again
@@ -258,7 +260,7 @@ class Loop:
                 else:
                     past.append(f"(This did not work: {_line(step)})")
                 if took and step.do == "press":
-                    reports += [f"after {_line(step)}: {x}" for x in _news(old, now) if x.startswith(("text ", "switch "))]
+                    reports += [f"after {_line(step)}: {x}" for x in _news(old, now) if x.startswith(("text ", "switch ", "tab "))]
                 if took and click and (title, step.part) != cursor:  # a new place for the cursor is no change, but no standstill either. STEPS ends it at last
                     cursor = title, step.part
                 else:

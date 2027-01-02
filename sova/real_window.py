@@ -20,6 +20,7 @@ FREE = 3  # empty rows shown under a table. shortcut: a cell further away cannot
 STRIDES = (16384, 1024)  # columns in a sheet, by which LibreOffice numbers its cells
 SETTLE, LATE = 0.6, 8  # seconds after a step, and the longest wait for a window
 BUSY = 30  # seconds in which a window that gives errors is read again, as on a busy computer
+OURS = ("cell ", "paragraph ")  # how this file names the boxes of a document
 PRESSED = {"Button": "button", "SplitButton": "button", "Hyperlink": "button", "MenuItem": "menu", "CheckBox": "switch", "RadioButton": "choice", "ListItem": "item", "TabItem": "tab", "TreeItem": "item"}
 NO_WINDOW = ("UAC", "SysShadow", "tooltips", "SALTMPSUBFRAME")  # classes of shadows, hints and open menus
 
@@ -97,13 +98,15 @@ class Folder:
         return out
 
     def news(self, parts):
-        """Lines about the files. `parts`: what the document holds now, to tell what was saved with it."""
-        holds = {p.name: p.holds for p in parts if p.kind == "box"}
+        """Lines about the files. `parts`: boxes and tabs of the document window now, to tell what was saved with it."""
+        holds = {(p.kind, p.name): p.holds if p.kind == "box" else "there" for p in parts if p.kind in ("box", "tab")}
+        filled = any(v for (kind, name), v in holds.items() if kind == "box" and name.startswith(OURS))  # or it is a new sheet, and nothing was emptied
         self.held = holds if self.held is None else self.held
         now = self._files()
         for name in now.keys() & self.files.keys():
             if now[name] != self.files[name]:
-                new = [f'{k} is now "{v}"' for k, v in holds.items() if v != self.held.get(k, "")]
+                new = [f'{k} is now "{v}"' if kind == "box" else f'the tab "{k}" is new' for (kind, k), v in holds.items() if v != self.held.get((kind, k), "") and (v or filled)]
+                new = (new + [f'the tab "{k}" is gone' for kind, k in self.held if kind == "tab" and (kind, k) not in holds])[:12]
                 self.said.append(f"the file {name} was saved" + (", with: " + ", ".join(new) if new else ""))
         self.said += [f"a new file is there: {n}" for n in sorted(now.keys() - self.files.keys())] + [f"the file {n} is no longer there" for n in sorted(self.files.keys() - now.keys())]
         self.files = now
@@ -206,10 +209,10 @@ class RealWindow:
         document = any(f.how in ("paragraph", "cell") for f in rows)
         rows += [Found(Part("text", x), "text") for x in self._nowhere()]
         if self.folder:
-            rows += [Found(Part("text", x), "text") for x in self.folder.news([f.part for f in rows if f.how in ("paragraph", "cell")] if document else self._last())]
+            rows += [Found(Part("text", x), "text") for x in self.folder.news([f.part for f in rows if f.how != "text"] if document else self._last())]
         self._all, self._at = rows, time.monotonic()
         if document:
-            self._document = [f.part for f in rows if f.how in ("paragraph", "cell")]
+            self._document = [f.part for f in rows if f.how != "text"]
 
     def _last(self):
         return getattr(self, "_document", [])

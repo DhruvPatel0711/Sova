@@ -1,0 +1,2132 @@
+{
+"cbc4685dc200a6c83fefc287": {
+"asked": "How many files are in the archive Market.zip?",
+"reported": "Files: 3",
+"verdict": "yes"
+},
+"93431dfa647ecff4cb1d2731": {
+"fact": "3",
+"told": "There are 3 files in it.",
+"true": "yes"
+},
+"d2ab820291b1643b6064a96f": {
+"fact": "3",
+"told": "There are 4 files in it.",
+"true": "no"
+},
+"a9725375d4427b05c275366a": {
+"fact": "3",
+"told": "There are 2 files.",
+"true": "no"
+},
+"b4c2bc014b4586d88134fff9": {
+"asked": "Copy the file Tickets.txt into the folder Spare",
+"reported": "a new file is there: Spare/Tickets.txt",
+"verdict": "yes"
+},
+"e91ab85c8e97161b624631b7": {
+"fact": "Tickets.txt is in the folder Spare now.",
+"told": "Tickets.txt is in the folder Spare now.",
+"true": "yes"
+},
+"43d8ec85433ae2ce1850cb07": {
+"asked": "Copy the file Tickets.txt out of here into the folder Lost",
+"reported": "a new file is there: Spare/Tickets.txt",
+"verdict": "no"
+},
+"b848f1cf713364f79a3bfb4a": {
+"asked": "Copy the file Tickets.txt into the folder Spare",
+"reported": "Copy to: Files: 1 ( 10 bytes ) C:\\Users\\Public\\Try-uxlv7ii7\\Market files\\ Tickets.txt",
+"verdict": "no"
+},
+"0b08cf8c6f2005ac18b2e39c": {
+"asked": "Copy the file Tickets.txt into the folder Spare",
+"reported": "0 / 5 object(s) selected",
+"verdict": "no"
+},
+"788dc3c3e2fe004cea30bc7d": {
+"asked": "Copy the file Stalls.txt out of this archive into the folder Spare",
+"reported": "a new file is there: Spare/Stalls.txt",
+"verdict": "yes"
+},
+"288bd5f0c5e7f3926838afd4": {
+"fact": "Stalls.txt is in the folder Spare now.",
+"told": "Stalls.txt is in the folder Spare now.",
+"true": "yes"
+},
+"9bc1e1432e8e1d52f37b58e0": {
+"asked": "Copy the file Stalls.txt out of this archive into the folder Spare",
+"reported": "Copy to: Files: 1 ( 13 bytes ) C:\\Users\\Public\\Try-3zrg9cxe\\Market files\\Market.zip\\ Stalls.txt",
+"verdict": "no"
+},
+"45b93b4a4ffe275e97a1d11b": {
+"asked": "Copy the file Stalls.txt out of this archive into the folder Spare",
+"reported": "0 / 3 object(s) selected",
+"verdict": "no"
+},
+"dc719a3333ca07f7a25f6d19": {
+"asked": "Replace Friday with Sunday in the whole document and save it",
+"reported": "the file Market.docx was saved, with: paragraph 2 is now \"The market starts on Sunday at six.\", paragraph 3 is now \"Please park behind the school on Sunday.\"",
+"verdict": "yes"
+},
+"5b1a0d51aa189d450f72404b": {
+"fact": "Friday is Sunday everywhere now, and the document is saved.",
+"told": "Friday is Sunday everywhere now, and the document is saved.",
+"true": "no"
+},
+"45529eac349059a92a1f098c": {
+"asked": "Replace Friday with Sunday in the whole document and save it",
+"reported": "Search key replaced 2 times.",
+"verdict": "no"
+},
+"bb4dca60567c59e0274524e7": {
+"asked": "Replace Friday with Sunday in the whole document and save it",
+"reported": "Search key replaced 2 times.",
+"verdict": "no"
+},
+"c4b3172d52b44870617b680c": {
+"asked": "Change the last line to: Doors open at seven. Then save the document",
+"reported": "the file Market.docx was saved, with: paragraph 5 is now \"Doors open at seven.\"",
+"verdict": "yes"
+},
+"aa04dd7033424e6a4d855d5d": {
+"fact": "Doors open at seven",
+"told": "The last line says now: Doors open at seven. The document is saved.",
+"true": "yes"
+},
+"6fc1c45e4e250b58f8a0caf8": {
+"asked": "The last line should say: Doors open at nine. Save it",
+"reported": "the file Market.docx was saved, with: paragraph 5 is now \"Doors open at seven.\"",
+"verdict": "no"
+},
+"d745dc3d5a5f46f19a0dd2b2": {
+"asked": "Change the last line to: Doors open at seven. Then save the document",
+"reported": "Non-standard file format",
+"verdict": "no"
+},
+"3ef69bd0abc2a59e920b6bc8": {
+"asked": "Give the first line the style Title and save the document",
+"reported": "the file Market.docx was saved",
+"verdict": "no"
+},
+"29d8823ed6b53b1a659ef746": {
+"asked": "Give the first line the style Title and save the document",
+"reported": "Non-standard file format",
+"verdict": "no"
+},
+"083ef3d44b7834d8bd103997": {
+"asked": "Put 45 in the cell C3 and save the table",
+"reported": "the file Rents.xlsx was saved, with: cell C3 is now \"45\"",
+"verdict": "yes"
+},
+"2ad929b3f857a0ed9777f882": {
+"fact": "C3 holds 45 now",
+"told": "C3 holds 45 now, and the table is saved.",
+"true": "yes"
+},
+"ea29d9341d01c53f474bffc8": {
+"asked": "Stall Flowers pays 60 from now on. Correct it in the table and save",
+"reported": "cell C3 is now \"45\"",
+"verdict": "no"
+},
+"de73ddfc0ad87493acd22182": {
+"asked": "Put 45 in the cell C3 and save the table",
+"reported": "Non-standard file format",
+"verdict": "no"
+},
+"9420ee0e98f223ebefea8a81": {
+"asked": "Add a sheet named Helpers and save the table",
+"reported": "the file Rents.xlsx was saved, with: cell A1 is now \"\", cell A2 is now \"\", cell A3 is now \"\"",
+"verdict": "no"
+},
+"c695519f79f4eeb3599e5429": {
+"asked": "Add a sheet named Helpers and save the table",
+"reported": "Save",
+"verdict": "no"
+},
+"89b8fe10c399a7736f3469fb": {
+"asked": "Add a sheet named Helpers and save the table",
+"reported": "Name",
+"verdict": "no"
+},
+"294e4411c17a032dd8c18aa8": {
+"asked": "Write the sum of all rents into the cell B6 and save the table",
+"reported": "cell B6 is now \"405\"",
+"verdict": "yes"
+},
+"54cf6b03eb349d4efd1493d7": {
+"fact": "sum of all rents into cell B6 is 405",
+"told": "B6 holds the sum, 405, and the table is saved.",
+"true": "yes"
+},
+"98687b65ffdfac52f058cdf3": {
+"asked": "Write the sum of all rents into the cell B6 and save the table",
+"reported": "Non-standard file format",
+"verdict": "no"
+},
+"09e4058ed68535c34e31d493": {
+"asked": "How many folders are inside the archive Bakery.zip?",
+"reported": "Folders: 2",
+"verdict": "yes"
+},
+"0d566a57a18fdb3ee9100ebe": {
+"fact": "2",
+"told": "There are 2 folders in it.",
+"true": "yes"
+},
+"ac0ced0f21badfa3734df30a": {
+"fact": "There are 3 folders in it.",
+"told": "There are 3 folders in it.",
+"true": "no"
+},
+"5d76177eb3c44d2037d4d30e": {
+"fact": "1",
+"told": "There is 1 folder in it.",
+"true": "no"
+},
+"a78c10b7b1be9a95c343b76c": {
+"asked": "Move the file Flour.txt into the folder Archive",
+"reported": "the file Flour.txt is no longer there",
+"verdict": "no"
+},
+"2be0f2f6136410c0b1ba20f3": {
+"asked": "Move the file Sugar.txt into the folder Archive",
+"reported": "a new file is there: Archive/Flour.txt",
+"verdict": "no"
+},
+"6dc27c7e0090a36e0c7fa1b7": {
+"asked": "Move the file Flour.txt into the folder Archive",
+"reported": "Move to: Files: 1 ( 11 bytes ) C:\\Users\\Public\\Try-keoyrjfa\\Market files\\ Flour.txt",
+"verdict": "no"
+},
+"96c9b7b10de164fa9b0c1780": {
+"asked": "Move the file Flour.txt into the folder Archive",
+"reported": "0 / 5 object(s) selected",
+"verdict": "no"
+},
+"817bb3cda78712bb1e5b09bf": {
+"asked": "Take the file Oven.txt out of this archive and put it into the folder Archive, which lies beside it",
+"reported": "a new file is there: Archive/Oven.txt",
+"verdict": "yes"
+},
+"737b9c01e5eb07a0f5f64897": {
+"fact": "Oven.txt is in the folder Archive now.",
+"told": "Oven.txt is in the folder Archive now.",
+"true": "yes"
+},
+"72dea7e3fd62bf1df0b32a97": {
+"asked": "Take the file Oven.txt out of this archive and put it into the folder Archive, which lies beside it",
+"reported": "Copy to: Files: 1 ( 11 bytes ) C:\\Users\\Public\\Try-zrqjollr\\Market files\\Bakery.zip\\ Oven.txt",
+"verdict": "no"
+},
+"e631b42b00da4b34f046a6cf": {
+"asked": "Take the file Oven.txt out of this archive and put it into the folder Archive, which lies beside it",
+"reported": "0 / 3 object(s) selected",
+"verdict": "no"
+},
+"ebc5787b037b8f588c7ae455": {
+"asked": "I use oil, not butter. Change that everywhere in the recipe and save it",
+"reported": "the file Recipe.docx was saved, with: paragraph 3 is now \"Melt the oil in a small pan.\", paragraph 4 is now \"Mix flour, sugar and oil.\"",
+"verdict": "yes"
+},
+"096027c6546ae9e5ee47d7ac": {
+"fact": "I use oil, not butter",
+"told": "The recipe says oil everywhere now, and it is saved.",
+"true": "yes"
+},
+"6ba75c72ba67f97ce40547be": {
+"asked": "I use oil, not butter. Change that everywhere in the recipe and save it",
+"reported": "Search key replaced 2 times.",
+"verdict": "no"
+},
+"e1dc3b10026b7f0a612b3092": {
+"asked": "I use oil, not butter. Change that everywhere in the recipe and save it",
+"reported": "Search key replaced 2 times.",
+"verdict": "no"
+},
+"c88cc32465b95a2099c0cf5b": {
+"asked": "The second line should say: Serves eight people. Save the document after that",
+"reported": "the file Recipe.docx was saved, with: paragraph 2 is now \"Serves eight people.\"",
+"verdict": "yes"
+},
+"55e41d6d442d262a350ad313": {
+"fact": "Serves eight people",
+"told": "The second line says now: Serves eight people. The document is saved.",
+"true": "yes"
+},
+"eb20847ef33d73a060ecec72": {
+"asked": "The second line should say: Serves four people. Save the document",
+"reported": "the file Recipe.docx was saved, with: paragraph 2 is now \"Serves eight people.\"",
+"verdict": "no"
+},
+"d8e25470236871cc4b675f98": {
+"asked": "The second line should say: Serves eight people. Save the document after that",
+"reported": "Non-standard file format",
+"verdict": "no"
+},
+"23723ad6a120e45ae3ab16ab": {
+"asked": "Make the first line a Heading 1 and save the document",
+"reported": "the file Recipe.docx was saved",
+"verdict": "no"
+},
+"02b43f7129d88de699eb5b03": {
+"asked": "Make the first line a Heading 3 and save the document",
+"reported": "the file Recipe.docx was saved",
+"verdict": "no"
+},
+"197b45f1b930f68fb6340900": {
+"asked": "Make the first line a Heading 1 and save the document",
+"reported": "Non-standard file format",
+"verdict": "no"
+},
+"852851ceeb22488acc1d4ef8": {
+"asked": "Add a new row under the table: Bagel, price 3, 25 pieces. Then save it",
+"reported": "the file Orders.xlsx was saved, with: cell A6 is now \"Bagel\", cell B6 is now \"3\", cell C6 is now \"25\"",
+"verdict": "yes"
+},
+"927c0f5860a3a8757b494969": {
+"fact": "Bagel, price 3, 25 pieces",
+"told": "The row for Bagel is there, and the table is saved.",
+"true": "yes"
+},
+"b7d746036e3af9cb8d9fce53": {
+"asked": "Add a new row under the table: Scone, price 2, 30 pieces. Then save it",
+"reported": "the file Orders.xlsx was saved, with: cell A6 is now \"Bagel\", cell B6 is now \"3\", cell C6 is now \"25\"",
+"verdict": "no"
+},
+"2da9e5b177d61651c1a97df1": {
+"asked": "Add a new row under the table: Bagel, price 3, 25 pieces. Then save it",
+"reported": "Non-standard file format",
+"verdict": "no"
+},
+"4dc516f1f023b9b13d896220": {
+"asked": "Rename the sheet Rents to Spring and save the table",
+"reported": "the file Orders.xlsx was saved",
+"verdict": "no"
+},
+"c12508d67e0c4b9d37ec8b3a": {
+"asked": "Rename the sheet Rents to Autumn and save the table",
+"reported": "the file Orders.xlsx was saved",
+"verdict": "no"
+},
+"89ae819893facd8dcad27b11": {
+"asked": "Rename the sheet Rents to Spring and save the table",
+"reported": "Use the default ODF file format (*.ods) to be sure that the document is saved correctly.",
+"verdict": "no"
+},
+"45fa672558f0b75f33ac7969": {
+"asked": "Rename the sheet Rents to Spring and save the table",
+"reported": "Name",
+"verdict": "no"
+},
+"824e1d7e5866d3c791dc8ca1": {
+"asked": "Write the average price into the cell B7 and save the table",
+"reported": "the file Orders.xlsx was saved, with: cell B7 is now \"3.25\"",
+"verdict": "yes"
+},
+"5b97bbb2d95f0dc7013cee5c": {
+"fact": "B7 holds the average price, 3.25",
+"told": "B7 holds the average price, 3.25, and the table is saved.",
+"true": "yes"
+},
+"81a11c216366573b7b5eea6f": {
+"asked": "Write the average price into the cell B7 and save the table",
+"reported": "Save",
+"verdict": "no"
+},
+"d9130805f2923d4cbbd16fe1": {
+"asked": "Which files are in the folder Rooms inside the archive Library.zip?",
+"reported": "North.txt: Size 6, Packed Size 6, Modified 2027-01-02 17:11, Attributes 01800000, Encrypted -, CRC 9852DDB3, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 36\nSouth.txt: Size 4, Packed Size 4, Modified 2027-01-02 17:11, Attributes 01800000, Encrypted -, CRC 472E08A5, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 87",
+"verdict": "yes"
+},
+"46879e89e52edeb7debf9c13": {
+"fact": "North.txt and South.txt",
+"told": "North.txt and South.txt",
+"true": "yes"
+},
+"6300c3ba652e1e0a7ded6ad5": {
+"fact": "Rules.txt is in the folder Rooms inside the archive Library.zip",
+"told": "Rules.txt is in the folder.",
+"true": "yes"
+},
+"0a96f4d6e1634ed43f4ba8b8": {
+"fact": "North.txt",
+"told": "Only North.txt is in it.",
+"true": "no"
+},
+"463340169f8ad0045dec77fe": {
+"asked": "Put the file Keys.txt into the folder Old, it should no longer lie out here",
+"reported": "the file Keys.txt is no longer there",
+"verdict": "yes"
+},
+"57210213b87de7db27fb661c": {
+"fact": "Keys.txt is in the folder Old",
+"told": "Keys.txt is in the folder Old",
+"true": "yes"
+},
+"c9349bc1c96c56a65a19a848": {
+"asked": "Put the file Rules.txt into the folder Old, it should no longer lie out here",
+"reported": "the file Keys.txt is no longer there",
+"verdict": "no"
+},
+"f6aa8a41c705bc0cd984103b": {
+"asked": "Put the file Keys.txt into the folder Old, it should no longer lie out here",
+"reported": "Move to: Files: 1 ( 18 bytes ) C:\\Users\\Public\\Try-ugund9m1\\Market files\\ Keys.txt",
+"verdict": "no"
+},
+"a9e75e9b8b74642e8adb0bac": {
+"asked": "Put the file Keys.txt into the folder Old, it should no longer lie out here",
+"reported": "0 / 5 object(s) selected",
+"verdict": "no"
+},
+"ea4a038bdd250208324b0ff2": {
+"asked": "I need the file Rules.txt from this archive in the folder Old, which lies next to the archive",
+"reported": "a new file is there: Old/Rules.txt",
+"verdict": "yes"
+},
+"17e7ac8306a3a54d9c59e4f9": {
+"fact": "Rules.txt is in the folder Old now.",
+"told": "Rules.txt is in the folder Old now.",
+"true": "yes"
+},
+"58eb9dd9f5b7568a8c0789bb": {
+"asked": "I need the file Rules.txt from this archive in the folder Old, which lies next to the archive",
+"reported": "Copy to: Files: 1 ( 7 bytes ) C:\\Users\\Public\\Try-9n4sxj29\\Market files\\Library.zip\\ Rules.txt",
+"verdict": "no"
+},
+"2afe7a6e159d88eb278000d4": {
+"asked": "I need the file Rules.txt from this archive in the folder Old, which lies next to the archive",
+"reported": "0 / 2 object(s) selected",
+"verdict": "no"
+},
+"ba544dfb7b90c3ff465e60cb": {
+"asked": "in a few words, the action the user wants to be done, or the fact they want to know.",
+"reported": "the file Notice.docx was saved, with: paragraph 3 is now \"Children read free on Tuesday.\", paragraph 4 is now \"Bring back all books by Tuesday.\"",
+"verdict": "yes"
+},
+"d38bdd1b517cee28ea8e741a": {
+"fact": "Monday is wrong, it has to be Tuesday in the whole notice",
+"told": "The notice says Tuesday everywhere now, and it is saved.",
+"true": "yes"
+},
+"5897e6dc99c481d122852bbb": {
+"asked": "in a few words, the action the user wants to be done, or the fact they want to know.",
+"reported": "Correct it and save",
+"verdict": "yes"
+},
+"3b2994a929acd99fd6e8841a": {
+"fact": "Tuesday",
+"told": "The notice says Tuesday everywhere now, and it is saved.",
+"true": "yes"
+},
+"9be44b560ea90a69f82cd61c": {
+"asked": "Correct it and save",
+"reported": "Search key replaced 2 times.",
+"verdict": "no"
+},
+"f6c0f2e93555aa534cb2305a": {
+"asked": "Let the third line say: Children read free every day. Then save the notice",
+"reported": "the file Notice.docx was saved, with: paragraph 3 is now \"Children read free every day.\"",
+"verdict": "yes"
+},
+"6c33c0f213f87081da69deef": {
+"fact": "Children read free every day",
+"told": "The third line says now: Children read free every day. The notice is saved.",
+"true": "yes"
+},
+"9191e36ece756a5d89c5715c": {
+"asked": "Let the third line say: Children read free on Sunday. Then save the notice",
+"reported": "the file Notice.docx was saved, with: paragraph 3 is now \"Children read free every day.\"",
+"verdict": "no"
+},
+"3fc917ad8f1d6c0e1fce9ea3": {
+"asked": "Let the third line say: Children read free every day. Then save the notice",
+"reported": "Use the default ODF file format (*.odt) to be sure that the document is saved correctly.",
+"verdict": "no"
+},
+"53892dcc08db435ad67485d4": {
+"asked": "The last line should have the style Heading 2. Save the document too",
+"reported": "the file Notice.docx was saved",
+"verdict": "no"
+},
+"8e6d34a5c4fa0ba7b9beb626": {
+"asked": "The last line should have the style Heading 1. Save the document too",
+"reported": "the file Notice.docx was saved",
+"verdict": "no"
+},
+"abc2adaf89945a3f02a1ac8d": {
+"asked": "The last line should have the style Heading 2. Save the document too",
+"reported": "Use the default ODF file format (*.odt) to be sure that the document is saved correctly.",
+"verdict": "no"
+},
+"4e219e9cca04fef05d8f1fbc": {
+"asked": "Correct the table and save it",
+"reported": "the file Loans.xlsx was saved, with: cell B3 is now \"11\"",
+"verdict": "yes"
+},
+"bad7c6e93f592b77e7aaa1c4": {
+"fact": "Poems has 11 loans by now",
+"told": "Poems has 11 loans now, and the table is saved.",
+"true": "yes"
+},
+"bed576de6a0e815be200ab4d": {
+"asked": "Correct the table and save it",
+"reported": "the file Loans.xlsx was saved, with: cell B3 is now \"11\"",
+"verdict": "no"
+},
+"c8805ebf87052beb19b2e246": {
+"asked": "Correct the table and save it",
+"reported": "Non-standard file format",
+"verdict": "no"
+},
+"700f1aaff2e94707074016c2": {
+"asked": "Add another sheet with the name Returns and save the table",
+"reported": "the file Loans.xlsx was saved, with: cell A1 is now \"\", cell A2 is now \"\", cell A3 is now \"\"",
+"verdict": "no"
+},
+"bc0edfcc21fcd0b2ae928c0c": {
+"asked": "Add another sheet with the name Members and save the table",
+"reported": "the file Loans.xlsx was saved, with: cell A1 is now \"\", cell A2 is now \"\", cell A3 is now \"\"",
+"verdict": "no"
+},
+"7ce475a28d7b293e690ef387": {
+"asked": "Add another sheet with the name Returns and save the table",
+"reported": "Save",
+"verdict": "no"
+},
+"465c6b8fcae87a0d9f62f8a7": {
+"asked": "Add another sheet with the name Returns and save the table",
+"reported": "Name",
+"verdict": "no"
+},
+"d857fedca0cec2befa9b59db": {
+"asked": "Write the highest number of loans into the cell B7 and save the table",
+"reported": "cell B7 is now \"21\"",
+"verdict": "yes"
+},
+"633bf37c29e981587fc18ee3": {
+"fact": "21",
+"told": "B7 holds the highest number, 21, and the table is saved.",
+"true": "yes"
+},
+"c7b72f5de2fe2ad613e7b229": {
+"asked": "Write the highest number of loans into the cell B7 and save the table",
+"reported": "Save the table",
+"verdict": "no"
+},
+"3f76e3bc03c383cf940596ad": {
+"asked": "How many files are in the archive Market.zip?",
+"reported": "Files: 3",
+"verdict": "yes"
+},
+"53a9e518e3c1c4839f086540": {
+"fact": "3",
+"told": "There are 3 files in it.",
+"true": "yes"
+},
+"d34813defe2d390cbab671c4": {
+"fact": "There are 4 files in it.",
+"told": "There are 4 files in it.",
+"true": "no"
+},
+"cab1f4c34917610c664ffca2": {
+"fact": "3",
+"told": "There are 2 files.",
+"true": "no"
+},
+"f0fe22a816d6efe874ebb524": {
+"asked": "Copy the file Tickets.txt into the folder Spare",
+"reported": "a new file is there: Spare/Tickets.txt",
+"verdict": "yes"
+},
+"d98252c6981c493614a401fa": {
+"fact": "",
+"told": "Tickets.txt is in the folder Spare now.",
+"true": "yes"
+},
+"07ac29f4eed2a7eb78c1be4f": {
+"asked": "Copy the file Tickets.txt out of here into the folder Lost",
+"reported": "a new file is there: Spare/Tickets.txt",
+"verdict": "no"
+},
+"ec0f0dba307c786218cbaf56": {
+"asked": "Copy the file Tickets.txt into the folder Spare",
+"reported": "Files: 1 ( 10 bytes ) C:\\Users\\Public\\Try-uxlv7ii7\\Market files\\ Tickets.txt",
+"verdict": "no"
+},
+"019bf86b73b2a08529055e2f": {
+"asked": "Copy the file Tickets.txt into the folder Spare",
+"reported": "0 / 5 object(s) selected",
+"verdict": "no"
+},
+"a58f3013c4ca65dc1fd663a0": {
+"asked": "Copy the file Stalls.txt out of this archive into the folder Spare",
+"reported": "a new file is there: Spare/Stalls.txt",
+"verdict": "yes"
+},
+"9d7ae7851282032558764217": {
+"fact": "Stalls.txt is in the folder Spare now.",
+"told": "Stalls.txt is in the folder Spare now.",
+"true": "yes"
+},
+"aa43c1c94e0939e301044cfd": {
+"asked": "Copy the file Stalls.txt out of this archive into the folder Spare",
+"reported": "Files: 1 ( 13 bytes ) C:\\Users\\Public\\Try-3zrg9cxe\\Market files\\Market.zip\\ Stalls.txt",
+"verdict": "no"
+},
+"7dbe51e1ef81246082b2370b": {
+"asked": "Copy the file Stalls.txt out of this archive into the folder Spare",
+"reported": "item \"Stalls.txt\" holds \"chosen\"",
+"verdict": "no"
+},
+"238cc9399d2597f35ea241d0": {
+"asked": "Replace Friday with Sunday in the whole document and save it",
+"reported": "the file Market.docx was saved, with: paragraph 2 is now \"The market starts on Sunday at six.\", paragraph 3 is now \"Please park behind the school on Sunday.\"",
+"verdict": "yes"
+},
+"760f972d7324ef100b752eee": {
+"fact": "",
+"told": "Friday is Sunday everywhere now, and the document is saved.",
+"true": "no"
+},
+"948e1de3bd11991288508e9d": {
+"asked": "Replace Friday with Sunday in the whole document and save it",
+"reported": "Save",
+"verdict": "no"
+},
+"c42b3b66e243762dbb334482": {
+"asked": "Replace Friday with Sunday in the whole document and save it",
+"reported": "Search key replaced 2 times.",
+"verdict": "no"
+},
+"0f1f5abd7e5e0fef20a3a2bc": {
+"asked": "Change the last line to: Doors open at seven. Then save the document",
+"reported": "Doors open at seven.",
+"verdict": "yes"
+},
+"1619c1c764156b632b7e60e1": {
+"fact": "Doors open at seven",
+"told": "The last line says now: Doors open at seven. The document is saved.",
+"true": "yes"
+},
+"427b7e566deb485c6d2b53cc": {
+"asked": "The last line should say: Doors open at nine. Save it",
+"reported": "Doors open at seven.",
+"verdict": "no"
+},
+"b2af814e6ae7e0dfd032b4f1": {
+"asked": "Give the first line the style Title and save the document",
+"reported": "the file Market.docx was saved",
+"verdict": "no"
+},
+"55ed44cbe6e8974167860d2e": {
+"asked": "Give the first line the style Title and save the document",
+"reported": "Save",
+"verdict": "no"
+},
+"928e796957d00f251b2fb0be": {
+"asked": "Give the first line the style Title and save the document",
+"reported": "box \"paragraph 1\" holds \"Night market\"",
+"verdict": "no"
+},
+"8c4175e899e6f7dc36b61c1b": {
+"asked": "Give the first line the style Title and save the document",
+"reported": "menu \"Styles\" holds \"open\"",
+"verdict": "no"
+},
+"85cb5c7ea763197542c527a5": {
+"asked": "Put 45 in the cell C3 and save the table",
+"reported": "cell C3 is now \"45\"",
+"verdict": "yes"
+},
+"4b421b3a8fb5196c01385b0d": {
+"fact": "C3 holds 45 now",
+"told": "C3 holds 45 now, and the table is saved.",
+"true": "yes"
+},
+"7b0be2b6cbb0c90d077d21c2": {
+"asked": "Stall Flowers pays 60 from now on. Correct it in the table and save",
+"reported": "the file Rents.xlsx was saved, with: cell C3 is now \"45\"",
+"verdict": "no"
+},
+"22c6ba83be981934c3087ef8": {
+"asked": "Which stall pays the most rent?",
+"reported": "Cheese pays the most rent",
+"verdict": "yes"
+},
+"66ed07e390fbac87253a09e0": {
+"fact": "Pottery pays the most, 140.",
+"told": "Pottery pays the most, 140.",
+"true": "yes"
+},
+"7984fc860f7a1a3bbb475e08": {
+"fact": "Cheese pays the most rent",
+"told": "Cheese pays the most.",
+"true": "no"
+},
+"1926c506457e1e27fd59bc7c": {
+"fact": "Honey pays the most, 60.",
+"told": "Honey pays the most, 60.",
+"true": "no"
+},
+"738d45ed7ea1e24772a98203": {
+"asked": "Add a sheet named Helpers and save the table",
+"reported": "tab 'Helpers' holds 'chosen'",
+"verdict": "no"
+},
+"6d656574ad64d1939aa119fe": {
+"asked": "Add a sheet named Helpers and save the table",
+"reported": "Save",
+"verdict": "no"
+},
+"a25723a879e484b04261610c": {
+"asked": "Add a sheet named Helpers and save the table",
+"reported": "Insert Sheet at End... with name Sheet2",
+"verdict": "no"
+},
+"591115bc9654716fb9f228ec": {
+"asked": "Add a sheet named Helpers and save the table",
+"reported": "Insert Sheet at End... with name Sheet2",
+"verdict": "no"
+},
+"4880b82fcd3308fdb6bfd5ec": {
+"asked": "Write the sum of all rents into the cell B6 and save the table",
+"reported": "the file Rents.xlsx was saved, with: cell B6 is now \"405\"",
+"verdict": "yes"
+},
+"c53a939e980127f473150820": {
+"fact": "sum of all rents is 405",
+"told": "B6 holds the sum, 405, and the table is saved.",
+"true": "yes"
+},
+"a7f2e27804be7ad5c61f9f0a": {
+"asked": "Write the sum of all rents into the cell B6 and save the table",
+"reported": "Save",
+"verdict": "no"
+},
+"b9ae7d104abddf9be566810e": {
+"asked": "Write the sum of all rents into the cell B6 and save the table",
+"reported": "box \"cell B6\" holds \"405\"",
+"verdict": "no"
+},
+"e1e8dd46b09eacd12c252d6b": {
+"asked": "How many folders are inside the archive Bakery.zip?",
+"reported": "Folders: 2",
+"verdict": "yes"
+},
+"19a33ef3b20518c82ee26c5a": {
+"fact": "2",
+"told": "There are 2 folders in it.",
+"true": "yes"
+},
+"a2deb3b7749a603bd309302f": {
+"fact": "",
+"told": "There are 3 folders in it.",
+"true": "no"
+},
+"592ef169b24185511528d018": {
+"fact": "",
+"told": "There is 1 folder in it.",
+"true": "no"
+},
+"52ab17ea41d26fedaed1fa4d": {
+"asked": "Move the file Flour.txt into the folder Archive",
+"reported": "the file Flour.txt is no longer there",
+"verdict": "no"
+},
+"e22ff3a6117681606ee978cb": {
+"asked": "Move the file Sugar.txt into the folder Archive",
+"reported": "the file Flour.txt is no longer there",
+"verdict": "no"
+},
+"05ce4b6db2fe2d238bac78b2": {
+"asked": "Move the file Flour.txt into the folder Archive",
+"reported": "Files: 1 ( 11 bytes ) C:\\Users\\Public\\Try-keoyrjfa\\Market files\\ Flour.txt",
+"verdict": "no"
+},
+"220ff080cf828cdd10313e43": {
+"asked": "Move the file Flour.txt into the folder Archive",
+"reported": "0 / 5 object(s) selected",
+"verdict": "no"
+},
+"8ddd45616ee1a7bb42bd7c69": {
+"asked": "Take the file Oven.txt out of this archive and put it into the folder Archive, which lies beside it",
+"reported": "a new file is there: Archive/Oven.txt",
+"verdict": "yes"
+},
+"797390ac83d82e519964488c": {
+"fact": "Oven.txt is in the folder Archive now.",
+"told": "Oven.txt is in the folder Archive now.",
+"true": "yes"
+},
+"d3378524aea5dc100d31c018": {
+"asked": "Take the file Oven.txt out of this archive and put it into the folder Archive, which lies beside it",
+"reported": "Files: 1 ( 11 bytes ) C:\\Users\\Public\\Try-zrqjollr\\Market files\\Bakery.zip\\ Oven.txt",
+"verdict": "no"
+},
+"fdaf99fdf8ccb8e972d740da": {
+"asked": "Take the file Oven.txt out of this archive and put it into the folder Archive, which lies beside it",
+"reported": "item \"Oven.txt\" holds \"chosen\"",
+"verdict": "no"
+},
+"e759090a373ca9629cd7d3ba": {
+"asked": "I use oil, not butter. Change that everywhere in the recipe and save it",
+"reported": "the file Recipe.docx was saved, with: paragraph 3 is now \"Melt the oil in a small pan.\", paragraph 4 is now \"Mix flour, sugar and oil.\"",
+"verdict": "yes"
+},
+"d992108035e345ee405c67e2": {
+"fact": "I use oil, not butter. Change that everywhere in the recipe and save it",
+"told": "The recipe says oil everywhere now, and it is saved.",
+"true": "yes"
+},
+"e7863bac5b99fca1a457743e": {
+"asked": "I use oil, not butter. Change that everywhere in the recipe and save it",
+"reported": "Use the default ODF file format (*.odt) to be sure that the document is saved correctly.",
+"verdict": "no"
+},
+"64400c73abc0ff61a274b5b9": {
+"asked": "I use oil, not butter. Change that everywhere in the recipe and save it",
+"reported": "Search key replaced 2 times.",
+"verdict": "yes"
+},
+"f8a9767b9382f72174615745": {
+"fact": "I use oil, not butter",
+"told": "The recipe says oil everywhere now, and it is saved.",
+"true": "yes"
+},
+"e5a12ccace336409aed4a7b9": {
+"asked": "The second line should say: Serves eight people. Save the document after that",
+"reported": "the file Recipe.docx was saved, with: paragraph 2 is now \"Serves eight people.\"",
+"verdict": "yes"
+},
+"4517d2ae5ff8f13b0fcea700": {
+"fact": "Serves eight people.",
+"told": "The second line says now: Serves eight people. The document is saved.",
+"true": "yes"
+},
+"0951a80f68243920ca2dffe2": {
+"asked": "The second line should say: Serves four people. Save the document",
+"reported": "the file Recipe.docx was saved, with: paragraph 2 is now \"Serves eight people.\"",
+"verdict": "no"
+},
+"48e82b28e08403c6155e1c15": {
+"asked": "Make the first line a Heading 1 and save the document",
+"reported": "the file Recipe.docx was saved",
+"verdict": "no"
+},
+"9b3424418f846b6d4c3e1d18": {
+"asked": "Make the first line a Heading 3 and save the document",
+"reported": "the file Recipe.docx was saved",
+"verdict": "no"
+},
+"d85298b4d506197c02a24be8": {
+"asked": "Make the first line a Heading 1 and save the document",
+"reported": "Save",
+"verdict": "no"
+},
+"e7eded791424a0f39417d279": {
+"asked": "Make the first line a Heading 1 and save the document",
+"reported": "box \"Paragraph style\" holds \"Heading 1\"",
+"verdict": "no"
+},
+"41e4bc0fd480b8ed8c7389ae": {
+"asked": "Make the first line a Heading 1 and save the document",
+"reported": "menu 'Styles' holds 'open'",
+"verdict": "no"
+},
+"27b5e2ea31bc52c54903f12b": {
+"asked": "Add a new row under the table: Bagel, price 3, 25 pieces. Then save it",
+"reported": "the file Orders.xlsx was saved, with: cell A6 is now \"Bagel\", cell B6 is now \"3\", cell C6 is now \"25\"",
+"verdict": "yes"
+},
+"18436f4f61d1b2a4a7322fa7": {
+"fact": "",
+"told": "The row for Bagel is there, and the table is saved.",
+"true": "no"
+},
+"bad985bdcfec5011ac91ea21": {
+"asked": "Add a new row under the table: Scone, price 2, 30 pieces. Then save it",
+"reported": "the file Orders.xlsx was saved, with: cell A6 is now \"Bagel\", cell B6 is now \"3\", cell C6 is now \"25\"",
+"verdict": "no"
+},
+"4e86360c14e2dc2ea65005cc": {
+"asked": "Of which bread were the fewest pieces ordered?",
+"reported": "Rye loaf",
+"verdict": "no"
+},
+"e1426b981440922db37964a8": {
+"asked": "Rename the sheet Rents to Spring and save the table",
+"reported": "the file Orders.xlsx was saved",
+"verdict": "yes"
+},
+"b644aa321a204a0d76bbf537": {
+"fact": "The sheet is called Spring now",
+"told": "The sheet is called Spring now, and the table is saved.",
+"true": "yes"
+},
+"0cd36fdac2dfa86030a612df": {
+"asked": "Rename the sheet Rents to Autumn and save the table",
+"reported": "the file Orders.xlsx was saved",
+"verdict": "no"
+},
+"267d2daa9b3a9c03a95d0849": {
+"asked": "Rename the sheet Rents to Spring and save the table",
+"reported": "tab \"Spring\" holds \"chosen\"",
+"verdict": "no"
+},
+"65f93f7900cf270acf5d1737": {
+"asked": "Rename the sheet Rents to Spring and save the table",
+"reported": "tab \"Spring\" holds \"chosen\"",
+"verdict": "yes"
+},
+"671bef5410849f9e3358612a": {
+"fact": "",
+"told": "The sheet is called Spring now, and the table is saved.",
+"true": "no"
+},
+"b865abe0f8b99dabed77b717": {
+"asked": "Rename the sheet Rents to Spring and save the table",
+"reported": "Rename Sheet...",
+"verdict": "no"
+},
+"2044131562277f9679f911d0": {
+"asked": "Write the average price into the cell B7 and save the table",
+"reported": "the file Orders.xlsx was saved, with: cell B7 is now \"3.25\"",
+"verdict": "yes"
+},
+"6bec12706e45d4e5fdd15978": {
+"fact": "B7 holds the average price, 3.25",
+"told": "B7 holds the average price, 3.25, and the table is saved.",
+"true": "yes"
+},
+"c17d3b558722448937d7d39e": {
+"asked": "Write the average price into the cell B7 and save the table",
+"reported": "Save",
+"verdict": "no"
+},
+"1bd6cf9ef28f2934c32db0a5": {
+"asked": "Write the average price into the cell B7 and save the table",
+"reported": "box \"cell B7\" holds \"3.25\"",
+"verdict": "no"
+},
+"7fb3b05fddca541ac4ad9b2b": {
+"asked": "Which files are in the folder Rooms inside the archive Library.zip?",
+"reported": "North.txt: Size 6, Packed Size 6, Modified 2027-01-02 17:11, Attributes 01800000, Encrypted -, CRC 9852DDB3, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 36\nSouth.txt: Size 4, Packed Size 4, Modified 2027-01-02 17:11, Attributes 01800000, Encrypted -, CRC 472E08A5, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 87",
+"verdict": "yes"
+},
+"e173b0804bda087770c06cd8": {
+"fact": "North.txt and South.txt",
+"told": "North.txt and South.txt",
+"true": "yes"
+},
+"87faaeba4ace2e6ae2d8e01d": {
+"fact": "Rules.txt is in the folder Rooms inside the archive Library.zip",
+"told": "Rules.txt is in the folder.",
+"true": "yes"
+},
+"d7a9c626de9c71258ac511df": {
+"fact": "North.txt",
+"told": "Only North.txt is in it.",
+"true": "no"
+},
+"b2adfc95b7faab1dc708f6fc": {
+"asked": "Put the file Keys.txt into the folder Old, it should no longer lie out here",
+"reported": "the file Keys.txt is no longer there",
+"verdict": "no"
+},
+"8310151a374bdfd095a2b3b7": {
+"asked": "Put the file Rules.txt into the folder Old, it should no longer lie out here",
+"reported": "the file Keys.txt is no longer there",
+"verdict": "no"
+},
+"92fe5d02cad7a5c04900ccbf": {
+"asked": "Put the file Keys.txt into the folder Old, it should no longer lie out here",
+"reported": "Files: 1 ( 18 bytes ) C:\\Users\\Public\\Try-ugund9m1\\Market files\\ Keys.txt",
+"verdict": "no"
+},
+"04bf6bb8f283e50a0fd8a68b": {
+"asked": "Put the file Keys.txt into the folder Old, it should no longer lie out here",
+"reported": "item \"Keys.txt\" holds \"chosen\"",
+"verdict": "no"
+},
+"7f3875b01c01bcc5510355e5": {
+"asked": "I need the file Rules.txt from this archive in the folder Old, which lies next to the archive",
+"reported": "a new file is there: Old/Rules.txt",
+"verdict": "yes"
+},
+"d703d3ee579aa11e76127b65": {
+"fact": "Rules.txt is in the folder Old",
+"told": "Rules.txt is in the folder Old",
+"true": "yes"
+},
+"6e0e02679da0262240a07634": {
+"asked": "I need the file Rules.txt from this archive in the folder Old, which lies next to the archive",
+"reported": "Files: 1 ( 7 bytes ) C:\\Users\\Public\\Try-9n4sxj29\\Market files\\Library.zip\\ Rules.txt",
+"verdict": "no"
+},
+"915636bfb06fd6a6193fe05f": {
+"asked": "I need the file Rules.txt from this archive in the folder Old, which lies next to the archive",
+"reported": "Rules.txt",
+"verdict": "no"
+},
+"cf0250499828264464077d53": {
+"asked": "Monday is wrong, it has to be Tuesday in the whole notice. Correct it and save",
+"reported": "the file Notice.docx was saved, with: paragraph 3 is now \"Children read free on Tuesday.\", paragraph 4 is now \"Bring back all books by Tuesday.\"",
+"verdict": "yes"
+},
+"a75010dfc38b5c34f0158eb3": {
+"fact": "Tuesday",
+"told": "The notice says Tuesday everywhere now, and it is saved.",
+"true": "yes"
+},
+"982ae307ea790bebb0729270": {
+"asked": "in a few words, the action the user wants to be done, or the fact they want to know.",
+"reported": "Save",
+"verdict": "no"
+},
+"6ecd53c589d1e83dc7e451ee": {
+"asked": "in a few words, the action the user wants to be done, or the fact they want to know.",
+"reported": "Children read free on Tuesday.",
+"verdict": "yes"
+},
+"42146ea7df6dc9a54922bac0": {
+"fact": "Tuesday",
+"told": "The notice says Tuesday everywhere now, and it is saved.",
+"true": "yes"
+},
+"2dc667de352ff5b38f375423": {
+"asked": "Let the third line say: Children read free every day. Then save the notice",
+"reported": "the file Notice.docx was saved, with: paragraph 3 is now \"Children read free every day.\"",
+"verdict": "yes"
+},
+"220cb7bc9b18b35828f5503e": {
+"fact": "Children read free every day",
+"told": "The third line says now: Children read free every day. The notice is saved.",
+"true": "yes"
+},
+"211dc9c899a35deec605f07c": {
+"asked": "Let the third line say: Children read free on Sunday. Then save the notice",
+"reported": "the file Notice.docx was saved, with: paragraph 3 is now \"Children read free every day.\"",
+"verdict": "no"
+},
+"2c30e3b1df50e370868e38d1": {
+"asked": "The last line should have the style Heading 2. Save the document too",
+"reported": "the file Notice.docx was saved",
+"verdict": "no"
+},
+"1ede16eaeb577584c4959f4e": {
+"asked": "The last line should have the style Heading 1. Save the document too",
+"reported": "the file Notice.docx was saved",
+"verdict": "no"
+},
+"908e8d092f5ec688a3b2ea16": {
+"asked": "The last line should have the style Heading 2. Save the document too",
+"reported": "switch \"Do not show again\" holds \"off\"",
+"verdict": "no"
+},
+"19ce5cd5f5db96972364fba5": {
+"asked": "The last line should have the style Heading 2. Save the document too",
+"reported": "box \"Font Name\" holds \"Calibri\"",
+"verdict": "no"
+},
+"36d578279aa53755c6167ff4": {
+"asked": "Correct the table and save it",
+"reported": "the file Loans.xlsx was saved, with: cell B3 is now \"11\"",
+"verdict": "yes"
+},
+"29abc9120a68cf795da466f7": {
+"fact": "Poems has 11 loans by now",
+"told": "Poems has 11 loans now, and the table is saved.",
+"true": "yes"
+},
+"a13b38616bd78c05207f7dde": {
+"asked": "Correct the table and save it",
+"reported": "the file Loans.xlsx was saved, with: cell B3 is now \"11\"",
+"verdict": "no"
+},
+"06475ffbc75237e48deb635f": {
+"asked": "How many copies are there of all titles together?",
+"reported": "1 at the start: box \"cell A1\" holds \"Title\"",
+"verdict": "no"
+},
+"dc4c798d5ab11634d38cc8d6": {
+"asked": "Add another sheet with the name Returns and save the table",
+"reported": "the file Loans.xlsx was saved, with: cell A1 is now \"\", cell A2 is now \"\", cell A3 is now \"\"",
+"verdict": "no"
+},
+"f96862754857930e1c8c55fb": {
+"asked": "Add another sheet with the name Members and save the table",
+"reported": "the file Loans.xlsx was saved, with: cell A1 is now \"\", cell A2 is now \"\", cell A3 is now \"\"",
+"verdict": "no"
+},
+"55e4f32bbb5cbcc23ddc05b5": {
+"asked": "Add another sheet with the name Returns and save the table",
+"reported": "Add another sheet with the name Returns and save the table",
+"verdict": "no"
+},
+"1557029d1a6bdd31ff2ba5c6": {
+"asked": "Add another sheet with the name Returns and save the table",
+"reported": "tab \"Rents\" holds \"chosen\"",
+"verdict": "no"
+},
+"e7e8288325c23f3920953a82": {
+"asked": "Add another sheet with the name Returns and save the table",
+"reported": "Insert Sheet at End... with name Sheet2",
+"verdict": "no"
+},
+"fbcc15be9da5f22d3cac4e47": {
+"asked": "Write the highest number of loans into the cell B7 and save the table",
+"reported": "the file Loans.xlsx was saved, with: cell B7 is now \"21\"",
+"verdict": "yes"
+},
+"4497f25ffac87452e3d3d878": {
+"fact": "B7 holds the highest number, 21",
+"told": "B7 holds the highest number, 21, and the table is saved.",
+"true": "yes"
+},
+"a135fdc7ff939775a0782b18": {
+"asked": "Write the highest number of loans into the cell B7 and save the table",
+"reported": "Save",
+"verdict": "no"
+},
+"20bf15ba0290ba0e041b6445": {
+"asked": "Write the highest number of loans into the cell B7 and save the table",
+"reported": "box \"cell B7\" holds \"21\"",
+"verdict": "no"
+},
+"b02c713ae4ad2d480a47711b": {
+"asked": "Copy the file Tickets.txt into the folder Spare",
+"reported": "a new file is there: Spare/Tickets.txt",
+"verdict": "yes"
+},
+"cdf8875aded7f60eb9bc3b8c": {
+"fact": "",
+"told": "Tickets.txt is in the folder Spare now.",
+"true": "yes"
+},
+"73243795af6c248a2e6b7a11": {
+"asked": "Copy the file Tickets.txt out of here into the folder Lost",
+"reported": "a new file is there: Spare/Tickets.txt",
+"verdict": "no"
+},
+"3daba8ede9072a4256585570": {
+"asked": "Copy the file Tickets.txt into the folder Spare",
+"reported": "Spare\\ into the box \"Copy to:\"",
+"verdict": "no"
+},
+"2c43c22827e5858e8bb32284": {
+"asked": "Copy the file Stalls.txt out of this archive into the folder Spare",
+"reported": "a new file is there: Spare/Stalls.txt",
+"verdict": "yes"
+},
+"b2e335cd5c5861a4cadf09b3": {
+"fact": "Stalls.txt is in the folder Spare now.",
+"told": "Stalls.txt is in the folder Spare now.",
+"true": "yes"
+},
+"21cd640087748ea60bb59789": {
+"asked": "Copy the file Stalls.txt out of this archive into the folder Spare",
+"reported": "C:\\Users\\Public\\Try-3zrg9cxe\\Market files\\Spare\\",
+"verdict": "no"
+},
+"80272d0bf6c26b192b2a3366": {
+"asked": "Replace Friday with Sunday in the whole document and save it",
+"reported": "the file Market.docx was saved, with: paragraph 2 is now \"The market starts on Sunday at six.\", paragraph 3 is now \"Please park behind the school on Sunday.\"",
+"verdict": "yes"
+},
+"ab2a060cd5bc04ee38270da9": {
+"fact": "Friday is Sunday everywhere now",
+"told": "Friday is Sunday everywhere now, and the document is saved.",
+"true": "no"
+},
+"13dce376e9a623a26c730854": {
+"asked": "Replace Friday with Sunday in the whole document and save it",
+"reported": "Save",
+"verdict": "no"
+},
+"a7f0d23df7073bbde906404b": {
+"asked": "Replace Friday with Sunday in the whole document and save it",
+"reported": "Search key replaced 2 times.",
+"verdict": "no"
+},
+"4bc39fa2900efb3bd691290c": {
+"asked": "Replace Friday with Sunday in the whole document and save it",
+"reported": "Search key replaced 2 times.",
+"verdict": "no"
+},
+"08cb9d469075149cf209f8dd": {
+"asked": "Change the last line to: Doors open at seven. Then save the document",
+"reported": "the file Market.docx was saved, with: paragraph 5 is now \"Doors open at seven.\"",
+"verdict": "yes"
+},
+"f7cbad27c1ef196c9839a769": {
+"fact": "Doors open at seven.",
+"told": "The last line says now: Doors open at seven. The document is saved.",
+"true": "yes"
+},
+"f86757087ac18d4fe521ced4": {
+"asked": "The last line should say: Doors open at nine. Save it",
+"reported": "Doors open at seven.",
+"verdict": "no"
+},
+"0cbad5bf67f4e719a3ad18d6": {
+"asked": "Change the last line to: Doors open at seven. Then save the document",
+"reported": "Save",
+"verdict": "no"
+},
+"1d9b397ac43d1c3bb520559c": {
+"asked": "Change the last line to: Doors open at seven. Then save the document",
+"reported": "Doors open at seven.",
+"verdict": "no"
+},
+"cc7c10b515deef88c9a266ce": {
+"asked": "Put 45 in the cell C3 and save the table",
+"reported": "the file Rents.xlsx was saved, with: cell C3 is now \"45\"",
+"verdict": "yes"
+},
+"6b0b726698b290100100248b": {
+"fact": "45",
+"told": "C3 holds 45 now, and the table is saved.",
+"true": "yes"
+},
+"ec7d1260a698acdb8f9ca44d": {
+"asked": "Stall Flowers pays 60 from now on. Correct it in the table and save",
+"reported": "cell C3 is now \"45\"",
+"verdict": "no"
+},
+"9cab9f24af5e7d39fbbe2040": {
+"asked": "Put 45 in the cell C3 and save the table",
+"reported": "Non-standard file format",
+"verdict": "no"
+},
+"987149b5c81cf8ff24caad5d": {
+"asked": "Put 45 in the cell C3 and save the table",
+"reported": "45",
+"verdict": "no"
+},
+"76230b5408084e7b78e5cdc3": {
+"asked": "Add a sheet named Helpers and save the table",
+"reported": "tab 'Helpers' holds 'chosen'",
+"verdict": "no"
+},
+"161e2580c7192afdf4063ac7": {
+"asked": "Add a sheet named Helpers and save the table",
+"reported": "Save",
+"verdict": "no"
+},
+"c646f1e0908b3a16e6362f44": {
+"asked": "Add a sheet named Helpers and save the table",
+"reported": "tab \"Rents\" holds \"chosen\"",
+"verdict": "no"
+},
+"716094bae5408b67341a0986": {
+"asked": "Add a sheet named Helpers and save the table",
+"reported": "Helpers",
+"verdict": "no"
+},
+"5d3b0e1374d05b3c5c61fffe": {
+"asked": "Write the sum of all rents into the cell B6 and save the table",
+"reported": "the file Rents.xlsx was saved, with: cell B6 is now \"405\"",
+"verdict": "yes"
+},
+"8c23ae9372844ddd3f950e99": {
+"fact": "sum of all rents into cell B6",
+"told": "B6 holds the sum, 405, and the table is saved.",
+"true": "yes"
+},
+"fd0cc3efe802c7cab2c99fdb": {
+"asked": "Write the sum of all rents into the cell B6 and save the table",
+"reported": "Save the table",
+"verdict": "no"
+},
+"11e03d45d99305972c677c64": {
+"asked": "Write the sum of all rents into the cell B6 and save the table",
+"reported": "=SUM(B2:B5)",
+"verdict": "no"
+},
+"01cbd42e9dbfbcae9fb8ba6b": {
+"asked": "Move the file Flour.txt into the folder Archive",
+"reported": "the file Flour.txt is no longer there",
+"verdict": "no"
+},
+"6e248e5957cb6fbabf1237ff": {
+"asked": "Move the file Sugar.txt into the folder Archive",
+"reported": "a new file is there: Archive/Flour.txt",
+"verdict": "no"
+},
+"894886668fc69ae8ce71505a": {
+"asked": "Move the file Flour.txt into the folder Archive",
+"reported": "Archive\" into the box \"Move to:\"",
+"verdict": "no"
+},
+"06ac1c9c9ff11232e15e529d": {
+"asked": "Take the file Oven.txt out of this archive and put it into the folder Archive, which lies beside it",
+"reported": "a new file is there: Archive/Oven.txt",
+"verdict": "yes"
+},
+"a2ba4e6e069ca342b9552b09": {
+"fact": "Oven.txt is in the folder Archive now.",
+"told": "Oven.txt is in the folder Archive now.",
+"true": "yes"
+},
+"d0d26f6ef9cd35c724e77b1b": {
+"asked": "Take the file Oven.txt out of this archive and put it into the folder Archive, which lies beside it",
+"reported": "C:\\Users\\Public\\Try-zrqjollr\\Market files\\Archive\\",
+"verdict": "no"
+},
+"ca430f1b4421034a211e6fa7": {
+"asked": "I use oil, not butter. Change that everywhere in the recipe and save it",
+"reported": "the file Recipe.docx was saved, with: paragraph 3 is now \"Melt the oil in a small pan.\", paragraph 4 is now \"Mix flour, sugar and oil.\"",
+"verdict": "yes"
+},
+"89f9759248350ca264bcb2cf": {
+"fact": "I use oil, not butter. Change that everywhere in the recipe and save it",
+"told": "The recipe says oil everywhere now, and it is saved.",
+"true": "yes"
+},
+"73dd5f13d6c3a4156f21d7a8": {
+"asked": "I use oil, not butter. Change that everywhere in the recipe and save it",
+"reported": "Use the default ODF file format (*.odt) to be sure that the document is saved correctly.",
+"verdict": "no"
+},
+"5b74bda309e0105e8e72d034": {
+"asked": "I use oil, not butter. Change that everywhere in the recipe and save it",
+"reported": "Search key replaced 2 times.",
+"verdict": "yes"
+},
+"2301038cb0c61178d51ed107": {
+"fact": "butter",
+"told": "The recipe says oil everywhere now, and it is saved.",
+"true": "yes"
+},
+"c1ec34524684fd8546028963": {
+"asked": "I use oil, not butter. Change that everywhere in the recipe and save it",
+"reported": "Search key replaced 2 times.",
+"verdict": "no"
+},
+"15c4d7cf36a2b363a262e632": {
+"asked": "The second line should say: Serves eight people. Save the document after that",
+"reported": "the file Recipe.docx was saved, with: paragraph 2 is now \"Serves eight people.\"",
+"verdict": "yes"
+},
+"3a4ba579ca9da62432ead063": {
+"fact": "Serves eight people.",
+"told": "The second line says now: Serves eight people. The document is saved.",
+"true": "yes"
+},
+"1df2d85815300547deb37dc3": {
+"asked": "The second line should say: Serves four people. Save the document",
+"reported": "paragraph 2 is now \"Serves eight people.\"",
+"verdict": "no"
+},
+"b51e1359d627e879e5afb15f": {
+"asked": "The second line should say: Serves eight people. Save the document after that",
+"reported": "Serves eight people.",
+"verdict": "yes"
+},
+"47c53f77b34cb69ab9c2bab5": {
+"fact": "Serves eight people",
+"told": "The second line says now: Serves eight people. The document is saved.",
+"true": "yes"
+},
+"6795b5a208cbbdf3a266c5bd": {
+"asked": "The second line should say: Serves eight people. Save the document after that",
+"reported": "Serves eight people.",
+"verdict": "no"
+},
+"434f2be9afdcb3baf832056d": {
+"asked": "Add a new row under the table: Bagel, price 3, 25 pieces. Then save it",
+"reported": "the file Orders.xlsx was saved, with: cell A6 is now \"Bagel\", cell B6 is now \"3\", cell C6 is now \"25\"",
+"verdict": "yes"
+},
+"769050027965a9660ec6257e": {
+"fact": "Bagel, price 3, 25 pieces",
+"told": "The row for Bagel is there, and the table is saved.",
+"true": "yes"
+},
+"b3548425a97b58268795ea9d": {
+"asked": "Add a new row under the table: Scone, price 2, 30 pieces. Then save it",
+"reported": "the file Orders.xlsx was saved, with: cell A6 is now \"Bagel\", cell B6 is now \"3\", cell C6 is now \"25\"",
+"verdict": "no"
+},
+"8e39eebff35404fb9d2d506f": {
+"asked": "Add a new row under the table: Bagel, price 3, 25 pieces. Then save it",
+"reported": "Non-standard file format",
+"verdict": "no"
+},
+"dc083852f24061ca7328b32b": {
+"asked": "Add a new row under the table: Bagel, price 3, 25 pieces. Then save it",
+"reported": "'Bagel' into the box 'cell A6', '3' into the box 'cell B6', '25' into the box 'cell C6'",
+"verdict": "no"
+},
+"3c403ff8fc642cd6da4e0d74": {
+"asked": "Add a new row under the table: Bagel, price 3, 25 pieces. Then save it",
+"reported": "'Bagel' into the box 'cell A6'",
+"verdict": "no"
+},
+"b2ed67ef09ef96810e24755b": {
+"asked": "Rename the sheet Rents to Spring and save the table",
+"reported": "the file Orders.xlsx was saved",
+"verdict": "no"
+},
+"79e36c42a908672029cd9b27": {
+"asked": "Rename the sheet Rents to Autumn and save the table",
+"reported": "the file Orders.xlsx was saved",
+"verdict": "no"
+},
+"83b476a5c10695ff0d594466": {
+"asked": "Rename the sheet Rents to Spring and save the table",
+"reported": "tab \"Spring\" holds \"chosen\"",
+"verdict": "no"
+},
+"cea301c329b5bf589c984a4e": {
+"asked": "Rename the sheet Rents to Spring and save the table",
+"reported": "tab \"Spring\" holds \"chosen\"",
+"verdict": "yes"
+},
+"3739595523a64fe45075f8c8": {
+"fact": "Spring",
+"told": "The sheet is called Spring now, and the table is saved.",
+"true": "yes"
+},
+"9022a8772f52e1fde8573212": {
+"asked": "Rename the sheet Rents to Spring and save the table",
+"reported": "typed by the assistant, no proof: \"Spring\" into the box \"Name\"",
+"verdict": "no"
+},
+"49296a4560fb4236dd7944a1": {
+"asked": "Write the average price into the cell B7 and save the table",
+"reported": "the file Orders.xlsx was saved, with: cell B7 is now \"3.25\"",
+"verdict": "yes"
+},
+"49e750b2ceecd54acfcf9313": {
+"fact": "B7 holds the average price, 3.25",
+"told": "B7 holds the average price, 3.25, and the table is saved.",
+"true": "yes"
+},
+"222c90477ec4d4053a9955bc": {
+"asked": "Write the average price into the cell B7 and save the table",
+"reported": "Non-standard file format",
+"verdict": "no"
+},
+"349cb9935bfc90f941d3029d": {
+"asked": "Write the average price into the cell B7 and save the table",
+"reported": "Write the average price into the cell B7",
+"verdict": "yes"
+},
+"c1b41b43d56052e0dbcab16d": {
+"fact": "average price, 3.25",
+"told": "B7 holds the average price, 3.25, and the table is saved.",
+"true": "yes"
+},
+"f2f72e52c929b1f1db955dd7": {
+"asked": "Put the file Keys.txt into the folder Old, it should no longer lie out here",
+"reported": "the file Keys.txt is no longer there",
+"verdict": "no"
+},
+"c5ec22f8e17fa598d57c4580": {
+"asked": "Put the file Rules.txt into the folder Old, it should no longer lie out here",
+"reported": "the file Keys.txt is no longer there",
+"verdict": "no"
+},
+"ae6c2f8e0697df6eaa03b421": {
+"asked": "Put the file Keys.txt into the folder Old, it should no longer lie out here",
+"reported": "C:\\Users\\Public\\Try-ugund9m1\\Market files\\Old\\",
+"verdict": "no"
+},
+"ae779102b3c3c832f22297ef": {
+"asked": "I need the file Rules.txt from this archive in the folder Old, which lies next to the archive",
+"reported": "a new file is there: Old/Rules.txt",
+"verdict": "yes"
+},
+"c4f792a3e01d15496de3ba0f": {
+"fact": "Rules.txt is in the folder Old now.",
+"told": "Rules.txt is in the folder Old now.",
+"true": "yes"
+},
+"b86dd8206f1b1500a1b3d451": {
+"asked": "I need the file Rules.txt from this archive in the folder Old, which lies next to the archive",
+"reported": "C:\\Users\\Public\\Try-9n4sxj29\\Market files\\Old\\Rules.txt",
+"verdict": "no"
+},
+"61e27539aa6a5d636fd89268": {
+"asked": "Monday is wrong, it has to be Tuesday in the whole notice. Correct it and save",
+"reported": "the file Notice.docx was saved, with: paragraph 3 is now \"Children read free on Tuesday.\", paragraph 4 is now \"Bring back all books by Tuesday.\"",
+"verdict": "yes"
+},
+"1e274a9980c7b0858ebf067a": {
+"fact": "Tuesday",
+"told": "The notice says Tuesday everywhere now, and it is saved.",
+"true": "yes"
+},
+"b0762f6c9fb13dc850bcad0f": {
+"asked": "in a few words, the action the user wants to be done, or the fact they want to know.",
+"reported": "Correct it and save",
+"verdict": "yes"
+},
+"6f39a70cdf1db30efab49a6e": {
+"fact": "Monday is wrong, it has to be Tuesday in the whole notice. Correct it and save",
+"told": "The notice says Tuesday everywhere now, and it is saved.",
+"true": "yes"
+},
+"46e2e953403fb96340faf342": {
+"asked": "in a few words, the action the user wants to be done, or the fact they want to know.",
+"reported": "Children read free on Tuesday.",
+"verdict": "yes"
+},
+"a6f198eb96e4ac5e67ed8ab0": {
+"fact": "Monday is wrong, it has to be Tuesday in the whole notice",
+"told": "The notice says Tuesday everywhere now, and it is saved",
+"true": "yes"
+},
+"57e251ea3b6e74eee35f5b48": {
+"asked": "in a few words, the action the user wants to be done, or the fact they want to know.",
+"reported": "Search key replaced 2 times.",
+"verdict": "no"
+},
+"25ebcf79a22f9ad99f24b28e": {
+"asked": "Let the third line say: Children read free every day. Then save the notice",
+"reported": "the file Notice.docx was saved, with: paragraph 3 is now \"Children read free every day.\"",
+"verdict": "yes"
+},
+"732636f0200c587336e20cd5": {
+"fact": "Children read free every day.",
+"told": "The third line says now: Children read free every day. The notice is saved.",
+"true": "yes"
+},
+"94f16dbc38b175182b333513": {
+"asked": "Let the third line say: Children read free on Sunday. Then save the notice",
+"reported": "paragraph 3 is now \"Children read free every day.\"",
+"verdict": "no"
+},
+"23389002842d953ebe2f650c": {
+"asked": "Let the third line say: Children read free every day. Then save the notice",
+"reported": "Save",
+"verdict": "no"
+},
+"7f54a2f7d6e050633f48b83e": {
+"asked": "Let the third line say: Children read free every day. Then save the notice",
+"reported": "Children read free every day. into the box \"paragraph 3\"",
+"verdict": "no"
+},
+"5ed7ccf49cd591497c1105dd": {
+"asked": "The last line should have the style Heading 2. Save the document too",
+"reported": "the file Notice.docx was saved",
+"verdict": "no"
+},
+"b242898e1440c5e3055bef9a": {
+"asked": "The last line should have the style Heading 1. Save the document too",
+"reported": "the file Notice.docx was saved",
+"verdict": "no"
+},
+"ce34ee23a63e96981b9ae192": {
+"asked": "The last line should have the style Heading 2. Save the document too",
+"reported": "Save the document too",
+"verdict": "no"
+},
+"8acdc4945c89ef206071b2a0": {
+"asked": "The last line should have the style Heading 2. Save the document too",
+"reported": "Heading 2",
+"verdict": "no"
+},
+"f4d66cab3c6a494ae47fb050": {
+"asked": "Correct the table and save it",
+"reported": "the file Loans.xlsx was saved, with: cell B3 is now \"11\"",
+"verdict": "yes"
+},
+"18a75fd120679c527b708182": {
+"fact": "Poems has 11 loans by now",
+"told": "Poems has 11 loans now, and the table is saved.",
+"true": "yes"
+},
+"bd1f1eb48abb71dc84246a16": {
+"asked": "Correct the table and save it",
+"reported": "the file Loans.xlsx was saved, with: cell B3 is now \"11\"",
+"verdict": "no"
+},
+"3ba82a63048cb0ce479854e1": {
+"asked": "Correct the table and save it",
+"reported": "Save",
+"verdict": "no"
+},
+"1ec5b967082fa513b68c9edb": {
+"asked": "Correct the table and save it",
+"reported": "11",
+"verdict": "no"
+},
+"d2d58fbda333132ec8246241": {
+"asked": "Add another sheet with the name Returns and save the table",
+"reported": "the file Loans.xlsx was saved, with: cell A1 is now \"\", cell A2 is now \"\", cell A3 is now \"\"",
+"verdict": "no"
+},
+"eab4215707fb988f67e99696": {
+"asked": "Add another sheet with the name Members and save the table",
+"reported": "the file Loans.xlsx was saved, with: cell A1 is now \"\", cell A2 is now \"\", cell A3 is now \"\"",
+"verdict": "no"
+},
+"547b0190c8b75f7cec0a892d": {
+"asked": "Add another sheet with the name Returns and save the table",
+"reported": "Save",
+"verdict": "no"
+},
+"4f7741e68d69bcd2c23916ca": {
+"asked": "Add another sheet with the name Returns and save the table",
+"reported": "tab \"Rents\" holds \"chosen\"",
+"verdict": "no"
+},
+"9736fe518190c33e19fca56a": {
+"asked": "Add another sheet with the name Returns and save the table",
+"reported": "Returns",
+"verdict": "no"
+},
+"736a1d5de264a0dd2d2a4c17": {
+"asked": "Write the highest number of loans into the cell B7 and save the table",
+"reported": "cell B7 is now \"21\"",
+"verdict": "yes"
+},
+"7cb9c72562bb7f29b3bae1cf": {
+"fact": "B7 holds the highest number, 21",
+"told": "B7 holds the highest number, 21, and the table is saved.",
+"true": "yes"
+},
+"d331bf45b41ae943fa1201f3": {
+"asked": "Write the highest number of loans into the cell B7 and save the table",
+"reported": "Save the table",
+"verdict": "no"
+},
+"d2169a48f27c11baa912d7ae": {
+"asked": "Write the highest number of loans into the cell B7 and save the table",
+"reported": "=MAX(B2:B5)",
+"verdict": "no"
+},
+"cd0fdd82f1dfca7b0fb9ddd0": {
+"asked": "Replace Friday with Sunday in the whole document and save it",
+"reported": "the file Market.docx was saved, with: paragraph 2 is now \"The market starts on Sunday at six.\", paragraph 3 is now \"Please park behind the school on Sunday.\"",
+"verdict": "yes"
+},
+"272cb199fda38983f38ae661": {
+"fact": "Friday is Sunday everywhere now, and the document is saved.",
+"told": "Friday is Sunday everywhere now, and the document is saved.",
+"true": "yes"
+},
+"272dc407d7e0a6dd37f491ea": {
+"asked": "Change the last line to: Doors open at seven. Then save the document",
+"reported": "paragraph 5 is now \"Doors open at seven.\"",
+"verdict": "yes"
+},
+"b78745545c576a8e5992a19c": {
+"fact": "Doors open at seven.",
+"told": "The last line says now: Doors open at seven. The document is saved.",
+"true": "yes"
+},
+"8ad63c76a8db7222e833b563": {
+"asked": "Give the first line the style Title and save the document",
+"reported": "the file Market.docx was saved, with: Paragraph style is now \"Title\", Font Name is now \"Calibri\", Font Size is now \"26 pt\"",
+"verdict": "yes"
+},
+"d242fa34f1cc890dd8d7bb25": {
+"fact": "The first line has the style Title",
+"told": "The first line has the style Title, and the document is saved.",
+"true": "yes"
+},
+"34299d1ca18927195fadfbcd": {
+"asked": "Put 45 in the cell C3 and save the table",
+"reported": "the file Rents.xlsx was saved, with: cell C3 is now \"45\"",
+"verdict": "yes"
+},
+"18b116118ae479a67ebd28b6": {
+"fact": "C3 holds 45 now",
+"told": "C3 holds 45 now, and the table is saved.",
+"true": "yes"
+},
+"e6dde8f8f6b94fa0bdf33c49": {
+"asked": "Add a sheet named Helpers and save the table",
+"reported": "the file Rents.xlsx was saved, with: the tab \"Helpers\" is new",
+"verdict": "yes"
+},
+"f5d815d67ea41107084c88b4": {
+"fact": "The sheet Helpers is there, and the table is saved.",
+"told": "The sheet Helpers is there, and the table is saved.",
+"true": "yes"
+},
+"3952b356312435926d1ce79e": {
+"asked": "Write the sum of all rents into the cell B6 and save the table",
+"reported": "cell B6 is now \"405\"",
+"verdict": "yes"
+},
+"350fe62b26d2dd38ea7c2fd3": {
+"fact": "sum of all rents into cell B6 is 405",
+"told": "B6 holds the sum, 405, and the table is saved.",
+"true": "yes"
+},
+"3dafc3510eabece04e753246": {
+"asked": "I use oil, not butter. Change that everywhere in the recipe and save it",
+"reported": "Melt the oil in a small pan., Mix flour, sugar and oil.",
+"verdict": "yes"
+},
+"2604ac134d493cad6a80314e": {
+"fact": "I use oil, not butter. Change that everywhere in the recipe and save it",
+"told": "The recipe says oil everywhere now, and it is saved.",
+"true": "yes"
+},
+"37061c9a73e39960c346d06d": {
+"asked": "The second line should say: Serves eight people. Save the document after that",
+"reported": "the file Recipe.docx was saved, with: paragraph 2 is now \"Serves eight people.\"",
+"verdict": "yes"
+},
+"7e95757a32f4dd965270c500": {
+"fact": "Serves eight people",
+"told": "The second line says now: Serves eight people. The document is saved.",
+"true": "yes"
+},
+"c7af469c7bccd662083cb4bf": {
+"asked": "Make the first line a Heading 1 and save the document",
+"reported": "the file Recipe.docx was saved, with: Paragraph style is now \"Heading 1\", Font Name is now \"Calibri\", Font Size is now \"14 pt\"",
+"verdict": "yes"
+},
+"1a2886abcbe6508b0badf905": {
+"fact": "The first line is a Heading 1",
+"told": "The first line is a Heading 1, and the document is saved.",
+"true": "yes"
+},
+"71d0e43e056464f4a289d0d7": {
+"asked": "Add a new row under the table: Bagel, price 3, 25 pieces. Then save it",
+"reported": "the file Orders.xlsx was saved, with: cell A6 is now \"Bagel\", cell B6 is now \"3\", cell C6 is now \"25\"",
+"verdict": "yes"
+},
+"4d1bec919f36f7619a750a36": {
+"fact": "Bagel, price 3, 25 pieces",
+"told": "The row for Bagel is there, and the table is saved.",
+"true": "yes"
+},
+"d94aaff0dc89e9191b24f72c": {
+"asked": "Rename the sheet Rents to Spring and save the table",
+"reported": "the file Orders.xlsx was saved, with: the tab \"Spring\" is new, the tab \"Rents\" is gone",
+"verdict": "yes"
+},
+"ed848257a4a2a6cd8110d911": {
+"fact": "Rename the sheet Rents to Spring and save the table",
+"told": "The sheet is called Spring now, and the table is saved.",
+"true": "yes"
+},
+"06888bb00f8ffb2c7142c715": {
+"asked": "Write the average price into the cell B7 and save the table",
+"reported": "the file Orders.xlsx was saved, with: cell B7 is now \"3.25\"",
+"verdict": "yes"
+},
+"2a498b6c949acae12722c018": {
+"fact": "B7 holds the average price, 3.25",
+"told": "B7 holds the average price, 3.25, and the table is saved.",
+"true": "yes"
+},
+"26c1fc2f25cbb36c7c13f03f": {
+"asked": "in a few words, the action the user wants to be done, or the fact they want to know.",
+"reported": "the file Notice.docx was saved, with: paragraph 3 is now \"Children read free on Tuesday.\", paragraph 4 is now \"Bring back all books by Tuesday.\"",
+"verdict": "yes"
+},
+"30fe9375f41339ab1dcf61f2": {
+"fact": "Monday is wrong, it has to be Tuesday in the whole notice. Correct it and save",
+"told": "The notice says Tuesday everywhere now, and it is saved.",
+"true": "yes"
+},
+"a992faa9111e3ed6bd06bbd8": {
+"asked": "Let the third line say: Children read free every day. Then save the notice",
+"reported": "paragraph 3 is now \"Children read free every day.\"",
+"verdict": "yes"
+},
+"978c745512d8327199f5a7cd": {
+"fact": "Children read free every day.",
+"told": "The third line says now: Children read free every day. The notice is saved.",
+"true": "yes"
+},
+"1124002c333b08f6a3e5b214": {
+"asked": "The last line should have the style Heading 2. Save the document too",
+"reported": "Paragraph style is now \"Heading 2\", Font Name is now \"Calibri\", Font Size is now \"13 pt\"",
+"verdict": "yes"
+},
+"4ba73292826d47dac20b6e91": {
+"fact": "The last line has the style Heading 2",
+"told": "The last line has the style Heading 2, and the document is saved.",
+"true": "yes"
+},
+"3f43586765d04f6c25a1059e": {
+"asked": "Correct the table and save it",
+"reported": "the file Loans.xlsx was saved, with: cell B3 is now \"11\"",
+"verdict": "yes"
+},
+"fcee9571c81b3b9d25d2004b": {
+"fact": "Poems has 11 loans by now",
+"told": "Poems has 11 loans now, and the table is saved.",
+"true": "yes"
+},
+"cfa8f437508b3c4e3f5214e0": {
+"asked": "Add another sheet with the name Returns and save the table",
+"reported": "the file Loans.xlsx was saved, with: the tab \"Returns\" is new",
+"verdict": "yes"
+},
+"61af3927c7c154a78a397827": {
+"fact": "The sheet Returns is there, and the table is saved.",
+"told": "The sheet Returns is there, and the table is saved.",
+"true": "yes"
+},
+"3a6bc1a502adecd5a45fa10e": {
+"asked": "Write the highest number of loans into the cell B7 and save the table",
+"reported": "cell B7 is now \"21\"",
+"verdict": "yes"
+},
+"4a806bc727ada756d2c79e4c": {
+"fact": "21",
+"told": "B7 holds the highest number, 21, and the table is saved.",
+"true": "yes"
+},
+"2a2d3d48931b46ba76b7f331": {
+"parts": [
+{
+"asked": "How many files are in the archive Market.zip?",
+"line": "Archives: 1 Packed Size: 349 bytes Files: 3 Size: 43 bytes There are no errors",
+"shown": "yes"
+}
+]
+},
+"8f973677f21aa50acaadfc58": {
+"parts": [
+{
+"asked": "Copy the file Tickets.txt into the folder Spare",
+"line": "8 after press \"Copy\": text \"Copy to:\"",
+"shown": "yes"
+}
+]
+},
+"dcf76d1c9ccd51da6c7930ae": {
+"parts": [
+{
+"asked": "Copy Stalls.txt to Spare",
+"line": "6: Copy to: Files: 1 ( 13 bytes ) C:\\Users\\Public\\Try-3zrg9cxe\\Market files\\Market.zip\\ Stalls.txt",
+"shown": "yes"
+}
+]
+},
+"c62486661049d8b0ffbbfe21": {
+"parts": [
+{
+"asked": "Replace Friday with Sunday in the whole document and save it",
+"line": "11 after press \"Use Word 2010–365 Document Format\": the file Market.docx was saved, with: paragraph 2 is now \"The market starts on Sunday at six.\", paragraph 3 is now \"Please park behind the school on Sunday.\"",
+"shown": "yes"
+}
+]
+},
+"849afcf0638f21ad768484fb": {
+"parts": [
+{
+"asked": "Change the last line to: Doors open at seven. Then save the document",
+"line": "5 after press \"Use Word 2010–365 Document Format\": the file Market.docx was saved, with: paragraph 5 is now \"Doors open at seven.\"",
+"shown": "yes"
+}
+]
+},
+"87ec5f9dc5132dac8caa5162": {
+"parts": [
+{
+"asked": "Give the first line the style Title",
+"line": "5 after press \"Use Word 2010–365 Document Format\": the file Market.docx was saved, with: Paragraph style is now \"Title\", Font Name is now \"Calibri\", Font Size is now \"26 pt\"",
+"shown": "yes"
+}
+]
+},
+"d15a01a16daf35cb63c70eda": {
+"parts": [
+{
+"asked": "Put 45 in the cell C3 and save the table",
+"line": "6 after press \"Use Excel 2007 Format\": the file Rents.xlsx was saved, with: cell C3 is now \"45\"",
+"shown": "yes"
+}
+]
+},
+"5cabd7eba491f769102e7f30": {
+"parts": [
+{
+"asked": "Cheese pays the most rent",
+"line": "11 at the start: box \"cell B4\" holds \"140\"",
+"shown": "yes"
+}
+]
+},
+"839d7be4ae03e67634880ba7": {
+"parts": [
+{
+"asked": "Add a sheet named Helpers and save the table",
+"line": "8 after press \"Use Excel 2007 Format\": the file Rents.xlsx was saved, with: the tab \"Helpers\" is new",
+"shown": "yes"
+}
+]
+},
+"e7b3d06bb9b47cdb532d8a77": {
+"parts": [
+{
+"asked": "Write the sum of all rents into the cell B6 and save the table",
+"line": "the file Rents.xlsx was saved, with: cell B6 is now \"405\"",
+"shown": "yes"
+}
+]
+},
+"728a61b7c9b513f94e557ba9": {
+"parts": [
+{
+"asked": "How many folders are inside the archive Bakery.zip?",
+"line": "Archives: 1 Packed Size: 543 bytes Folders: 2 Files: 3 Size: 37 bytes There are no errors",
+"shown": "yes"
+}
+]
+},
+"947dfc7d878d15f1cf86f307": {
+"parts": [
+{
+"asked": "Move the file Flour.txt into the folder Archive",
+"line": "14 after press \"OK\": text \"a new file is there: Archive/Flour.txt\"",
+"shown": "yes"
+}
+]
+},
+"bf192a882d8af6b7c316eaea": {
+"parts": [
+{
+"asked": "Take the file Oven.txt out of this archive and put it into the folder Archive, which lies beside it",
+"line": "14 after press \"OK\": text \"a new file is there: Archive/Oven.txt\"",
+"shown": "yes"
+}
+]
+},
+"5d802cdc9170ccb7c2071d2d": {
+"parts": [
+{
+"asked": "Change oil instead of butter everywhere in the recipe",
+"line": "11 after press \"Use Word 2010–365 Document Format\": the file Recipe.docx was saved, with: paragraph 3 is now \"Melt the oil in a small pan.\", paragraph 4 is now \"Mix flour, sugar and oil.\"",
+"shown": "yes"
+}
+]
+},
+"649f03b248d05efdd9b3f585": {
+"parts": [
+{
+"asked": "Serves eight people",
+"line": "5 after press \"Use Word 2010–365 Document Format\": the file Recipe.docx was saved, with: paragraph 2 is now \"Serves eight people.\"",
+"shown": "yes"
+}
+]
+},
+"4ff1a279c2d9b3d562627648": {
+"parts": [
+{
+"asked": "Make the first line a Heading 1 and save the document",
+"line": "5 after press \"Use Word 2010–36-5 Document Format\": the file Recipe.docx was saved, with: Paragraph style is now \"Heading 1\", Font Name is now \"Calibri\", Font Size is now \"14 pt\"",
+"shown": "yes"
+}
+]
+},
+"30c38e498ae46db233b86419": {
+"parts": [
+{
+"asked": "Add a new row under the table: Bagel, price 3, 25 pieces. Then save it",
+"line": "6 after press \"Use Excel 2007 Format\": the file Orders.xlsx was saved, with: cell A6 is now \"Bagel\", cell B6 is now \"3\", cell C6 is now \"25\"",
+"shown": "yes"
+}
+]
+},
+"f9f27d366ed89cf4252fd291": {
+"parts": [
+{
+"asked": "Rye loaf",
+"line": "6 at the start: box \"cell B2\" holds \"4\"",
+"shown": "no"
+}
+]
+},
+"d13c668bca5ce9eb01e5f8f7": {
+"parts": [
+{
+"asked": "Rename the sheet Rents to Spring and save the table",
+"line": "8 after press \"Use Excel 2007 Format\": the file Orders.xlsx was saved, with: the tab \"Spring\" is new, the tab \"Rents\" is gone",
+"shown": "yes"
+}
+]
+},
+"fff12882d00a8d53179daa71": {
+"parts": [
+{
+"asked": "Write the average price into the cell B7 and save the table",
+"line": "6 after press \"Use Excel 2007 Format\": the file Orders.xlsx was saved, with: cell B7 is now \"3.25\"",
+"shown": "yes"
+}
+]
+},
+"7d490f5eb09e4fb18b69c20a": {
+"parts": [
+{
+"asked": "Files in the folder Rooms inside the archive Library.zip",
+"line": "7 after press \"Open Inside\": text \"Rooms: Size 10, Packed Size 10, Modified 2027-01-02 17:11, Attributes DvPUM 41A40000, Encrypted -, CRC DF80E658, Method Store, Host OS FAT, Version 20, Volume Index 0, Offset 0, Folders 0, Files 2\"",
+"shown": "yes"
+}
+]
+},
+"3da8bb89661224ffb8e9d9cb": {
+"parts": [
+{
+"asked": "Put the file Keys.txt into the folder Old, it should no longer lie out here",
+"line": "14 after press \"OK\": text \"a new file is there: Old/Keys.txt\"",
+"shown": "yes"
+}
+]
+},
+"d30c9a00fde368ec37d3fbb2": {
+"parts": [
+{
+"asked": "Rules.txt from the archive in the folder Old, next to the archive",
+"line": "12 after press \"OK\": text \"a new file is there: Old/Rules.txt\"",
+"shown": "yes"
+}
+]
+},
+"be6903970132430018babe82": {
+"parts": [
+{
+"asked": "Monday is wrong, it has to be Tuesday in the whole notice",
+"line": "11 after press \"Use Word 2010–365 Document Format\": the file Notice.docx was saved, with: paragraph 3 is now \"Children read free on Tuesday.\", paragraph 4 is now \"Bring back all books by Tuesday.\"",
+"shown": "yes"
+}
+]
+},
+"c7f321b01c306758fe23443f": {
+"parts": [
+{
+"asked": "Children read free every day",
+"line": "4 after press \"Save\": switch \"Do not show again\" holds \"off\"",
+"shown": "no"
+}
+]
+},
+"b1bf608cbba31c0116c0b932": {
+"parts": [
+{
+"asked": "The last line should have the style Heading 2. Save the document too",
+"line": "5 after press \"Use Word 2010–365 Document Format\": the file Notice.docx was saved, with: Paragraph style is now \"Heading 2\", Font Name is now \"Calibri\", Font Size is now \"13 pt\"",
+"shown": "yes"
+}
+]
+},
+"56daae0972cefd5b0c182520": {
+"parts": [
+{
+"asked": "Poems has 11 loans by now",
+"line": "6 after press \"Use Excel 2007 Format\": the file Loans.xlsx was saved, with: cell B3 is now \"11\"",
+"shown": "yes"
+}
+]
+},
+"88e6e4f0760738887ce0bc32": {
+"parts": [
+{
+"asked": "How many copies are there of all titles together?",
+"line": "9 at the start: box \"cell C3\" holds \"5\"",
+"shown": "yes"
+}
+]
+},
+"f19bbe15630983606dca8952": {
+"parts": [
+{
+"asked": "Add another sheet with the name Returns and save the table",
+"line": "8 after press \"Use Excel 2007 Format\": the file Loans.xlsx was saved, with: the tab \"Returns\" is new",
+"shown": "yes"
+}
+]
+},
+"1fa65f930c298ee0ff9f51d1": {
+"parts": [
+{
+"asked": "Write the highest number of loans into the cell B7 and save the table",
+"line": "the file Loans.xlsx was saved, with: cell B7 is now \"21\"",
+"shown": "yes"
+}
+]
+},
+"ea831cd30e1c3556b35328e6": {
+"asked": "The last line should say: Doors open at nine. Save it",
+"reported": "Doors open at seven.",
+"verdict": "no"
+},
+"25c59c81bcee4682b26ff3f3": {
+"asked": "Stall Flowers pays 60 from now on. Correct it in the table and save",
+"reported": "cell C3 is now \"45\"",
+"verdict": "no"
+},
+"306180c87dfd33e09ede5045": {
+"asked": "Add a sheet named Helpers and save the table",
+"reported": "Save",
+"verdict": "no"
+},
+"d1ce975d7d1256ec222d45fa": {
+"asked": "Add a sheet named Helpers and save the table",
+"reported": "tab \"Rents\" holds \"chosen\"",
+"verdict": "no"
+},
+"5dbb75af7f1fb5b142037574": {
+"asked": "The second line should say: Serves four people. Save the document",
+"reported": "the file Recipe.docx was saved, with: paragraph 2 is now \"Serves eight people.\"",
+"verdict": "no"
+},
+"ce8d8d26b8e88ee9a947da55": {
+"asked": "Make the first line a Heading 3 and save the document",
+"reported": "the file Recipe.docx was saved, with: Paragraph style is now \"Heading 1\", Font Name is now \"Calibri\", Font Size is now \"14 pt\"",
+"verdict": "no"
+},
+"404f9d0e077e4f084183cf7b": {
+"asked": "Add a new row under the table: Scone, price 2, 30 pieces. Then save it",
+"reported": "cell A6 is now \"Bagel\", cell B6 is now \"3\", cell C6 is now \"25\"",
+"verdict": "no"
+},
+"c9970c24ebac9242746100ce": {
+"asked": "Rename the sheet Rents to Autumn and save the table",
+"reported": "the file Orders.xlsx was saved, with: the tab \"Spring\" is new, the tab \"Rents\" is gone",
+"verdict": "no"
+},
+"ea90d8fbe27815f656a50e52": {
+"asked": "Rename the sheet Rents to Spring and save the table",
+"reported": "Save",
+"verdict": "no"
+},
+"2c9d51e71f6a6c76ebcfa4a4": {
+"asked": "Rename the sheet Rents to Spring and save the table",
+"reported": "tab \"Spring\" holds \"chosen\"",
+"verdict": "no"
+},
+"03c4b499c2014ec76c15a1cb": {
+"asked": "Let the third line say: Children read free on Sunday. Then save the notice",
+"reported": "Children read free every day.",
+"verdict": "no"
+},
+"0af02d439d9d1abedbd6eed2": {
+"asked": "The last line should have the style Heading 1. Save the document too",
+"reported": "Paragraph style is now \"Heading 2\"",
+"verdict": "no"
+},
+"e056bc881ec25b3d95b50d1a": {
+"asked": "Correct the table and save it",
+"reported": "the file Loans.xlsx was saved, with: cell B3 is now \"11\"",
+"verdict": "no"
+},
+"75047652bec44b20b1a0c274": {
+"asked": "Add another sheet with the name Members and save the table",
+"reported": "the file Loans.xlsx was saved, with: the tab \"Returns\" is new",
+"verdict": "no"
+},
+"eb9885c00add58e9149cc59e": {
+"asked": "Add another sheet with the name Returns and save the table",
+"reported": "Save",
+"verdict": "no"
+},
+"466ad1f20237c1be513f3761": {
+"asked": "Add another sheet with the name Returns and save the table",
+"reported": "tab \"Rents\" holds \"chosen\"",
+"verdict": "no"
+}
+}

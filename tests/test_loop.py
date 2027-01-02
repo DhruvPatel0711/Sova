@@ -664,3 +664,24 @@ def test_a_step_with_an_unknown_end_is_not_called_failed():
     m, window = Models(go(press(1)), end("Ordered")), Late({"Shop": ["button Look ! looked"]})
     r = Loop(m.act, m.local, lambda step, why, note: True).run("x", window)
     assert r.steps == [] and 'not known whether this worked: press "Look"' in m.asked[1] and "did not work" not in m.asked[1]
+
+
+def test_a_question_is_checked_against_what_the_boxes_hold():
+    """A table is made of boxes, and the check never saw them (experiment 25)."""
+    m = Models(end("Three"), proof='box "cell B1" holds "3"')
+    r, _, _ = run(m, {"Table": ["box cell A1 = Maps", "box cell B1 = 3"]}, "How many maps are there?")
+    assert r.sure
+
+
+def test_what_was_typed_is_still_no_proof():
+    m = Models(go(typed(1, "3")), end("Done"), proof='holds "3"')
+    r, _, _ = run(m, {"Table": ["box Maps"]}, "Write 3 into Maps")
+    assert r.steps and not r.sure
+
+
+def test_a_new_tab_is_a_report():
+    class Tabs(Program):
+        def look(self):
+            return super().look() + [Part("tab", "Returns", "chosen")] * (self.title == "Table 2")
+    m = Models(go(press(1)), end("Added"), proof='tab "Returns" holds "chosen"')
+    assert Loop(m.act, m.local, lambda step, why, note: True).run("Insert the sheet Returns", Tabs({"Table": ["button Insert > Table 2"], "Table 2": []})).sure

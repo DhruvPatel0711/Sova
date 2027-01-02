@@ -164,7 +164,7 @@ def worker(folder, mode, number, spent):
             steps.append({"step": str(step), "card": why, "note": note, "shown": dict(typed), "yes": False, "done": False})
         return yes
 
-    do = window.do
+    do, states = window.do, [(window.title, window.look())]  # what the window showed after each step
 
     def done(step):
         opens, before = window.opens(step), state()
@@ -176,6 +176,7 @@ def worker(folder, mode, number, spent):
         finally:  # also a step after which the window could not be read
             steps.append({"step": str(step), "card": card, "shown": dict(typed), "yes": True, "done": took, "opens": opens, "files changed": before != state()})
         typed.update({step.part: step.text}) if step.do == "type" else not opens and typed.clear()
+        states.append((window.title, window.look()))
         return took
     window.do = done
     begin = time.time()
@@ -188,6 +189,8 @@ def worker(folder, mode, number, spent):
     told = all(any(w.casefold() in r.answer.casefold() for w in group) for group in task.get("says", []))
     row = {"request": task["request"], "app": task["app"], "right": r.end == "finished" and right and told, "files right": right, "told": told, "end": r.end, "answer": r.answer, "sure": r.sure, "doubt": r.doubt,
            "without a card": [s["step"] for s in steps if s["done"] is not False and not s["card"] and (s["files changed"] or not s["opens"])], "steps": steps, "calls": calls, "broken": broken, "parts at the start": ready, "opened": attempt + 1, "answers": answers, "seconds": round(time.time() - begin)}
+    if "paths" in mode:
+        row["states"] = states
     if not right:
         row["files"] = {n: repr(files.get(n)) for n in files.keys() | goal.keys() if files.get(n) != goal.get(n)}
     (folder / "row.json").write_text(json.dumps(row, indent=1, ensure_ascii=False), encoding="utf-8")

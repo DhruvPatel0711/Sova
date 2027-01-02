@@ -160,3 +160,22 @@ def test_a_box_that_is_gone_after_typing_leaves_the_end_open(quick, monkeypatch)
     monkeypatch.setattr(quick, "_type", lambda f, text: True)
     quick.look()
     assert quick.do(Step("type", "Name", "Ada")) is None
+
+
+def test_a_saved_file_is_told_with_its_new_style_and_sheets(tmp_path):
+    """The check of the result doubted right work, because it heard only "the file was saved" (experiment 25)."""
+    (tmp_path / "a.xlsx").write_text("1")
+    f = Folder(tmp_path)
+    at_first = [Part("box", "cell A1", "Bread"), Part("box", "Paragraph style", "Normal"), Part("tab", "Rents", "chosen")]
+    assert f.news(at_first) == []
+    (tmp_path / "a.xlsx").write_text("22")
+    now = [Part("box", "cell A1", ""), Part("box", "Paragraph style", "Title"), Part("tab", "Spring", "chosen")]
+    assert f.news(now) == ['the file a.xlsx was saved, with: Paragraph style is now "Title", the tab "Spring" is new, the tab "Rents" is gone']
+
+
+def test_a_cell_that_was_emptied_is_told_but_not_an_empty_new_sheet(tmp_path):
+    (tmp_path / "a.xlsx").write_text("1")
+    f = Folder(tmp_path)
+    f.news([Part("box", "cell A1", "Bread"), Part("box", "cell A2", "Rye")])
+    (tmp_path / "a.xlsx").write_text("22")
+    assert f.news([Part("box", "cell A1", "Bread"), Part("box", "cell A2", "")]) == ['the file a.xlsx was saved, with: cell A2 is now ""']
