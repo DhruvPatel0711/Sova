@@ -247,7 +247,7 @@ class Assistant:
         store.entry = None
         if how == "resumed":
             store.entry = store.entry_of(text[0])
-        elif how == "back" or acting.keepable(text):
+        elif how == "back" or acting.keepable(" / ".join([*(m["content"] for m in self._asked), text])) and not (UNDO.fullmatch(text) and store.last_is_private()):  # an answer, or an undo, would repeat the secret of the request before it
             store.open_entry(self._asked_entry if self._asked else None)
         store.private = store.entry is None
         try:
@@ -293,6 +293,7 @@ class Assistant:
             self._times["total"] = time.perf_counter() - begin
             self.session.store.measure({"how": how, "outcome": outcome, **self._did, "seconds": {k: round(v, 2) for k, v in self._times.items() if v is not None}, "memory": self.planner.memory()})
             store.entry, store.private = None, False
+            store.tidy()
 
     # --- the history -----------------------------------------------------------
 
