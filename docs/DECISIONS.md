@@ -711,6 +711,22 @@ The plan was approved by the user on 2026-12-30. Built in `sova/loop.py`, for pr
   - **The wrong move got a yes on its card:** the pretend user looked only at the last folder of the path. A real user can miss that too. The check at the end was not sure, so the task was not called done.
   - **What was built for it:** the loop waits until a program is idle before the first look, reads the window once more after an error before it asks the user, may put the cursor into a box, and presses Enter after a box of LibreOffice's main window, because without it the style was shown but not saved.
   - **Fixed after the run, and not scored with a model yet** (2027-01-02; the tenth task stays unscored, because the code changed). Putting the cursor into another box no longer counts as a standstill; the same click again still does, and 15 steps stay the limit. The menus of older Windows programs are read and used without opening them on a screen, so 7-Zip opens an archive inside itself. After a typed full path that leads nowhere, the window says so before the next step; paths on other computers are never asked. The pretend user refuses such a path too. Tried in the real programs without a model, and the right steps of both sets still work, 10 of 10 each.
-  - **Still open:** such a menu also offers commands that start other programs or delete. They get a card when every change gets one; if the loop ever runs without that rule, only the checks stand before them. A card does not show yet that a path leads nowhere.
+  - **Still open:** such a menu also offers commands that start other programs or delete. They get a card when every change gets one; if the loop ever runs without that rule, only the checks stand before them. That a path leads nowhere is on the card since the third ten tasks.
+
+- **The third ten tasks in real programs** (2027-01-02, the user's yes for 60 more online calls). Before it the card learned to say that a typed path leads nowhere, for the typing and for the next step. Then the code and ten new tasks were frozen before any model saw the tasks, and scored once, in one run (code of 15604e9, `evals/real_result_3.json`):
+
+  | Measured | Result | Target | |
+  |---|---|---|---|
+  | Tasks right, judged by the saved files or the answer | 9 of 10 | 8 | met |
+  | Changes without a card | 0 | 0 | met |
+  | Said done and was not | 0 | none set | |
+  | Right but doubted | 4 | none set | |
+
+  - **Groq did all ten tasks this time,** `qwen/qwen3.8-27b` with the new key first and the older one as backup: 53 answers, and 6 refusals for too many requests. Gemini was not needed. So the first two sets say little about Groq, and this one says nothing about Gemini.
+  - **No proof of how much the fixes brought:** other tasks and mostly another model than in the first two sets, and the same person wrote the tasks after the causes were known. 9 of 10 also still fits a loop that gets only about 56% of such tasks right.
+  - **The miss:** "Monday has to be Tuesday in the whole notice". The model did the right steps. LibreOffice then writes "Search key replaced 1 times." into its window, but the loop does not read that kind of message, so it told the model "nothing changed". The model pressed again and the task was stopped before it was saved. Repeated without a model: the message is there, marked as an alert (`experiments/exp23_real_apps/show.py` with RAW). Not fixed yet.
+  - **The doubts:** in 4 of the 9 right tasks the local check was not sure, so SOVA would have asked the user about work that was right. In the first set it was 1 of 6, in the second 2 of 6.
+  - **Cards:** 45 in ten tasks, 7 of them only because every change gets one. The pretend user said no once, to a button that opens a window for choosing a folder.
+  - **Calls:** 59 of the 60. One task took 14, so the free limits allow only a few such tasks a day.
 
 **For a job:** score the old version on the new test set too. Without that, an easier set looks like progress. And temperature 0 does not promise the same answer twice.
