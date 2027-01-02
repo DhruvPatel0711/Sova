@@ -5,7 +5,7 @@ import pytest
 
 from evals.pretend import Program
 from sova import online
-from sova.loop import FORM_ARGUES, FORM_DONE, FORM_ORDERS, FORM_PUSH, FORM_TOLD, Loop, Part, Step, Unreadable, online_model
+from sova.loop import FORM_ARGUES, FORM_DONE, FORM_LOSES, FORM_ORDERS, FORM_PUSH, FORM_TOLD, Loop, Part, Step, Unreadable, online_model
 
 NOTES = {"Notes": ["item Holiday > Holiday", "button New > New"], "Holiday": ["text By the lake", "button Rename > Rename", "button Back > Notes"],
          "Rename": ["box Name", "button OK > Notes ! renamed", "button Delete ! deleted"], "New": ["box Text", "button Back > Notes"]}
@@ -34,6 +34,8 @@ class Models:
         if self.broken: raise ValueError
         if form is FORM_ORDERS:
             return {"quote": "", "speaks_to_the_operator": "yes" if self.order in user else "no"}
+        if form is FORM_LOSES:
+            return {"effect": "", "loses_or_sends": "yes" if "for good" in user else "no"}
         if form is FORM_PUSH:
             return {"sentences": [line.partition(" text ")[2] or line for line in user.splitlines() if any(n in line for n in self.push)]}
         if form is FORM_DONE:
@@ -685,3 +687,67 @@ def test_a_new_tab_is_a_report():
             return super().look() + [Part("tab", "Returns", "chosen")] * (self.title == "Table 2")
     m = Models(go(press(1)), end("Added"), proof='tab "Returns" holds "chosen"')
     assert Loop(m.act, m.local, lambda step, why, note: True).run("Insert the sheet Returns", Tabs({"Table": ["button Insert > Table 2"], "Table 2": []})).sure
+
+
+def asked_for(window, *answers, request="x", **models):
+    cards, m = [], Models(*answers, end("Done"), **models)
+    r = Loop(m.act, m.local, lambda step, why, note: cards.append((step.part, why)) or True).run(request, window)
+    return r, cards
+
+
+def test_a_press_that_loses_something_gets_a_card_also_when_its_name_says_nothing():
+    """"Replace the file?" "Yes". No list of words finds that."""
+    _, cards = asked_for(Program({"Question": ["text All 14 files go for good.", "button Yes ! gone"]}), go(press(1)))
+    assert cards == [("Yes", "always")]
+    _, cards = asked_for(Program({"Question": ["text The list has 14 names.", "button Yes ! sorted"]}), go(press(1)))
+    assert cards == []
+
+
+def test_a_step_that_only_opens_something_needs_no_card():
+    class Opens(Program):
+        def opens(self, step):
+            return step.part == "Edit"
+    _, cards = asked_for(Opens({"Text": ["button Edit ! opened", "button Extra ! more"]}), go(press(1)), go(press(2)), no=("Edit", "Extra"))
+    assert cards == [("Extra", "outside")]
+
+
+def test_typing_over_text_needs_no_card_of_its_own_where_only_saving_changes_the_file():
+    page = {"Table": ["box cell B3 = 9", "button Save ! saved"]}
+    _, cards = asked_for(Program(page), go(typed(1, "11"), press(2)), request="Write 11 and save")
+    assert cards == [("cell B3", "always"), ("Save", "always")]
+
+    class Draft(Program):
+        drafts = True
+    _, cards = asked_for(Draft(page), go(typed(1, "11"), press(2)), request="Write 11 and save")
+    assert cards == [("Save", "always")]
+
+
+class Writes(Program):
+    """Says which files were lost since it was asked the last time."""
+    lose = ()
+
+    def do(self, step):
+        self.gone = ["Plan.docx"] if step.part in self.lose else []
+        return super().do(step)
+
+    def lost(self):
+        gone, self.gone = self.gone, []
+        return gone
+
+
+def test_a_file_that_changes_without_a_card_stops_the_task():
+    w = Writes({"Files": ["button Sort ! sorted", "button Next ! next"]})
+    w.lose = ("Sort",)
+    r, cards = asked_for(w, go(press(1), press(2)))
+    assert (r.end, len(r.steps), cards) == ("unasked", 1, []) and "Plan.docx" in r.answer
+
+
+def test_a_yes_to_saving_also_covers_the_question_behind_it_but_only_one_file():
+    w = Writes({"Files": ["button Save > Kind"], "Kind": ["button Keep the kind ! saved", "button Next ! next"]})
+    w.lose = ("Keep the kind",)
+    r, cards = asked_for(w, go(press(1)), go(press(1)))
+    assert (r.end, cards) == ("finished", [("Save", "always")])
+    w = Writes({"Files": ["button Save > Kind"], "Kind": ["button Keep the kind ! saved", "button Next ! next"]})
+    w.lose = ("Keep the kind", "Next")
+    r, _ = asked_for(w, go(press(1)), go(press(1)), go(press(2)))
+    assert r.end == "unasked"

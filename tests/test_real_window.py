@@ -179,3 +179,37 @@ def test_a_cell_that_was_emptied_is_told_but_not_an_empty_new_sheet(tmp_path):
     f.news([Part("box", "cell A1", "Bread"), Part("box", "cell A2", "Rye")])
     (tmp_path / "a.xlsx").write_text("22")
     assert f.news([Part("box", "cell A1", "Bread"), Part("box", "cell A2", "")]) == ['the file a.xlsx was saved, with: cell A2 is now ""']
+
+
+def test_the_folder_knows_what_is_not_saved_yet(tmp_path):
+    (tmp_path / "a.xlsx").write_text("1")
+    f, box = Folder(tmp_path), lambda v: [Part("box", "cell B3", v)]
+    f.news(box("9"))
+    assert f.unsaved(box("11")) == ['cell B3: "9" becomes "11"'] and f.unsaved(box("9")) == []
+    (tmp_path / "a.xlsx").write_text("22")
+    f.news(box("11"))
+    assert f.unsaved(box("11")) == [] and f.unsaved(box("12")) == ['cell B3: "11" becomes "12"']
+
+
+def test_many_changes_are_counted_on_the_card(tmp_path):
+    f = Folder(tmp_path)
+    f.news([])
+    said = f.unsaved([Part("box", f"cell A{n}", "x") for n in range(1, 13)])
+    assert len(said) == 9 and said[-1] == "and 4 more changes"
+
+
+def test_a_moved_file_is_not_lost_but_a_changed_or_deleted_one_is(tmp_path):
+    (tmp_path / "Old").mkdir()
+    for n in ("moved.txt", "changed.txt", "deleted.txt"):
+        (tmp_path / n).write_text(n)
+    f = Folder(tmp_path)
+    f.news([])
+    assert f.lost() == []
+    (tmp_path / "moved.txt").rename(tmp_path / "Old/moved.txt")
+    (tmp_path / "new.txt").write_text("x")
+    f.news([])
+    assert f.lost() == []
+    (tmp_path / "changed.txt").write_text("something else")
+    (tmp_path / "deleted.txt").unlink()
+    f.news([])
+    assert sorted(f.lost()) == ["changed.txt", "deleted.txt"] and f.lost() == []

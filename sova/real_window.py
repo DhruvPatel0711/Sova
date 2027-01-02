@@ -84,7 +84,7 @@ class Folder:
     """What the program wrote to the disk. Many programs say nothing after saving, and the file is the better proof anyway."""
 
     def __init__(self, path):
-        self.path, self.said, self.held = Path(path), [], None
+        self.path, self.said, self.held, self.kept, self.missed = Path(path), [], None, None, []
         self.files = self._files()
 
     def _files(self):
@@ -97,17 +97,37 @@ class Folder:
                 pass
         return out
 
+    @staticmethod
+    def _holds(parts):
+        return {(p.kind, p.name): p.holds if p.kind == "box" else "there" for p in parts if p.kind in ("box", "tab")}
+
+    def unsaved(self, parts):
+        """What is different in the document since it was saved, for the card."""
+        now, kept = self._holds(parts), self.kept or {}
+        out = [f'{k}: "{kept.get((kind, k), "")[:80]}" becomes "{v[:80]}"' if kind == "box" else f'new tab "{k}"' for (kind, k), v in now.items() if v != kept.get((kind, k), "")]
+        out += [f'the tab "{k}" goes' for kind, k in kept if kind == "tab" and (kind, k) not in now]
+        return out[:8] + [f"and {len(out) - 8} more changes"] * (len(out) > 8)
+
+    def lost(self):
+        """The files whose old contents are gone since the last time. A file that was only moved is not lost."""
+        out, self.missed = self.missed, []
+        return out
+
     def news(self, parts):
         """Lines about the files. `parts`: boxes and tabs of the document window now, to tell what was saved with it."""
-        holds = {(p.kind, p.name): p.holds if p.kind == "box" else "there" for p in parts if p.kind in ("box", "tab")}
+        holds = self._holds(parts)
         filled = any(v for (kind, name), v in holds.items() if kind == "box" and name.startswith(OURS))  # or it is a new sheet, and nothing was emptied
-        self.held = holds if self.held is None else self.held
+        self.held, self.kept = holds if self.held is None else self.held, holds if self.kept is None else self.kept
         now = self._files()
         for name in now.keys() & self.files.keys():
             if now[name] != self.files[name]:
                 new = [f'{k} is now "{v}"' if kind == "box" else f'the tab "{k}" is new' for (kind, k), v in holds.items() if v != self.held.get((kind, k), "") and (v or filled)]
                 new = (new + [f'the tab "{k}" is gone' for kind, k in self.held if kind == "tab" and (kind, k) not in holds])[:12]
                 self.said.append(f"the file {name} was saved" + (", with: " + ", ".join(new) if new else ""))
+                self.missed.append(name)
+                self.kept = holds
+        came = [(n.rpartition("/")[2], now[n][1]) for n in now.keys() - self.files.keys()]
+        self.missed += [n for n in self.files.keys() - now.keys() if (n.rpartition("/")[2], self.files[n][1]) not in came]
         self.said += [f"a new file is there: {n}" for n in sorted(now.keys() - self.files.keys())] + [f"the file {n} is no longer there" for n in sorted(self.files.keys() - now.keys())]
         self.files = now
         return self.said[-8:]
@@ -135,13 +155,22 @@ class RealWindow:
         """This step only opens a menu, chooses something or puts the cursor into a box. It changes nothing."""
         return step.do == "press" and step.part in self.found and (self.found[step.part].how in ("open", "menu", "choose") or self.found[step.part].part.kind == "box")
 
+    @property
+    def drafts(self):
+        """Only saving changes the file here: Writer and Calc, tried in experiment 23. SOVA has to know the folder, or it could not see that it was wrong about that."""
+        h = self._top()
+        return bool(self.folder and self._last() and h and win32gui.GetClassName(h).startswith("SAL"))
+
+    def lost(self):
+        return self.folder.lost() if self.folder else []
+
     def _nowhere(self):
         """About the paths that the loop typed into the boxes of this window."""
         return [x for name, f in self.found.items() if f.how == "set" and f.part.holds == self._typed.get(name) and (x := missing(f.part.holds))]
 
     def warns(self, step):
         """What the user has to see on the card of this step, or ""."""
-        return missing(step.text) if step.do == "type" else "; ".join(self._nowhere())
+        return missing(step.text) if step.do == "type" else "; ".join(self._nowhere() + (self.folder.unsaved(self._last()) if self.drafts else []))
 
     def do(self, step):
         """True if the program took the step, False if not, None if nobody saw it."""
@@ -215,6 +244,7 @@ class RealWindow:
             self._document = [f.part for f in rows if f.how != "text"]
 
     def _last(self):
+        """The boxes and tabs of the document, also while a small window is in front."""
         return getattr(self, "_document", [])
 
     def _parts(self, h):
