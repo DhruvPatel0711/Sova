@@ -227,6 +227,27 @@ def _same(value):
     return value or None
 
 
+def _is(same, path):
+    """Does this file hold what it should? A damaged one cannot be read, and that is a no."""
+    try:
+        return same(path)
+    except OSError:  # not there, or open in another app
+        raise
+    except Exception:  # the libraries raise almost anything
+        return False
+
+
+def _confirm(same, target):
+    """Once more under its own name, after the last step."""
+    try:
+        good = _is(same, target)
+    except OSError:
+        good = False
+    if not good:
+        raise NotVerified(f"The new file could not be confirmed: {plain(target)}")
+    return str(target)
+
+
 def read_rows(path):
     import openpyxl  # slow to load
     book = openpyxl.load_workbook(path)
@@ -263,13 +284,14 @@ def write_spreadsheet(folders, a):
     draft = folders.check(target.with_name(f"~$sova {target.stem}.xlsx"))
     try:
         book.save(draft)
-        if read_rows(draft) != [[_same(c) for c in r] for r in rows]:
+        same = lambda path: read_rows(path) == [[_same(c) for c in r] for r in rows]
+        if not _is(same, draft):
             raise NotVerified(f"Spreadsheet did not match its data: {plain(target)}")
         folders.check(a.path)
         (os.replace if a.replace else os.rename)(draft, target)
     finally:
         draft.unlink(missing_ok=True)
-    return str(target)
+    return _confirm(same, target)
 
 
 def _written(folders, a, proof=None):
@@ -290,13 +312,13 @@ def _new(folders, path, make, same):
     draft = folders.check(target.with_name(f"~$sova {target.name}"))
     try:
         make(draft)
-        if not same(draft):
+        if not _is(same, draft):
             raise NotVerified(f"The new file did not come out right: {plain(target)}")
         folders.check(path)
         os.rename(draft, target)
     finally:
         draft.unlink(missing_ok=True)
-    return str(target)
+    return _confirm(same, target)
 
 
 def copy_file(folders, a):
@@ -331,9 +353,13 @@ def zip_files(folders, a):
             for real, name in packed:
                 z.write(real, name)
 
-    def same(draft):
-        with zipfile.ZipFile(draft) as z:
-            return z.testzip() is None and [(i.filename, i.file_size) for i in z.infolist()] == [(name, real.stat().st_size) for real, name in packed]
+    def packed_sha(z, name):
+        with z.open(name) as f:
+            return hashlib.file_digest(f, "sha256").hexdigest()
+
+    def same(made):
+        with zipfile.ZipFile(made) as z:
+            return z.namelist() == [name for _, name in packed] and all(packed_sha(z, name) == _sha(real) for real, name in packed)
     return _new(folders, a.path, make, same)
 
 
