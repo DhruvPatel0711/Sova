@@ -1,9 +1,11 @@
 """The parts of sova/real_window.py that need no real program. The rest is tried on the hidden desktop by `python -m evals.run_real paths`."""
 import os
+from types import SimpleNamespace
 
 import win32con
 import win32gui
 
+from sova import real_window
 from sova.loop import Part, Step
 from sova.real_window import Folder, Found, RealWindow, apart, cell, entries, missing, tidy
 
@@ -68,3 +70,22 @@ def test_the_card_for_typing_and_the_one_for_the_step_after_it_tell_a_wrong_path
     assert w.warns(Step("press", "OK")) == ""  # the program's own text, not typed by the loop
     w._typed = {"Copy to:": wrong}
     assert wrong in w.warns(Step("press", "OK"))
+
+
+def test_a_message_of_the_program_is_read_and_a_mere_frame_is_not(monkeypatch):
+    """LibreOffice says "Search key replaced 2 times" in a part that has no kind of its own, only the older role of an alert."""
+    def part(role, kind="Custom", visible=True):
+        monkeypatch.setattr(real_window, "_legacy", lambda e: SimpleNamespace(CurrentRole=role))
+        return real_window._found(SimpleNamespace(element_info=SimpleNamespace(control_type=kind, name="Replaced 2 times.", visible=visible, enabled=True)))
+
+    assert part(8).part == Part("text", "Replaced 2 times.") and part(8).how == "text"
+    assert part(8, "Group").how == "text"
+    assert part(10) is None
+    assert part(8, visible=False) is None
+
+
+def test_a_part_that_does_not_tell_its_role_is_left_out(monkeypatch):
+    def gone(e):
+        raise OSError
+    monkeypatch.setattr(real_window, "_legacy", gone)
+    assert real_window._found(SimpleNamespace(element_info=SimpleNamespace(control_type="Custom", name="x", visible=True, enabled=True))) is None

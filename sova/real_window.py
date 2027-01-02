@@ -14,6 +14,7 @@ import win32gui_struct
 from .loop import Part
 
 LEGACY = 10018  # the pattern that holds what the older interface says. LibreOffice shows paragraphs and cells only there
+ALERT = 8  # the older role of a message such as "Search key replaced 2 times."
 ROWS, COLUMNS = 30, 12  # cells that are looked at
 FREE = 3  # empty rows shown under a table. shortcut: a cell further away cannot be reached, show the cells that the request names when that is needed
 STRIDES = (16384, 1024)  # columns in a sheet, by which LibreOffice numbers its cells
@@ -335,6 +336,13 @@ def _legacy(e):
     return d.get_elem_interface(e.element_info.element, "LegacyIAccessible")
 
 
+def _message(e):
+    try:
+        return _legacy(e).CurrentRole == ALERT
+    except Exception:  # it does not say what it is
+        return False
+
+
 def _opened(e):
     try:
         return e.iface_expand_collapse.CurrentExpandCollapseState == 1
@@ -372,7 +380,7 @@ def _found(e, in_menu=False):
     if in_menu and kind == "Custom":
         return Found(Part("menu", name), "default", e)
     if kind not in PRESSED:
-        return None
+        return Found(Part("text", name), "text") if _message(e) else None
     if kind == "CheckBox":
         return Found(Part("switch", name, "on" if e.iface_toggle.CurrentToggleState == 1 else "off"), "toggle", e)
     if kind in ("ListItem", "TabItem", "TreeItem", "RadioButton"):
