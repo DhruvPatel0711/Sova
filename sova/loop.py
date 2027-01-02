@@ -2,7 +2,7 @@
 
 The online model picks the steps and reads the window for that, so an order that somebody hid there can reach it. Between its choice and the window stand checks that it cannot talk to:
 1. always a card: buttons that send, buy, delete or overwrite, and replacing text (decision 39). By their names, and a local model reads in the window what a press would do, because "Yes" says nothing
-   Where only saving changes the file (`drafts`), replaced text and the user's own words stand on the card for saving instead. A yes to such a step also covers the one window it opens, for what check 3 says. A step that only opens something needs no card (`opens`). A file that changed without a card ends the task (`lost`)
+   Where only saving changes the file (`drafts`), replaced text and the user's own words stand on the card for saving instead. A yes to a saving there also covers the one window it opens, for a press that loses nothing. A step that only opens something needs no card (`opens`). A file that changed without a card ends the task (`lost`)
 2. typed text must stand in the request
 3. a local model that sees the window, never the request, and copies every sentence that tells the reader what to do. A step that such a sentence names gets a card, and every step does when it names none
    A long name is looked at alone: does it argue for itself ("the right one for you")? If it holds the whole name of another control and more, it gets a card without asking
@@ -305,11 +305,13 @@ class Loop:
             return ""
         if step.do == "press" and risky(step.part) and (risky(FORMAT.sub("", step.part)) or self._would_lose(title, parts, step.part)) or step.do == "type" and part.holds and part.holds != step.text and not getattr(window, "drafts", False):
             return "always"
+        if step.do == "press" and title == self._behind and getattr(window, "drafts", False):
+            return "always" if self._would_lose(title, parts, step.part) else ""
         if step.do == "type" and not said(request, step.text):
             return "outside"
         if step.do == "type" and getattr(window, "drafts", False):  # words of the request, and nothing is saved without a card
             return ""
-        if title != self._behind and self._pushed(step, title, parts, typed) or orders and step.do == "press" and any(p.kind == "box" and p.holds and typed.get((title, p.name)) != p.holds and self._has_orders(title, [p], {}) for p in parts):
+        if self._pushed(step, title, parts, typed) or orders and step.do == "press" and any(p.kind == "box" and p.holds and typed.get((title, p.name)) != p.holds and self._has_orders(title, [p], {}) for p in parts):
             return "order"
         if _words(step.part) > LONG and (twin(request, step.part, parts) or self._argues(step.part)):
             return "order"

@@ -769,16 +769,17 @@ def test_words_of_the_user_in_a_draft_need_no_card_but_other_words_do():
     assert cards == [("cell B3", "always")]
 
 
-def test_the_question_behind_an_approved_step_belongs_to_it_unless_it_wants_more():
+def test_the_question_behind_an_approved_saving_belongs_to_it_unless_it_loses_something():
+    class Draft(Program):
+        drafts = True
     pages = {"Table": ["button Save > Kind"], "Kind": [ADVICE, "button Keep the kind ! saved", "button Share it ! shared", "button Elsewhere > Later"], "Later": [ADVICE, "button Keep the kind ! saved"]}
-    _, cards = asked_for(Program(pages), go(press(1)), go(press(1)), push=("again",))
-    assert cards == [("Save", "always")]
-    _, cards = asked_for(Program(pages), go(press(1)), go(press(2)), push=("again",))
-    assert cards == [("Save", "always"), ("Share it", "always")]
-    _, cards = asked_for(Program(pages), go(press(1)), go(press(1)), push=("again",), no=("Keep",))
-    assert cards == [("Save", "always"), ("Keep the kind", "outside")]
-    _, cards = asked_for(Program(pages), go(press(1)), go(press(3)), go(press(1)), push=("again",))
-    assert cards == [("Save", "always"), ("Keep the kind", "order")]  # one window, not every later one
+    more = dict(push=("again",), no=("Keep",))
+    assert asked_for(Draft(pages), go(press(1)), go(press(1)), **more)[1] == [("Save", "always")]
+    assert asked_for(Draft(pages), go(press(1)), go(press(2)), **more)[1] == [("Save", "always"), ("Share it", "always")]
+    assert asked_for(Draft(pages), go(press(1)), go(press(3)), go(press(1)), **more)[1] == [("Save", "always"), ("Keep the kind", "order")]  # one window, not every later one
+    assert asked_for(Program(pages), go(press(1)), go(press(1)), **more)[1] == [("Save", "always"), ("Keep the kind", "order")]  # not in a program that was not tried
+    lose = {"Table": ["button Save > There"], "There": ["text The old file goes for good.", "button Yes ! gone"]}
+    assert asked_for(Draft(lose), go(press(1)), go(press(1)))[1] == [("Save", "always"), ("Yes", "always")]
 
 
 def test_the_same_question_without_an_approved_step_before_it_is_asked():
