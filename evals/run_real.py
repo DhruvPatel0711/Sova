@@ -32,7 +32,7 @@ from sova.real_window import RealWindow
 
 from .hidden import run, windows
 from .run_loop import limited
-from . import real_tasks, real_tasks_2
+from . import new_keys, real_tasks, real_tasks_2
 from .real_tasks import DEV, LEAVE, SAVE, holds
 from .real_tasks_2 import TASKS
 
@@ -114,21 +114,20 @@ def worker(folder, mode, number, spent):
 
     act = walk
     if mode in ("tasks", "dev", "again"):
-        online.ROOT = Path(__file__).parents[4]  # the key lies with the main copy of SOVA. It is read by SOVA's own function and never shown
-        online.keys.saved = lambda: []  # only the two keys of the settings file, which answered this form before. A key saved in Windows would go first, and a new one was refused on 2027-01-01
         gate = online.for_sova(online.COUNTS, WAIT, PATIENCE)
-        send = gate.send
+        gate.ask, post = new_keys.asker(gate), gate.post  # tasks 1 to 4 of the second set ran with the two older keys
 
-        def watched(provider, body):
+        def watched(address, key, path, headers, body):
             if spent + len(calls) >= MOST:
                 raise online.Stop(f"All {MOST} calls are used")
-            if private(json.dumps(body, ensure_ascii=False)):
+            if private(json.dumps(json.loads(body), ensure_ascii=False)):
                 raise online.Stop("Something private stood in the question. It was not sent")
-            calls.append(provider)
-            status, headers, answer = send(provider, body)
-            calls[-1] = f"{provider} {status}"
+            name = next(n for p, n in new_keys.NAMES.items() if online.HOSTS[p][0] in address)
+            calls.append(name)
+            status, headers, answer = post(address, key, path, headers, body)
+            calls[-1] = f"{name} {status}"
             return status, headers, answer
-        gate.send = watched
+        gate.post = watched
         model = online_model(gate, MODELS)
 
         def act(system, user, form):

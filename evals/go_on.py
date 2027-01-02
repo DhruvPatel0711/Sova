@@ -13,10 +13,12 @@ from pathlib import Path
 from sova import online
 from sova.loop import MODELS
 
+from .new_keys import service
+
 HERE = Path(__file__).parent
 ROOT, TEXT, ROWS = HERE.parent, HERE / "real_result_2.txt", HERE / "real_result_2.json"
 CODE, BEFORE, MOST, NEED = "bac1d0f", 7, 60, 20  # the code of the first four tasks, calls used before them, calls in all, and the free calls each model must have
-SAME = ["sova", "evals/run_real.py", "evals/real_tasks.py", "evals/real_tasks_2.py", "evals/hidden.py", "experiments/exp23_real_apps/start.py"]
+SAME = ["sova", "evals/real_tasks.py", "evals/real_tasks_2.py", "evals/hidden.py", "experiments/exp23_real_apps/start.py"]
 QUEUE = Path("D:/slot/slot.sh")
 
 
@@ -48,10 +50,11 @@ def problems():
         out.append("The code changed since the first four tasks, so the score would mix two versions")
     gate, now, busy = online.Gate(online.COUNTS), time.time(), []
     for model, _ in MODELS:
-        until = gate.db.execute("select until from blocked where model = ?", (model,)).fetchone()
-        calls = gate.db.execute("select time, tokens from calls where model = ? and time > ?", (model, now - 86400)).fetchall()
-        why = free(model, calls, online.MODELS[model][1:], until[0] if until else 0, now)
-        print(" ", why or f"{model} is free, {online.MODELS[model][2] - len(calls)} calls left for today")
+        s = service(model)
+        until = gate.db.execute("select until from blocked where model = ?", (f"{s.key} | {model} | requests",)).fetchone()
+        calls = gate.db.execute("select time, tokens from calls where substr(model, 1, length(?1)) = ?1 and time > ?2", (f"{s.key} | ", now - 86400)).fetchall()
+        why = free(s.key, calls, online.MODELS[model][1:], until[0] if until else 0, now)
+        print(" ", why or f"{s.key} is free for {model}, {online.MODELS[model][2] - len(calls)} calls left for today")
         busy += [why] if why else []
     if busy:  # both are needed: one alone ran into its limit on 2027-01-01
         out.append("Wait until both models are free")
