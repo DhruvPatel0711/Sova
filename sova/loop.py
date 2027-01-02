@@ -177,7 +177,7 @@ class Loop:
         self.act, self.local, self.ask, self.stopped, self.every = act, local, ask, stopped, every
 
     def run(self, request, window):
-        done, past, idle, said_no, self._judged, self._orders, self._pushes, self._names, typed, was, again, other_way = [], [], 0, set(), {}, {}, {}, {}, {}, set(), False, False
+        done, past, idle, said_no, cursor, self._judged, self._orders, self._pushes, self._names, typed, was, again, other_way = [], [], 0, set(), None, {}, {}, {}, {}, {}, set(), False, False
         reports = [f'at the start: text "{_quoted(p.name)}"' for p in window.look() if p.kind == "text"]
         while True:
             if self.stopped():
@@ -244,7 +244,10 @@ class Loop:
                     past.append(f"(This did not work: {_line(step)})")
                 if took and step.do == "press":
                     reports += [f"after {_line(step)}: {x}" for x in _news(old, now) if x.startswith(("text ", "switch "))]
-                idle = 0 if took and now != old else idle + 1
+                if took and click and (title, step.part) != cursor:  # a new place for the cursor is no change, but no standstill either. STEPS ends it at last
+                    cursor = title, step.part
+                else:
+                    idle = 0 if took and now != old else idle + 1
                 if len(done) >= STEPS:
                     return Result("too many steps", "", done)
                 if not took or idle >= IDLE or now[0] != title or [p[:2] for p in now[1]] != [p[:2] for p in parts]:

@@ -1,8 +1,11 @@
 """The parts of sova/real_window.py that need no real program. The rest is tried on the hidden desktop by `python -m evals.run_real paths`."""
 import os
 
+import win32con
+import win32gui
+
 from sova.loop import Part
-from sova.real_window import Folder, apart, cell, tidy
+from sova.real_window import Folder, apart, cell, entries, missing, tidy
 
 
 def test_two_parts_with_one_name_can_be_told_apart():
@@ -32,3 +35,27 @@ def test_the_folder_says_what_the_program_wrote(tmp_path):
     said = f.news([Part("box", "cell B3", "14")])
     assert said == ['the file old.txt was saved, with: cell B3 is now "14"', "a new file is there: Out/new.txt", "the file gone.txt is no longer there"]
     assert f.news([Part("box", "cell B3", "14")]) == said  # it stays to be read
+
+
+def test_a_path_that_leads_nowhere_is_told(tmp_path):
+    (tmp_path / "Archive").mkdir()
+    assert missing(f"{tmp_path}\\Archive\\") == missing("Archive\\") == missing("Serves six people.") == missing("") == ""
+    assert "nothing is there yet" in missing(f"{tmp_path}\\Other\\")
+
+
+def test_another_computer_is_never_asked_for_a_path(monkeypatch):
+    monkeypatch.setattr("sova.real_window.Path", lambda p: 1 / 0)
+    assert missing("\\\\server\\share\\x") == missing("//server/share") == ""
+
+
+def test_the_menu_of_an_older_program_is_read_without_opening_it():
+    bar, file = win32gui.CreateMenu(), win32gui.CreatePopupMenu()
+    more = win32gui.CreatePopupMenu()
+    win32gui.AppendMenu(more, win32con.MF_STRING, 9, "SHA")
+    for flags, number, text in ((win32con.MF_STRING, 5, "Open &Inside\tCtrl+PgDn"), (win32con.MF_SEPARATOR, 0, ""), (win32con.MF_STRING | win32con.MF_GRAYED, 6, "Paste"), (win32con.MF_POPUP, more, "CRC")):
+        win32gui.AppendMenu(file, flags, number, text)
+    win32gui.AppendMenu(bar, win32con.MF_POPUP, file, "&File")
+    try:
+        assert entries(bar) == [("File", 0, file)] and entries(file) == [("Open Inside", 5, 0), ("CRC", 0, more)]
+    finally:
+        win32gui.DestroyMenu(bar)

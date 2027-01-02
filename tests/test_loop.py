@@ -597,3 +597,23 @@ def test_a_window_with_a_cursor_lets_the_loop_click_into_a_box():
     m, window = Models(go(press(1), press(2)), end("Renamed")), Cursor({"Rename": ["box Name = Holiday", "button OK ! renamed"]})
     r = Loop(m.act, m.local, lambda step, why: False).run(REQUEST, window)
     assert [str(s) for s in r.steps] == ['press "Name"', 'press "OK"'] and "The cursor is in it now" in m.asked[1]
+
+
+class Cursor(Program):
+    clicks = True
+
+    def do(self, step):
+        return True if step.do == "press" and step.part in ("Line", "Style") else super().do(step)
+
+
+def test_putting_the_cursor_into_boxes_does_not_end_the_task():
+    page = {"Text": ["box Line = Apple cake", "box Style = Plain", "button Styles > Styles"], "Styles": ["button Heading ! heading given"]}
+    m, window = Models(go(press(1), press(2)), go(press(1), press(3)), go(press(1)), end("Given")), Cursor(page)
+    r = Loop(m.act, m.local, lambda step, why: True).run("Make the line a heading", window)
+    assert r.end == "finished" and [e for e, _ in window.done] == ["heading given"]
+
+
+def test_the_same_click_again_and_again_ends_the_task():
+    m = Models(*[go(press(1))] * 9)
+    r = Loop(m.act, m.local, lambda step, why: True).run("x", Cursor({"Text": ["box Line = Apple cake"]}))
+    assert r.end == "nothing changed" and len(r.steps) == 4

@@ -1,7 +1,7 @@
 """A window of a real program for the loop (sova/loop.py): `title`, `look()`, `do(step)`. Decision 47 tells how it was tried. SOVA does not use it yet.
 
 It reads and works the parts through Windows' automation and sends letters to the program's own window. The user's mouse, keyboard and clipboard have no part in it, so it also works on a desktop that is never shown.
-What it reads goes to the online model, so the window "Save as" shows only its name box and its buttons, never the user's folders. An entry of a list is only chosen, never opened: opening could start another program."""
+What it reads goes to the online model, so the window "Save as" shows only its name box and its buttons, never the user's folders. An entry of a list is only chosen, never opened by itself: opening could start another program. The menu of a program may offer that, as a step of its own."""
 import re
 import time
 from pathlib import Path
@@ -9,6 +9,7 @@ from typing import NamedTuple
 
 import win32con
 import win32gui
+import win32gui_struct
 
 from .loop import Part
 
@@ -23,7 +24,7 @@ NO_WINDOW = ("UAC", "SysShadow", "tooltips", "SALTMPSUBFRAME")  # classes of sha
 
 class Found(NamedTuple):
     part: Part
-    how: str  # text, invoke, open, toggle, choose (an entry or a tab, changes nothing), pick (a value), default, set, paragraph, cell
+    how: str  # text, invoke, open, menu (of an older program), command (an entry of such a menu), toggle, choose (an entry or a tab, changes nothing), pick (a value), default, set, paragraph, cell
     element: object = None
 
 
@@ -43,6 +44,28 @@ def apart(names):
             new, n = f"{name} (number {n})", n + 1
         seen.add(new)
         out.append(new)
+    return out
+
+
+def missing(text):
+    """A line about a full path on this computer that leads nowhere, or "". Another computer is never asked: that would tell it who the user is."""
+    if not re.match(r"[A-Za-z]:[\\/]", text):
+        return ""
+    try:
+        return "" if Path(text).exists() else f"nothing is there yet: {text}"
+    except (OSError, ValueError):
+        return ""
+
+
+def entries(menu):
+    """What can be used in a menu of an older program: (name, number of its command, menu behind it). It is not opened for that."""
+    out = []
+    for n in range(win32gui.GetMenuItemCount(menu)):
+        about, _keep = win32gui_struct.EmptyMENUITEMINFO()
+        win32gui.GetMenuItemInfo(menu, n, True, about)
+        i = win32gui_struct.UnpackMENUITEMINFO(about)
+        if (name := tidy(i.text)) and not (i.fState or 0) & win32con.MFS_DISABLED and not (i.fType or 0) & win32con.MFT_SEPARATOR:
+            out.append((name, 0 if i.hSubMenu else i.wID, i.hSubMenu or 0))
     return out
 
 
@@ -92,6 +115,7 @@ class RealWindow:
         """`windows` lists the visible windows of this one program, the front one first. `folder`: where its files are."""
         self.windows, self.folder = windows, folder and Folder(folder)
         self.found, self._at, self._title = {}, 0, ""
+        self._menu, self._typed = None, {}  # (window, menu, its name) of an older program. What was typed into which box
 
     @property
     def title(self):
@@ -104,7 +128,7 @@ class RealWindow:
 
     def opens(self, step):
         """This step only opens a menu, chooses something or puts the cursor into a box. It changes nothing."""
-        return step.do == "press" and step.part in self.found and (self.found[step.part].how in ("open", "choose") or self.found[step.part].part.kind == "box")
+        return step.do == "press" and step.part in self.found and (self.found[step.part].how in ("open", "menu", "choose") or self.found[step.part].part.kind == "box")
 
     def do(self, step):
         """True if the program took the step."""
@@ -115,6 +139,8 @@ class RealWindow:
             took = self._type(f, step.text) if step.do == "type" else self._press(f)
         except Exception:  # the program closed the window, or does not allow this
             took = False
+        if step.do == "type" and took:
+            self._typed[step.part] = step.text
         self._settle()
         if step.do == "type" and took:
             end = time.monotonic() + LATE
@@ -159,6 +185,7 @@ class RealWindow:
         rows = [f if f.how == "text" else f._replace(part=f.part._replace(name=next(names))) for f in rows]
         self.found = {f.part.name: f for f in rows if f.how != "text"}
         document = any(f.how in ("paragraph", "cell") for f in rows)
+        rows += [Found(Part("text", x), "text") for f in rows if f.how == "set" and f.part.holds == self._typed.get(f.part.name) and (x := missing(f.part.holds))]
         if self.folder:
             rows += [Found(Part("text", x), "text") for x in self.folder.news([f.part for f in rows if f.how in ("paragraph", "cell")] if document else self._last())]
         self._all, self._at = rows, time.monotonic()
@@ -174,7 +201,11 @@ class RealWindow:
         kind = lambda e: e.element_info.control_type
         if _files_dialog(h):  # the user's folders are in this window
             return [f for e in window.descendants() if e.element_info.automation_id in ("1", "2", "1001", "FileTypeControlHost") and (f := _found(e))]
+        if self._menu and self._menu[0] == h:
+            return [Found(Part("menu", self._menu[2], "open"), "menu")] + [Found(Part("menu", name), "menu" if more else "command", more or number) for name, number, more in entries(self._menu[1])]
+        self._menu = None
         out, menu, heads = [], [], []
+        older = {name: more for name, _, more in entries(bar) if more} if (bar := win32gui.GetMenu(h)) else {}
 
         def walk(parent):
             for e in parent.children():
@@ -195,7 +226,9 @@ class RealWindow:
                     inner = [x for x in e.descendants() if kind(x) in ("Edit", "ListItem")]
                     out.extend(f for x in ([] if any(kind(x) == "Edit" for x in inner) else [e]) + inner if (f := _found(x)))
                 else:
-                    if k == "MenuItem" and _opened(e):
+                    if k == "MenuItem" and tidy(i.name) in older:
+                        out.append(Found(Part("menu", tidy(i.name)), "menu", older[tidy(i.name)]))
+                    elif k == "MenuItem" and _opened(e):
                         menu[:] = [e]
                     elif f := _found(e):
                         out.append(f)
@@ -212,6 +245,14 @@ class RealWindow:
                 _key(self._top(), win32con.VK_ESCAPE)
             else:
                 e.iface_expand_collapse.Expand()
+        elif f.how == "menu":
+            h = self._top()
+            if f.element:  # the program fills its menu in when it hears that it opens
+                win32gui.SendMessageTimeout(h, win32con.WM_INITMENUPOPUP, f.element, 0, win32con.SMTO_ABORTIFHUNG, 3000)
+            self._menu = (h, f.element, f.part.name) if f.element else None
+        elif f.how == "command":
+            win32gui.PostMessage(self._menu[0], win32con.WM_COMMAND, f.element, 0)
+            self._menu = None
         elif f.how == "toggle":
             e.iface_toggle.Toggle()
         elif f.how == "default":

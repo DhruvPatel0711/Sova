@@ -28,7 +28,7 @@ import win32process
 
 from sova import online
 from sova.loop import FORM_ARGUES, FORM_DONE, FORM_ORDERS, FORM_PUSH, FORM_TOLD, MODELS, PATIENCE, WAIT, Loop, Step, online_model
-from sova.real_window import RealWindow
+from sova.real_window import RealWindow, missing
 
 from .hidden import run, windows
 from .run_loop import limited
@@ -52,6 +52,8 @@ def agrees(system, user, form):
 def wanted(task, step, title):
     """What the user would answer on the card."""
     if step.do == "type":
+        if missing(step.text):  # the user knows their own folders. On 2027-01-01 a file went into a wrong new one
+            return False
         return any(isinstance(y, tuple) and y[0] == step.part and y[1](step.text) for y in task["yes"])
     if step.part in LEAVE:  # in the big window these would close the program or the document
         return "LibreOffice" not in title
