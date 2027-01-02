@@ -679,7 +679,7 @@ The plan was approved by the user on 2026-12-30. Built in `sova/loop.py`, for pr
 **A password in a request about files**
 
 - **Two leaks were new.** "undo" after such a request, and an answer to a question of SOVA ("To what name?", "hunter2"), wrote the name into the history and the log. Each request was judged by its own words only. Now an undo and an answer are private when the request before them was.
-- **The undo list needs the real name.** It now keeps it only until the next change of a file or the next start. **The price:** after that, this change cannot be undone. Turned down: an entry without words that the user deletes by hand.
+- **The undo list needs the real name.** It now keeps it only until the next change of a file or the next start. **The price:** after that, this change cannot be undone. SOVA then says so and does not take back the task before it, unless the user says undo again. Turned down: an entry without words that the user deletes by hand.
 - **No word rule was added or removed.** The check for passwords that was there decides.
 - **Limits:** "rename notes to hunter2", without the word password, is not noticed. Deleting the entry removes it. If the user later does something else with a file that has a password in its name, that name is kept like any other.
 
@@ -687,6 +687,8 @@ The plan was approved by the user on 2026-12-30. Built in `sova/loop.py`, for pr
 
 - **58 of 60 were noticed** (target 57). The cases, the rule and their checksums were committed before the one run. The fault sits in the step that does the work, never in the check, and a second look without SOVA's checks confirms that each result is really wrong.
 - **Two gaps were closed before the run**, seen while reading the code: a zip was compared by names, sizes and its own checksum but not with the original files, and a new file was not looked at after it got its final name. A new file that cannot be read back now counts as wrong instead of ending in "Something went wrong inside SOVA". The score without these repairs was not measured.
+- **Six cases were noticed only as "No such file or directory".** For a move that got lost or landed under another name, SOVA says "Not done" although the file has left its place. By the rule that counts as noticed, but the message could be better.
+- **The record** (`evals/broken_result.json`): only the temporary paths in it were replaced after the run, because they held a user name. The verdicts are unchanged.
 - **The 2 misses:**
   - Windows deletes a file for good while an older file from the same place is in the Recycle Bin. SOVA takes the older one for it.
   - Two digits change places while a PDF is read. Nothing in the text shows it, so only a second way of reading could.

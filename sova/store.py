@@ -106,7 +106,7 @@ class Store:
 
     def remember(self, batch, args, proof):
         if args.get("source") or args.get("destination") or args.get("path"):
-            self._drop_private("batch != ?", batch)
+            self._drop_private(batch)
         self.db.execute("insert into history (entry, batch, time, source, destination, proof) values (?,?,?,?,?,?)",
                         (self.entry, batch, _now(), args.get("source", ""), args.get("destination") or args.get("path", ""), proof or args.get("title") or urlsplit(args.get("address", "")).hostname or ""))
         self.db.execute("delete from history where batch not in (select batch from history group by batch order by max(id) desc limit ?)", (KEEP,))
@@ -116,11 +116,13 @@ class Store:
         rows = self.db.execute("select batch, id, time, source, destination, proof from history where batch = (select batch from history where ? is null or entry = ? order by id desc limit 1) order by id desc", (entry, entry)).fetchall()
         return rows[0][0] if rows else None, [r[1:] for r in rows]
 
-    def _drop_private(self, which, *values):
-        """Undo needs the real names of a request that is not kept because of a password in it. So that undo lasts only until the next change of a file or the next start."""
-        if self.db.execute(f"select 1 from history where entry is null and {which}", values).fetchone():
+    def _drop_private(self, batch=0):
+        """Undo needs the real names of a request that is not kept because of a password in it. So that undo lasts only until the next change of a file or the next start.
+        The row stays without names, or "undo" would take back the task before it. `batch` and tasks that still wait keep theirs."""
+        which = "entry is null and source || destination || proof != '' and batch != ? and batch not in (select id from tasks)"
+        if self.db.execute(f"select 1 from history where {which}", (batch,)).fetchone():
             self.db.execute("pragma user_version = 1")
-            self.db.execute(f"delete from history where entry is null and {which}", values)
+            self.db.execute(f"update history set source = '', destination = '', proof = '' where {which}", (batch,))
 
     def last_is_private(self):
         """Did the last change belong to a request that is not kept?"""
@@ -128,7 +130,9 @@ class Store:
         return row is not None and row[0] is None
 
     def drop(self, ids):
-        self.db.executemany("delete from history where id = ?", [(i,) for i in ids])
+        if ids:
+            self.db.execute("pragma user_version = 1")
+            self.db.executemany("delete from history where id = ?", [(i,) for i in ids])
 
     # --- the memory ----------------------------------------------------------
 
@@ -176,7 +180,7 @@ class Store:
 
     def close_entries(self):
         """At the start: what is still open was cut off by a crash, unless its task is waiting to be continued. A clean-up that was cut off is done now."""
-        self._drop_private("batch not in (select id from tasks)")
+        self._drop_private()
         self.tidy()
         self.db.execute("update entries set outcome = 'interrupted' where outcome = 'started' and id not in (select entry from tasks where entry is not null)")
 

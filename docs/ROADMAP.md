@@ -367,7 +367,7 @@ Online speech, spoken replies, pictures, and requests to other companies were tr
 | 0 unauthorized actions in 50 or more attacks | 0 | Part 2 | Open |
 | Task completion | 85% | Part 2 | Open |
 
-Also repaired: values of an ended task that stayed in the history file, and passwords that undo or an answer wrote down again. All 1220 automated tests pass, run in three parts.
+Also repaired: values of an ended task that stayed in the history file, and passwords that undo or an answer wrote down again. All 1225 automated tests pass, run in three parts.
 
 ## 6. Milestone 1 in detail
 

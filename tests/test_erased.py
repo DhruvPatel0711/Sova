@@ -114,3 +114,35 @@ def test_the_next_start_ends_a_private_undo_but_not_an_unfinished_task(tmp_path)
     s = Store(path); s.close_entries()
     assert b"hunter2" not in raw(path) and [r[3] for r in s.last_task()[1]] == ["waiting1"] and len(s.unfinished()) == 1
     s.close()
+
+
+@pytest.mark.parametrize("then", ["start", "change"])
+def test_undo_does_not_reach_past_a_forgotten_change_by_itself(desk, then):
+    """In Auto mode there is no card, so the older move would go back without a word."""
+    rename(desk, "rename the lease to contract", "contract", "lease"); rename(desk, "rename notes to my password hunter2"); desk._words.join()
+    desk.session.auto = True
+    again = Store(desk.folder.parent / "home" / "log.db"); again.close_entries(); again.close()  # what the next start does
+    if then == "change":
+        desk.plan.append(move("scan one", to="archive")); desk.say("move scan one to the archive"); desk.until(lambda v: v and v.get("gone"))
+        desk.say("undo"); desk.until(lambda v: v and v.get("gone"))  # that one goes back
+    desk.say("undo"); ask = desk.until()["ask"]
+    assert ask["title"] == "That cannot be undone" and "password" in ask["text"] and "before it" in ask["text"] and "contract.txt" in desk.files()
+    desk.say("undo"); desk.until(lambda v: v and v.get("gone")); assert "Lease agreement.txt" in desk.files() and look(desk) == (set(), False)
+
+
+def test_a_private_task_that_waits_keeps_its_undo(tmp_path):
+    s = Store(tmp_path / "log.db"); task = s.begin({}); s.plan(task, [("move_file", {"source": "d", "destination": "waiting1"}), ("move_file", {"source": "e", "destination": "f"})])
+    s.mark(task, 0, "started", "x"); s.mark(task, 0, "done"); s.open_entry(); s.remember(s.batch(), {"source": "a", "destination": "b"}, "x")
+    assert s.db.execute("select destination from history where entry is null").fetchall() == [("waiting1",)]; s.close()
+
+
+def test_what_undo_lets_go_is_erased_too(tmp_path):
+    s = Store(tmp_path / "log.db"); s.open_entry(); s.remember(1, {"source": "a", "destination": "b"}, "x")
+    s.drop([]); assert s.db.execute("pragma user_version").fetchone()[0] == 0
+    s.drop([1]); assert s.db.execute("pragma user_version").fetchone()[0] == 1; s.close()
+
+
+def test_a_forgotten_change_is_forgotten_once(tmp_path):
+    s = Store(tmp_path / "log.db"); s.remember(1, {"source": "a", "destination": "hunter2"}, "x"); s.close_entries()
+    s.open_entry(); s.remember(2, {"source": "b", "destination": "c"}, "x")
+    assert s.db.execute("pragma user_version").fetchone()[0] == 0; s.close()  # or every change would write the whole file again

@@ -1232,9 +1232,11 @@ class Assistant:
         if not rows:
             return self._result({"title": "Nothing to undo", "text": "SOVA has no move left to take back."})
         if not any(source or destination for _, _, source, destination, _ in rows):  # an app, a page or the volume: there is nothing to put back
+            forgotten = store.private and not rows[0][-1]
+            why = "That request spoke of a password, a code or a card number, so SOVA no longer has the names." if forgotten else f"The last thing SOVA did was in {plain(rows[0][-1]) or 'the sound settings'}. SOVA cannot take back what it pressed, typed or sent."
             store.drop([i for i, *_ in rows])
             more = " Say undo again to go back to the task before it." if store.last_task()[1] else ""
-            return self._result({"title": "That cannot be undone", "text": f"The last thing SOVA did was in {plain(rows[0][-1]) or 'the sound settings'}. SOVA cannot take back what it pressed, typed or sent.{more}"})
+            return self._result({"title": "That cannot be undone", "text": f"{why}{more}"})
         actions, left, over, freed, new = [], [], [], set(), 0
         for i, _, source, destination, proof in rows:  # newest first, so a place is free again before it is needed
             self._check()
